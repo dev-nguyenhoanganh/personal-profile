@@ -1,20 +1,27 @@
 # Personal Profile
 
-The website introduces my journey to becoming a web developer.
+Nguyen Hoang Anh's personal site: work enquiries, career history, and hobbies (photography, running, climbing).
 
-### Agile Product Roadmap
+## Stack
 
-1. Market research and Analysis
-2. Product design and development
-3. Software development for charging stations
-4. Web app development
-5. Infrastructure and deployment planning
-6. Marketing and Branding
-7. Testing and Quality assurance
-8. Launch and Post-Launch activities
+- Vite + React 19 + TypeScript (static site, no server)
+- [Motion](https://motion.dev) for scroll and interaction animation, [Lenis](https://lenis.darkroom.engineering) for smooth scrolling
+- A hand-written WebGL shader for the background gradient, and CSS/SVG "liquid glass" surfaces
+- Respects `prefers-reduced-motion`
 
-### What I’ll do in this phase
+## Run
 
-- [ ] Identify the project vision
-- [ ] List down the dependencies, constraints, and risks
-- [ ] Layout the implementation plan
+```bash
+cd client
+npm install
+npm run dev      # http://localhost:9000
+npm run build    # static output in client/dist
+```
+
+## Edit content
+
+All copy lives in `client/src/content/profile.ts`. Set `email` (and optionally `linkedin`) there to show the contact buttons.
+
+## Add photos
+
+Put full-size JPGs in `client/raw-photos/` (git-ignored), list them in `client/scripts/optimize-images.mjs`, then run `npm run images`. This writes resized WebP files to `client/public/images/` and strips EXIF/GPS data.

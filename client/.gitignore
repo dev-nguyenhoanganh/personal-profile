@@ -135,3 +135,5 @@ dist
 coverage*
 .vs*
 obj*
+# Original full-size photos (processed copies live in public/images)
+raw-photos/
