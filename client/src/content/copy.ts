@@ -4,7 +4,7 @@
 export const facts = {
   github: 'https://github.com/dev-nguyenhoanganh',
   // TODO: add the address recruiters should use. Contact buttons only appear when this is set.
-  email: '',
+  email: 'work.nguyenhoanganh@gmail.com',
   // TODO: optional, e.g. 'https://www.linkedin.com/in/your-handle'
   linkedin: '',
   nameNative: 'グエン・ホアン・アン',
@@ -46,11 +46,29 @@ export type Photo = {
 const en = {
   nav: {
     story: ['My story', 'Story'],
-    work: ['Work with me', 'Work'],
-    career: ['Career', 'Career'],
+    work: ['Work & career', 'Work'],
     photography: ['Photography', 'Photos'],
-    outdoors: ['Mountains', 'Mountains'],
+    mountains: ['Mountains', 'Peaks'],
     writing: ['Writing', 'Writing'],
+  },
+  explore: {
+    eyebrow: 'Explore',
+    title: 'Five small rooms',
+    tiles: {
+      story: 'From circuits to code, and how I grew up.',
+      work: 'Six years of React, tests and small teams. Open to new roles.',
+      photography: 'Landscapes and quiet moments from Japan, on a Fujifilm X-M5.',
+      mountains: 'Notes from the trail: Yên Tử, Tà Chì Nhù, Bạch Mộc, Lùng Cúng, Tateyama.',
+      writing: 'Silence Times: 19 old posts and 100 days of things I learned.',
+    },
+    open: 'Open',
+  },
+  gallery: {
+    count: 'photos',
+    prev: 'Previous photo',
+    next: 'Next photo',
+    close: 'Close',
+    hint: 'Use ← → to browse, Esc to close',
   },
   hero: {
     name: 'Nguyen Hoang Anh',
@@ -70,8 +88,8 @@ const en = {
         label: 'Growing up',
         title: 'Growing up in quiet observation',
         body: [
-          'I was born and raised on the outskirts of Hanoi. My parents lived apart from when I was young, and I grew up mostly with my grandparents and extended family.',
-          "Maybe that's why I learned early to watch life quietly. I don't talk much, but I think a lot about people, relationships and what it means to live. Those thoughts later became my small blog.",
+          'I was born and raised on the outskirts of Hanoi.',
+          "From early on I got used to watching life quietly. I don't talk much, but I think a lot about people, relationships and what it means to live. Those thoughts later became my small blog.",
         ],
       },
       {
@@ -300,12 +318,30 @@ export type Copy = typeof en;
 
 const vi: Copy = {
   nav: {
-    story: ['Câu chuyện', 'Câu chuyện'],
-    work: ['Hợp tác', 'Hợp tác'],
-    career: ['Sự nghiệp', 'Sự nghiệp'],
+    story: ['Câu chuyện', 'Chuyện'],
+    work: ['Công việc', 'Việc'],
     photography: ['Nhiếp ảnh', 'Ảnh'],
-    outdoors: ['Leo núi', 'Leo núi'],
+    mountains: ['Leo núi', 'Núi'],
     writing: ['Bài viết', 'Viết'],
+  },
+  explore: {
+    eyebrow: 'Khám phá',
+    title: 'Năm căn phòng nhỏ',
+    tiles: {
+      story: 'Từ mạch điện đến dòng code, và tôi đã lớn lên thế nào.',
+      work: 'Sáu năm với React, kiểm thử và những nhóm nhỏ. Sẵn sàng cho vị trí mới.',
+      photography: 'Phong cảnh và những khoảnh khắc lặng ở Nhật Bản, chụp bằng Fujifilm X-M5.',
+      mountains: 'Ghi chép trên đường mòn: Yên Tử, Tà Chì Nhù, Bạch Mộc, Lùng Cúng, Tateyama.',
+      writing: 'Silence Times: 19 bài viết cũ và 100 ngày ghi lại điều mình học.',
+    },
+    open: 'Mở',
+  },
+  gallery: {
+    count: 'ảnh',
+    prev: 'Ảnh trước',
+    next: 'Ảnh sau',
+    close: 'Đóng',
+    hint: 'Dùng ← → để xem tiếp, Esc để đóng',
   },
   hero: {
     name: 'Nguyễn Hoàng Anh',
@@ -325,8 +361,8 @@ const vi: Copy = {
         label: 'Tuổi thơ',
         title: 'Lớn lên trong sự quan sát lặng lẽ',
         body: [
-          'Tôi sinh ra và lớn lên ở vùng ngoại ô Hà Nội. Bố mẹ sống ly thân từ khi tôi còn nhỏ, và tôi lớn lên chủ yếu trong sự chăm sóc của ông bà và họ hàng.',
-          'Có lẽ vì vậy mà từ sớm tôi đã quen quan sát cuộc sống một cách lặng lẽ. Tôi không nói nhiều, nhưng nghĩ rất nhiều về con người, các mối quan hệ và ý nghĩa của việc sống. Những suy nghĩ đó sau này thành những dòng chữ trong blog nhỏ của tôi.',
+          'Tôi sinh ra và lớn lên ở vùng ngoại ô Hà Nội.',
+          'Từ sớm tôi đã quen quan sát cuộc sống một cách lặng lẽ. Tôi không nói nhiều, nhưng nghĩ rất nhiều về con người, các mối quan hệ và ý nghĩa của việc sống. Những suy nghĩ đó sau này thành những dòng chữ trong blog nhỏ của tôi.',
         ],
       },
       {

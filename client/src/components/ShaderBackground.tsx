@@ -8,7 +8,7 @@ import { useEffect, useRef } from 'react';
 const VERT = `attribute vec2 p; void main(){ gl_Position = vec4(p, 0.0, 1.0); }`;
 
 const FRAG = `
-precision mediump float;
+precision highp float;
 uniform vec2 uRes;
 uniform float uTime;
 uniform vec2 uMouse;
@@ -45,27 +45,29 @@ float snoise(vec2 v){
 void main(){
   vec2 uv = gl_FragCoord.xy / uRes;
   vec2 st = uv; st.x *= uRes.x / uRes.y;
-  float t = uTime * 0.035;
+  float t = uTime * 0.018;
 
-  vec2 m = (uMouse - 0.5) * 0.25;
-  float n1 = snoise(st * 1.2 + vec2(t, -t * 0.7) + m);
-  float n2 = snoise(st * 2.3 - vec2(t * 0.6, t) - m * 0.5);
-  float warp = n1 * 0.5 + n2 * 0.25;
+  // slow, low-frequency domain-warped noise for a fluid look
+  vec2 m = (uMouse - 0.5) * 0.18;
+  vec2 q = vec2(snoise(st * 0.7 + vec2(t, -t * 0.6)), snoise(st * 0.7 + vec2(-t * 0.5, t) + 3.1));
+  float warp = snoise(st * 0.9 + q * 0.8 + m) * 0.5 + 0.5;
 
   // horizon band drifts down as the page scrolls, like the sun leaving
-  float horizon = 0.55 - uScroll * 0.35 + warp * 0.12;
-  float band = smoothstep(0.32, 0.0, abs(uv.y - horizon));
+  float horizon = 0.56 - uScroll * 0.3 + (warp - 0.5) * 0.16;
+  float band = exp(-pow((uv.y - horizon) / 0.2, 2.0));
 
-  vec3 col = mix(night, haze, smoothstep(0.0, 1.0, uv.y + warp * 0.35));
-  col = mix(col, ember, band * 0.45);
-  col = mix(col, dusk, pow(band, 3.0) * 0.55);
-  col = mix(col, night, smoothstep(0.65, 1.15, uv.y) * 0.6);
+  vec3 col = mix(night, haze, smoothstep(-0.1, 1.1, uv.y + (warp - 0.5) * 0.4));
+  col = mix(col, ember, band * 0.42);
+  col = mix(col, dusk, band * band * band * 0.5);
+  col = mix(col, night, smoothstep(0.7, 1.2, uv.y) * 0.55);
 
-  // soft vignette + film grain
-  float vig = smoothstep(1.25, 0.25, length(uv - 0.5));
-  col *= mix(0.72, 1.0, vig);
-  float grain = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233)) + uTime) * 43758.5453);
-  col += (grain - 0.5) * 0.035;
+  // soft vignette
+  float vig = smoothstep(1.3, 0.2, length(uv - 0.5));
+  col *= mix(0.74, 1.0, vig);
+
+  // static dither (no flicker) to hide colour banding
+  float d = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715))));
+  col += (d - 0.5) / 255.0 * 2.0;
 
   gl_FragColor = vec4(col, 1.0);
 }
@@ -115,17 +117,20 @@ export default function ShaderBackground() {
 
     const resize = () => {
       // render at reduced resolution: the gradient is soft, so this costs nothing visually
-      const scale = Math.min(window.devicePixelRatio, 1.5) * 0.5;
+      // The gradient is soft, so a low-res buffer upscaled by the browser looks the same and costs ~10x less.
+      const scale = 0.4;
       canvas.width = Math.round(window.innerWidth * scale);
       canvas.height = Math.round(window.innerHeight * scale);
       gl.viewport(0, 0, canvas.width, canvas.height);
     };
 
     const frame = (now: number) => {
-      mouse.x += (mouse.tx - mouse.x) * 0.04;
-      mouse.y += (mouse.ty - mouse.y) * 0.04;
+      // ease everything so nothing jumps: pointer, scroll and page changes
+      mouse.x += (mouse.tx - mouse.x) * 0.03;
+      mouse.y += (mouse.ty - mouse.y) * 0.03;
       const max = document.documentElement.scrollHeight - window.innerHeight;
-      scroll = max > 0 ? window.scrollY / max : 0;
+      const target = max > 0 ? window.scrollY / max : 0;
+      scroll += (target - scroll) * (reduce ? 1 : 0.05);
       gl.uniform2f(uRes, canvas.width, canvas.height);
       gl.uniform1f(uTime, reduce ? 12 : (now - start) / 1000);
       gl.uniform2f(uMouse, mouse.x, mouse.y);
