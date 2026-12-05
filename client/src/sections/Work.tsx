@@ -2,6 +2,7 @@ import { facts } from '@/content/copy';
 import { useLang } from '@/i18n';
 import { GlassButton, GlassCard } from '@/components/Glass';
 import Reveal from '@/components/Reveal';
+import Doodle from '@/components/Doodle';
 
 export default function Work() {
   const { t } = useLang();
@@ -12,7 +13,9 @@ export default function Work() {
           <p className="eyebrow">
             <span className="status-dot" aria-hidden="true" /> {t.work.status}
           </p>
-          <h2 id="work-title">{t.work.title}</h2>
+          <h2 id="work-title" className="doodled">{t.work.title}
+            <Doodle kind="heart" />
+          </h2>
         </Reveal>
         <Reveal delay={0.1}>
           <p className="lede">{t.work.intro}</p>

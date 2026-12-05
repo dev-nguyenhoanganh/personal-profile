@@ -8,6 +8,7 @@ import Footer from '@/sections/Footer';
 import useSmoothScroll from '@/hooks/useSmoothScroll';
 import { LangProvider, useLang } from '@/i18n';
 import { RouterProvider, useRouter } from '@/router';
+import { ThemeProvider } from '@/theme';
 
 const StoryPage = lazy(() => import('@/pages/StoryPage'));
 const WorkPage = lazy(() => import('@/pages/WorkPage'));
@@ -65,6 +66,7 @@ function Routes() {
 export default function App() {
   useSmoothScroll();
   return (
+    <ThemeProvider>
     <LangProvider>
       <RouterProvider>
         <MotionConfig reducedMotion="user">
@@ -78,5 +80,6 @@ export default function App() {
         </MotionConfig>
       </RouterProvider>
     </LangProvider>
+    </ThemeProvider>
   );
 }
