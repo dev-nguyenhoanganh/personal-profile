@@ -1,11 +1,13 @@
 import { useRef } from 'react';
 import { motion, useScroll, useSpring } from 'motion/react';
-import { career, education } from '@/content/profile';
+import { useLang } from '@/i18n';
 import { GlassCard } from '@/components/Glass';
 import Reveal from '@/components/Reveal';
 
-// Timeline whose rail fills as you scroll through it.
+// Timeline whose rail fills as you scroll through it, then side project and education.
 export default function Career() {
+  const { t } = useLang();
+  const c = t.career;
   const ref = useRef<HTMLOListElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start 70%', 'end 60%'] });
   const fill = useSpring(scrollYProgress, { stiffness: 120, damping: 30 });
@@ -14,11 +16,11 @@ export default function Career() {
     <section id="career" className="section career" aria-labelledby="career-title">
       <div className="section__head">
         <Reveal>
-          <p className="eyebrow">Luvina Software · 2020 — now</p>
-          <h2 id="career-title">Career</h2>
+          <p className="eyebrow">{c.eyebrow}</p>
+          <h2 id="career-title">{c.title}</h2>
         </Reveal>
         <Reveal delay={0.1}>
-          <p className="lede">From mockups to leading frontend teams: each step added one more part of shipping a product.</p>
+          <p className="lede">{c.lede}</p>
         </Reveal>
       </div>
 
@@ -26,26 +28,29 @@ export default function Career() {
         <div className="timeline__rail" aria-hidden="true">
           <motion.div className="timeline__fill" style={{ scaleY: fill }} />
         </div>
-        {career.map((c) => (
-          <li key={c.period} className="timeline__item">
+        {c.items.map((job) => (
+          <li key={job.period} className="timeline__item">
             <span className="timeline__dot" aria-hidden="true" />
             <Reveal>
               <GlassCard as="article" className="job">
                 <header className="job__head">
-                  <p className="job__period">{c.period}</p>
-                  <h3>{c.role}</h3>
+                  <p className="job__period">{job.period}</p>
+                  <h3>{job.role}</h3>
                   <p className="job__project">
-                    {c.project} <span>· team of {c.team}</span>
+                    {job.project}{' '}
+                    <span>
+                      · {c.teamOf} {job.team}
+                    </span>
                   </p>
                 </header>
                 <ul className="job__points">
-                  {c.points.map((p) => (
+                  {job.points.map((p) => (
                     <li key={p}>{p}</li>
                   ))}
                 </ul>
-                <ul className="chips" aria-label="Technologies">
-                  {c.tech.map((t) => (
-                    <li key={t}>{t}</li>
+                <ul className="chips" aria-label={c.tech}>
+                  {job.tech.map((x) => (
+                    <li key={x}>{x}</li>
                   ))}
                 </ul>
               </GlassCard>
@@ -54,21 +59,33 @@ export default function Career() {
         ))}
       </ol>
 
-      <Reveal>
-        <div className="education">
-          <div>
-            <p className="eyebrow">Education</p>
-            <p className="education__school">{education.school}</p>
-            <p>
-              {education.degree} · {education.year}
-            </p>
+      <div className="career__extra">
+        <Reveal>
+          <GlassCard className="side">
+            <p className="eyebrow">{c.sideEyebrow}</p>
+            <h3>{c.side.title}</h3>
+            <p>{c.side.body}</p>
+            <ul className="chips">
+              {c.side.bullets.map((b) => (
+                <li key={b}>{b}</li>
+              ))}
+            </ul>
+          </GlassCard>
+        </Reveal>
+        <Reveal delay={0.1}>
+          <div className="education">
+            <div>
+              <p className="eyebrow">{c.educationLabel}</p>
+              <p className="education__school">{c.school}</p>
+              <p>{c.degree}</p>
+            </div>
+            <div>
+              <p className="eyebrow">{c.languagesLabel}</p>
+              <p>{c.languages}</p>
+            </div>
           </div>
-          <div>
-            <p className="eyebrow">Languages</p>
-            <p>{education.languages}</p>
-          </div>
-        </div>
-      </Reveal>
+        </Reveal>
+      </div>
     </section>
   );
 }

@@ -1,6 +1,8 @@
 # Personal Profile
 
-Nguyen Hoang Anh's personal site: work enquiries, career history, and hobbies (photography, running, climbing).
+Nguyen Hoang Anh's personal site, in Vietnamese and English: story, work enquiries, career history, photography, mountain notes, and the Silence Times writing archive.
+
+Live: https://dev-nguyenhoanganh.github.io/personal-profile/
 
 ## Stack
 
@@ -20,7 +22,9 @@ npm run build    # static output in client/dist
 
 ## Edit content
 
-All copy lives in `client/src/content/profile.ts`. Set `email` (and optionally `linkedin`) there to show the contact buttons.
+- Page copy (VI and EN): `client/src/content/copy.ts`. Set `facts.email` (and optionally `facts.linkedin`) to show the contact buttons.
+- Mountain notes: `client/src/content/mountains.ts`.
+- Silence Times posts (imported from the previous site): `client/src/content/blog.json`, images in `client/public/blog/`.
 
 ## Add photos
 

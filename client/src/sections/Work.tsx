@@ -1,25 +1,26 @@
-import { motion } from 'motion/react';
-import { profile, work } from '@/content/profile';
+import { facts } from '@/content/copy';
+import { useLang } from '@/i18n';
 import { GlassButton, GlassCard } from '@/components/Glass';
 import Reveal from '@/components/Reveal';
 
 export default function Work() {
+  const { t } = useLang();
   return (
     <section id="work" className="section work" aria-labelledby="work-title">
       <div className="section__head">
         <Reveal>
           <p className="eyebrow">
-            <span className="status-dot" aria-hidden="true" /> {work.status}
+            <span className="status-dot" aria-hidden="true" /> {t.work.status}
           </p>
-          <h2 id="work-title">Contact for work</h2>
+          <h2 id="work-title">{t.work.title}</h2>
         </Reveal>
         <Reveal delay={0.1}>
-          <p className="lede">{work.intro}</p>
+          <p className="lede">{t.work.intro}</p>
         </Reveal>
       </div>
 
       <div className="offers">
-        {work.offers.map((o, i) => (
+        {t.work.offers.map((o, i) => (
           <Reveal key={o.title} delay={i * 0.08}>
             <GlassCard className="offer">
               <span className="offer__num">0{i + 1}</span>
@@ -30,10 +31,10 @@ export default function Work() {
         ))}
       </div>
 
-      <Reveal className="stack" aria-label="Tools I use">
+      <Reveal className="stack" aria-label={t.work.stackLabel}>
         <div className="stack__track">
-          {[...work.stack, ...work.stack].map((s, i) => (
-            <span key={i} aria-hidden={i >= work.stack.length ? 'true' : undefined}>
+          {[...facts.stack, ...facts.stack].map((s, i) => (
+            <span key={i} aria-hidden={i >= facts.stack.length ? 'true' : undefined}>
               {s}
             </span>
           ))}
@@ -43,24 +44,24 @@ export default function Work() {
       <Reveal className="work__cta">
         <GlassCard className="cta">
           <div>
-            <h3>Have a project or a role in mind?</h3>
-            <p>Tell me about the product and the team. I reply in English, Vietnamese, or simple Japanese.</p>
+            <h3>{t.work.ctaTitle}</h3>
+            <p>{t.work.ctaBody}</p>
           </div>
-          <motion.div className="cta__actions">
-            {profile.email && (
-              <GlassButton href={`mailto:${profile.email}`} variant="primary">
-                Email me
+          <div className="cta__actions">
+            {facts.email && (
+              <GlassButton href={`mailto:${facts.email}`} variant="primary">
+                {t.work.email}
               </GlassButton>
             )}
-            {profile.linkedin && (
-              <GlassButton href={profile.linkedin} external>
+            {facts.linkedin && (
+              <GlassButton href={facts.linkedin} external>
                 LinkedIn
               </GlassButton>
             )}
-            <GlassButton href={profile.github} variant={profile.email ? 'ghost' : 'primary'} external>
+            <GlassButton href={facts.github} variant={facts.email ? 'ghost' : 'primary'} external>
               GitHub
             </GlassButton>
-          </motion.div>
+          </div>
         </GlassCard>
       </Reveal>
     </section>
