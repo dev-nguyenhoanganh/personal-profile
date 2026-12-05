@@ -1,23 +1,35 @@
-import { profile } from '@/content/profile';
+import { facts } from '@/content/copy';
+import { useLang } from '@/i18n';
 import { GlassButton } from '@/components/Glass';
 import Reveal from '@/components/Reveal';
+import { href } from '@/router';
 
 export default function Footer() {
+  const { t } = useLang();
+  const f = t.footer;
   return (
     <footer className="footer">
       <Reveal>
-        <p className="footer__big">Let's build something, or climb something.</p>
+        <figure className="thought">
+          <figcaption className="eyebrow">{f.thoughtEyebrow}</figcaption>
+          <blockquote>{f.thought}</blockquote>
+        </figure>
+      </Reveal>
+      <Reveal>
+        <p className="footer__big">{f.big}</p>
         <div className="footer__actions">
-          <GlassButton href={profile.email ? `mailto:${profile.email}` : '#work'} variant="primary">
-            Get in touch
+          <GlassButton href={facts.email ? `mailto:${facts.email}` : href('/#work')} variant="primary">
+            {f.cta}
           </GlassButton>
-          <GlassButton href={profile.github} external>
+          <GlassButton href={facts.github} external>
             GitHub
           </GlassButton>
+          <GlassButton href={href('/writing')}>Silence Times</GlassButton>
         </div>
       </Reveal>
+      <p className="footer__note">{f.note}</p>
       <p className="footer__meta">
-        © {new Date().getFullYear()} {profile.name} · Photos are my own
+        © {new Date().getFullYear()} {t.hero.name} · {f.meta}
       </p>
     </footer>
   );
