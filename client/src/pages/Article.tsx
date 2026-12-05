@@ -71,13 +71,13 @@ export default function Article({ slug }: { slug: string }) {
             {entry.meta && ` · ${entry.meta}`}
           </p>
           <h1>{entry.title[lang]}</h1>
-          {entry.paragraphs && lang === 'en' && <p className="muted">{t.outdoors.viOnly}</p>}
+          {entry.viOnly && lang === 'en' && <p className="muted">{t.outdoors.viOnly}</p>}
         </header>
         {entry.paragraphs ? (
-          <div className="prose" lang="vi">
-            {entry.paragraphs.map((p) => (
-              <p key={p}>{p}</p>
-            ))}
+          <div className="prose" lang={entry.viOnly ? 'vi' : lang}>
+            {entry.paragraphs[lang].map((p) =>
+              p.startsWith('> ') ? <blockquote key={p}>{p.slice(2)}</blockquote> : <p key={p}>{p}</p>,
+            )}
           </div>
         ) : (
           <div className="prose" ref={proseRef} dangerouslySetInnerHTML={{ __html: html }} />
