@@ -93,11 +93,12 @@ const en = {
       },
       {
         label: 'University',
-        title: 'The years that taught me to grow up',
+        title: 'Bách Khoa was never just a degree',
         body: [
-          'I studied Electronics and Telecommunications at Hanoi University of Science and Technology.',
-          'Those years gave me more than formulas. I learned that people change, that friends who once felt so close can quietly drift away, and that life rarely follows the plan you made for it. It stung at the time, but that is how I grew up.',
+          'I studied Electronics and Telecommunications at Hanoi University of Science and Technology, which everyone simply calls Bách Khoa.',
+          'Those years left me with happy memories, sad ones, and many quiet moments of just watching life go by. I found out what I was good at, and found one or two friends who stood shoulder to shoulder with me.',
         ],
+        link: { slug: 'bach-khoa', label: 'Read what I wrote about those years' },
       },
       {
         label: 'Hardware',
@@ -347,11 +348,12 @@ const vi: Copy = {
       },
       {
         label: 'Đại học',
-        title: 'Những năm tháng dạy mình lớn lên',
+        title: 'Bách Khoa, không đơn giản chỉ là một tấm bằng',
         body: [
           'Mình học Điện tử – Viễn thông ở Đại học Bách Khoa Hà Nội.',
-          'Những năm ấy cho mình nhiều thứ hơn là công thức. Mình hiểu ra rằng con người rồi sẽ thay đổi, có những người từng rất thân cũng lặng lẽ rời đi, và cuộc sống hiếm khi đi đúng theo kế hoạch mình vẽ ra. Lúc đó cũng buồn lắm, nhưng nhờ vậy mà mình lớn lên.',
+          'Những năm tháng đại học đã để lại trong mình nhiều kỷ niệm: có vui, có buồn, nhiều khi cũng trầm ngâm lặng nhìn cuộc sống ... Dần dà mình nhận ra được điểm mạnh của bản thân là gì, có được một hai người anh em kề vai sát cánh.',
         ],
+        link: { slug: 'bach-khoa', label: 'Đọc trọn những dòng mình viết về Đại học' },
       },
       {
         label: 'Phần cứng',
