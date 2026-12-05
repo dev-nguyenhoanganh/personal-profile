@@ -4,6 +4,7 @@ import { useLang } from '@/i18n';
 import { japanSummits, mountainNotes } from '@/content/mountains';
 import { GlassCard } from '@/components/Glass';
 import Reveal from '@/components/Reveal';
+import Doodle from '@/components/Doodle';
 import { asset } from '@/asset';
 import { href } from '@/router';
 
@@ -23,7 +24,9 @@ export default function Outdoors() {
       <div className="section__head">
         <Reveal>
           <p className="eyebrow">{o.eyebrow}</p>
-          <h2 id="outdoors-title">{o.title}</h2>
+          <h2 id="outdoors-title" className="doodled">{o.title}
+            <Doodle kind="peak" />
+          </h2>
         </Reveal>
       </div>
 

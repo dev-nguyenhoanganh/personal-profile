@@ -3,6 +3,7 @@ import { motion, useScroll, useSpring } from 'motion/react';
 import { useLang } from '@/i18n';
 import { GlassCard } from '@/components/Glass';
 import Reveal from '@/components/Reveal';
+import Doodle from '@/components/Doodle';
 
 // Timeline whose rail fills as you scroll through it, then side project and education.
 export default function Career() {
@@ -17,7 +18,9 @@ export default function Career() {
       <div className="section__head">
         <Reveal>
           <p className="eyebrow">{c.eyebrow}</p>
-          <h2 id="career-title">{c.title}</h2>
+          <h2 id="career-title" className="doodled">{c.title}
+            <Doodle kind="squiggle" />
+          </h2>
         </Reveal>
         <Reveal delay={0.1}>
           <p className="lede">{c.lede}</p>
