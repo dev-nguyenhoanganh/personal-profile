@@ -24,8 +24,10 @@ export default function Hero() {
 
   return (
     <header id="top" className="hero" ref={ref}>
-      <motion.div className="hero__photo" style={reduce ? undefined : { scale, y: photoY }}>
-        <img
+      <div className="hero__photo">
+        {/* the mask sits on the still wrapper; only the photo inside moves, so no seam appears */}
+        <motion.img
+          style={reduce ? undefined : { scale, y: photoY }}
           src={asset('images/summit-1600.webp')}
           srcSet={`${asset('images/summit-960.webp')} 960w, ${asset('images/summit-1600.webp')} 1600w, ${asset('images/summit-2400.webp')} 2400w`}
           sizes="(max-width: 900px) 100vw, 60vw"
@@ -33,7 +35,7 @@ export default function Hero() {
           fetchPriority="high"
         />
         <motion.div className="hero__dim" style={{ opacity: dim }} />
-      </motion.div>
+      </div>
 
       <motion.div className="hero__content" style={reduce ? undefined : { y: textY }}>
         <motion.div
@@ -48,6 +50,13 @@ export default function Hero() {
           </div>
         </motion.div>
 
+        <motion.p
+          className="hero__hello"
+          initial={{ opacity: 0, rotate: -6, y: 10 }}
+          animate={{ opacity: 1, rotate: -3, y: 0 }}
+          transition={{ type: 'spring', stiffness: 120, damping: 10, delay: 0.3 }}>
+          {t.hero.greeting}
+        </motion.p>
         <h1 className="hero__name" aria-label={t.hero.name}>
           {words.map((w, wi) => (
             <span className="hero__word" key={w + wi} aria-hidden="true">

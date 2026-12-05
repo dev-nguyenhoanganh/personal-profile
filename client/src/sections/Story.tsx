@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { motion } from 'motion/react';
 import { useLang } from '@/i18n';
 import Reveal from '@/components/Reveal';
+import Doodle from '@/components/Doodle';
 
 // "My story" from the previous site, told as chapters. A sticky index on the left lights
 // up the chapter currently in view.
@@ -27,7 +28,9 @@ export default function Story() {
       <div className="section__head">
         <Reveal>
           <p className="eyebrow">{t.story.eyebrow}</p>
-          <h2 id="story-title">{t.story.title}</h2>
+          <h2 id="story-title" className="doodled">{t.story.title}
+            <Doodle kind="leaf" />
+          </h2>
         </Reveal>
         <Reveal delay={0.1}>
           <p className="lede">{t.story.lede}</p>
