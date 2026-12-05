@@ -1,6 +1,8 @@
 import { useRef } from 'react';
 import { motion, useScroll, useTransform, useReducedMotion } from 'motion/react';
-import { profile } from '@/content/profile';
+import { facts } from '@/content/copy';
+import { useLang } from '@/i18n';
+import { asset } from '@/asset';
 import { GlassButton } from '@/components/Glass';
 
 const ease = [0.22, 1, 0.36, 1] as const;
@@ -16,16 +18,17 @@ export default function Hero() {
   const dim = useTransform(scrollYProgress, [0, 1], [0, 0.65]);
   const textY = useTransform(scrollYProgress, [0, 1], ['0%', '-30%']);
 
-  const words = profile.name.split(' ');
+  const { t } = useLang();
+  const words = t.hero.name.split(' ');
 
   return (
     <header id="top" className="hero" ref={ref}>
       <motion.div className="hero__photo" style={reduce ? undefined : { scale, y: photoY }}>
         <img
-          src="./images/summit-1600.webp"
-          srcSet="./images/summit-960.webp 960w, ./images/summit-1600.webp 1600w, ./images/summit-2400.webp 2400w"
+          src={asset('images/summit-1600.webp')}
+          srcSet={`${asset('images/summit-960.webp')} 960w, ${asset('images/summit-1600.webp')} 1600w, ${asset('images/summit-2400.webp')} 2400w`}
           sizes="(max-width: 900px) 100vw, 60vw"
-          alt="Me sitting on the rocky summit of Tateyama at dusk, looking out over the valleys toward the sea"
+          alt={t.hero.photoAlt}
           fetchPriority="high"
         />
         <motion.div className="hero__dim" style={{ opacity: dim }} />
@@ -37,16 +40,16 @@ export default function Hero() {
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.9, delay: 0.2, ease }}>
-          <img src="./images/avatar-480.webp" alt="Portrait of Nguyen Hoang Anh" width={56} height={56} />
+          <img src={asset('images/avatar-480.webp')} alt={t.hero.avatarAlt} width={56} height={56} />
           <div>
-            <p className="hero__role">{profile.role}</p>
-            <p className="hero__native" lang="ja">{profile.nameNative}</p>
+            <p className="hero__role">{t.hero.role}</p>
+            <p className="hero__native" lang="ja">{facts.nameNative}</p>
           </div>
         </motion.div>
 
-        <h1 className="hero__name" aria-label={profile.name}>
+        <h1 className="hero__name" aria-label={t.hero.name}>
           {words.map((w, wi) => (
-            <span className="hero__word" key={w} aria-hidden="true">
+            <span className="hero__word" key={w + wi} aria-hidden="true">
               {[...w].map((ch, ci) => (
                 <motion.span
                   key={ci}
@@ -65,7 +68,7 @@ export default function Hero() {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 0.9, ease }}>
-          {profile.tagline}
+          {t.hero.tagline}
         </motion.p>
 
         <motion.div
@@ -74,14 +77,14 @@ export default function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 1.05, ease }}>
           <GlassButton href="#work" variant="primary">
-            Work with me
+            {t.hero.primary}
           </GlassButton>
-          <GlassButton href="#career">See my path</GlassButton>
+          <GlassButton href="#story">{t.hero.secondary}</GlassButton>
         </motion.div>
       </motion.div>
 
       <motion.a
-        href="#work"
+        href="#story"
         className="hero__scroll"
         aria-label="Scroll to content"
         initial={{ opacity: 0 }}
