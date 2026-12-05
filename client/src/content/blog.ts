@@ -32,7 +32,6 @@ export const featuredSlugs = [
   'tuong-lai-va-nhung-du-inh-xa-voi',
   'nhung-ngay-oi-buc',
   '100daystil-day-13-ve-gu-am-nhac-cua-minh',
-  '100daystil-day-7-my-memories',
 ];
 
 // Teaser data for the home page, so it does not need to load every post.
@@ -51,12 +50,5 @@ export const featuredTeasers = [
     category: 'til',
     vi: '[100daysTIL] Day 13 - Về gu âm nhạc của mình',
     en: '[100daysTIL] Day 13 - About my music taste',
-  },
-  {
-    slug: '100daystil-day-7-my-memories',
-    date: '2020-04-17',
-    category: 'til',
-    vi: '[100daysTIL] Day 7 - My Memories (1st Part)',
-    en: '[100daysTIL] Day 7 - My Memories (1st Part)',
   },
 ];
