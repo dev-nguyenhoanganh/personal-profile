@@ -1,23 +1,65 @@
-import { lazy, Suspense } from 'react';
-import { MotionConfig } from 'motion/react';
+import { lazy, Suspense, useEffect } from 'react';
+import { AnimatePresence, MotionConfig, motion } from 'motion/react';
 import ShaderBackground from '@/components/ShaderBackground';
 import { GlassFilterDefs } from '@/components/Glass';
 import Nav from '@/components/Nav';
 import Home from '@/pages/Home';
 import Footer from '@/sections/Footer';
 import useSmoothScroll from '@/hooks/useSmoothScroll';
-import { LangProvider } from '@/i18n';
+import { LangProvider, useLang } from '@/i18n';
 import { RouterProvider, useRouter } from '@/router';
 
+const StoryPage = lazy(() => import('@/pages/StoryPage'));
+const WorkPage = lazy(() => import('@/pages/WorkPage'));
+const Gallery = lazy(() => import('@/pages/Gallery'));
+const MountainsPage = lazy(() => import('@/pages/MountainsPage'));
 const WritingIndex = lazy(() => import('@/pages/WritingIndex'));
 const Article = lazy(() => import('@/pages/Article'));
 
-function Page() {
-  const { path } = useRouter();
-  if (path === '/writing') return <WritingIndex />;
+function Page({ path }: { path: string }) {
+  switch (path) {
+    case '/story':
+      return <StoryPage />;
+    case '/work':
+    case '/career':
+      return <WorkPage />;
+    case '/photography':
+      return <Gallery />;
+    case '/mountains':
+      return <MountainsPage />;
+    case '/writing':
+      return <WritingIndex />;
+  }
   const m = path.match(/^\/writing\/(.+)$/);
   if (m) return <Article slug={decodeURIComponent(m[1])} />;
   return <Home />;
+}
+
+function Routes() {
+  const { path } = useRouter();
+  const { t } = useLang();
+
+  useEffect(() => {
+    const key = path.slice(1) as keyof typeof t.nav;
+    const name = t.nav[key]?.[0];
+    if (!path.startsWith('/writing/')) document.title = name ? `${name} · ${t.hero.name}` : `${t.hero.name} — Frontend engineer`;
+  }, [path, t]);
+
+  return (
+    <AnimatePresence mode="wait">
+      <motion.div
+        key={path}
+        initial={{ opacity: 0, y: 24 }}
+        animate={{ opacity: 1, y: 0 }}
+        exit={{ opacity: 0, y: -16 }}
+        transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}>
+        <Suspense fallback={<main className="section page" />}>
+          <Page path={path} />
+        </Suspense>
+        <Footer />
+      </motion.div>
+    </AnimatePresence>
+  );
 }
 
 export default function App() {
@@ -32,10 +74,7 @@ export default function App() {
             Skip to content
           </a>
           <Nav />
-          <Suspense fallback={<main className="section" />}>
-            <Page />
-          </Suspense>
-          <Footer />
+          <Routes />
         </MotionConfig>
       </RouterProvider>
     </LangProvider>

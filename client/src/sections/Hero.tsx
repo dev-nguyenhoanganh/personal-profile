@@ -3,6 +3,7 @@ import { motion, useScroll, useTransform, useReducedMotion } from 'motion/react'
 import { facts } from '@/content/copy';
 import { useLang } from '@/i18n';
 import { asset } from '@/asset';
+import { href } from '@/router';
 import { GlassButton } from '@/components/Glass';
 
 const ease = [0.22, 1, 0.36, 1] as const;
@@ -76,15 +77,15 @@ export default function Hero() {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 1.05, ease }}>
-          <GlassButton href="#work" variant="primary">
+          <GlassButton href={href('/work')} variant="primary">
             {t.hero.primary}
           </GlassButton>
-          <GlassButton href="#story">{t.hero.secondary}</GlassButton>
+          <GlassButton href={href('/story')}>{t.hero.secondary}</GlassButton>
         </motion.div>
       </motion.div>
 
       <motion.a
-        href="#story"
+        href="#explore"
         className="hero__scroll"
         aria-label="Scroll to content"
         initial={{ opacity: 0 }}
