@@ -1,33 +1,38 @@
 import { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'motion/react';
-import { running, summits } from '@/content/profile';
+import { useLang } from '@/i18n';
+import { japanSummits, mountainNotes } from '@/content/mountains';
 import { GlassCard } from '@/components/Glass';
 import Reveal from '@/components/Reveal';
+import { asset } from '@/asset';
+import { href } from '@/router';
 
-// Running and climbing. A route line draws itself as you scroll past, then turns into
-// the ridge profile of the mountains below it.
+// Running and climbing. A route line draws itself as you scroll past, then a ridge
+// profile leads into the list of mountains, each with its written note.
 export default function Outdoors() {
+  const { t, lang } = useLang();
+  const o = t.outdoors;
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start 80%', 'end 70%'] });
-  const route = useTransform(scrollYProgress, [0, 0.45], [0, 1]);
-  const ridge = useTransform(scrollYProgress, [0.35, 0.85], [0, 1]);
+  const route = useTransform(scrollYProgress, [0, 0.3], [0, 1]);
+  const ridge = useTransform(scrollYProgress, [0.25, 0.6], [0, 1]);
   const photoY = useTransform(scrollYProgress, [0, 1], ['-6%', '6%']);
 
   return (
     <section id="outdoors" className="section outdoors" ref={ref} aria-labelledby="outdoors-title">
       <div className="section__head">
         <Reveal>
-          <p className="eyebrow">Hobby 02 & 03</p>
-          <h2 id="outdoors-title">Running & climbing</h2>
+          <p className="eyebrow">{o.eyebrow}</p>
+          <h2 id="outdoors-title">{o.title}</h2>
         </Reveal>
       </div>
 
       <div className="run">
         <Reveal>
           <GlassCard className="run__card">
-            <h3>Running</h3>
-            <p className="run__lead">{running.lead}</p>
-            <p>{running.body}</p>
+            <h3>{o.runTitle}</h3>
+            <p className="run__lead">{o.runLead}</p>
+            <p>{o.runBody}</p>
           </GlassCard>
         </Reveal>
         <svg className="run__route" viewBox="0 0 600 220" aria-hidden="true">
@@ -43,21 +48,18 @@ export default function Outdoors() {
       <div className="climb">
         <div className="climb__photo">
           <motion.img
-            src="./images/tateyama-climb-800.webp"
-            srcSet="./images/tateyama-climb-800.webp 800w, ./images/tateyama-climb-1400.webp 1400w"
+            src={asset('images/tateyama-climb-800.webp')}
+            srcSet={`${asset('images/tateyama-climb-800.webp')} 800w, ${asset('images/tateyama-climb-1400.webp')} 1400w`}
             sizes="(max-width: 900px) 100vw, 40vw"
-            alt="Me smiling on a ridge of Tateyama at dawn, wearing a checked scarf, with mountain ranges behind"
+            alt={o.climbPhotoAlt}
             loading="lazy"
             style={{ y: photoY }}
           />
         </div>
         <div className="climb__text">
           <Reveal>
-            <h3>Climbing</h3>
-            <p>
-              My favourite climbs so far are in Japan. I start before dawn for the light, and come back down with more photos than
-              I can edit.
-            </p>
+            <h3>{o.climbTitle}</h3>
+            <p>{o.climbBody}</p>
           </Reveal>
           <svg className="ridge" viewBox="0 0 600 140" aria-hidden="true">
             <motion.path
@@ -65,18 +67,45 @@ export default function Outdoors() {
               style={{ pathLength: ridge }}
             />
           </svg>
-          <ul className="summits">
-            {summits.map((s, i) => (
-              <Reveal key={s.name} delay={i * 0.1}>
-                <li>
-                  <span className="summits__name">{s.name}</span>
-                  <span className="summits__detail">{s.detail}</span>
-                  <span className="summits__date">{s.date}</span>
-                </li>
-              </Reveal>
-            ))}
-          </ul>
         </div>
+      </div>
+
+      <div className="peaks">
+        <p className="peaks__group">{o.vietnam}</p>
+        <ul className="peaks__list">
+          {mountainNotes.map((m, i) => (
+            <li key={m.slug}>
+              <Reveal delay={i * 0.06}>
+                <a className="peak" href={href(`/writing/${m.slug}`)}>
+                  <span className="peak__year">{m.year}</span>
+                  <span className="peak__name">{m.title}</span>
+                  <span className="peak__meta">
+                    {m.region} · {m.elevation}
+                  </span>
+                  <span className="peak__excerpt" lang="vi">
+                    {m.paragraphs[0]}
+                  </span>
+                  <span className="peak__cta">
+                    {o.read}
+                    {lang === 'en' && <em> · {o.viOnly}</em>} →
+                  </span>
+                </a>
+              </Reveal>
+            </li>
+          ))}
+        </ul>
+        <p className="peaks__group">{o.japan}</p>
+        <ul className="peaks__list peaks__list--compact">
+          {japanSummits.map((m) => (
+            <li key={m.title} className="peak peak--static">
+              <span className="peak__year">{m.year}</span>
+              <span className="peak__name">{m.title}</span>
+              <span className="peak__meta">
+                {m.region} · {m.elevation}
+              </span>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
