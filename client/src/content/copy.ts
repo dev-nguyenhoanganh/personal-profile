@@ -57,8 +57,8 @@ const en = {
     tiles: {
       story: 'From circuits to code, and how I grew up.',
       work: 'Six years of React, tests and small teams. Open to new roles.',
-      photography: 'Landscapes and quiet moments from Japan, on a Fujifilm X-M5.',
-      mountains: 'Notes from the trail: Yên Tử, Tà Chì Nhù, Bạch Mộc, Lùng Cúng, Tateyama.',
+      photography: 'Landscapes, Tokyo and quiet moments from Japan, on a Fujifilm X-M5.',
+      mountains: 'Notes from the trail: Fuji, Tateyama, Yên Tử, Tà Chì Nhù, Bạch Mộc, Lùng Cúng.',
       writing: 'Silence Times: old posts and 100 days of things I learned.',
     },
     open: 'Open',
@@ -330,8 +330,8 @@ const vi: Copy = {
     tiles: {
       story: 'Từ mạch điện đến dòng code, và tôi đã lớn lên thế nào.',
       work: 'Sáu năm với React, kiểm thử và những nhóm nhỏ. Sẵn sàng cho vị trí mới.',
-      photography: 'Phong cảnh và những khoảnh khắc lặng ở Nhật Bản, chụp bằng Fujifilm X-M5.',
-      mountains: 'Ghi chép trên đường mòn: Yên Tử, Tà Chì Nhù, Bạch Mộc, Lùng Cúng, Tateyama.',
+      photography: 'Phong cảnh, Tokyo và những khoảnh khắc lặng ở Nhật Bản, chụp bằng Fujifilm X-M5.',
+      mountains: 'Ghi chép trên đường mòn: Phú Sĩ, Tateyama, Yên Tử, Tà Chì Nhù, Bạch Mộc, Lùng Cúng.',
       writing: 'Silence Times: những bài viết cũ và 100 ngày ghi lại điều mình học.',
     },
     open: 'Mở',

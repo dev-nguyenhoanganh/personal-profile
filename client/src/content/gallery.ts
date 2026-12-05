@@ -1,4 +1,5 @@
-// Landscape gallery, picked from the "Japan" folder on Google Drive.
+// Landscape and city gallery: photos from the "Japan" folder on Google Drive, plus Tokyo
+// photos sent by Hoàng Anh.
 // Files live in public/images (made by `npm run images`).
 
 export type GalleryPhoto = {
@@ -46,6 +47,66 @@ export const gallery: GalleryPhoto[] = [
     alt: {
       vi: 'Tàu du lịch màu đỏ trên hồ Ashi, phía sau là núi Phú Sĩ và cổng torii của đền Hakone',
       en: 'A red sightseeing ship on Lake Ashi with Mount Fuji behind and the torii of Hakone Shrine',
+    },
+  },
+  {
+    name: 'tokyo-tower-dusk',
+    small: 720,
+    large: 1440,
+    aspect: 1449 / 2576,
+    date: '2026-09',
+    place: { vi: 'Tháp Tokyo lên đèn', en: 'Tokyo Tower lighting up' },
+    alt: {
+      vi: 'Tháp Tokyo phát sáng màu cam đỏ lúc chạng vạng giữa các tòa nhà cao tầng',
+      en: 'Tokyo Tower glowing orange-red at dusk among high-rise buildings',
+    },
+  },
+  {
+    name: 'tokyo-tower-city',
+    small: 720,
+    large: 1440,
+    aspect: 1449 / 2576,
+    date: '2026-09',
+    place: { vi: 'Tháp Tokyo và thành phố', en: 'Tokyo Tower over the city' },
+    alt: {
+      vi: 'Tháp Tokyo đỏ trắng nổi bật giữa thành phố dưới bầu trời nhiều mây',
+      en: 'The red and white Tokyo Tower rising above the city under a cloudy sky',
+    },
+  },
+  {
+    name: 'tokyo-tower-bokeh',
+    small: 960,
+    large: 2000,
+    aspect: 2576 / 1717,
+    date: '2026-09',
+    place: { vi: 'Tokyo về đêm, nhìn từ trên cao', en: 'Tokyo at night, from above' },
+    alt: {
+      vi: 'Bóng người chụp ảnh thành phố về đêm, tháp Tokyo nhòe thành những đốm sáng cam',
+      en: 'A silhouette photographing the night city, Tokyo Tower blurred into orange bokeh',
+    },
+  },
+  {
+    name: 'tokyo-tower-day',
+    small: 720,
+    large: 1440,
+    aspect: 1449 / 2576,
+    date: '2026-09',
+    place: { vi: 'Tháp Tokyo cuối chiều', en: 'Tokyo Tower in late afternoon' },
+    alt: {
+      vi: 'Cận cảnh tháp Tokyo trong nắng cuối chiều, phía sau là các tòa nhà kính',
+      en: 'Close view of Tokyo Tower in late afternoon light, glass towers behind',
+    },
+  },
+  {
+    name: 'shinjuku',
+    small: 800,
+    large: 1600,
+    aspect: 2 / 3,
+    date: '2026-08',
+    place: { vi: 'Shinjuku nhìn từ trên cao', en: 'Shinjuku from above' },
+    alt: {
+      vi: 'Tòa tháp cao tầng giữa biển nhà Tokyo trải dài tới đường chân trời',
+      en: 'A skyscraper rising from Tokyo’s sea of buildings stretching to the horizon',
     },
   },
   {

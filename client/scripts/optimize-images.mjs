@@ -18,6 +18,11 @@ const jobs = [
   { name: 'tateyama-stars', widths: [960, 2000] },
   { name: 'tateyama-headlamps', widths: [800, 1400] },
   { name: 'hakone-station', widths: [960, 2000] },
+  { name: 'tokyo-tower-dusk', widths: [720, 1440] },
+  { name: 'tokyo-tower-city', widths: [720, 1440] },
+  { name: 'tokyo-tower-day', widths: [720, 1440] },
+  { name: 'tokyo-tower-bokeh', widths: [960, 2000] },
+  { name: 'shinjuku', widths: [800, 1600] },
 ];
 
 await mkdir('public/images', { recursive: true });
