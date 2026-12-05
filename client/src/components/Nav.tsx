@@ -1,53 +1,34 @@
-import { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
 import { useLang } from '@/i18n';
 import { href, useRouter } from '@/router';
 
-const ids = ['story', 'work', 'career', 'photography', 'outdoors', 'writing'] as const;
+const pages = ['story', 'work', 'photography', 'mountains', 'writing'] as const;
 
-// Floating glass pill with section links and the VI/EN switch. On the home page the
-// active section is tracked with IntersectionObserver; on writing pages "Writing" stays lit.
+// Floating glass pill: one link per page plus the VI/EN switch. The highlight slides
+// to the current page with a shared layout animation.
 export default function Nav() {
   const { t, lang, setLang } = useLang();
   const { path } = useRouter();
-  const onHome = path === '/';
-  const [active, setActive] = useState('');
-
-  useEffect(() => {
-    if (!onHome) {
-      setActive(path.startsWith('/writing') ? 'writing' : '');
-      return;
-    }
-    const io = new IntersectionObserver(
-      (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
-      { rootMargin: '-45% 0px -50% 0px' },
-    );
-    ['top', ...ids].forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) io.observe(el);
-    });
-    return () => io.disconnect();
-  }, [onHome, path]);
+  const active = pages.find((p) => path === `/${p}` || path.startsWith(`/${p}/`)) ?? '';
 
   return (
     <motion.nav
       className="nav glass"
-      aria-label="Sections"
+      aria-label="Pages"
       initial={{ y: -40, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
-      transition={{ delay: 0.9, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}>
-      <a href={onHome ? '#top' : href('/')} className="nav__mark" aria-label="Home">
+      transition={{ delay: 0.6, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}>
+      <a href={href('/')} className="nav__mark" aria-label="Home" aria-current={path === '/' ? 'page' : undefined}>
         <svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true">
           <path d="M2 26 12 10l5 8 4-5 9 13z" fill="currentColor" />
         </svg>
       </a>
       <ul>
-        {ids.map((id) => {
+        {pages.map((id) => {
           const [long, short] = t.nav[id];
-          const to = id === 'writing' && !onHome ? href('/writing') : onHome ? `#${id}` : href(`/#${id}`);
           return (
             <li key={id}>
-              <a href={to} aria-current={active === id ? 'true' : undefined}>
+              <a href={href(`/${id}`)} aria-current={active === id ? 'page' : undefined}>
                 {active === id && (
                   <motion.span layoutId="nav-pill" className="nav__pill" transition={{ type: 'spring', stiffness: 380, damping: 32 }} />
                 )}

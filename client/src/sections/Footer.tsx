@@ -18,7 +18,7 @@ export default function Footer() {
       <Reveal>
         <p className="footer__big">{f.big}</p>
         <div className="footer__actions">
-          <GlassButton href={facts.email ? `mailto:${facts.email}` : href('/#work')} variant="primary">
+          <GlassButton href={facts.email ? `mailto:${facts.email}` : href('/work')} variant="primary">
             {f.cta}
           </GlassButton>
           <GlassButton href={facts.github} external>

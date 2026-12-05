@@ -11,6 +11,13 @@ const jobs = [
   { name: 'edo-tokyo', widths: [800, 1400] },
   { name: 'tateyama-friend', widths: [960, 1800] },
   { name: 'tateyama-climb', widths: [800, 1400] },
+  // gallery
+  { name: 'tateyama-sunset', widths: [960, 2000] },
+  { name: 'kurobe-lake', widths: [960, 2000] },
+  { name: 'autumn-maple', widths: [960, 2000] },
+  { name: 'tateyama-stars', widths: [960, 2000] },
+  { name: 'tateyama-headlamps', widths: [800, 1400] },
+  { name: 'hakone-station', widths: [960, 2000] },
 ];
 
 await mkdir('public/images', { recursive: true });

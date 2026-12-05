@@ -1,4 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react';
+import { jumpTo } from '@/hooks/useSmoothScroll';
 
 // A tiny History-API router. Paths are relative to Vite's BASE_URL so the site works
 // under /personal-profile/ on GitHub Pages. Unknown paths fall back to index.html via
@@ -26,18 +27,15 @@ export function RouterProvider({ children }: { children: ReactNode }) {
     const [p, hash] = to.split('#');
     window.history.pushState(null, '', href(p || '/') + (hash ? `#${hash}` : ''));
     setPath(currentPath());
-    if (hash) {
-      // wait for the home page to render before scrolling to the section
-      requestAnimationFrame(() =>
-        setTimeout(() => document.getElementById(hash)?.scrollIntoView({ behavior: 'instant' as ScrollBehavior }), 60),
-      );
-    } else {
-      window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
-    }
+    // wait for the page transition to swap content before jumping
+    setTimeout(() => jumpTo(hash ? `#${hash}` : 0), hash ? 600 : 460);
   }, []);
 
   useEffect(() => {
-    const onPop = () => setPath(currentPath());
+    const onPop = () => {
+      setPath(currentPath());
+      setTimeout(() => jumpTo(0), 460);
+    };
     // intercept same-origin links inside the app
     const onClick = (e: MouseEvent) => {
       if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
