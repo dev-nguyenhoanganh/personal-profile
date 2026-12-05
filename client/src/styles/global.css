@@ -1722,3 +1722,22 @@ h3,
     grid-template-columns: repeat(2, 1fr);
   }
 }
+
+.chapter__link {
+  display: inline-block;
+  margin-top: 16px;
+  font-family: var(--font-hand);
+  font-size: 1.25rem;
+  color: var(--dusk);
+  text-decoration: none;
+  transition: transform 0.5s var(--bounce);
+}
+.chapter__link:hover {
+  transform: translateX(6px);
+}
+.prose blockquote {
+  font-family: var(--font-hand);
+  font-size: 1.3em;
+  line-height: 1.5;
+  color: var(--dusk);
+}

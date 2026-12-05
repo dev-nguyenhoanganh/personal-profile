@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { motion } from 'motion/react';
 import { useLang } from '@/i18n';
 import Reveal from '@/components/Reveal';
+import { href } from '@/router';
 import Doodle from '@/components/Doodle';
 
 // "My story" from the previous site, told as chapters. A sticky index on the left lights
@@ -64,6 +65,11 @@ export default function Story() {
                 {c.body.map((p) => (
                   <p key={p}>{p}</p>
                 ))}
+                {'link' in c && c.link && (
+                  <a className="chapter__link" href={href(`/writing/${c.link.slug}`)}>
+                    {c.link.label} →
+                  </a>
+                )}
               </Reveal>
             </article>
           ))}
