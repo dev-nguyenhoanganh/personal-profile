@@ -71,6 +71,7 @@ export const mountainNotes: MountainNote[] = [
 
 // Japanese summits (photographed, no written note yet)
 export const japanSummits = [
+  { title: 'Mt. Fuji', region: 'Shizuoka · Yamanashi', elevation: '3,776 m', year: '' },
   { title: 'Tateyama', region: 'Northern Japan Alps', elevation: '3,003 m', year: '2026' },
   { title: 'Mt. Omuro', region: 'Izu', elevation: '580 m', year: '2026' },
 ];
