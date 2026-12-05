@@ -1,9 +1,13 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useState, type CSSProperties } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { gallery } from '@/content/gallery';
 import { useLang } from '@/i18n';
 import { asset } from '@/asset';
 import Reveal from '@/components/Reveal';
+import Doodle from '@/components/Doodle';
+
+// a slightly different tilt for each print, like photos pinned to a wall
+const tilts = [-2.4, 1.8, -1.2, 2.6, -2, 1.1, -1.6, 2.2];
 
 const src = (name: string, w: number) => asset(`images/${name}-${w}.webp`);
 
@@ -45,8 +49,9 @@ export default function Gallery() {
       <div className="section__head">
         <Reveal>
           <p className="eyebrow">{p.eyebrow}</p>
-          <h1 id="gallery-title" className="page__title">
+          <h1 id="gallery-title" className="page__title doodled">
             {p.title}
+            <Doodle kind="heart" />
           </h1>
         </Reveal>
         <Reveal delay={0.1}>
@@ -60,25 +65,26 @@ export default function Gallery() {
       <div className="masonry">
         {gallery.map((ph, i) => (
           <Reveal key={ph.name} delay={(i % 3) * 0.08} className="masonry__item">
-            <motion.button
+            <button
               type="button"
-              className="frame"
+              className="polaroid"
+              style={{ '--tilt': `${tilts[i % tilts.length]}deg` } as CSSProperties}
               onClick={() => setOpen(i)}
-              whileHover={{ y: -6 }}
-              transition={{ type: 'spring', stiffness: 260, damping: 24 }}
               aria-label={`${p.open}: ${ph.place[lang]}`}>
-              <img
-                src={src(ph.name, ph.small)}
-                srcSet={`${src(ph.name, ph.small)} ${ph.small}w, ${src(ph.name, ph.large)} ${ph.large}w`}
-                sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw"
-                alt={ph.alt[lang]}
-                loading="lazy"
-                style={{ aspectRatio: ph.aspect }}
-              />
-            </motion.button>
-            <p className="caption">
-              {ph.place[lang]} <span>{ph.date.split('-').reverse().join('/')}</span>
-            </p>
+              <span className="polaroid__img">
+                <img
+                  src={src(ph.name, ph.small)}
+                  srcSet={`${src(ph.name, ph.small)} ${ph.small}w, ${src(ph.name, ph.large)} ${ph.large}w`}
+                  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw"
+                  alt={ph.alt[lang]}
+                  loading="lazy"
+                  style={{ aspectRatio: ph.aspect }}
+                />
+              </span>
+              <span className="polaroid__caption">
+                {ph.place[lang]} <span>{ph.date.split('-').reverse().join('/')}</span>
+              </span>
+            </button>
           </Reveal>
         ))}
       </div>

@@ -1,6 +1,7 @@
 import { motion } from 'motion/react';
 import { useLang } from '@/i18n';
 import { href, useRouter } from '@/router';
+import { useTheme } from '@/theme';
 
 const pages = ['story', 'work', 'photography', 'mountains', 'writing'] as const;
 
@@ -9,6 +10,7 @@ const pages = ['story', 'work', 'photography', 'mountains', 'writing'] as const;
 export default function Nav() {
   const { t, lang, setLang } = useLang();
   const { path } = useRouter();
+  const { theme, toggle } = useTheme();
   const active = pages.find((p) => path === `/${p}` || path.startsWith(`/${p}/`)) ?? '';
 
   return (
@@ -46,6 +48,24 @@ export default function Nav() {
           </button>
         ))}
       </div>
+      <motion.button
+        type="button"
+        className="theme-toggle"
+        onClick={toggle}
+        whileTap={{ scale: 0.85, rotate: -20 }}
+        aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+        aria-pressed={theme === 'dark'}>
+        <motion.svg key={theme} viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" initial={{ rotate: -90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }}>
+          {theme === 'dark' ? (
+            <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" />
+          ) : (
+            <>
+              <circle cx="12" cy="12" r="4.2" />
+              <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6" />
+            </>
+          )}
+        </motion.svg>
+      </motion.button>
     </motion.nav>
   );
 }

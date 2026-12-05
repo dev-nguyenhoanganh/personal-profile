@@ -4,6 +4,7 @@ import { loadJournal, type Entry } from '@/content/journal';
 import { useLang, formatDate } from '@/i18n';
 import { href } from '@/router';
 import Reveal from '@/components/Reveal';
+import Doodle from '@/components/Doodle';
 
 const cats = ['all', 'mountains', 'reflections', 'til'] as const;
 
@@ -34,7 +35,10 @@ export default function WritingIndex() {
           ← {w.back}
         </a>
         <p className="eyebrow">Silence Times</p>
-        <h1 className="archive__title">{w.archiveTitle}</h1>
+        <h1 className="archive__title doodled">
+          {w.archiveTitle}
+          <Doodle kind="leaf" />
+        </h1>
         <p className="lede">{w.archiveLede}</p>
       </Reveal>
 

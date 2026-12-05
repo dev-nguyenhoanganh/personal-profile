@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 
-// A lightweight full-screen WebGL gradient (no three.js). Colours are taken from the
-// summit photo at dusk: night blue, haze blue and a peach horizon. It follows the
+// A lightweight full-screen WebGL gradient (no three.js): a slow sunset in warm
+// cream, peach and apricot by day, warm browns by night. It follows the
 // pointer slightly, drifts with scroll, pauses when the tab is hidden, and renders a
 // single still frame when the user prefers reduced motion.
 
@@ -14,10 +14,13 @@ uniform float uTime;
 uniform vec2 uMouse;
 uniform float uScroll;
 
-vec3 night = vec3(0.043, 0.071, 0.125);
-vec3 haze  = vec3(0.160, 0.290, 0.430);
-vec3 dusk  = vec3(0.949, 0.706, 0.608);
-vec3 ember = vec3(0.560, 0.330, 0.420);
+uniform float uDark;
+
+// Day: cream paper warming into peach and apricot. Night: warm browns with an ember glow.
+#define night mix(vec3(0.984, 0.953, 0.918), vec3(0.118, 0.086, 0.067), uDark)
+#define haze mix(vec3(0.961, 0.882, 0.812), vec3(0.200, 0.140, 0.105), uDark)
+#define dusk mix(vec3(0.941, 0.690, 0.478), vec3(0.941, 0.541, 0.365), uDark)
+#define ember mix(vec3(0.953, 0.761, 0.651), vec3(0.420, 0.220, 0.140), uDark)
 
 // 2D simplex-ish noise
 vec3 permute(vec3 x){ return mod(((x*34.0)+1.0)*x, 289.0); }
@@ -57,13 +60,13 @@ void main(){
   float band = exp(-pow((uv.y - horizon) / 0.2, 2.0));
 
   vec3 col = mix(night, haze, smoothstep(-0.1, 1.1, uv.y + (warp - 0.5) * 0.4));
-  col = mix(col, ember, band * 0.42);
-  col = mix(col, dusk, band * band * band * 0.5);
+  col = mix(col, ember, band * mix(0.55, 0.42, uDark));
+  col = mix(col, dusk, band * band * band * mix(0.35, 0.45, uDark));
   col = mix(col, night, smoothstep(0.7, 1.2, uv.y) * 0.55);
 
-  // soft vignette
+  // soft vignette (gentler by day)
   float vig = smoothstep(1.3, 0.2, length(uv - 0.5));
-  col *= mix(0.74, 1.0, vig);
+  col *= mix(mix(0.93, 0.78, uDark), 1.0, vig);
 
   // static dither (no flicker) to hide colour banding
   float d = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715))));
@@ -108,6 +111,8 @@ export default function ShaderBackground() {
     const uTime = gl.getUniformLocation(prog, 'uTime');
     const uMouse = gl.getUniformLocation(prog, 'uMouse');
     const uScroll = gl.getUniformLocation(prog, 'uScroll');
+    const uDark = gl.getUniformLocation(prog, 'uDark');
+    let dark = document.documentElement.dataset.theme === 'dark' ? 1 : 0;
 
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const mouse = { x: 0.5, y: 0.5, tx: 0.5, ty: 0.5 };
@@ -135,6 +140,10 @@ export default function ShaderBackground() {
       gl.uniform1f(uTime, reduce ? 12 : (now - start) / 1000);
       gl.uniform2f(uMouse, mouse.x, mouse.y);
       gl.uniform1f(uScroll, scroll);
+      // cross-fade palettes when the theme changes
+      const darkTarget = document.documentElement.dataset.theme === 'dark' ? 1 : 0;
+      dark += (darkTarget - dark) * (reduce ? 1 : 0.06);
+      gl.uniform1f(uDark, dark);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
       if (!reduce) raf = requestAnimationFrame(frame);
     };
