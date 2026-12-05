@@ -14,6 +14,7 @@ export default function Nav() {
   const active = pages.find((p) => path === `/${p}` || path.startsWith(`/${p}/`)) ?? '';
 
   return (
+    <>
     <motion.nav
       className="nav glass"
       aria-label="Pages"
@@ -41,6 +42,13 @@ export default function Nav() {
           );
         })}
       </ul>
+    </motion.nav>
+    {/* language + theme live in their own small pill so the page links have room on phones */}
+    <motion.div
+      className="nav-tools glass"
+      initial={{ y: -40, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ delay: 0.75, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}>
       <div className="lang" role="group" aria-label="Language">
         {(['vi', 'en'] as const).map((l) => (
           <button key={l} type="button" aria-pressed={lang === l} onClick={() => setLang(l)}>
@@ -66,6 +74,7 @@ export default function Nav() {
           )}
         </motion.svg>
       </motion.button>
-    </motion.nav>
+    </motion.div>
+    </>
   );
 }
