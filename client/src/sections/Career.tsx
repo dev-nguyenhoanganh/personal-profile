@@ -5,7 +5,7 @@ import { GlassCard } from '@/components/Glass';
 import Reveal from '@/components/Reveal';
 import Doodle from '@/components/Doodle';
 
-// Timeline whose rail fills as you scroll through it, then side project and education.
+// Timeline whose rail fills as you scroll through it, then education.
 export default function Career() {
   const { t } = useLang();
   const c = t.career;
@@ -42,7 +42,7 @@ export default function Career() {
                   <p className="job__project">
                     {job.project}{' '}
                     <span>
-                      · {c.teamOf} {job.team}
+                      · {c.teamSize.replace('{n}', String(job.team))}
                     </span>
                   </p>
                 </header>
@@ -64,18 +64,6 @@ export default function Career() {
 
       <div className="career__extra">
         <Reveal>
-          <GlassCard className="side">
-            <p className="eyebrow">{c.sideEyebrow}</p>
-            <h3>{c.side.title}</h3>
-            <p>{c.side.body}</p>
-            <ul className="chips">
-              {c.side.bullets.map((b) => (
-                <li key={b}>{b}</li>
-              ))}
-            </ul>
-          </GlassCard>
-        </Reveal>
-        <Reveal delay={0.1}>
           <div className="education">
             <div>
               <p className="eyebrow">{c.educationLabel}</p>
