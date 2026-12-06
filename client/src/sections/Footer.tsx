@@ -28,6 +28,9 @@ export default function Footer() {
           <GlassButton href={facts.github} external>
             GitHub
           </GlassButton>
+          <GlassButton href={facts.facebook} external>
+            Facebook
+          </GlassButton>
           <GlassButton href={href('/writing')}>Silence Times</GlassButton>
         </div>
       </Reveal>
