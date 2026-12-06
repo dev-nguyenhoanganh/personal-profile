@@ -11,7 +11,7 @@ export default function Work() {
       <div className="section__head">
         <Reveal>
           <p className="eyebrow">
-            <span className="status-dot" aria-hidden="true" /> {t.work.status}
+            <span className="status-dot" aria-hidden="true" />{t.work.status}
           </p>
           <h2 id="work-title" className="doodled">{t.work.title}
             <Doodle kind="heart" />
@@ -26,7 +26,6 @@ export default function Work() {
         {t.work.offers.map((o, i) => (
           <Reveal key={o.title} delay={i * 0.08}>
             <GlassCard className="offer">
-              <span className="offer__num">0{i + 1}</span>
               <h3>{o.title}</h3>
               <p>{o.body}</p>
             </GlassCard>
@@ -35,13 +34,12 @@ export default function Work() {
       </div>
 
       <Reveal className="stack" aria-label={t.work.stackLabel}>
-        <div className="stack__track">
-          {[...facts.stack, ...facts.stack].map((s, i) => (
-            <span key={i} aria-hidden={i >= facts.stack.length ? 'true' : undefined}>
-              {s}
-            </span>
+        <p className="stack__label">{t.work.stackLabel}</p>
+        <ul className="stack__list">
+          {facts.stack.map((s) => (
+            <li key={s}>{s}</li>
           ))}
-        </div>
+        </ul>
       </Reveal>
 
       <Reveal className="work__cta">
