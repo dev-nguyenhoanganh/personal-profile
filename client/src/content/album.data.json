@@ -49,6 +49,46 @@
     "aspect": 0.5625,
     "color": "#746b65"
   },
+  "cedar-avenue": {
+    "trip": "hakone",
+    "aspect": 0.6667,
+    "color": "#40433a"
+  },
+  "hakone-yumoto-river": {
+    "trip": "hakone",
+    "aspect": 1.5,
+    "color": "#66737b"
+  },
+  "lake-ashi-hill": {
+    "trip": "hakone",
+    "aspect": 1.5,
+    "color": "#627472"
+  },
+  "pirate-ship": {
+    "trip": "hakone",
+    "aspect": 1.5,
+    "color": "#627586"
+  },
+  "rowboats-fuji": {
+    "trip": "hakone",
+    "aspect": 1.5,
+    "color": "#527e9b"
+  },
+  "sengokuhara-grass": {
+    "trip": "hakone",
+    "aspect": 0.6667,
+    "color": "#717f78"
+  },
+  "sengokuhara-hill": {
+    "trip": "hakone",
+    "aspect": 1.5,
+    "color": "#667e8b"
+  },
+  "ship-fuji-torii": {
+    "trip": "hakone",
+    "aspect": 1.7775,
+    "color": "#5a829a"
+  },
   "azusa-river-kappa": {
     "trip": "kamikochi",
     "aspect": 1.5,
@@ -134,6 +174,11 @@
     "aspect": 0.6665,
     "color": "#4e8881"
   },
+  "butterfly": {
+    "trip": "kawaguchi",
+    "aspect": 0.6667,
+    "color": "#403f28"
+  },
   "cosmos-bee": {
     "trip": "kawaguchi",
     "aspect": 0.5626,
@@ -149,6 +194,21 @@
     "aspect": 0.5625,
     "color": "#7ba0bf"
   },
+  "fuji-clouds-lake": {
+    "trip": "kawaguchi",
+    "aspect": 1.5,
+    "color": "#687e9a"
+  },
+  "fuji-island": {
+    "trip": "kawaguchi",
+    "aspect": 1.5,
+    "color": "#6a7d89"
+  },
+  "fuji-pampas": {
+    "trip": "kawaguchi",
+    "aspect": 1.5,
+    "color": "#7b8fa6"
+  },
   "fuji-pier-kite": {
     "trip": "kawaguchi",
     "aspect": 0.6666,
@@ -159,6 +219,11 @@
     "aspect": 0.5626,
     "color": "#6484a0"
   },
+  "lake-cruise": {
+    "trip": "kawaguchi",
+    "aspect": 1.5,
+    "color": "#555860"
+  },
   "lake-town-street": {
     "trip": "kawaguchi",
     "aspect": 0.5625,
@@ -168,6 +233,11 @@
     "trip": "kawaguchi",
     "aspect": 0.5624,
     "color": "#6b7f90"
+  },
+  "lucky-cat-shop": {
+    "trip": "kawaguchi",
+    "aspect": 1.5,
+    "color": "#595957"
   },
   "maple-sky": {
     "trip": "kawaguchi",
@@ -184,15 +254,90 @@
     "aspect": 0.5626,
     "color": "#3f637b"
   },
+  "autumn-slope": {
+    "trip": "nikko",
+    "aspect": 1.5,
+    "color": "#6e6e68"
+  },
+  "chuzenji-lake": {
+    "trip": "nikko",
+    "aspect": 1.5,
+    "color": "#687987"
+  },
+  "golden-maple": {
+    "trip": "nikko",
+    "aspect": 1.5,
+    "color": "#828166"
+  },
+  "larch-forest": {
+    "trip": "nikko",
+    "aspect": 1.5,
+    "color": "#655b41"
+  },
+  "maple-blue": {
+    "trip": "nikko",
+    "aspect": 1.5,
+    "color": "#55789a"
+  },
+  "maple-temple": {
+    "trip": "nikko",
+    "aspect": 1.5,
+    "color": "#64655b"
+  },
+  "red-maple": {
+    "trip": "nikko",
+    "aspect": 1.5,
+    "color": "#664f42"
+  },
+  "ryuzu-falls": {
+    "trip": "nikko",
+    "aspect": 1.5,
+    "color": "#33373e"
+  },
+  "senjogahara-marsh": {
+    "trip": "nikko",
+    "aspect": 1.5,
+    "color": "#6e5e44"
+  },
   "temple-maple": {
     "trip": "nikko",
     "aspect": 0.6667,
     "color": "#6a7275"
   },
+  "temple-roof": {
+    "trip": "nikko",
+    "aspect": 1.5,
+    "color": "#51564b"
+  },
+  "toshogu-gate": {
+    "trip": "nikko",
+    "aspect": 1.5,
+    "color": "#7f8759"
+  },
+  "waterfall": {
+    "trip": "nikko",
+    "aspect": 1.5,
+    "color": "#4b4e52"
+  },
+  "jogasaki-coast": {
+    "trip": "omuro",
+    "aspect": 1.5,
+    "color": "#325e6e"
+  },
+  "omuro-hills": {
+    "trip": "omuro",
+    "aspect": 1.5,
+    "color": "#448e84"
+  },
   "afterglow-silhouette": {
     "trip": "tateyama",
     "aspect": 1.5,
     "color": "#54464e"
+  },
+  "alpine-peak": {
+    "trip": "tateyama",
+    "aspect": 1.5,
+    "color": "#4a5960"
   },
   "blue-hour-silhouette": {
     "trip": "tateyama",
@@ -204,10 +349,45 @@
     "aspect": 0.6667,
     "color": "#293039"
   },
+  "hotel-red-slopes": {
+    "trip": "tateyama",
+    "aspect": 1.5,
+    "color": "#59443e"
+  },
+  "hut-golden-hour": {
+    "trip": "tateyama",
+    "aspect": 1.5,
+    "color": "#6c6757"
+  },
   "jigokudani-steam": {
     "trip": "tateyama",
     "aspect": 1.5,
     "color": "#645f56"
+  },
+  "jigokudani-valley": {
+    "trip": "tateyama",
+    "aspect": 1.5,
+    "color": "#767364"
+  },
+  "kurobe-dam": {
+    "trip": "tateyama",
+    "aspect": 1.5,
+    "color": "#59584d"
+  },
+  "kurobe-lake-blue": {
+    "trip": "tateyama",
+    "aspect": 1.5,
+    "color": "#4b6370"
+  },
+  "maple-crown": {
+    "trip": "tateyama",
+    "aspect": 1.5,
+    "color": "#3e596c"
+  },
+  "murodo-plateau": {
+    "trip": "tateyama",
+    "aspect": 1.5,
+    "color": "#51585c"
   },
   "open-arms-dusk": {
     "trip": "tateyama",
@@ -219,10 +399,25 @@
     "aspect": 1.4998,
     "color": "#6b5457"
   },
+  "red-peaks-mist": {
+    "trip": "tateyama",
+    "aspect": 1.5,
+    "color": "#584743"
+  },
+  "red-ridge": {
+    "trip": "tateyama",
+    "aspect": 1.5,
+    "color": "#5e4e4c"
+  },
   "ridge-silhouettes": {
     "trip": "tateyama",
     "aspect": 1.5,
     "color": "#68635f"
+  },
+  "sea-of-clouds-night": {
+    "trip": "tateyama",
+    "aspect": 1.5,
+    "color": "#313942"
   },
   "tent-village-night": {
     "trip": "tateyama",
@@ -233,6 +428,11 @@
     "trip": "tateyama",
     "aspect": 0.6667,
     "color": "#0f0f0e"
+  },
+  "tents-valley": {
+    "trip": "tateyama",
+    "aspect": 1.5,
+    "color": "#70645a"
   },
   "toyama-city-lights": {
     "trip": "tateyama",
