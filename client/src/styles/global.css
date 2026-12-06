@@ -2315,3 +2315,15 @@ a.card:hover {
 .nav__mark {
   aspect-ratio: 1;
 }
+
+.career__extra {
+  grid-template-columns: 1fr;
+}
+.career__extra .education {
+  grid-template-columns: 1fr 1fr;
+}
+@media (max-width: 900px) {
+  .career__extra .education {
+    grid-template-columns: 1fr;
+  }
+}
