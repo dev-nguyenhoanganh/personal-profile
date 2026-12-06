@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { album, trips, type AlbumPhoto, type TripId } from '@/content/album';
 import { useLang } from '@/i18n';
@@ -6,50 +6,67 @@ import { asset } from '@/asset';
 import Reveal from '@/components/Reveal';
 import Doodle from '@/components/Doodle';
 
-const PAGE = 18;
+const GAP = 8;
 
-// number of columns for the wall; columns are filled shortest-first so new prints only ever
-// land at the bottom (CSS columns would reshuffle everything each time more load)
-function useColumns() {
-  const get = () => (window.innerWidth >= 1100 ? 3 : 2);
-  const [cols, setCols] = useState(get);
-  useEffect(() => {
-    const on = () => setCols(get());
-    window.addEventListener('resize', on);
-    return () => window.removeEventListener('resize', on);
+// Width of an element, kept up to date as the window resizes.
+function useWidth<T extends HTMLElement>() {
+  const ref = useRef<T>(null);
+  const [width, setWidth] = useState(0);
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    setWidth(el.clientWidth);
+    const ro = new ResizeObserver(([e]) => setWidth(Math.floor(e.contentRect.width)));
+    ro.observe(el);
+    return () => ro.disconnect();
   }, []);
-  return cols;
-} // photos added each time the end of the wall comes into view
-const tilts = [-1.4, 1, -0.6, 1.5, -1.1, 0.7];
+  return [ref, width] as const;
+}
 
-// One photo on the wall. The frame keeps its shape (aspect ratio + average colour) before the
-// file arrives, so nothing jumps; the browser only fetches it when it nears the viewport.
-function Print({ ph, i, onOpen }: { ph: AlbumPhoto; i: number; onOpen: () => void }) {
+type Row = { h: number; items: AlbumPhoto[]; last: boolean };
+
+// Justified rows: photos keep their own shape and fill each row edge to edge, so every row
+// lines up on both sides and all photos in a row share one height.
+function justify(photos: AlbumPhoto[], width: number, target: number): Row[] {
+  const rows: Row[] = [];
+  let cur: AlbumPhoto[] = [];
+  let sum = 0;
+  for (const p of photos) {
+    cur.push(p);
+    sum += p.aspect;
+    const free = width - GAP * (cur.length - 1);
+    if (sum * target >= free) {
+      rows.push({ h: free / sum, items: cur, last: false });
+      cur = [];
+      sum = 0;
+    }
+  }
+  if (cur.length) rows.push({ h: target, items: cur, last: true });
+  return rows;
+}
+
+// full rows share their width by aspect ratio (flex-grow), so edges line up to the pixel;
+// the last row of a trip keeps the target height and is left-aligned
+function Tile({ ph, h, fill, onOpen }: { ph: AlbumPhoto; h: number; fill: boolean; onOpen: () => void }) {
   const { t, lang } = useLang();
   const [loaded, setLoaded] = useState(false);
   return (
-    <li className="album__item">
-      <button
-        type="button"
-        className="polaroid album__print"
-        style={{ '--tilt': `${tilts[i % tilts.length]}deg` } as CSSProperties}
-        onClick={onOpen}
-        aria-label={`${t.photography.open}: ${ph.title[lang]}`}>
-        <span className="polaroid__img album__img" style={{ aspectRatio: ph.aspect, background: ph.color }}>
-          <img
-            src={asset(ph.small)}
-            alt={ph.title[lang]}
-            width={ph.smallW}
-            height={Math.round(ph.smallW / ph.aspect)}
-            loading="lazy"
-            decoding="async"
-            onLoad={() => setLoaded(true)}
-            data-loaded={loaded || undefined}
-          />
-        </span>
-        <span className="polaroid__caption">{ph.title[lang]}</span>
-      </button>
-    </li>
+    <button
+      type="button"
+      className="album__tile"
+      style={{ ...(fill ? { flex: `${ph.aspect} 1 0px` } : { width: ph.aspect * h }), height: h, background: ph.color }}
+      onClick={onOpen}
+      aria-label={`${t.photography.open}: ${ph.title[lang]}`}>
+      <img
+        src={asset(ph.small)}
+        alt={ph.title[lang]}
+        loading="lazy"
+        decoding="async"
+        onLoad={() => setLoaded(true)}
+        data-loaded={loaded || undefined}
+      />
+      <span className="album__tile-cap">{ph.title[lang]}</span>
+    </button>
   );
 }
 
@@ -57,40 +74,24 @@ export default function Album() {
   const { t, lang } = useLang();
   const a = t.album;
   const [trip, setTrip] = useState<TripId | 'all'>('all');
-  const [shown, setShown] = useState(PAGE);
   const [open, setOpen] = useState<number | null>(null);
   const [dir, setDir] = useState(0);
-  const sentinel = useRef<HTMLDivElement>(null);
+  const [wallRef, width] = useWidth<HTMLDivElement>();
 
-  const list = useMemo(() => (trip === 'all' ? album : album.filter((p) => p.trip === trip)), [trip]);
-  const cols = useColumns();
-  const columns = useMemo(() => {
-    const out: { ph: AlbumPhoto; i: number }[][] = Array.from({ length: cols }, () => []);
-    const h = new Array(cols).fill(0);
-    list.slice(0, shown).forEach((ph, i) => {
-      const c = h.indexOf(Math.min(...h));
-      out[c].push({ ph, i });
-      h[c] += 1 / ph.aspect + 0.12; // + caption strip
-    });
-    return out;
-  }, [list, shown, cols]);
+  const target = width < 560 ? 150 : width < 900 ? 200 : 260;
 
-  // reveal more prints as the reader nears the bottom of the wall
-  useEffect(() => {
-    const el = sentinel.current;
-    if (!el || shown >= list.length) return;
-    const io = new IntersectionObserver(
-      (entries) => entries[0].isIntersecting && setShown((n) => Math.min(n + PAGE, list.length)),
-      { rootMargin: '800px 0px' },
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, [shown, list.length]);
-
-  const pick = (id: TripId | 'all') => {
-    setTrip(id);
-    setShown(PAGE);
-  };
+  // the trips shown, each with its own photos, in the order of the trip list
+  const groups = useMemo(
+    () =>
+      trips
+        .filter((x) => trip === 'all' || x.id === trip)
+        .map((x) => ({ trip: x, photos: album.filter((p) => p.trip === x.id) }))
+        .filter((g) => g.photos.length),
+    [trip],
+  );
+  // one flat list for the lightbox, in the order the photos appear on the page
+  const list = useMemo(() => groups.flatMap((g) => g.photos), [groups]);
+  const index = useMemo(() => new Map(list.map((p, i) => [p.id, i])), [list]);
 
   const go = useCallback(
     (step: number) => {
@@ -116,7 +117,8 @@ export default function Album() {
   }, [open, go]);
 
   const current = open === null ? null : list[open];
-  const tripName = (id: TripId) => trips.find((x) => x.id === id)!;
+  const tripOf = (id: TripId) => trips.find((x) => x.id === id)!;
+  const month = (d: string) => d.split('-').reverse().join('/');
 
   return (
     <main id="main" className="section page album" aria-labelledby="album-title">
@@ -136,10 +138,10 @@ export default function Album() {
       <Reveal delay={0.15}>
         <div className="filters album__filters" role="group" aria-label={a.filter}>
           {(['all', ...trips.map((x) => x.id)] as const).map((id) => (
-            <button key={id} type="button" aria-pressed={trip === id} onClick={() => pick(id)}>
+            <button key={id} type="button" aria-pressed={trip === id} onClick={() => setTrip(id)}>
               {trip === id && <motion.span layoutId="album-pill" className="nav__pill" />}
               <span className="nav__label">
-                {id === 'all' ? a.all : tripName(id).name[lang]}
+                {id === 'all' ? a.all : tripOf(id).name[lang]}
                 <small> {id === 'all' ? album.length : album.filter((p) => p.trip === id).length}</small>
               </span>
             </button>
@@ -147,21 +149,39 @@ export default function Album() {
         </div>
       </Reveal>
 
-      <div className="album__wall" key={trip} style={{ '--cols': cols } as CSSProperties}>
-        {columns.map((col, c) => (
-          <ul key={c} className="album__col">
-            {col.map(({ ph, i }) => (
-              <Print key={ph.id} ph={ph} i={i} onOpen={() => setOpen(i)} />
-            ))}
-          </ul>
-        ))}
+      <div className="album__wall" ref={wallRef}>
+        {width > 0 &&
+          groups.map((g) => (
+            <motion.section
+              key={`${trip}-${g.trip.id}`}
+              className="album__trip"
+              aria-label={g.trip.name[lang]}
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '0px 0px -80px 0px' }}
+              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}>
+              <header className="album__trip-head">
+                <h2>{g.trip.name[lang]}</h2>
+                <p>
+                  {month(g.trip.date)} · {g.photos.length} {t.gallery.count}
+                </p>
+              </header>
+              {justify(g.photos, width, target).map((row, r) => (
+                <div key={r} className="album__row" style={{ height: row.h }}>
+                  {row.items.map((ph) => (
+                    <Tile
+                      key={ph.id}
+                      ph={ph}
+                      h={row.h}
+                      fill={!row.last}
+                      onOpen={() => setOpen(index.get(ph.id)!)}
+                    />
+                  ))}
+                </div>
+              ))}
+            </motion.section>
+          ))}
       </div>
-      <div ref={sentinel} aria-hidden="true" />
-      {shown < list.length && (
-        <p className="muted album__more">
-          {shown}/{list.length} · {a.loading}
-        </p>
-      )}
 
       <AnimatePresence>
         {current && open !== null && (
@@ -200,7 +220,7 @@ export default function Album() {
               </button>
               <p className="lightbox__caption">
                 {current.title[lang]}
-                {!current.title[lang].includes(tripName(current.trip).name[lang]) && ` · ${tripName(current.trip).name[lang]}`} ·{' '}
+                {!current.title[lang].includes(tripOf(current.trip).name[lang]) && ` · ${tripOf(current.trip).name[lang]}`} ·{' '}
                 {open + 1}/{list.length}
                 <span>{t.gallery.hint}</span>
               </p>
