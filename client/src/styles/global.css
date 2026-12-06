@@ -2450,3 +2450,50 @@ a.card:hover {
     flex: none;
   }
 }
+
+/* album trip filters: separate pills that wrap cleanly on wide screens,
+   instead of one big pill that breaks into an awkward second row */
+.album__filters {
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0;
+  width: auto;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  border-radius: 0;
+}
+.album__filters button {
+  border: 1px solid var(--line);
+  background: var(--card);
+  border-radius: 999px;
+  padding: 8px 16px;
+  transition:
+    border-color 0.2s var(--ease),
+    color 0.2s var(--ease);
+}
+.album__filters button:hover {
+  border-color: var(--ink-3);
+}
+.album__filters button[aria-pressed='true'] {
+  border-color: transparent;
+}
+.album__filters .nav__pill {
+  border-radius: 999px;
+}
+@media (max-width: 700px) {
+  .album__filters {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin-inline: calc(var(--gutter) * -1);
+    padding-inline: var(--gutter);
+  }
+}
+/* the selected trip reads clearly: filled with the accent colour */
+.album__filters .nav__pill {
+  background: var(--dusk);
+}
+.album__filters button[aria-pressed='true'],
+.album__filters button[aria-pressed='true'] small {
+  color: var(--on-accent);
+}
