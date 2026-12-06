@@ -62,6 +62,9 @@ export default function Work() {
             <GlassButton href={facts.github} variant={facts.email ? 'ghost' : 'primary'} external>
               GitHub
             </GlassButton>
+            <GlassButton href={facts.facebook} external>
+              Facebook
+            </GlassButton>
           </div>
         </GlassCard>
       </Reveal>
