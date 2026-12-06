@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect } from 'react';
 import { AnimatePresence, MotionConfig, motion } from 'motion/react';
 import ShaderBackground from '@/components/ShaderBackground';
 import Nav from '@/components/Nav';
+import { GlassFilterDefs } from '@/components/Glass';
 import Home from '@/pages/Home';
 import Footer from '@/sections/Footer';
 import useSmoothScroll from '@/hooks/useSmoothScroll';
@@ -70,6 +71,7 @@ export default function App() {
       <RouterProvider>
         <MotionConfig reducedMotion="user">
           <ShaderBackground />
+          <GlassFilterDefs />
           <a className="skip" href="#main">
             Skip to content
           </a>
