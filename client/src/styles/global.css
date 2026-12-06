@@ -2497,3 +2497,106 @@ a.card:hover {
 .album__filters button[aria-pressed='true'] small {
   color: var(--on-accent);
 }
+
+/* album: justified rows grouped by trip */
+.album__wall {
+  display: block;
+}
+.album__trip {
+  margin-top: clamp(40px, 6vh, 64px);
+}
+.album__trip:first-child {
+  margin-top: 0;
+}
+.album__trip-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+}
+.album__trip-head h2 {
+  margin: 0;
+  font-size: clamp(1.3rem, 2.2vw, 1.75rem);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.album__trip-head p {
+  margin: 0;
+  color: var(--ink-3);
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+.album__row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.album__tile {
+  position: relative;
+  display: block;
+  flex: none;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  cursor: zoom-in;
+  min-width: 0;
+}
+.album__tile img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition:
+    opacity 0.6s var(--ease),
+    transform 0.8s var(--ease);
+}
+.album__tile img[data-loaded] {
+  opacity: 1;
+}
+.album__tile-cap {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 28px 12px 10px;
+  color: #fff;
+  font-size: 0.85rem;
+  text-align: left;
+  line-height: 1.3;
+  background: linear-gradient(to top, rgb(0 0 0 / 0.55), transparent);
+  opacity: 0;
+  transform: translateY(6px);
+  transition:
+    opacity 0.3s var(--ease),
+    transform 0.3s var(--ease);
+}
+.album__tile:hover img,
+.album__tile:focus-visible img {
+  transform: scale(1.04);
+}
+.album__tile:hover .album__tile-cap,
+.album__tile:focus-visible .album__tile-cap {
+  opacity: 1;
+  transform: none;
+}
+.album__tile:focus-visible {
+  outline: 2px solid var(--dusk);
+  outline-offset: 2px;
+}
+@media (max-width: 560px) {
+  .album__row {
+    gap: 4px;
+    margin-bottom: 4px;
+  }
+  .album__tile {
+    border-radius: 6px;
+  }
+}
+@media (hover: none) {
+  .album__tile-cap {
+    display: none;
+  }
+}
