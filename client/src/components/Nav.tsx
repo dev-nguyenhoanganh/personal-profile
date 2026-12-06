@@ -5,7 +5,7 @@ import { useTheme } from '@/theme';
 
 const pages = ['story', 'work', 'photography', 'mountains', 'writing'] as const;
 
-// Floating glass pill: one link per page plus the VI/EN switch. The highlight slides
+// Floating nav: one link per page. The highlight slides
 // to the current page with a shared layout animation.
 export default function Nav() {
   const { t, lang, setLang } = useLang();
@@ -16,7 +16,7 @@ export default function Nav() {
   return (
     <>
     <motion.nav
-      className="nav glass"
+      className="nav"
       aria-label="Pages"
       initial={{ y: -40, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
@@ -45,7 +45,7 @@ export default function Nav() {
     </motion.nav>
     {/* language + theme live in their own small pill so the page links have room on phones */}
     <motion.div
-      className="nav-tools glass"
+      className="nav-tools"
       initial={{ y: -40, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ delay: 0.75, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}>
