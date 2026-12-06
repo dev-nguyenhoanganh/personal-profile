@@ -4,80 +4,30 @@
     "aspect": 1.5,
     "color": "#606c49"
   },
-  "eaves-chimes": {
-    "trip": "edo",
-    "aspect": 1.5003,
-    "color": "#5c503f"
-  },
   "edo-corner-shop": {
     "trip": "edo",
     "aspect": 1.5,
     "color": "#6e6f6d"
-  },
-  "edo-garden-window": {
-    "trip": "edo",
-    "aspect": 0.6667,
-    "color": "#58584c"
   },
   "edo-grand-house": {
     "trip": "edo",
     "aspect": 1.5,
     "color": "#565d55"
   },
-  "edo-house-gate": {
-    "trip": "edo",
-    "aspect": 1.5,
-    "color": "#7e837f"
-  },
   "edo-kimono-cloth": {
     "trip": "edo",
     "aspect": 0.6667,
     "color": "#5a4e48"
-  },
-  "edo-lattice-window": {
-    "trip": "edo",
-    "aspect": 0.6667,
-    "color": "#1e201d"
-  },
-  "edo-old-kitchen": {
-    "trip": "edo",
-    "aspect": 1.5,
-    "color": "#443f3b"
   },
   "edo-old-shop": {
     "trip": "edo",
     "aspect": 1.5,
     "color": "#636353"
   },
-  "edo-old-street": {
-    "trip": "edo",
-    "aspect": 1.5,
-    "color": "#7f8177"
-  },
   "edo-open-room": {
     "trip": "edo",
     "aspect": 1.5,
     "color": "#1e211c"
-  },
-  "edo-park-lawn": {
-    "trip": "edo",
-    "aspect": 1.5,
-    "color": "#5e6e4e"
-  },
-  "edo-park-path": {
-    "trip": "edo",
-    "aspect": 1.5,
-    "color": "#5a6454"
-  },
-  "edo-park-trees": {
-    "trip": "edo",
-    "aspect": 1.5,
-    "color": "#5a743b"
-  },
-  "edo-reading-lamp": {
-    "trip": "edo",
-    "aspect": 0.6667,
-    "color": "#6a5f50"
   },
   "edo-red-roof-house": {
     "trip": "edo",
@@ -89,26 +39,6 @@
     "aspect": 0.6667,
     "color": "#624242"
   },
-  "edo-room-light": {
-    "trip": "edo",
-    "aspect": 0.6667,
-    "color": "#494035"
-  },
-  "edo-shopfront-chimes": {
-    "trip": "edo",
-    "aspect": 1.5,
-    "color": "#676562"
-  },
-  "edo-staircase": {
-    "trip": "edo",
-    "aspect": 0.6667,
-    "color": "#3f3935"
-  },
-  "edo-tatami-room": {
-    "trip": "edo",
-    "aspect": 0.6667,
-    "color": "#635951"
-  },
   "edo-thatched-eaves": {
     "trip": "edo",
     "aspect": 1.5,
@@ -118,11 +48,6 @@
     "trip": "edo",
     "aspect": 1.5,
     "color": "#43473a"
-  },
-  "edo-wooden-villa": {
-    "trip": "edo",
-    "aspect": 1.5,
-    "color": "#5f674f"
   },
   "green-path": {
     "trip": "edo",
@@ -169,15 +94,55 @@
     "aspect": 0.6667,
     "color": "#40433a"
   },
+  "fuji-over-lake-ashi": {
+    "trip": "hakone",
+    "aspect": 1.5,
+    "color": "#6c8fa7"
+  },
   "hakone-yumoto-river": {
     "trip": "hakone",
     "aspect": 1.5,
     "color": "#66737b"
   },
+  "hilltop-gazebo": {
+    "trip": "hakone",
+    "aspect": 1.5,
+    "color": "#6d7c6f"
+  },
+  "lake-ashi-afternoon": {
+    "trip": "hakone",
+    "aspect": 1.5,
+    "color": "#6b7b8e"
+  },
+  "lake-ashi-boats": {
+    "trip": "hakone",
+    "aspect": 1.5,
+    "color": "#5c6e74"
+  },
   "lake-ashi-hill": {
     "trip": "hakone",
     "aspect": 1.5,
     "color": "#627472"
+  },
+  "lake-ashi-overlook": {
+    "trip": "hakone",
+    "aspect": 1.5,
+    "color": "#577393"
+  },
+  "lake-ashi-shore": {
+    "trip": "hakone",
+    "aspect": 1.5,
+    "color": "#486a80"
+  },
+  "motohakone-harbour": {
+    "trip": "hakone",
+    "aspect": 1.5,
+    "color": "#536c7a"
+  },
+  "onshi-park-museum": {
+    "trip": "hakone",
+    "aspect": 1.5,
+    "color": "#687784"
   },
   "pirate-ship": {
     "trip": "hakone",
@@ -199,20 +164,25 @@
     "aspect": 1.5,
     "color": "#667e8b"
   },
+  "sengokuhara-mountains": {
+    "trip": "hakone",
+    "aspect": 1.5,
+    "color": "#838f9d"
+  },
+  "sengokuhara-sea-of-grass": {
+    "trip": "hakone",
+    "aspect": 1.5,
+    "color": "#76807d"
+  },
   "ship-fuji-torii": {
     "trip": "hakone",
     "aspect": 1.7775,
     "color": "#5a829a"
   },
-  "azusa-current": {
-    "trip": "kamikochi",
+  "yumoto-town": {
+    "trip": "hakone",
     "aspect": 1.5,
-    "color": "#798073"
-  },
-  "azusa-river-kappa": {
-    "trip": "kamikochi",
-    "aspect": 1.5,
-    "color": "#5f8f8f"
+    "color": "#3f5262"
   },
   "azusa-river-mist": {
     "trip": "kamikochi",
@@ -229,25 +199,10 @@
     "aspect": 1.5,
     "color": "#899085"
   },
-  "braided-river": {
-    "trip": "kamikochi",
-    "aspect": 1.5,
-    "color": "#697f6d"
-  },
-  "bridge-and-mountain": {
-    "trip": "kamikochi",
-    "aspect": 1.5,
-    "color": "#5e7a75"
-  },
   "campsite-entrance": {
     "trip": "kamikochi",
     "aspect": 1.5,
     "color": "#5d713e"
-  },
-  "clear-stream": {
-    "trip": "kamikochi",
-    "aspect": 1.5,
-    "color": "#b6af96"
   },
   "clouded-peaks": {
     "trip": "kamikochi",
@@ -259,56 +214,6 @@
     "aspect": 0.6667,
     "color": "#3a6b4d"
   },
-  "driftwood-river": {
-    "trip": "kamikochi",
-    "aspect": 1.5,
-    "color": "#85937f"
-  },
-  "fallen-tree": {
-    "trip": "kamikochi",
-    "aspect": 1.5,
-    "color": "#5d7455"
-  },
-  "forest-boardwalk": {
-    "trip": "kamikochi",
-    "aspect": 0.6667,
-    "color": "#35432d"
-  },
-  "forest-creek": {
-    "trip": "kamikochi",
-    "aspect": 1.5,
-    "color": "#726d5c"
-  },
-  "forest-river-bend": {
-    "trip": "kamikochi",
-    "aspect": 1.5,
-    "color": "#6e8163"
-  },
-  "forest-river": {
-    "trip": "kamikochi",
-    "aspect": 1.5,
-    "color": "#526f58"
-  },
-  "forest-stream": {
-    "trip": "kamikochi",
-    "aspect": 1.5,
-    "color": "#38684b"
-  },
-  "forest-village": {
-    "trip": "kamikochi",
-    "aspect": 0.6667,
-    "color": "#6b7951"
-  },
-  "gravel-path-river": {
-    "trip": "kamikochi",
-    "aspect": 1.5,
-    "color": "#768d81"
-  },
-  "green-pond": {
-    "trip": "kamikochi",
-    "aspect": 1.5,
-    "color": "#52816f"
-  },
   "hotaka-bridge": {
     "trip": "kamikochi",
     "aspect": 0.6293,
@@ -318,16 +223,6 @@
     "trip": "kamikochi",
     "aspect": 0.6667,
     "color": "#6d8772"
-  },
-  "kappa-bridge-crossing": {
-    "trip": "kamikochi",
-    "aspect": 1.5,
-    "color": "#566f64"
-  },
-  "kappa-bridge-view": {
-    "trip": "kamikochi",
-    "aspect": 1.5,
-    "color": "#5a7464"
   },
   "kappa-bridge": {
     "trip": "kamikochi",
@@ -339,60 +234,20 @@
     "aspect": 0.6667,
     "color": "#466e8e"
   },
-  "larch-path": {
-    "trip": "kamikochi",
-    "aspect": 1.5,
-    "color": "#566e43"
-  },
   "larch-woods": {
     "trip": "kamikochi",
     "aspect": 1.5,
     "color": "#667550"
-  },
-  "lodge-by-river": {
-    "trip": "kamikochi",
-    "aspect": 1.5,
-    "color": "#737659"
-  },
-  "marsh-boardwalk": {
-    "trip": "kamikochi",
-    "aspect": 1.5,
-    "color": "#696c58"
-  },
-  "marsh-clouds": {
-    "trip": "kamikochi",
-    "aspect": 1.5003,
-    "color": "#7b8070"
   },
   "monkey-baby": {
     "trip": "kamikochi",
     "aspect": 1.5,
     "color": "#314625"
   },
-  "monkey-in-bamboo": {
-    "trip": "kamikochi",
-    "aspect": 0.6667,
-    "color": "#37502d"
-  },
-  "monkey-pair": {
-    "trip": "kamikochi",
-    "aspect": 1.5,
-    "color": "#564c4e"
-  },
   "monkeys-boardwalk": {
     "trip": "kamikochi",
     "aspect": 1.5,
     "color": "#6e6766"
-  },
-  "monkeys-stump": {
-    "trip": "kamikochi",
-    "aspect": 1.5,
-    "color": "#475b34"
-  },
-  "mossy-creek": {
-    "trip": "kamikochi",
-    "aspect": 1.5,
-    "color": "#485240"
   },
   "mountain-in-water": {
     "trip": "kamikochi",
@@ -409,11 +264,6 @@
     "aspect": 0.6667,
     "color": "#4e6a50"
   },
-  "myojin-pond-sign": {
-    "trip": "kamikochi",
-    "aspect": 0.6667,
-    "color": "#608d54"
-  },
   "myojin-prayer": {
     "trip": "kamikochi",
     "aspect": 0.6666,
@@ -424,120 +274,15 @@
     "aspect": 0.6667,
     "color": "#3c6637"
   },
-  "pebble-bank": {
-    "trip": "kamikochi",
-    "aspect": 1.5,
-    "color": "#89988f"
-  },
-  "pebbles-underwater": {
-    "trip": "kamikochi",
-    "aspect": 1.5,
-    "color": "#47492e"
-  },
-  "pond-and-forest": {
-    "trip": "kamikochi",
-    "aspect": 0.6667,
-    "color": "#48773c"
-  },
-  "pond-branch": {
-    "trip": "kamikochi",
-    "aspect": 1.5,
-    "color": "#4d581a"
-  },
-  "pond-bushes": {
-    "trip": "kamikochi",
-    "aspect": 1.5,
-    "color": "#49522c"
-  },
-  "pond-edge": {
-    "trip": "kamikochi",
-    "aspect": 1.5,
-    "color": "#6f6b57"
-  },
-  "pond-islets": {
-    "trip": "kamikochi",
-    "aspect": 1.5,
-    "color": "#5e6f53"
-  },
-  "pond-pines": {
-    "trip": "kamikochi",
-    "aspect": 1.5,
-    "color": "#475536"
-  },
-  "pond-reeds": {
-    "trip": "kamikochi",
-    "aspect": 1.5,
-    "color": "#5e734a"
-  },
   "pond-rocks": {
     "trip": "kamikochi",
     "aspect": 1.5,
     "color": "#5a6856"
   },
-  "pond-shallows": {
-    "trip": "kamikochi",
-    "aspect": 1.5,
-    "color": "#565d31"
-  },
-  "quiet-pond": {
-    "trip": "kamikochi",
-    "aspect": 1.5,
-    "color": "#7a8150"
-  },
   "rice-fields": {
     "trip": "kamikochi",
     "aspect": 1.5,
     "color": "#83ada8"
-  },
-  "river-and-hut": {
-    "trip": "kamikochi",
-    "aspect": 1.5,
-    "color": "#86938c"
-  },
-  "river-and-peak": {
-    "trip": "kamikochi",
-    "aspect": 0.6667,
-    "color": "#66776e"
-  },
-  "river-bend-mountains": {
-    "trip": "kamikochi",
-    "aspect": 1.5,
-    "color": "#68807b"
-  },
-  "river-bend": {
-    "trip": "kamikochi",
-    "aspect": 1.5,
-    "color": "#586755"
-  },
-  "river-cliff": {
-    "trip": "kamikochi",
-    "aspect": 0.6667,
-    "color": "#6e7770"
-  },
-  "river-stones": {
-    "trip": "kamikochi",
-    "aspect": 0.6667,
-    "color": "#9da9a9"
-  },
-  "riverside-hotel": {
-    "trip": "kamikochi",
-    "aspect": 1.5,
-    "color": "#83917b"
-  },
-  "riverside-trail": {
-    "trip": "kamikochi",
-    "aspect": 1.5,
-    "color": "#87988d"
-  },
-  "rushing-water": {
-    "trip": "kamikochi",
-    "aspect": 1.5,
-    "color": "#7e8c86"
-  },
-  "shallow-stream": {
-    "trip": "kamikochi",
-    "aspect": 1.5,
-    "color": "#536942"
   },
   "snow-monkeys": {
     "trip": "kamikochi",
@@ -548,16 +293,6 @@
     "trip": "kamikochi",
     "aspect": 1.5,
     "color": "#57634d"
-  },
-  "stone-cairn": {
-    "trip": "kamikochi",
-    "aspect": 0.6667,
-    "color": "#7e958c"
-  },
-  "stony-riverbed": {
-    "trip": "kamikochi",
-    "aspect": 1.5,
-    "color": "#586566"
   },
   "suwa-lake": {
     "trip": "kamikochi",
@@ -579,11 +314,6 @@
     "aspect": 1.5,
     "color": "#969681"
   },
-  "tree-reflections": {
-    "trip": "kamikochi",
-    "aspect": 0.6667,
-    "color": "#82886c"
-  },
   "turquoise-pond": {
     "trip": "kamikochi",
     "aspect": 0.6667,
@@ -594,35 +324,15 @@
     "aspect": 1.5,
     "color": "#4ba18b"
   },
-  "valley-mist": {
-    "trip": "kamikochi",
-    "aspect": 0.6665,
-    "color": "#4e8881"
-  },
-  "valley-scree": {
-    "trip": "kamikochi",
-    "aspect": 1.5,
-    "color": "#6d928a"
-  },
   "valley-under-cloud": {
     "trip": "kamikochi",
     "aspect": 1.5,
     "color": "#849493"
   },
-  "walking-the-trail": {
-    "trip": "kamikochi",
-    "aspect": 1.5,
-    "color": "#638056"
-  },
   "white-wildflower": {
     "trip": "kamikochi",
     "aspect": 1.5,
     "color": "#2f451c"
-  },
-  "wide-valley": {
-    "trip": "kamikochi",
-    "aspect": 1.5,
-    "color": "#5b7764"
   },
   "butterfly": {
     "trip": "kawaguchi",
@@ -733,6 +443,41 @@
     "trip": "nikko",
     "aspect": 1.5,
     "color": "#64655b"
+  },
+  "nikko-autumn-boardwalk": {
+    "trip": "nikko",
+    "aspect": 0.6667,
+    "color": "#786354"
+  },
+  "nikko-golden-larch": {
+    "trip": "nikko",
+    "aspect": 0.6667,
+    "color": "#7c8686"
+  },
+  "nikko-green-maple": {
+    "trip": "nikko",
+    "aspect": 1.5,
+    "color": "#768347"
+  },
+  "nikko-orange-canopy": {
+    "trip": "nikko",
+    "aspect": 0.6667,
+    "color": "#595a50"
+  },
+  "nikko-orange-maple": {
+    "trip": "nikko",
+    "aspect": 1.5,
+    "color": "#7f542b"
+  },
+  "nikko-stone-monk": {
+    "trip": "nikko",
+    "aspect": 0.6667,
+    "color": "#69848f"
+  },
+  "nikko-yellow-woods": {
+    "trip": "nikko",
+    "aspect": 0.6667,
+    "color": "#836e58"
   },
   "red-maple": {
     "trip": "nikko",
@@ -904,19 +649,114 @@
     "aspect": 1.5,
     "color": "#8d9d4a"
   },
+  "park-train": {
+    "trip": "tokyo",
+    "aspect": 1.5,
+    "color": "#879765"
+  },
   "quiet-stream": {
     "trip": "tokyo",
     "aspect": 0.6666,
     "color": "#728281"
+  },
+  "red-garden-bridge": {
+    "trip": "tokyo",
+    "aspect": 1.5,
+    "color": "#767764"
+  },
+  "shinjuku-dusk-tracks": {
+    "trip": "tokyo",
+    "aspect": 1.5,
+    "color": "#2f3a47"
+  },
+  "showa-cosmos-field": {
+    "trip": "tokyo",
+    "aspect": 1.5,
+    "color": "#535d43"
+  },
+  "showa-crape-myrtle": {
+    "trip": "tokyo",
+    "aspect": 1.5,
+    "color": "#677558"
+  },
+  "showa-ginkgo-lawn": {
+    "trip": "tokyo",
+    "aspect": 1.5,
+    "color": "#9ca888"
+  },
+  "showa-globe-amaranth": {
+    "trip": "tokyo",
+    "aspect": 1.5,
+    "color": "#59694a"
+  },
+  "showa-kochia-path": {
+    "trip": "tokyo",
+    "aspect": 1.5,
+    "color": "#676a4b"
+  },
+  "showa-myrtle-tree": {
+    "trip": "tokyo",
+    "aspect": 1.5,
+    "color": "#67643f"
   },
   "summer-lawn": {
     "trip": "tokyo",
     "aspect": 1.5,
     "color": "#678979"
   },
+  "sunflower-field": {
+    "trip": "tokyo",
+    "aspect": 1.5,
+    "color": "#575c29"
+  },
+  "sunflowers-close": {
+    "trip": "tokyo",
+    "aspect": 0.6667,
+    "color": "#6c7138"
+  },
+  "the-moon": {
+    "trip": "tokyo",
+    "aspect": 1.5,
+    "color": "#1e1b1a"
+  },
   "vermilion-bridge": {
     "trip": "tokyo",
     "aspect": 1.5,
     "color": "#6e7454"
+  },
+  "yellow-cosmos": {
+    "trip": "tokyo",
+    "aspect": 0.6667,
+    "color": "#476a1b"
+  },
+  "minato-mirai-night": {
+    "trip": "yokohama",
+    "aspect": 1.5,
+    "color": "#5c5156"
+  },
+  "night-boat": {
+    "trip": "yokohama",
+    "aspect": 1.5,
+    "color": "#52464a"
+  },
+  "red-brick-warehouse": {
+    "trip": "yokohama",
+    "aspect": 1.5,
+    "color": "#ad9aa4"
+  },
+  "warehouse-waterfront": {
+    "trip": "yokohama",
+    "aspect": 1.5,
+    "color": "#7f7d8c"
+  },
+  "yokohama-bay-lights": {
+    "trip": "yokohama",
+    "aspect": 1.5,
+    "color": "#534942"
+  },
+  "yokohama-dusk": {
+    "trip": "yokohama",
+    "aspect": 1.5,
+    "color": "#837d86"
   }
 }
