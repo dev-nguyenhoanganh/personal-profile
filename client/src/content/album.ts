@@ -7,7 +7,7 @@ import { gallery } from './gallery';
 
 type T = { vi: string; en: string };
 
-export type TripId = 'kamikochi' | 'tateyama' | 'kawaguchi' | 'hakone' | 'nikko' | 'edo' | 'tokyo';
+export type TripId = 'kamikochi' | 'tateyama' | 'kawaguchi' | 'hakone' | 'nikko' | 'edo' | 'tokyo' | 'omuro';
 
 export const trips: { id: TripId; date: string; name: T }[] = [
   { id: 'hakone', date: '2026-10', name: { vi: 'Hakone', en: 'Hakone' } },
@@ -17,6 +17,7 @@ export const trips: { id: TripId; date: string; name: T }[] = [
   { id: 'edo', date: '2026-09', name: { vi: 'Bảo tàng Edo-Tokyo', en: 'Edo-Tokyo Museum' } },
   { id: 'kamikochi', date: '2026-09', name: { vi: 'Kamikochi', en: 'Kamikochi' } },
   { id: 'tokyo', date: '2026-08', name: { vi: 'Tokyo', en: 'Tokyo' } },
+  { id: 'omuro', date: '2026-08', name: { vi: 'Núi Omuro & Izu', en: 'Mt. Omuro & Izu' } },
 ];
 
 export type AlbumPhoto = {
@@ -90,6 +91,51 @@ const titles: Record<string, T> = {
   'kochia-field': { vi: 'Đồi cỏ kochia', en: 'Kochia field' },
   'cosmos-sky': { vi: 'Cúc vàng và trời rộng', en: 'Cosmos under a wide sky' },
   'vermilion-bridge': { vi: 'Cây cầu đỏ son', en: 'A vermilion bridge' },
+  // Hakone
+  'hakone-yumoto-river': { vi: 'Cây cầu đỏ ở Hakone-Yumoto', en: 'A red bridge in Hakone-Yumoto' },
+  'pirate-ship': { vi: 'Tàu hải tặc trên hồ Ashi', en: 'The pirate ship on Lake Ashi' },
+  'ship-fuji-torii': { vi: 'Tàu, cổng torii và Phú Sĩ', en: 'Ship, torii and Fuji' },
+  'rowboats-fuji': { vi: 'Thuyền nhỏ dưới chân Phú Sĩ', en: 'Rowboats below Fuji' },
+  'lake-ashi-hill': { vi: 'Hồ Ashi nhìn từ trên đồi', en: 'Lake Ashi from the hill' },
+  'cedar-avenue': { vi: 'Con đường tuyết tùng cổ', en: 'The old cedar avenue' },
+  'sengokuhara-grass': { vi: 'Đồi cỏ lau Sengokuhara', en: 'Sengokuhara pampas grass' },
+  'sengokuhara-hill': { vi: 'Sengokuhara lúc chiều', en: 'Sengokuhara in the afternoon' },
+  // Kawaguchi (more)
+  'lucky-cat-shop': { vi: 'Mèo vẫy tay trước quán', en: 'A lucky cat by the shop' },
+  'lake-cruise': { vi: 'Thuyền dạo hồ Kawaguchi', en: 'A cruise on Lake Kawaguchi' },
+  butterfly: { vi: 'Bướm trên hoa cúc', en: 'A butterfly on the daisies' },
+  'fuji-pampas': { vi: 'Phú Sĩ và bông lau', en: 'Fuji and pampas plumes' },
+  'fuji-island': { vi: 'Phú Sĩ sau tán lá', en: 'Fuji through the leaves' },
+  'fuji-clouds-lake': { vi: 'Mây ôm Phú Sĩ', en: 'Clouds wrapping Fuji' },
+  // Nikko
+  'toshogu-gate': { vi: 'Cổng đền ở Nikko', en: 'A shrine gate in Nikko' },
+  'temple-roof': { vi: 'Mái đền giữa rừng tuyết tùng', en: 'A shrine roof among cedars' },
+  'maple-temple': { vi: 'Lá phong và mái đỏ', en: 'Maple and a red roof' },
+  'golden-maple': { vi: 'Tán phong vàng', en: 'Golden maple' },
+  'red-maple': { vi: 'Cây phong đỏ rực', en: 'A blazing red maple' },
+  'autumn-slope': { vi: 'Sườn núi vào thu', en: 'A slope turning to autumn' },
+  waterfall: { vi: 'Thác nước giữa rừng thu', en: 'A waterfall in the autumn woods' },
+  'ryuzu-falls': { vi: 'Thác Ryuzu', en: 'Ryuzu Falls' },
+  'maple-blue': { vi: 'Phong đỏ trên nền trời xanh', en: 'Red maple, blue sky' },
+  'chuzenji-lake': { vi: 'Hồ Chuzenji', en: 'Lake Chuzenji' },
+  'larch-forest': { vi: 'Rừng thông rụng lá', en: 'A larch forest' },
+  'senjogahara-marsh': { vi: 'Đồng cỏ Senjogahara', en: 'Senjogahara marsh' },
+  // Omuro & Izu
+  'jogasaki-coast': { vi: 'Bờ đá Jogasaki', en: 'The Jogasaki coast' },
+  'omuro-hills': { vi: 'Đồi xanh nhìn ra biển', en: 'Green hills above the sea' },
+  // Tateyama (more)
+  'maple-crown': { vi: 'Ngọn phong cam', en: 'An orange maple crown' },
+  'kurobe-lake-blue': { vi: 'Hồ Kurobe xanh ngọc', en: 'The jade Kurobe lake' },
+  'kurobe-dam': { vi: 'Đập Kurobe', en: 'Kurobe Dam' },
+  'alpine-peak': { vi: 'Đỉnh núi Alps', en: 'An Alpine peak' },
+  'murodo-plateau': { vi: 'Cao nguyên Murodo', en: 'Murodo plateau' },
+  'hut-golden-hour': { vi: 'Nhà nghỉ núi lúc nắng vàng', en: 'A mountain hut at golden hour' },
+  'jigokudani-valley': { vi: 'Thung lũng Jigokudani', en: 'Jigokudani valley' },
+  'red-peaks-mist': { vi: 'Núi đỏ trong sương', en: 'Red peaks in the mist' },
+  'hotel-red-slopes': { vi: 'Khách sạn dưới sườn núi đỏ', en: 'A hotel below red slopes' },
+  'sea-of-clouds-night': { vi: 'Biển mây lúc nửa đêm', en: 'A sea of clouds at midnight' },
+  'red-ridge': { vi: 'Sườn núi nhuộm đỏ', en: 'A ridge dyed red' },
+  'tents-valley': { vi: 'Thung lũng lều trại', en: 'A valley of tents' },
   // Nikko
   'temple-maple': { vi: 'Lá phong bên mái chùa', en: 'Maple by the temple roof' },
 };
