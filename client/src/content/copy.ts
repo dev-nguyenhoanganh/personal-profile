@@ -43,7 +43,7 @@ const en = {
     writing: ['Writing', 'Writing'],
   },
   hero: {
-    greeting: 'Hi there, I’m Hoàng Anh 👋',
+    greeting: 'Hi there, I’m Hoàng Anh',
     name: 'Nguyen Hoang Anh',
     role: 'Frontend engineer · Hanoi',
     tagline:
@@ -238,13 +238,13 @@ const en = {
     languages: 'Vietnamese (native) · English (working) · Japanese (basic)',
   },
   photography: {
-    eyebrow: 'Hobby 01 · Fujifilm X-M5',
+    eyebrow: 'Shot on a Fujifilm X-M5',
     title: 'Photography',
     lede: 'I like heading out alone, with no plan, and catching moments as they happen: a quiet street in the morning, the corner of a café, late sun on a rooftop. I lean toward soft, slightly faded colours that feel like an old memory.',
     open: 'Open photo',
   },
   outdoors: {
-    eyebrow: 'Hobby 02 & 03',
+    eyebrow: 'On weekends',
     title: 'Mountains & running',
     runTitle: 'Running',
     runLead: 'My job is mostly sitting and thinking, so when I’m free I want to move.',
@@ -259,7 +259,7 @@ const en = {
     vietnam: 'Vietnam',
   },
   writing: {
-    eyebrow: 'Hobby 04 · Silence Times',
+    eyebrow: 'Silence Times',
     title: 'Writing',
     lede: 'I never wrote to teach anyone anything. I wrote to slow my thoughts down: old memories, small things about life, and a hundred days of noting what I learned.',
     all: 'Browse all posts',
@@ -298,7 +298,7 @@ const vi: Copy = {
     writing: ['Bài viết', 'Viết'],
   },
   hero: {
-    greeting: 'Xin chào, mình là Hoàng Anh 👋',
+    greeting: 'Xin chào, mình là Hoàng Anh',
     name: 'Nguyễn Hoàng Anh',
     role: 'Frontend engineer · Hà Nội',
     tagline:
@@ -493,13 +493,13 @@ const vi: Copy = {
     languages: 'Tiếng Việt (bản ngữ) · Tiếng Anh (làm việc) · Tiếng Nhật (cơ bản)',
   },
   photography: {
-    eyebrow: 'Sở thích 01 · Fujifilm X-M5',
+    eyebrow: 'Chụp bằng Fujifilm X-M5',
     title: 'Nhiếp ảnh',
     lede: 'Mình thích đi một mình, không cần kế hoạch, cứ gặp gì đẹp thì bấm máy: một con phố buổi sớm, một góc quán cà phê, chút nắng chiều rơi trên mái nhà. Mình hay chỉnh màu nhẹ, hơi trầm, để ảnh trông như một kỷ niệm cũ.',
     open: 'Mở ảnh',
   },
   outdoors: {
-    eyebrow: 'Sở thích 02 & 03',
+    eyebrow: 'Những ngày cuối tuần',
     title: 'Leo núi & chạy bộ',
     runTitle: 'Chạy bộ',
     runLead: 'Công việc của mình phần lớn là ngồi một chỗ và nghĩ, nên lúc rảnh mình chỉ muốn được vận động.',
@@ -514,7 +514,7 @@ const vi: Copy = {
     vietnam: 'Việt Nam',
   },
   writing: {
-    eyebrow: 'Sở thích 04 · Silence Times',
+    eyebrow: 'Silence Times',
     title: 'Bài viết',
     lede: 'Mình chưa bao giờ viết để dạy ai điều gì. Mình viết để suy nghĩ chậm lại: những kỷ niệm cũ, mấy chuyện nhỏ về cuộc sống, và một trăm ngày ghi lại điều mình vừa học được.',
     all: 'Xem toàn bộ bài viết',
