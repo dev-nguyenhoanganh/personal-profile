@@ -7,6 +7,7 @@ export const facts = {
   email: 'work.nguyenhoanganh@gmail.com',
   // optional, e.g. 'https://www.linkedin.com/in/your-handle'
   linkedin: '',
+  facebook: 'https://www.facebook.com/ldcapt',
   nameNative: 'グエン・ホアン・アン',
   stack: [
     'React',
