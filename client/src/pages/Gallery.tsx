@@ -5,6 +5,9 @@ import { useLang } from '@/i18n';
 import { asset } from '@/asset';
 import Reveal from '@/components/Reveal';
 import Doodle from '@/components/Doodle';
+import { GlassButton } from '@/components/Glass';
+import { href } from '@/router';
+import { album } from '@/content/album';
 
 // a slightly different tilt for each print, like photos pinned to a wall
 const tilts = [-2.4, 1.8, -1.2, 2.6, -2, 1.1, -1.6, 2.2];
@@ -59,6 +62,11 @@ export default function Gallery() {
           <p className="muted gallery-page__count">
             {gallery.length} {t.gallery.count}
           </p>
+          <div className="gallery-page__cta">
+            <GlassButton href={href('/album')} variant="primary">
+              {t.album.cta} · {album.length} {t.gallery.count} →
+            </GlassButton>
+          </div>
         </Reveal>
       </div>
 

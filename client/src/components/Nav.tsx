@@ -3,7 +3,7 @@ import { useLang } from '@/i18n';
 import { href, useRouter } from '@/router';
 import { useTheme } from '@/theme';
 
-const pages = ['story', 'work', 'photography', 'mountains', 'writing'] as const;
+const pages = ['story', 'work', 'photography', 'album', 'mountains', 'writing'] as const;
 
 // Floating nav: one link per page. The highlight slides
 // to the current page with a shared layout animation.
