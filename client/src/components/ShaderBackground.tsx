@@ -18,7 +18,7 @@ uniform float uDark;
 
 // Day: cream paper warming into peach and apricot. Night: warm browns with an ember glow.
 #define night mix(vec3(0.969, 0.957, 0.933), vec3(0.086, 0.082, 0.075), uDark)
-#define haze mix(vec3(0.949, 0.925, 0.886), vec3(0.110, 0.102, 0.094), uDark)
+#define haze mix(vec3(0.961, 0.906, 0.851), vec3(0.150, 0.118, 0.098), uDark)
 #define dusk mix(vec3(0.941, 0.690, 0.478), vec3(0.941, 0.541, 0.365), uDark)
 #define ember mix(vec3(0.953, 0.761, 0.651), vec3(0.420, 0.220, 0.140), uDark)
 
@@ -60,13 +60,13 @@ void main(){
   float band = exp(-pow((uv.y - horizon) / 0.2, 2.0));
 
   vec3 col = mix(night, haze, smoothstep(-0.1, 1.1, uv.y + (warp - 0.5) * 0.4));
-  col = mix(col, ember, band * mix(0.18, 0.2, uDark));
-  col = mix(col, dusk, band * band * band * mix(0.06, 0.1, uDark));
+  col = mix(col, ember, band * mix(0.5, 0.4, uDark));
+  col = mix(col, dusk, band * band * band * mix(0.3, 0.4, uDark));
   col = mix(col, night, smoothstep(0.7, 1.2, uv.y) * 0.55);
 
   // soft vignette (gentler by day)
   float vig = smoothstep(1.3, 0.2, length(uv - 0.5));
-  col *= mix(mix(0.98, 0.9, uDark), 1.0, vig);
+  col *= mix(mix(0.95, 0.82, uDark), 1.0, vig);
 
   // static dither (no flicker) to hide colour banding
   float d = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715))));
