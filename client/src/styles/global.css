@@ -2292,3 +2292,26 @@ a.card:hover {
   width: 0.7em;
   height: 0.7em;
 }
+
+/* every button and button-like control is fully rounded */
+.btn,
+.lg-btn,
+.glass-btn,
+.lang button,
+.theme-toggle,
+.filters,
+.filters button,
+.search,
+.lightbox__btn,
+.nav,
+.nav-tools,
+.nav ul a,
+.nav__pill,
+.nav__mark {
+  border-radius: 999px;
+}
+.theme-toggle,
+.lightbox__btn,
+.nav__mark {
+  aspect-ratio: 1;
+}
