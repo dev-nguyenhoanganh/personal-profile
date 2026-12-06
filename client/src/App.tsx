@@ -8,6 +8,7 @@ import useSmoothScroll from '@/hooks/useSmoothScroll';
 import { LangProvider, useLang } from '@/i18n';
 import { RouterProvider, useRouter } from '@/router';
 import { ThemeProvider } from '@/theme';
+import { applySeo, pageSeo } from '@/seo';
 
 const StoryPage = lazy(() => import('@/pages/StoryPage'));
 const WorkPage = lazy(() => import('@/pages/WorkPage'));
@@ -40,13 +41,12 @@ function Page({ path }: { path: string }) {
 
 function Routes() {
   const { path } = useRouter();
-  const { t } = useLang();
+  const { lang } = useLang();
 
   useEffect(() => {
-    const key = path.slice(1) as keyof typeof t.nav;
-    const name = t.nav[key]?.[0];
-    if (!path.startsWith('/writing/')) document.title = name ? `${name} · ${t.hero.name}` : `${t.hero.name} — Frontend engineer`;
-  }, [path, t]);
+    // articles set their own tags once their text has loaded
+    if (!path.startsWith('/writing/')) applySeo(path, pageSeo(path, lang), lang);
+  }, [path, lang]);
 
   return (
     <AnimatePresence mode="wait">
