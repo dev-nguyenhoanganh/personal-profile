@@ -4,6 +4,7 @@ import { loadJournal, type Entry } from '@/content/journal';
 import { useLang, formatDate } from '@/i18n';
 import { href } from '@/router';
 import Reveal from '@/components/Reveal';
+import { applySeo, articleSeo } from '@/seo';
 
 // Only allow embeds from the hosts the old posts actually used.
 DOMPurify.addHook('uponSanitizeElement', (node, data) => {
@@ -41,10 +42,12 @@ export default function Article({ slug }: { slug: string }) {
   }, [html]);
 
   useEffect(() => {
-    if (entry) document.title = `${entry.title[lang]} · Silence Times`;
-    return () => {
-      document.title = 'Nguyen Hoang Anh — Frontend engineer';
-    };
+    if (entry)
+      applySeo(
+        `/writing/${entry.slug}`,
+        articleSeo({ title: entry.title[lang], excerpt: entry.excerpt[lang], date: entry.date, thumb: entry.thumb }),
+        lang,
+      );
   }, [entry, lang]);
 
   if (!entries) return <main className="section article"><p className="muted">{w.loading}</p></main>;
