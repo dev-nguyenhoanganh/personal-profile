@@ -19,14 +19,26 @@ Closes #&lt;issue-id&gt;
 - [ ] Không thay đổi hành vi chức năng
 - [ ] Các test hiện có vẫn pass
 
-## Ảnh chụp màn hình
+## Ảnh giao diện
 
-<!-- Đính kèm ảnh nếu thay đổi ảnh hưởng đến giao diện -->
+<!--
+Bắt buộc khi PR làm thay đổi những gì hiển thị trên site (xem mục "Ảnh giao diện" trong `.claude/rules/pull-request.md`).
+Kéo thả ảnh vào ô tương ứng khi sửa mô tả PR trên GitHub. Không commit ảnh vào repo.
+Thêm dòng cho dark mode hoặc trang khác nếu cần. Ô "Trước" để trống khi là màn hình mới.
+Animation hoặc tương tác: thêm GIF hoặc video ngắn bên dưới bảng.
+Nếu PR không đổi giao diện: xóa bảng và ghi "Không thay đổi giao diện".
+-->
+
+| Màn hình | Trước | Sau |
+|---|---|---|
+| Desktop (1440px) | | |
+| Mobile (390px) | | |
 
 ## Checklist
 
 - [ ] Format tuân theo quy ước của dự án
 - [ ] Không chứa thay đổi ngoài phạm vi issue
+- [ ] Đã đính kèm ảnh giao diện trước/sau (hoặc ghi rõ không thay đổi giao diện)
 
 ## Hướng dẫn review
 
@@ -35,5 +47,5 @@ Closes #&lt;issue-id&gt;
 - [ ] **Chỉ thay đổi hình thức:** xem diff với tùy chọn "Hide whitespace"; phần còn lại không được thay đổi logic.
 - [ ] **Công cụ:** thay đổi đến từ formatter/linter của dự án (ghi rõ lệnh đã chạy), không phải sửa tay tùy ý.
 - [ ] **Lint:** chạy lại lint/format trên branch, không còn cảnh báo mới.
-- [ ] **Giao diện:** nếu có thay đổi CSS, so sánh ảnh trước/sau ở các kích thước màn hình chính.
+- [ ] **Ảnh giao diện:** ảnh trong PR khớp với bản chạy thật (`npm run dev`) ở desktop và mobile; nếu PR có đổi giao diện mà thiếu ảnh, yêu cầu bổ sung.
 - [ ] **Test:** toàn bộ test hiện có vẫn pass.
