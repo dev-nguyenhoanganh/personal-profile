@@ -2,6 +2,8 @@ import { useCallback, useEffect, useState, type CSSProperties } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { gallery } from '@/content/gallery';
 import { useLang } from '@/i18n';
+import { useZoom } from '@/hooks/useZoom';
+import PhotoInfo from '@/components/PhotoInfo';
 import { asset } from '@/asset';
 import Reveal from '@/components/Reveal';
 import Doodle from '@/components/Doodle';
@@ -22,13 +24,14 @@ export default function Gallery() {
   const [open, setOpen] = useState<number | null>(null);
   const [dir, setDir] = useState(0);
 
-  const go = useCallback(
-    (step: number) => {
-      setDir(step);
-      setOpen((i) => (i === null ? i : (i + step + gallery.length) % gallery.length));
-    },
-    [],
-  );
+  const go = useCallback((step: number) => {
+    setDir(step);
+    setOpen((i) => (i === null ? i : (i + step + gallery.length) % gallery.length));
+  }, []);
+
+  const current = open === null ? null : gallery[open];
+  const zoom = useZoom<HTMLElement, HTMLDivElement>(current ? current.name : null);
+  const { zoomIn, zoomOut, reset } = zoom;
 
   useEffect(() => {
     if (open === null) return;
@@ -36,6 +39,9 @@ export default function Gallery() {
       if (e.key === 'Escape') setOpen(null);
       if (e.key === 'ArrowRight') go(1);
       if (e.key === 'ArrowLeft') go(-1);
+      if (e.key === '+' || e.key === '=') zoomIn();
+      if (e.key === '-') zoomOut();
+      if (e.key === '0') reset();
     };
     window.addEventListener('keydown', onKey);
     document.body.style.overflow = 'hidden';
@@ -43,9 +49,7 @@ export default function Gallery() {
       window.removeEventListener('keydown', onKey);
       document.body.style.overflow = '';
     };
-  }, [open, go]);
-
-  const current = open === null ? null : gallery[open];
+  }, [open, go, zoomIn, zoomOut, reset]);
 
   return (
     <main id="main" className="section page gallery-page" aria-labelledby="gallery-title">
@@ -109,25 +113,31 @@ export default function Gallery() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}>
             <motion.figure
+              ref={zoom.stageRef}
               className="lightbox__figure"
+              data-zoomed={zoom.zoomed || undefined}
+              data-dragging={zoom.dragging || undefined}
               onClick={(e) => e.stopPropagation()}
               initial={{ scale: 0.94, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.96, opacity: 0 }}
               transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}>
-              <AnimatePresence initial={false} mode="popLayout">
-                <motion.img
-                  key={current.name}
-                  src={src(current.name, current.large)}
-                  alt={current.alt[lang]}
-                  style={{ aspectRatio: current.aspect }}
-                  initial={{ opacity: 0, x: dir * 60 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: dir * -60 }}
-                  transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-                />
-              </AnimatePresence>
+              <div ref={zoom.contentRef} className="lightbox__zoom" style={zoom.style}>
+                <AnimatePresence initial={false} mode="popLayout">
+                  <motion.img
+                    key={current.name}
+                    src={src(current.name, current.large)}
+                    alt={current.alt[lang]}
+                    style={{ aspectRatio: current.aspect }}
+                    initial={{ opacity: 0, x: dir * 60 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    exit={{ opacity: 0, x: dir * -60 }}
+                    transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                  />
+                </AnimatePresence>
+              </div>
             </motion.figure>
+            <PhotoInfo id={current.name} />
             <div className="lightbox__bar" onClick={(e) => e.stopPropagation()}>
               <button type="button" className="glass lightbox__btn" onClick={() => go(-1)} aria-label={t.gallery.prev}>
                 ←
@@ -139,7 +149,27 @@ export default function Gallery() {
               <button type="button" className="glass lightbox__btn" onClick={() => go(1)} aria-label={t.gallery.next}>
                 →
               </button>
-              <button type="button" className="glass lightbox__btn" onClick={() => setOpen(null)} aria-label={t.gallery.close}>
+              <button
+                type="button"
+                className="glass lightbox__btn"
+                onClick={zoom.zoomOut}
+                disabled={!zoom.canZoomOut}
+                aria-label={t.gallery.zoomOut}>
+                −
+              </button>
+              <button
+                type="button"
+                className="glass lightbox__btn"
+                onClick={zoom.zoomIn}
+                disabled={!zoom.canZoomIn}
+                aria-label={t.gallery.zoomIn}>
+                +
+              </button>
+              <button
+                type="button"
+                className="glass lightbox__btn"
+                onClick={() => setOpen(null)}
+                aria-label={t.gallery.close}>
                 ✕
               </button>
             </div>

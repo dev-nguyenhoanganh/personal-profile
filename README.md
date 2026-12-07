@@ -1,31 +1,109 @@
 # Personal Profile
 
-Nguyen Hoang Anh's personal site, in Vietnamese and English: story, work enquiries, career history, photography, mountain notes, and the Silence Times writing archive.
+Nguyễn Hoàng Anh's personal site, in Vietnamese and English. It holds my story, work and career history, photography, a photo album, mountain notes and the Silence Times writing archive. Over time it will also host smaller sub-projects of its own.
 
-Live: https://dev-nguyenhoanganh.github.io/personal-profile/
+- Live: https://work-nguyenhoanganh.web.app
+- Preview (latest `develop`): https://dev-nguyenhoanganh.github.io/personal-profile/
 
 ## Stack
 
-- Vite + React 19 + TypeScript (static site, no server)
-- [Motion](https://motion.dev) for scroll and interaction animation, [Lenis](https://lenis.darkroom.engineering) for smooth scrolling
-- A hand-written WebGL shader for the background gradient, and CSS/SVG "liquid glass" surfaces
-- Respects `prefers-reduced-motion`
+- Vite + React 19 + TypeScript. A fully static site, no server.
+- [Motion](https://motion.dev) for page and scroll animation, [Lenis](https://lenis.darkroom.engineering) for smooth scrolling.
+- A hand-written WebGL shader for the animated gradient background, and CSS/SVG "liquid glass" surfaces.
+- A tiny History-API router (`src/router.tsx`) instead of a routing library.
+- A prerender step that writes one HTML file per page with its own title, description and Open Graph tags.
+- Light and dark themes, and everything respects `prefers-reduced-motion`.
 
-## Run
+## Getting started
+
+Requires Node 22 (the version CI uses).
 
 ```bash
 cd client
 npm install
-npm run dev      # http://localhost:9000
-npm run build    # static output in client/dist
+npm run dev        # http://localhost:9000
 ```
 
-## Edit content
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Dev server on port 9000 (override with `PORT`) |
+| `npm run lint` | ESLint, zero warnings allowed |
+| `npm run build` | Type check, Vite build, then prerender into `client/dist` |
+| `npm run preview` | Serve the built `dist` locally |
+| `npm run images` | Resize photos from `raw-photos/` to WebP in `public/images/` |
+| `npm run album` | Build the album images and `src/content/album.data.json` |
 
-- Page copy (VI and EN): `client/src/content/copy.ts`. Set `facts.email` (and optionally `facts.linkedin`) to show the contact buttons.
-- Mountain notes: `client/src/content/mountains.ts`.
-- Silence Times posts (imported from the previous site): `client/src/content/blog.json`, images in `client/public/blog/`.
+`npm run lint` and `npm run build` must both pass before opening a pull request.
 
-## Add photos
+## Project structure
 
-Put full-size JPGs in `client/raw-photos/` (git-ignored), list them in `client/scripts/optimize-images.mjs`, then run `npm run images`. This writes resized WebP files to `client/public/images/` and strips EXIF/GPS data.
+```
+.
+├── client/                  # the site
+│   ├── public/              # static files: images/, blog/ (Silence Times assets)
+│   ├── scripts/             # optimize-images, build-album, prerender
+│   └── src/
+│       ├── App.tsx          # providers, page switch, page transitions
+│       ├── router.tsx       # History-API router, base-path aware
+│       ├── seo.ts           # titles, descriptions, share images per route
+│       ├── i18n.tsx         # VI/EN language context
+│       ├── theme.tsx        # light/dark theme
+│       ├── components/      # Nav, Glass, ShaderBackground, Reveal...
+│       ├── sections/        # blocks used on the home page (Hero, Story, Work...)
+│       ├── pages/           # one component per route
+│       ├── content/         # all copy and data (see below)
+│       └── styles/          # global.css
+├── .github/workflows/       # deploy-pages.yml, deploy-firebase.yml
+├── firebase.json            # Firebase Hosting config (SPA rewrite, asset caching)
+└── CLAUDE.md                # working notes for coding agents
+```
+
+## Editing content
+
+Text and data live in `client/src/content/`, separate from components:
+
+- `copy.ts`: every piece of page copy, in both `vi` and `en`. Contact links come from `facts.email` and `facts.linkedin`.
+- `mountains.ts`: mountain notes.
+- `gallery.ts`: the Photography page.
+- `album.ts` + `album.data.json`: the Album page (the JSON is generated, don't edit it by hand).
+- `blog.json`: Silence Times posts, with images in `client/public/blog/`.
+
+Vietnamese copy uses "mình" and "bạn", and keeps technical terms in English.
+
+### Photos
+
+Original photos go in `client/raw-photos/`, which is git-ignored, so full-size files never reach the repo. Both scripts strip EXIF and GPS data.
+
+- Single images: add the file name and widths to the `jobs` list in `scripts/optimize-images.mjs`, then run `npm run images`.
+- Album: name files `raw-photos/album/<trip>--<slug>.jpg`, then run `npm run album`.
+
+## Adding a page
+
+Every page is a route in a single-page app, so a new page touches a few files:
+
+1. Create the component in `src/pages/MyPage.tsx`.
+2. Lazy-load it in `src/App.tsx` and add a `case '/my-page'` to `Page`.
+3. Add it to the navigation in `src/components/Nav.tsx`, with labels under `nav` in `copy.ts` for both languages.
+4. Add its title, description and share image in `src/seo.ts` (`pageSeo` and `pageImage`).
+5. Add the path to the `pages` list in `scripts/prerender.mjs`, so it gets its own HTML file and a sitemap entry.
+
+The navigation is being reworked into a config-driven sidebar so that sub-projects can be plugged in more easily. Once that lands, steps 3 to 5 should come down to one config entry, and this section will be updated.
+
+## Branches and deployment
+
+| Branch | Deploys to | Workflow |
+| --- | --- | --- |
+| `develop` | GitHub Pages (preview) | `deploy-pages.yml` |
+| `main` | Firebase Hosting (live) | `deploy-firebase.yml` |
+
+- Work on a `feature/...` or `fix/...` branch and open a pull request into `develop`, following `.github/PULL_REQUEST_TEMPLATE.md`.
+- A release is a pull request from `develop` into `main`.
+- Both `develop` and `main` are protected: no force-push or deletion, changes only through pull requests with code scanning, and commits must be signed.
+
+The site is built for two base paths. Firebase serves it from the domain root (`/`). The Pages build sets `BASE_PATH=/personal-profile/` and `VITE_SITE_URL`, since Pages serves it from a sub-folder. The router and SEO helpers read these, so links work in both places.
+
+The Firebase workflow needs the `FIREBASE_SERVICE_ACCOUNT_WORK_NGUYENHOANGANH` repository secret.
+
+## License
+
+[MIT](LICENSE)
