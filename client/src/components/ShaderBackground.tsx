@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 
 // A lightweight full-screen WebGL background (no three.js): one glowing ribbon of
-// smoke, like silk caught in light, sweeping across the page. By night it burns
+// smoke, like silk caught in light, rising up the left of the page in an S. By night it burns
 // orange on warm near-black; by day it is a soft apricot silk on cream paper. It
 // drifts very slowly, leans a little towards the pointer, rises with scroll, pauses
 // when the tab is hidden, and renders a single still frame when the user prefers
@@ -47,11 +47,13 @@ float fbm(vec2 p){
   return f;
 }
 
-// the ribbon's spine: a lazy S that rises from lower left to upper right
-float spine(float x, float t){
-  return 0.26 * sin(x * 2.6 + 0.4 + t * 0.7)
-       + 0.10 * sin(x * 1.3 - 0.4 - t * 0.5)
-       + 0.05 * sin(x * 4.6 + t * 0.9);
+// the ribbon's spine: one clear S that rises from the bottom of the page to the top,
+// leaning a little to the right as it climbs. y runs from -0.5 (bottom) to 0.5 (top).
+float spine(float y, float amp, float t){
+  float phase = 0.25 * sin(t * 0.8);
+  return amp * sin(y * 5.4 + phase) * (1.0 + 0.12 * sin(t * 0.6))
+       + 0.14 * y
+       + 0.025 * sin(y * 11.0 - t * 1.1);
 }
 
 void main(){
@@ -60,43 +62,42 @@ void main(){
   vec2 p = (uv - 0.5) * vec2(aspect, 1.0);
   float t = uTime * 0.05;
 
-  // tilt the frame so the sweep runs diagonally; scroll lifts it, the pointer nudges it
-  vec2 m = (uMouse - 0.5) * 0.06;
-  p.y -= uScroll * 0.35 - 0.05;
-  p += m;
-  p.x -= 0.22 * aspect - 0.15; // sit a little right of centre, away from the reading column
-  float ang = 0.72;
-  p = mat2(cos(ang), -sin(ang), sin(ang), cos(ang)) * p;
+  // keep the S on the left quarter of the page; scroll lifts it a touch, the pointer nudges it
+  p += (uMouse - 0.5) * 0.05;
+  p.y -= uScroll * 0.08;
+  float cx = -0.18 * aspect - 0.02; // just right of the sidebar on desktop
+  float amp = 0.16 * clamp(aspect, 0.6, 1.1);
 
   // smoke: warp space with slow noise so the ribbon curls and frays
   vec2 w = vec2(fbm(p * 1.2 + vec2(t, -t * 0.7)), fbm(p * 1.2 + vec2(-t * 0.6, t) + 4.3));
-  vec2 q = p + w * 0.11;
+  vec2 q = p + w * 0.045;
+  float along = q.y;
 
-  float y = spine(q.x, t);
-  float slope = (spine(q.x + 0.01, t) - y) / 0.01;
-  float d = (q.y - y) / sqrt(1.0 + slope * slope);
+  float x = cx + spine(along, amp, t);
+  float slope = (cx + spine(along + 0.01, amp, t) - x) / 0.01;
+  float d = (q.x - x) / sqrt(1.0 + slope * slope);
 
   // the ribbon twists: its width breathes along its length
-  float twist = 0.5 + 0.5 * sin(q.x * 2.2 - t * 1.3);
-  float width = mix(0.03, 0.13, twist);
+  float twist = 0.5 + 0.5 * sin(along * 4.0 - t * 1.3);
+  float width = mix(0.025, 0.08, twist);
 
   // fine strands inside the ribbon, like folds of silk
   float strands = 0.0;
   for (int i = 0; i < 5; i++) {
     float fi = float(i);
-    float o = (fi - 2.0) / 2.0 * width * (0.75 + 0.25 * sin(q.x * 3.0 + fi * 1.7 + t));
+    float o = (fi - 2.0) / 2.0 * width * (0.75 + 0.25 * sin(along * 5.0 + fi * 1.7 + t));
     float sw = 0.007 + 0.012 * fract(fi * 0.618 + 0.2);
     strands += exp(-pow((d - o) / sw, 2.0)) * (0.45 + 0.55 * fract(fi * 0.37 + 0.5));
   }
   float body = exp(-pow(d / width, 2.0));
-  float glow = exp(-pow(d / 0.24, 2.0));
+  float glow = exp(-pow(d / 0.16, 2.0));
 
-  // wispy texture and a soft fade towards the ribbon's ends
-  float wisp = 0.55 + 0.45 * fbm(vec2(q.x * 2.0 - t, d * 9.0));
-  float ends = smoothstep(-1.35, -0.35, q.x) * smoothstep(1.45, 0.55, q.x);
+  // wispy texture; the smoke thins out as it reaches the top and bottom edges
+  float wisp = 0.55 + 0.45 * fbm(vec2(along * 3.0 - t, d * 9.0));
+  float ends = smoothstep(-0.72, -0.38, along) * smoothstep(0.72, 0.4, along);
   strands *= wisp * ends * body;
-  body *= wisp * ends;
-  glow *= mix(0.6, 1.0, ends);
+  body *= wisp * mix(0.35, 1.0, ends);
+  glow *= mix(0.5, 1.0, ends);
 
   vec3 col;
   // night: warm near-black with an ember glow and a white-hot core
