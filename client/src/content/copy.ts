@@ -1,0 +1,555 @@
+// All page copy, in English and Vietnamese. Components read it through useLang().
+// Shared, untranslated facts (links, tech names) live in `facts`.
+// Voice: warm and personal. Vietnamese uses "mình" for me and "bạn" for the reader.
+
+export const facts = {
+  github: 'https://github.com/dev-nguyenhoanganh',
+  email: 'work.nguyenhoanganh@gmail.com',
+  // optional, e.g. 'https://www.linkedin.com/in/your-handle'
+  linkedin: '',
+  facebook: 'https://www.facebook.com/ldcapt',
+  nameNative: 'グエン・ホアン・アン',
+  stack: [
+    'React',
+    'TypeScript',
+    'Material UI',
+    'Tailwind',
+    'Jest',
+    'Playwright',
+    'GraphQL',
+    'AWS',
+    'Azure Static Web Apps',
+    'Firebase',
+    'Figma',
+    'Embedded C',
+    'Altium Designer',
+  ],
+};
+
+export type CareerItem = {
+  period: string;
+  role: string;
+  project: string;
+  points: string[];
+  tech: string[];
+  team: number;
+};
+
+const en = {
+  nav: {
+    story: ['My story', 'Story'],
+    work: ['Work & career', 'Work'],
+    photography: ['Photography', 'Photos'],
+    album: ['Album', 'Album'],
+    mountains: ['Mountains', 'Peaks'],
+    writing: ['Writing', 'Writing'],
+  },
+  hero: {
+    greeting: 'Hi there, I’m Hoàng Anh',
+    name: 'Nguyen Hoang Anh',
+    role: 'Frontend engineer · Hanoi',
+    tagline:
+      'I spend my days building web apps with React, and my weekends somewhere on a mountain trail with a camera around my neck. This little site is where I keep both.',
+    primary: 'Let’s work together',
+    secondary: 'Read my story',
+    photoAlt: 'Me sitting on the rocky summit of Tateyama at dusk, looking out over the valleys toward the sea',
+    avatarAlt: 'Portrait of Nguyen Hoang Anh',
+  },
+  explore: {
+    eyebrow: 'Come on in',
+    title: 'Pick a room, any room',
+    stats: [
+      { value: 6, suffix: '', label: 'years writing frontend code' },
+      { value: 7, suffix: '', label: 'mountains climbed so far' },
+      { value: 14, suffix: '', label: 'photos I’m happy to share' },
+      { value: 17, suffix: '', label: 'old blog posts still standing' },
+    ],
+    tiles: {
+      story: 'How a quiet kid who loved circuit boards ended up writing code for a living.',
+      work: 'What I’ve built over six years, and how we might build something together.',
+      photography: 'Tokyo at dusk, the Alps at sunset, and small moments I didn’t want to forget.',
+      mountains: 'Notes from the trail: Fuji, Tateyama, Yên Tử, Tà Chì Nhù, Bạch Mộc, Lùng Cúng.',
+      writing: 'Silence Times, the little blog where I used to think out loud.',
+    },
+    open: 'Step inside',
+  },
+  gallery: {
+    count: 'photos',
+    prev: 'Previous photo',
+    next: 'Next photo',
+    close: 'Close',
+    hint: 'Use ← → to browse, Esc to close',
+  },
+  story: {
+    eyebrow: 'My story',
+    title: 'From circuit boards to lines of code',
+    lede: 'I’m not a particularly special person. But I believe everyone walks their own road, and this is a little corner where I write mine down.',
+    chapters: [
+      {
+        label: 'Growing up',
+        title: 'A quiet kid who liked to watch',
+        body: [
+          'I grew up on the outskirts of Hanoi, where the evenings were slow and there was always time to sit and look around.',
+          'I’ve never been much of a talker. I’d rather listen, notice small things, and turn them over in my head for a long while. Many of those thoughts later found their way into my blog.',
+        ],
+      },
+      {
+        label: 'University',
+        title: 'Bách Khoa was never just a degree',
+        body: [
+          'I studied Electronics and Telecommunications at Hanoi University of Science and Technology, which everyone simply calls Bách Khoa.',
+          'Those years left me with happy memories, sad ones, and many quiet moments of just watching life go by. I found out what I was good at, and found one or two friends who stood shoulder to shoulder with me.',
+        ],
+        link: { slug: 'bach-khoa', label: 'Read what I wrote about those years' },
+      },
+      {
+        label: 'Hardware',
+        title: 'My first love was a circuit board',
+        body: [
+          'My first engineering job was in hardware: drawing circuits in Altium Designer and writing C for small embedded chips.',
+          'I still remember the first time a board I designed actually powered up and worked. A tiny LED blinked, and I was ridiculously happy.',
+        ],
+      },
+      {
+        label: 'Turning point',
+        title: 'Same logic, new playground',
+        body: [
+          'Little by little I drifted toward software, and it felt surprisingly familiar. A program is a system too. It needs structure, care and precision, just like a circuit.',
+          'The only difference is that instead of current flowing through copper, it’s logic flowing through code.',
+        ],
+      },
+      {
+        label: 'Now',
+        title: 'Making ideas you can touch',
+        body: [
+          'These days I work as a frontend developer, building web apps people use every day.',
+          'What I love most is the moment a design stops being a picture and becomes something you can click, scroll and feel. That moment still makes me smile.',
+        ],
+      },
+    ],
+  },
+  work: {
+    status: 'Open to frontend and team-lead roles',
+    title: 'Let’s build something together',
+    intro:
+      'For six years at Luvina Software I’ve built products for Japanese clients, from the first Adobe XD sketch to React apps with proper tests, running on AWS, Azure and Firebase. Here’s what I can bring to your team.',
+    offers: [
+      {
+        title: 'React & TypeScript apps',
+        body: 'Single-page apps and admin dashboards that are fast to use and easy to read, so the next developer can pick them up without a headache.',
+      },
+      {
+        title: 'From design to the real thing',
+        body: 'I enjoy the in-between: turning Figma or XD screens into working prototypes, and writing the design notes that keep everyone on the same page.',
+      },
+      {
+        title: 'Code you can trust',
+        body: 'Unit tests with Jest and React Testing Library, end-to-end tests with Playwright, and comments that explain the “why”.',
+      },
+      {
+        title: 'Looking after a small team',
+        body: 'I’ve led teams of four, talked through requirements directly with clients, and helped new members find their feet.',
+      },
+    ],
+    stackLabel: 'Tools I use',
+    ctaTitle: 'Have a project or a role in mind?',
+    ctaBody: 'Drop me a line and tell me a bit about the product and the people. I’m happy to chat in English, Vietnamese or simple Japanese.',
+    email: 'Email me',
+  },
+  career: {
+    eyebrow: 'Luvina Software · 2020 — now',
+    title: 'The road so far',
+    lede: 'I started by drawing mockups and slowly took on more: building, testing, then looking after a team. Each step taught me one more piece of how good products get made.',
+    teamSize: 'team of {n}',
+    tech: 'Technologies',
+    items: [
+      {
+        period: 'Oct 2023 — now',
+        role: 'Frontend lead',
+        project: 'Healthcare management platform',
+        points: [
+          'Wrote the detailed design for the screens and the API.',
+          'Built HTML/CSS/JS prototypes together with the design team.',
+          'Led four developers building the React + TypeScript app.',
+          'Kept quality up with Jest tests and helped new members settle in.',
+        ],
+        tech: ['React', 'TypeScript', 'Material UI', 'Jest', 'Azure Static Web Apps', 'Firebase', 'Google Analytics'],
+        team: 15,
+      },
+      {
+        period: 'Mar 2023 — Sep 2023',
+        role: 'Frontend team leader',
+        project: 'Real-estate content management system',
+        points: [
+          'Sat down with the client to understand what they really needed.',
+          'Led a team of four building the React application.',
+          'Wrote features and fixed bugs right alongside the team.',
+        ],
+        tech: ['React', 'TypeScript', 'Material UI', 'Tailwind', 'AWS CodeCommit'],
+        team: 7,
+      },
+      {
+        period: 'Jan 2022 — Feb 2023',
+        role: 'Frontend developer',
+        project: 'CMS for a metaverse platform',
+        points: [
+          'Sketched the app in Figma first.',
+          'Built it with React and TypeScript.',
+          'Covered it with Jest unit tests and Playwright end-to-end tests.',
+          'Documented the code with JSDoc.',
+        ],
+        tech: ['React', 'TypeScript', 'GraphQL', 'AWS Cognito', 'AWS S3', 'Playwright'],
+        team: 7,
+      },
+      {
+        period: 'Mar 2021 — Dec 2021',
+        role: 'UI designer & tester',
+        project: 'Point-of-sale system (Android)',
+        points: [
+          'Designed the Android screens in Adobe XD.',
+          'Built the layouts in Android Studio.',
+          'Wrote the detailed design with the client and the developers.',
+          'Tested and polished the design based on client feedback.',
+        ],
+        tech: ['Adobe XD', 'Android Studio', 'Kotlin', 'XML'],
+        team: 21,
+      },
+      {
+        period: 'Aug 2020 — Feb 2021',
+        role: 'Mockup designer',
+        project: 'Goods & components distribution system',
+        points: [
+          'Designed the website prototype in Adobe XD.',
+          'Turned it into animated HTML/CSS/JS mockups.',
+          'Helped the team fit the mockups into Magento.',
+        ],
+        tech: ['HTML5', 'SASS', 'JavaScript', 'jQuery', 'Bootstrap'],
+        team: 10,
+      },
+    ] as CareerItem[],
+    educationLabel: 'Education',
+    school: 'Hanoi University of Science and Technology',
+    degree: 'Electronics & Telecommunications · 2020',
+    languagesLabel: 'Languages',
+    languages: 'Vietnamese (native) · English (working) · Japanese (basic)',
+  },
+  photography: {
+    eyebrow: 'Shot on a Fujifilm X-M5',
+    title: 'Photography',
+    lede: 'I like heading out alone, with no plan, and catching moments as they happen: a quiet street in the morning, the corner of a café, late sun on a rooftop. I lean toward soft, slightly faded colours that feel like an old memory.',
+    open: 'Open photo',
+  },
+  album: {
+    eyebrow: 'Japan, 2026',
+    title: 'Album',
+    lede: 'Everything I kept from a year of weekend trips: lakes and ridges, old houses, small flowers, nights in a tent. Pick a trip, or just keep scrolling.',
+    all: 'All',
+    filter: 'Trips',
+    loading: 'more on the way as you scroll',
+    cta: 'See the whole album',
+  },
+  outdoors: {
+    eyebrow: 'On weekends',
+    title: 'Mountains & running',
+    runTitle: 'Running',
+    runLead: 'My job is mostly sitting and thinking, so when I’m free I want to move.',
+    runBody: 'An easy run outside clears my head better than anything else. It’s also what keeps my legs ready for the next mountain.',
+    climbTitle: 'Notes from the mountains',
+    climbBody:
+      'I don’t climb for the height. I climb to step out of the city for a while, and for the people on the trail, strangers who still say hello and cheer each other on, simply because we’re walking the same path.',
+    climbPhotoAlt: 'Me smiling on a ridge of Tateyama at dawn, wearing a checked scarf, with mountain ranges behind',
+    read: 'Read the note',
+    viOnly: 'Written in Vietnamese',
+    japan: 'Japan',
+    vietnam: 'Vietnam',
+  },
+  writing: {
+    eyebrow: 'Silence Times',
+    title: 'Writing',
+    lede: 'I never wrote to teach anyone anything. I wrote to slow my thoughts down: old memories, small things about life, and a hundred days of noting what I learned.',
+    all: 'Browse all posts',
+    read: 'Read',
+    categories: { all: 'All', reflections: 'Reflections', til: '100daysTIL', mountains: 'Mountains' } as Record<string, string>,
+    archiveTitle: 'The Silence Times archive',
+    archiveLede: 'Memories, little observations and notes that have followed me through different seasons of life.',
+    search: 'Search by title or excerpt…',
+    empty: 'No posts match this filter.',
+    back: 'Back to home',
+    backArchive: 'All posts',
+    notFound: 'Hmm, I couldn’t find that post.',
+    loading: 'Loading…',
+    next: 'Next',
+    prev: 'Previous',
+  },
+  footer: {
+    thoughtEyebrow: 'Something I keep coming back to',
+    thought:
+      'I used to think a person’s worth was how much joy they gave to others. Now I think we also need to make things that matter, and leave a small trace of ourselves behind: a product, a piece of writing, or just one kind thing done for someone.',
+    big: 'Let’s build something, or climb something.',
+    cta: 'Say hello',
+    note: 'This isn’t meant to be a perfect portfolio. It’s just a small corner where I keep what I’ve made, what I’m learning, and what I think about life. Thank you for stopping by.',
+    meta: 'Photos and words are my own',
+  },
+};
+
+export type Copy = typeof en;
+
+const vi: Copy = {
+  nav: {
+    story: ['Câu chuyện', 'Chuyện'],
+    work: ['Công việc', 'Việc'],
+    photography: ['Nhiếp ảnh', 'Ảnh'],
+    album: ['Album', 'Album'],
+    mountains: ['Leo núi', 'Núi'],
+    writing: ['Bài viết', 'Viết'],
+  },
+  hero: {
+    greeting: 'Xin chào, mình là Hoàng Anh',
+    name: 'Nguyễn Hoàng Anh',
+    role: 'Frontend engineer · Hà Nội',
+    tagline:
+      'Ngày thường mình viết web bằng React, cuối tuần thì đeo máy ảnh lên núi. Trang nhỏ này là nơi mình cất giữ cả hai điều đó.',
+    primary: 'Cùng làm việc nhé',
+    secondary: 'Đọc chuyện của mình',
+    photoAlt: 'Mình ngồi trên đỉnh núi đá Tateyama lúc hoàng hôn, nhìn xuống thung lũng và biển phía xa',
+    avatarAlt: 'Ảnh chân dung Nguyễn Hoàng Anh',
+  },
+  explore: {
+    eyebrow: 'Mời bạn vào chơi',
+    title: 'Bạn muốn ghé góc nào trước?',
+    stats: [
+      { value: 6, suffix: '', label: 'năm viết code frontend' },
+      { value: 7, suffix: '', label: 'ngọn núi mình đã leo' },
+      { value: 14, suffix: '', label: 'bức ảnh mình muốn khoe' },
+      { value: 17, suffix: '', label: 'bài blog cũ vẫn còn đây' },
+    ],
+    tiles: {
+      story: 'Một cậu bé ít nói, mê mạch điện, rồi lại thành người viết code như thế nào.',
+      work: 'Sáu năm qua mình đã làm những gì, và biết đâu mình có thể cùng bạn làm gì đó.',
+      photography: 'Tokyo lúc chạng vạng, dãy Alps lúc hoàng hôn, và những khoảnh khắc nhỏ mình không muốn quên.',
+      mountains: 'Ghi chép trên đường mòn: Phú Sĩ, Tateyama, Yên Tử, Tà Chì Nhù, Bạch Mộc, Lùng Cúng.',
+      writing: 'Silence Times, cái blog nhỏ ngày xưa mình hay ngồi viết cho chính mình.',
+    },
+    open: 'Vào xem',
+  },
+  gallery: {
+    count: 'bức ảnh',
+    prev: 'Ảnh trước',
+    next: 'Ảnh sau',
+    close: 'Đóng',
+    hint: 'Dùng ← → để xem tiếp, Esc để đóng',
+  },
+  story: {
+    eyebrow: 'Câu chuyện',
+    title: 'Từ bảng mạch đến những dòng code',
+    lede: 'Mình không nghĩ mình là người đặc biệt. Nhưng mình tin ai cũng có một con đường riêng, và đây là góc nhỏ để mình ghi lại con đường của mình.',
+    chapters: [
+      {
+        label: 'Tuổi thơ',
+        title: 'Một đứa trẻ thích ngồi quan sát',
+        body: [
+          'Mình lớn lên ở vùng ngoại ô Hà Nội, nơi những buổi chiều trôi chậm và lúc nào cũng có thời gian để ngồi ngắm mọi thứ xung quanh.',
+          'Mình vốn không giỏi nói. Mình thích lắng nghe, để ý những điều nhỏ nhặt rồi nghĩ về chúng rất lâu. Nhiều suy nghĩ như thế sau này trở thành những dòng chữ trong blog của mình.',
+        ],
+      },
+      {
+        label: 'Đại học',
+        title: 'Bách Khoa, không đơn giản chỉ là một tấm bằng',
+        body: [
+          'Mình học Điện tử – Viễn thông ở Đại học Bách Khoa Hà Nội.',
+          'Những năm tháng đại học đã để lại trong mình nhiều kỷ niệm: có vui, có buồn, nhiều khi cũng trầm ngâm lặng nhìn cuộc sống ... Dần dà mình nhận ra được điểm mạnh của bản thân là gì, có được một hai người anh em kề vai sát cánh.',
+        ],
+        link: { slug: 'bach-khoa', label: 'Đọc trọn những dòng mình viết về Đại học' },
+      },
+      {
+        label: 'Hardware',
+        title: 'Mối tình đầu là một bảng mạch',
+        body: [
+          'Công việc kỹ thuật đầu tiên của mình là làm hardware: thiết kế circuit bằng Altium Designer và viết C cho những con chip embedded nhỏ xíu.',
+          'Mình vẫn nhớ lần đầu tiên bảng mạch mình thiết kế được cấp điện và chạy thật. Chỉ là một bóng LED nhỏ nhấp nháy thôi, mà mình vui không tả được.',
+        ],
+      },
+      {
+        label: 'Bước ngoặt',
+        title: 'Vẫn là logic, chỉ đổi sân chơi',
+        body: [
+          'Dần dần mình chuyển sang software, và thấy nó quen thuộc đến lạ. Một chương trình cũng là một system, cũng cần cấu trúc, sự tỉ mỉ và chính xác y như một mạch điện.',
+          'Chỉ khác là thay vì dòng điện chạy qua đường đồng, giờ là logic chạy qua từng dòng code.',
+        ],
+      },
+      {
+        label: 'Hiện tại',
+        title: 'Biến ý tưởng thành thứ chạm vào được',
+        body: [
+          'Bây giờ mình làm frontend developer, xây những web app mà mọi người dùng hằng ngày.',
+          'Khoảnh khắc mình thích nhất là khi một bản design thôi là bức hình, mà trở thành thứ bạn có thể bấm, cuộn và cảm nhận được. Đến giờ khoảnh khắc ấy vẫn làm mình mỉm cười.',
+        ],
+      },
+    ],
+  },
+  work: {
+    status: 'Đang tìm vị trí Frontend developer hoặc Team lead',
+    title: 'Mình cùng làm gì đó nhé',
+    intro:
+      'Sáu năm ở Luvina Software, mình làm sản phẩm cho khách hàng Nhật: từ những bản mockup Adobe XD đầu tiên đến React app có test đầy đủ, chạy trên AWS, Azure và Firebase. Đây là những điều mình có thể mang đến cho đội của bạn.',
+    offers: [
+      {
+        title: 'React & TypeScript app',
+        body: 'SPA và admin dashboard dùng mượt, code dễ đọc, để người đến sau tiếp nhận mà không phải đau đầu.',
+      },
+      {
+        title: 'Từ design đến sản phẩm thật',
+        body: 'Mình thích phần ở giữa: biến màn hình Figma hay XD thành prototype chạy được, và viết design document để cả team cùng hiểu một ý.',
+      },
+      {
+        title: 'Code có test đầy đủ',
+        body: 'Unit test với Jest và React Testing Library, E2E test với Playwright, và comment giải thích “vì sao” chứ không chỉ “làm gì”.',
+      },
+      {
+        title: 'Lead một team nhỏ',
+        body: 'Mình từng lead team 4 người, trực tiếp trao đổi requirement với khách hàng, và onboard các bạn mới vào dự án.',
+      },
+    ],
+    stackLabel: 'Tech stack mình hay dùng',
+    ctaTitle: 'Bạn đang có dự án hay vị trí phù hợp?',
+    ctaBody: 'Nhắn cho mình vài dòng về sản phẩm và team của bạn nhé. Mình nói chuyện được bằng tiếng Việt, tiếng Anh, hoặc tiếng Nhật cơ bản.',
+    email: 'Gửi email cho mình',
+  },
+  career: {
+    eyebrow: 'Luvina Software · 2020 — nay',
+    title: 'Chặng đường đã qua',
+    lede: 'Mình bắt đầu từ việc làm mockup, rồi dần nhận thêm: code, test, rồi lead cả một team. Mỗi chặng dạy mình thêm một mảnh ghép để làm ra một sản phẩm tốt.',
+    teamSize: 'team size {n}',
+    tech: 'Tech stack',
+    items: [
+      {
+        period: '10/2023 — nay',
+        role: 'Frontend lead',
+        project: 'Healthcare management platform',
+        points: [
+          'Viết detailed design cho UI và API.',
+          'Cùng team design dựng prototype bằng HTML, CSS, JavaScript.',
+          'Lead team 4 người phát triển SPA bằng React + TypeScript.',
+          'Viết unit test bằng Jest, và training cho member mới.',
+        ],
+        tech: ['React', 'TypeScript', 'Material UI', 'Jest', 'Azure Static Web Apps', 'Firebase', 'Google Analytics'],
+        team: 15,
+      },
+      {
+        period: '03/2023 — 09/2023',
+        role: 'Frontend team leader',
+        project: 'CMS cho dự án bất động sản',
+        points: [
+          'Làm việc trực tiếp với khách hàng để nắm rõ requirement.',
+          'Lead team 4 người phát triển React app.',
+          'Cùng team phát triển feature và fix bug.',
+        ],
+        tech: ['React', 'TypeScript', 'Material UI', 'Tailwind', 'AWS CodeCommit'],
+        team: 7,
+      },
+      {
+        period: '01/2022 — 02/2023',
+        role: 'Frontend developer',
+        project: 'CMS cho nền tảng Metaverse',
+        points: [
+          'Làm prototype trên Figma trước.',
+          'Build web app bằng React và TypeScript.',
+          'Viết unit test bằng Jest và E2E test bằng Playwright.',
+          'Viết document cho source code bằng JSDoc.',
+        ],
+        tech: ['React', 'TypeScript', 'GraphQL', 'AWS Cognito', 'AWS S3', 'Playwright'],
+        team: 7,
+      },
+      {
+        period: '03/2021 — 12/2021',
+        role: 'UI designer & tester',
+        project: 'POS system (Android)',
+        points: [
+          'Thiết kế mockup cho Android bằng Adobe XD.',
+          'Build UI trong Android Studio.',
+          'Cùng khách hàng và developer viết detailed design.',
+          'Test và chỉnh lại design theo feedback của khách hàng.',
+        ],
+        tech: ['Adobe XD', 'Android Studio', 'Kotlin', 'XML'],
+        team: 21,
+      },
+      {
+        period: '08/2020 — 02/2021',
+        role: 'Mockup designer',
+        project: 'Hệ thống phân phối hàng hóa và linh kiện (distribution system)',
+        points: [
+          'Thiết kế prototype cho website bằng Adobe XD.',
+          'Chuyển prototype thành mockup HTML, CSS, JavaScript có animation.',
+          'Hỗ trợ team tích hợp mockup vào Magento.',
+        ],
+        tech: ['HTML5', 'SASS', 'JavaScript', 'jQuery', 'Bootstrap'],
+        team: 10,
+      },
+    ],
+    educationLabel: 'Học vấn',
+    school: 'Đại học Bách Khoa Hà Nội',
+    degree: 'Điện tử – Viễn thông · 2020',
+    languagesLabel: 'Ngôn ngữ',
+    languages: 'Tiếng Việt (bản ngữ) · Tiếng Anh (làm việc) · Tiếng Nhật (cơ bản)',
+  },
+  photography: {
+    eyebrow: 'Chụp bằng Fujifilm X-M5',
+    title: 'Nhiếp ảnh',
+    lede: 'Mình thích đi một mình, không cần kế hoạch, cứ gặp gì đẹp thì bấm máy: một con phố buổi sớm, một góc quán cà phê, chút nắng chiều rơi trên mái nhà. Mình hay chỉnh màu nhẹ, hơi trầm, để ảnh trông như một kỷ niệm cũ.',
+    open: 'Mở ảnh',
+  },
+  album: {
+    eyebrow: 'Nhật Bản, 2026',
+    title: 'Album',
+    lede: 'Đây là những tấm mình giữ lại sau một năm đi chơi cuối tuần: hồ nước, sườn núi, mấy ngôi nhà cổ, vài bông hoa nhỏ, và cả những đêm ngủ lều. Bạn chọn một chuyến đi, hoặc cứ thong thả cuộn xuống nhé.',
+    all: 'Tất cả',
+    filter: 'Chuyến đi',
+    loading: 'cuộn tiếp để xem thêm',
+    cta: 'Xem cả album',
+  },
+  outdoors: {
+    eyebrow: 'Những ngày cuối tuần',
+    title: 'Leo núi & chạy bộ',
+    runTitle: 'Chạy bộ',
+    runLead: 'Công việc của mình phần lớn là ngồi một chỗ và nghĩ, nên lúc rảnh mình chỉ muốn được vận động.',
+    runBody: 'Một vòng chạy nhẹ ngoài trời giúp đầu óc mình thoáng hơn bất cứ thứ gì. Nó cũng là thứ giữ cho đôi chân luôn sẵn sàng cho ngọn núi tiếp theo.',
+    climbTitle: 'Ghi chép trên núi',
+    climbBody:
+      'Mình không leo núi vì độ cao. Mình leo để tạm rời khỏi phố thị một chút, và vì những người gặp trên đường, dù chẳng quen biết vẫn chào nhau, động viên nhau, chỉ bởi vì mình đang đi chung một con đường.',
+    climbPhotoAlt: 'Mình cười trên sườn núi Tateyama lúc bình minh, quàng khăn kẻ ô, phía sau là các dãy núi',
+    read: 'Đọc ghi chép',
+    viOnly: 'Viết bằng tiếng Việt',
+    japan: 'Nhật Bản',
+    vietnam: 'Việt Nam',
+  },
+  writing: {
+    eyebrow: 'Silence Times',
+    title: 'Bài viết',
+    lede: 'Mình chưa bao giờ viết để dạy ai điều gì. Mình viết để suy nghĩ chậm lại: những kỷ niệm cũ, mấy chuyện nhỏ về cuộc sống, và một trăm ngày ghi lại điều mình vừa học được.',
+    all: 'Xem toàn bộ bài viết',
+    read: 'Đọc',
+    categories: { all: 'Tất cả', reflections: 'Tâm tình', til: '100daysTIL', mountains: 'Leo núi' },
+    archiveTitle: 'Góc lưu trữ Silence Times',
+    archiveLede: 'Nơi mình cất những kỷ niệm, những điều nhỏ nhặt quan sát được, và những ghi chép theo mình qua từng mùa của cuộc sống.',
+    search: 'Tìm theo tiêu đề hoặc đoạn trích…',
+    empty: 'Chưa có bài nào khớp với bộ lọc này.',
+    back: 'Về trang chủ',
+    backArchive: 'Tất cả bài viết',
+    notFound: 'Hmm, mình không tìm thấy bài này.',
+    loading: 'Đang tải…',
+    next: 'Bài sau',
+    prev: 'Bài trước',
+  },
+  footer: {
+    thoughtEyebrow: 'Điều mình hay nghĩ tới',
+    thought:
+      'Đã có lúc mình nghĩ giá trị của một người nằm ở việc mang lại bao nhiêu niềm vui cho người khác. Giờ mình nghĩ ta còn cần làm ra những thứ có ý nghĩa, để lại một dấu vết nhỏ của mình trên đời: một sản phẩm, một bài viết, hay chỉ là một điều tử tế dành cho ai đó.',
+    big: 'Cùng làm ra điều gì đó, hoặc cùng leo một ngọn núi nhé.',
+    cta: 'Chào mình một câu',
+    note: 'Trang này không phải một portfolio hoàn hảo. Nó chỉ là một góc nhỏ để mình giữ lại những gì đã làm, đang học, và nghĩ về cuộc sống. Cảm ơn bạn đã ghé chơi.',
+    meta: 'Ảnh và chữ đều là của mình',
+  },
+};
+
+export const copy = { en, vi };
+export type Lang = keyof typeof copy;

@@ -1,0 +1,41 @@
+import { useEffect } from 'react';
+import Lenis from 'lenis';
+
+let instance: Lenis | null = null;
+
+// Jump to a position without animation (used on page changes).
+export function jumpTo(target: number | string) {
+  if (instance) instance.scrollTo(target, { immediate: true, force: true, offset: typeof target === 'string' ? -24 : 0 });
+  else if (typeof target === 'number') window.scrollTo(0, target);
+  else document.querySelector(target)?.scrollIntoView();
+}
+
+// Inertial smooth scrolling (skipped for reduced-motion users). In-page anchor links
+// are routed through Lenis so they glide instead of jumping.
+export default function useSmoothScroll() {
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const lenis = new Lenis({ duration: 1.15, easing: (t) => 1 - Math.pow(1 - t, 4) });
+    instance = lenis;
+    let raf = requestAnimationFrame(function loop(time) {
+      lenis.raf(time);
+      raf = requestAnimationFrame(loop);
+    });
+    const onClick = (e: MouseEvent) => {
+      const a = (e.target as HTMLElement).closest('a[href^="#"]');
+      if (!a) return;
+      const id = a.getAttribute('href')!;
+      if (id.length < 2) return;
+      e.preventDefault();
+      lenis.scrollTo(id, { offset: -24 });
+      history.replaceState(null, '', id);
+    };
+    document.addEventListener('click', onClick);
+    return () => {
+      cancelAnimationFrame(raf);
+      document.removeEventListener('click', onClick);
+      lenis.destroy();
+      instance = null;
+    };
+  }, []);
+}
