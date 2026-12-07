@@ -29,6 +29,9 @@ jobs:
           cache-dependency-path: client/package-lock.json
       - run: npm ci
       - run: npm run build
+        env:
+          BASE_PATH: /personal-profile/
+          VITE_SITE_URL: https://dev-nguyenhoanganh.github.io/personal-profile
       - uses: actions/upload-pages-artifact@v3
         with:
           path: client/dist
