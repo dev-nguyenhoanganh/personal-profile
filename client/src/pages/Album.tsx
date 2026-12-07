@@ -7,6 +7,10 @@ import Reveal from '@/components/Reveal';
 import Doodle from '@/components/Doodle';
 import Lightbox from '@/components/Lightbox';
 
+// the grid only ever loads the small files: 400w on most screens, 640w on dense ones
+const GRID_SIZES = '(max-width: 560px) 50vw, (max-width: 1023px) 33vw, 300px';
+const srcSetOf = (ph: AlbumPhoto) => ph.thumbs.map(([f, w]) => `${asset(f)} ${w}w`).join(', ');
+
 // Every tile has the same 3:2 frame (the Fuji's native shape), so the wall reads as one even grid.
 // Landscape shots fit as they are; portraits are centre-cropped here and shown whole in the lightbox.
 function Tile({ ph, onOpen }: { ph: AlbumPhoto; onOpen: () => void }) {
@@ -20,7 +24,9 @@ function Tile({ ph, onOpen }: { ph: AlbumPhoto; onOpen: () => void }) {
       onClick={onOpen}
       aria-label={`${t.photography.open}: ${ph.title[lang]}`}>
       <img
-        src={asset(ph.small)}
+        src={asset(ph.thumbs[0][0])}
+        srcSet={srcSetOf(ph)}
+        sizes={GRID_SIZES}
         alt={ph.title[lang]}
         loading="lazy"
         decoding="async"
@@ -126,6 +132,8 @@ export default function Album() {
             photo={{
               id: current.id,
               src: asset(current.large),
+              hires: current.hires && asset(current.hires),
+              thumb: { srcSet: srcSetOf(current), sizes: GRID_SIZES },
               alt: current.title[lang],
               aspect: current.aspect,
               color: current.color,

@@ -14,6 +14,9 @@ import { album } from '@/content/album';
 const tilts = [-2.4, 1.8, -1.2, 2.6, -2, 1.1, -1.6, 2.2];
 
 const src = (name: string, w: number) => asset(`images/${name}-${w}.webp`);
+const GRID_SIZES = '(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw';
+const srcSetOf = (ph: (typeof gallery)[number]) =>
+  [400, ph.small, ph.large].map((w) => `${src(ph.name, w)} ${w}w`).join(', ');
 
 // Landscape gallery: a masonry wall that reveals as you scroll, and a lightbox with a
 // shared-element zoom, arrow-key / button navigation and a crossfade between photos.
@@ -66,8 +69,8 @@ export default function Gallery() {
               <span className="polaroid__img">
                 <img
                   src={src(ph.name, ph.small)}
-                  srcSet={`${src(ph.name, ph.small)} ${ph.small}w, ${src(ph.name, ph.large)} ${ph.large}w`}
-                  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw"
+                  srcSet={srcSetOf(ph)}
+                  sizes={GRID_SIZES}
                   alt={ph.alt[lang]}
                   loading="lazy"
                   style={{ aspectRatio: ph.aspect }}
@@ -87,6 +90,7 @@ export default function Gallery() {
             photo={{
               id: current.name,
               src: src(current.name, current.large),
+              thumb: { srcSet: srcSetOf(current), sizes: GRID_SIZES },
               alt: current.alt[lang],
               aspect: current.aspect,
               title: current.place[lang],
