@@ -10,6 +10,15 @@ export function jumpTo(target: number | string) {
   else document.querySelector(target)?.scrollIntoView();
 }
 
+// Hold the page still while an overlay (the mobile menu) is open.
+export function lockScroll(locked: boolean) {
+  if (instance) {
+    if (locked) instance.stop();
+    else instance.start();
+  }
+  document.documentElement.style.overflow = locked ? 'hidden' : '';
+}
+
 // Inertial smooth scrolling (skipped for reduced-motion users). In-page anchor links
 // are routed through Lenis so they glide instead of jumping.
 export default function useSmoothScroll() {
