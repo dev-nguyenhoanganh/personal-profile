@@ -71,6 +71,7 @@ Follow this workflow when working on a GitHub Issue:
 | Require a pull request (0 approvals) | Every change reaches `develop` or `main` via a PR |
 | Block force pushes / deletion | History cannot be rewritten; the branch cannot be removed |
 | Require code scanning (CodeQL) | A PR cannot merge while CodeQL reports errors or high-severity security alerts |
+| Require signed commits | Commits on `develop` and `main` must be signed (GitHub signs squash and merge commits made in the UI) |
 
 ## Example
 

@@ -16,7 +16,7 @@ Trang cá nhân song ngữ (VI/EN) của Nguyễn Hoàng Anh: câu chuyện, kin
 - `develop`: nhánh làm việc chính. Merge vào `develop` sẽ deploy lên GitHub Pages (`deploy-pages.yml`).
 - `main`: bản phát hành. Push vào `main` sẽ deploy lên Firebase Hosting (`deploy-firebase.yml`).
 - Release = PR `develop` → `main`.
-- `develop` và `main` có ruleset: không force-push, không xoá, bắt buộc qua PR và code scanning (CodeQL).
+- `develop` và `main` có ruleset: không force-push, không xoá, bắt buộc qua PR và code scanning (CodeQL). Commit phải được ký (signed).
 - PR vào `develop` merge bằng Squash and merge. PR release `develop` → `main` merge bằng merge commit để hai nhánh giữ chung lịch sử.
 
 ## Issue, branch, commit và PR
