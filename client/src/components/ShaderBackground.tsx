@@ -1,9 +1,11 @@
 import { useEffect, useRef } from 'react';
 
-// A lightweight full-screen WebGL gradient (no three.js): a slow sunset in warm
-// cream, peach and apricot by day, warm browns by night. It follows the
-// pointer slightly, drifts with scroll, pauses when the tab is hidden, and renders a
-// single still frame when the user prefers reduced motion.
+// A lightweight full-screen WebGL background (no three.js): one glowing ribbon of
+// smoke, like silk caught in light, sweeping across the page. By night it burns
+// orange on warm near-black; by day it is a soft apricot silk on cream paper. It
+// drifts very slowly, leans a little towards the pointer, rises with scroll, pauses
+// when the tab is hidden, and renders a single still frame when the user prefers
+// reduced motion. Everything is drawn here: no images.
 
 const VERT = `attribute vec2 p; void main(){ gl_Position = vec4(p, 0.0, 1.0); }`;
 
@@ -15,12 +17,6 @@ uniform vec2 uMouse;
 uniform float uScroll;
 
 uniform float uDark;
-
-// Day: cream paper warming into peach and apricot. Night: warm browns with an ember glow.
-#define night mix(vec3(0.969, 0.957, 0.933), vec3(0.086, 0.082, 0.075), uDark)
-#define haze mix(vec3(0.949, 0.925, 0.886), vec3(0.110, 0.102, 0.094), uDark)
-#define dusk mix(vec3(0.941, 0.690, 0.478), vec3(0.941, 0.541, 0.365), uDark)
-#define ember mix(vec3(0.953, 0.761, 0.651), vec3(0.420, 0.220, 0.140), uDark)
 
 // 2D simplex-ish noise
 vec3 permute(vec3 x){ return mod(((x*34.0)+1.0)*x, 289.0); }
@@ -45,32 +41,87 @@ float snoise(vec2 v){
   return 130.0 * dot(m, g);
 }
 
+float fbm(vec2 p){
+  float f = 0.0, a = 0.5;
+  for (int i = 0; i < 3; i++) { f += a * snoise(p); p = p * 2.03 + 7.1; a *= 0.5; }
+  return f;
+}
+
+// the ribbon's spine: a lazy S that rises from lower left to upper right
+float spine(float x, float t){
+  return 0.26 * sin(x * 2.6 + 0.4 + t * 0.7)
+       + 0.10 * sin(x * 1.3 - 0.4 - t * 0.5)
+       + 0.05 * sin(x * 4.6 + t * 0.9);
+}
+
 void main(){
   vec2 uv = gl_FragCoord.xy / uRes;
-  vec2 st = uv; st.x *= uRes.x / uRes.y;
-  float t = uTime * 0.018;
+  float aspect = uRes.x / uRes.y;
+  vec2 p = (uv - 0.5) * vec2(aspect, 1.0);
+  float t = uTime * 0.05;
 
-  // slow, low-frequency domain-warped noise for a fluid look
-  vec2 m = (uMouse - 0.5) * 0.18;
-  vec2 q = vec2(snoise(st * 0.7 + vec2(t, -t * 0.6)), snoise(st * 0.7 + vec2(-t * 0.5, t) + 3.1));
-  float warp = snoise(st * 0.9 + q * 0.8 + m) * 0.5 + 0.5;
+  // tilt the frame so the sweep runs diagonally; scroll lifts it, the pointer nudges it
+  vec2 m = (uMouse - 0.5) * 0.06;
+  p.y -= uScroll * 0.35 - 0.05;
+  p += m;
+  p.x -= 0.22 * aspect - 0.15; // sit a little right of centre, away from the reading column
+  float ang = 0.72;
+  p = mat2(cos(ang), -sin(ang), sin(ang), cos(ang)) * p;
 
-  // horizon band drifts down as the page scrolls, like the sun leaving
-  float horizon = 0.56 - uScroll * 0.3 + (warp - 0.5) * 0.16;
-  float band = exp(-pow((uv.y - horizon) / 0.2, 2.0));
+  // smoke: warp space with slow noise so the ribbon curls and frays
+  vec2 w = vec2(fbm(p * 1.2 + vec2(t, -t * 0.7)), fbm(p * 1.2 + vec2(-t * 0.6, t) + 4.3));
+  vec2 q = p + w * 0.11;
 
-  vec3 col = mix(night, haze, smoothstep(-0.1, 1.1, uv.y + (warp - 0.5) * 0.4));
-  col = mix(col, ember, band * mix(0.18, 0.2, uDark));
-  col = mix(col, dusk, band * band * band * mix(0.06, 0.1, uDark));
-  col = mix(col, night, smoothstep(0.7, 1.2, uv.y) * 0.55);
+  float y = spine(q.x, t);
+  float slope = (spine(q.x + 0.01, t) - y) / 0.01;
+  float d = (q.y - y) / sqrt(1.0 + slope * slope);
+
+  // the ribbon twists: its width breathes along its length
+  float twist = 0.5 + 0.5 * sin(q.x * 2.2 - t * 1.3);
+  float width = mix(0.03, 0.13, twist);
+
+  // fine strands inside the ribbon, like folds of silk
+  float strands = 0.0;
+  for (int i = 0; i < 5; i++) {
+    float fi = float(i);
+    float o = (fi - 2.0) / 2.0 * width * (0.75 + 0.25 * sin(q.x * 3.0 + fi * 1.7 + t));
+    float sw = 0.007 + 0.012 * fract(fi * 0.618 + 0.2);
+    strands += exp(-pow((d - o) / sw, 2.0)) * (0.45 + 0.55 * fract(fi * 0.37 + 0.5));
+  }
+  float body = exp(-pow(d / width, 2.0));
+  float glow = exp(-pow(d / 0.24, 2.0));
+
+  // wispy texture and a soft fade towards the ribbon's ends
+  float wisp = 0.55 + 0.45 * fbm(vec2(q.x * 2.0 - t, d * 9.0));
+  float ends = smoothstep(-1.35, -0.35, q.x) * smoothstep(1.45, 0.55, q.x);
+  strands *= wisp * ends * body;
+  body *= wisp * ends;
+  glow *= mix(0.6, 1.0, ends);
+
+  vec3 col;
+  // night: warm near-black with an ember glow and a white-hot core
+  vec3 bgN = mix(vec3(0.047, 0.039, 0.035), vec3(0.075, 0.059, 0.051), uv.y);
+  vec3 emberN = vec3(0.40, 0.11, 0.02);
+  vec3 orangeN = vec3(1.0, 0.42, 0.12);
+  vec3 hotN = vec3(1.0, 0.80, 0.58);
+  vec3 night = bgN + emberN * glow * 0.4 + orangeN * body * 0.75 + hotN * strands * 0.7;
+  night = 1.0 - exp(-night * 1.25); // soft tone map so highlights bloom instead of clipping
+
+  // day: cream paper with apricot silk and terracotta folds
+  vec3 bgD = mix(vec3(0.957, 0.941, 0.910), vec3(0.973, 0.961, 0.937), uv.y);
+  vec3 day = mix(bgD, vec3(0.973, 0.855, 0.757), glow * 0.5);
+  day = mix(day, vec3(0.940, 0.600, 0.380), body * 0.6);
+  day = mix(day, vec3(0.780, 0.380, 0.200), clamp(strands, 0.0, 1.0) * 0.5);
+
+  col = mix(day, night, uDark);
 
   // soft vignette (gentler by day)
   float vig = smoothstep(1.3, 0.2, length(uv - 0.5));
-  col *= mix(mix(0.98, 0.9, uDark), 1.0, vig);
+  col *= mix(mix(0.98, 0.82, uDark), 1.0, vig);
 
   // static dither (no flicker) to hide colour banding
-  float d = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715))));
-  col += (d - 0.5) / 255.0 * 2.0;
+  float dn = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715))));
+  col += (dn - 0.5) / 255.0 * 2.0;
 
   gl_FragColor = vec4(col, 1.0);
 }
@@ -121,9 +172,8 @@ export default function ShaderBackground() {
     const start = performance.now();
 
     const resize = () => {
-      // render at reduced resolution: the gradient is soft, so this costs nothing visually
-      // The gradient is soft, so a low-res buffer upscaled by the browser looks the same and costs ~10x less.
-      const scale = 0.4;
+      // The smoke is soft, so a half-res buffer upscaled by the browser looks the same and costs ~4x less.
+      const scale = 0.5;
       canvas.width = Math.round(window.innerWidth * scale);
       canvas.height = Math.round(window.innerHeight * scale);
       gl.viewport(0, 0, canvas.width, canvas.height);

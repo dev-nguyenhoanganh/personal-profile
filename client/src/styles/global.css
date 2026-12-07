@@ -148,7 +148,7 @@ a {
   width: 100vw;
   height: 100vh;
   z-index: -2;
-  background: linear-gradient(180deg, var(--night) 0%, var(--peach) 60%, var(--night) 100%);
+  background: radial-gradient(60% 90% at 70% 45%, var(--peach), var(--night) 70%);
 }
 
 /* ---------------------------------------------------------------------------
