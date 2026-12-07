@@ -48,6 +48,35 @@ function Mark() {
   );
 }
 
+// True while the home hero still fills most of the screen. The hero has its own photo and
+// introduction, so the wide sidebar steps aside there and slides in with the next section.
+function useHeroCovering(path: string) {
+  const [covering, setCovering] = useState(false);
+  useEffect(() => {
+    let raf = 0;
+    const check = () => {
+      raf = 0;
+      const hero = document.querySelector('.hero');
+      setCovering(!!hero && hero.getBoundingClientRect().bottom > window.innerHeight * 0.45);
+    };
+    const queue = () => {
+      if (!raf) raf = requestAnimationFrame(check);
+    };
+    // the page swaps in after the route changes, so look again once it has rendered
+    const late = window.setTimeout(check, 400);
+    check();
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.clearTimeout(late);
+      window.removeEventListener('scroll', queue);
+      window.removeEventListener('resize', queue);
+    };
+  }, [path]);
+  return covering;
+}
+
 // Language switch and light/dark toggle
 function Tools() {
   const { lang, setLang } = useLang();
@@ -185,6 +214,8 @@ export default function Sidebar() {
   const button = useRef<HTMLButtonElement>(null);
   const closeBtn = useRef<HTMLButtonElement>(null);
   const drawerOpen = open && !wide;
+  const { path } = useRouter();
+  const stepAside = useHeroCovering(path) && wide;
 
   useEffect(() => {
     if (!drawerOpen) return;
@@ -208,7 +239,8 @@ export default function Sidebar() {
   if (wide) {
     return (
       <motion.aside
-        className="sidebar"
+        className="sidebar lglass"
+        data-aside={stepAside ? '' : undefined}
         initial={{ x: -24, opacity: 0 }}
         animate={{ x: 0, opacity: 1 }}
         transition={{ delay: 0.5, duration: 0.8, ease }}>
@@ -225,7 +257,7 @@ export default function Sidebar() {
   return (
     <>
       <motion.div
-        className="topbar"
+        className="topbar lglass"
         initial={{ y: -24, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ delay: 0.5, duration: 0.8, ease }}>
@@ -268,7 +300,7 @@ export default function Sidebar() {
             <motion.aside
               key="drawer"
               id="site-menu"
-              className="sidebar sidebar--drawer"
+              className="sidebar sidebar--drawer lglass"
               role="dialog"
               aria-modal="true"
               aria-label="Menu"
