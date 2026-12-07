@@ -1,7 +1,7 @@
 import { lazy, Suspense, useEffect } from 'react';
 import { AnimatePresence, MotionConfig, motion } from 'motion/react';
 import ShaderBackground from '@/components/ShaderBackground';
-import Nav from '@/components/Nav';
+import Sidebar from '@/components/Sidebar';
 import Home from '@/pages/Home';
 import Footer from '@/sections/Footer';
 import useSmoothScroll from '@/hooks/useSmoothScroll';
@@ -76,8 +76,10 @@ export default function App() {
           <a className="skip" href="#main">
             Skip to content
           </a>
-          <Nav />
-          <Routes />
+          <Sidebar />
+          <div className="shell">
+            <Routes />
+          </div>
         </MotionConfig>
       </RouterProvider>
     </LangProvider>
