@@ -6,7 +6,9 @@ import { FILM_SIM, exifOf, type Exif } from '@/content/exif';
 
 export type LightboxPhoto = {
   id: string; // also the key for its shooting info
-  src: string;
+  src: string; // the viewer size
+  hires?: string; // sharper file, fetched only once the photo is zoomed in
+  thumb: { srcSet: string; sizes: string }; // same as the grid, so it comes straight from the cache
   alt: string;
   aspect: number; // width / height
   color?: string;
@@ -25,6 +27,47 @@ function exifItems(e: Exif) {
     e.shutter && (e.shutter.endsWith('s') ? e.shutter : `${e.shutter}s`),
     e.iso && `ISO ${e.iso}`,
   ].filter(Boolean) as string[];
+}
+
+// Three layers, smallest first: the grid thumbnail (already cached) shows at once, blurred;
+// the viewer-size file fades in over it when it has loaded; the hi-res file is only requested
+// after the first zoom, and fades in over both.
+function ProgressivePhoto({ photo, zoomed }: { photo: LightboxPhoto; zoomed: boolean }) {
+  const [loaded, setLoaded] = useState(false);
+  const [wantHires, setWantHires] = useState(false);
+  const [hiresLoaded, setHiresLoaded] = useState(false);
+  if (zoomed && photo.hires && !wantHires) setWantHires(true);
+  return (
+    <>
+      <img
+        className="lightbox__thumb"
+        srcSet={photo.thumb.srcSet}
+        sizes={photo.thumb.sizes}
+        alt=""
+        aria-hidden="true"
+        data-hidden={loaded || undefined}
+      />
+      <img
+        className="lightbox__main"
+        src={photo.src}
+        alt={photo.alt}
+        decoding="async"
+        onLoad={() => setLoaded(true)}
+        data-loaded={loaded || undefined}
+      />
+      {wantHires && (
+        <img
+          className="lightbox__hires"
+          src={photo.hires}
+          alt=""
+          aria-hidden="true"
+          decoding="async"
+          onLoad={() => setHiresLoaded(true)}
+          data-loaded={hiresLoaded || undefined}
+        />
+      )}
+    </>
+  );
 }
 
 // Full-screen photo viewer shared by the Album and Photography pages: the photo fills the
@@ -113,16 +156,16 @@ export default function Lightbox({
         transition={{ duration: 0.35, ease: EASE }}>
         <div ref={zoom.contentRef} className="lightbox__zoom" style={zoom.style}>
           <AnimatePresence initial={false} mode="popLayout">
-            <motion.img
+            <motion.div
               key={photo.id}
-              src={photo.src}
-              alt={photo.alt}
+              className="lightbox__photo"
               style={{ aspectRatio: photo.aspect, background: photo.color }}
               initial={{ opacity: 0, x: dir * 60 }}
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: dir * -60 }}
-              transition={{ duration: 0.45, ease: EASE }}
-            />
+              transition={{ duration: 0.45, ease: EASE }}>
+              <ProgressivePhoto photo={photo} zoomed={zoom.zoomed} />
+            </motion.div>
           </AnimatePresence>
         </div>
         <figcaption className="lightbox__info" data-zoom-ignore>

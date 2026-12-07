@@ -2796,6 +2796,7 @@ a.card:hover {
 }
 .lightbox__zoom {
   display: grid;
+  width: 100%;
   transform-origin: center;
   transition: transform 0.35s var(--ease);
   will-change: transform;
@@ -2813,6 +2814,39 @@ a.card:hover {
   object-fit: contain;
   -webkit-user-drag: none;
   pointer-events: none;
+}
+
+/* progressive layers (see ProgressivePhoto): blurred thumbnail -> viewer file -> hi-res on zoom */
+.lightbox__photo {
+  position: relative;
+  width: 100%;
+  max-height: 100dvh;
+  overflow: hidden;
+}
+.lightbox__figure .lightbox__photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  object-fit: cover;
+}
+.lightbox__figure .lightbox__photo .lightbox__thumb {
+  filter: blur(14px);
+  transform: scale(1.04);
+  transition: opacity 0.4s var(--ease) 0.2s;
+}
+.lightbox__thumb[data-hidden] {
+  opacity: 0;
+}
+.lightbox__main,
+.lightbox__hires {
+  opacity: 0;
+  transition: opacity 0.5s var(--ease);
+}
+.lightbox__main[data-loaded],
+.lightbox__hires[data-loaded] {
+  opacity: 1;
 }
 
 /* title + shooting info: one flex strip, exactly as wide as the photo, fading in from transparent */
@@ -2919,7 +2953,10 @@ a.card:hover {
 }
 @media (prefers-reduced-motion: reduce) {
   .lightbox__zoom,
-  .lightbox__info {
+  .lightbox__info,
+  .lightbox__thumb,
+  .lightbox__main,
+  .lightbox__hires {
     transition: none;
   }
 }

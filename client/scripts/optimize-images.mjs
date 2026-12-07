@@ -1,7 +1,13 @@
 // Converts full-size photos in ./raw-photos into web-sized WebP files in ./public/images.
-// EXIF metadata (including GPS) is stripped. Run: npm run images
+// EXIF metadata (including GPS) is stripped. Existing files are kept. Run: npm run images
 import sharp from 'sharp';
-import { mkdir } from 'node:fs/promises';
+import { access, mkdir } from 'node:fs/promises';
+
+const exists = (f) =>
+  access(f).then(
+    () => true,
+    () => false,
+  );
 
 const jobs = [
   // name, widths, optional square crop for the avatar
@@ -12,17 +18,17 @@ const jobs = [
   { name: 'tateyama-friend', widths: [960, 1800] },
   { name: 'tateyama-climb', widths: [800, 1400] },
   // gallery
-  { name: 'tateyama-sunset', widths: [960, 2000] },
-  { name: 'kurobe-lake', widths: [960, 2000] },
-  { name: 'autumn-maple', widths: [960, 2000] },
-  { name: 'tateyama-stars', widths: [960, 2000] },
-  { name: 'tateyama-headlamps', widths: [800, 1400] },
-  { name: 'hakone-station', widths: [960, 2000] },
-  { name: 'tokyo-tower-dusk', widths: [720, 1440] },
-  { name: 'tokyo-tower-city', widths: [720, 1440] },
-  { name: 'tokyo-tower-day', widths: [720, 1440] },
-  { name: 'tokyo-tower-bokeh', widths: [960, 2000] },
-  { name: 'shinjuku', widths: [800, 1600] },
+  { name: 'tateyama-sunset', widths: [400, 960, 2000] },
+  { name: 'kurobe-lake', widths: [400, 960, 2000] },
+  { name: 'autumn-maple', widths: [400, 960, 2000] },
+  { name: 'tateyama-stars', widths: [400, 960, 2000] },
+  { name: 'tateyama-headlamps', widths: [400, 800, 1400] },
+  { name: 'hakone-station', widths: [400, 960, 2000] },
+  { name: 'tokyo-tower-dusk', widths: [400, 720, 1440] },
+  { name: 'tokyo-tower-city', widths: [400, 720, 1440] },
+  { name: 'tokyo-tower-day', widths: [400, 720, 1440] },
+  { name: 'tokyo-tower-bokeh', widths: [400, 960, 2000] },
+  { name: 'shinjuku', widths: [400, 800, 1600] },
 ];
 
 await mkdir('public/images', { recursive: true });
@@ -40,6 +46,7 @@ for (const job of jobs) {
   const buf = await base.toBuffer();
   for (const w of job.widths) {
     const out = `public/images/${job.name}-${w}.webp`;
+    if (await exists(out)) continue; // keep what's already there; delete a file to re-encode it
     await sharp(buf).resize({ width: w, withoutEnlargement: true }).webp({ quality: 78 }).toFile(out);
     console.log('wrote', out);
   }

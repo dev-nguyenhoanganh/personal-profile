@@ -7,7 +7,16 @@ import { gallery } from './gallery';
 
 type T = { vi: string; en: string };
 
-export type TripId = 'kamikochi' | 'tateyama' | 'kawaguchi' | 'hakone' | 'nikko' | 'edo' | 'tokyo' | 'omuro' | 'yokohama';
+export type TripId =
+  | 'kamikochi'
+  | 'tateyama'
+  | 'kawaguchi'
+  | 'hakone'
+  | 'nikko'
+  | 'edo'
+  | 'tokyo'
+  | 'omuro'
+  | 'yokohama';
 
 export const trips: { id: TripId; date: string; name: T }[] = [
   { id: 'hakone', date: '2026-10', name: { vi: 'Hakone', en: 'Hakone' } },
@@ -25,9 +34,11 @@ export type AlbumPhoto = {
   id: string;
   trip: TripId;
   small: string; // path under public/
-  large: string;
+  large: string; // the photo viewer
+  hires?: string; // only fetched when the viewer is zoomed in
   smallW: number;
   largeW: number;
+  thumbs: [string, number][]; // grid sizes for srcset: [path, width]
   aspect: number; // width / height
   color: string; // placeholder colour while loading
   title: T;
@@ -224,8 +235,13 @@ const fromDrive: AlbumPhoto[] = Object.entries(data).map(([id, d]) => ({
   trip: d.trip as TripId,
   small: `images/album/${id}-640.webp`,
   large: `images/album/${id}-1600.webp`,
+  hires: `images/album/${id}-2560.webp`,
   smallW: 640,
   largeW: 1600,
+  thumbs: [
+    [`images/album/${id}-400.webp`, 400],
+    [`images/album/${id}-640.webp`, 640],
+  ],
   aspect: d.aspect,
   color: d.color,
   title: titles[id] ?? { vi: id, en: id },
@@ -238,6 +254,10 @@ const fromGallery: AlbumPhoto[] = gallery.map((g) => ({
   large: `images/${g.name}-${g.large}.webp`,
   smallW: g.small,
   largeW: g.large,
+  thumbs: [
+    [`images/${g.name}-400.webp`, 400],
+    [`images/${g.name}-${g.small}.webp`, g.small],
+  ],
   aspect: g.aspect,
   color: '#8a7a68',
   title: g.place,
