@@ -16,8 +16,22 @@ Trang cá nhân song ngữ (VI/EN) của Nguyễn Hoàng Anh: câu chuyện, kin
 - `develop`: nhánh làm việc chính. Merge vào `develop` sẽ deploy lên GitHub Pages (`deploy-pages.yml`).
 - `main`: bản phát hành. Push vào `main` sẽ deploy lên Firebase Hosting (`deploy-firebase.yml`).
 - Release = PR `develop` → `main`.
-- `develop` và `main` có ruleset: không force-push, không xoá, bắt buộc qua PR và code scanning. Commit phải được ký (signed).
-- Làm trên nhánh `feature/...` hoặc `fix/...`, mở PR vào `develop`, theo `.github/PULL_REQUEST_TEMPLATE.md`.
+- `develop` và `main` có ruleset: không force-push, không xoá, bắt buộc qua PR và code scanning (CodeQL).
+- PR vào `develop` merge bằng Squash and merge. PR release `develop` → `main` merge bằng merge commit để hai nhánh giữ chung lịch sử.
+
+## Issue, branch, commit và PR
+
+Mọi thay đổi bắt đầu từ một GitHub Issue. Quy tắc chi tiết nằm trong `.claude/rules/`:
+
+- `git-workflow.md`: quy trình từ issue → branch → commit → PR → review. Claude không tự merge PR.
+- `git-branch.md`: tên nhánh `<type>/<issue-id>-<short-description>`, ví dụ `feat/38-add-album-lightbox`.
+- `git-commit.md`: commit message `(#<issue-id>) <type>: <message>`, tiếng Anh, viết thường, dạng mệnh lệnh.
+- `pull-request.md`: tiêu đề PR cùng format với commit; mô tả PR viết bằng tiếng Việt theo template.
+
+Template:
+
+- Issue: `.github/ISSUE_TEMPLATE/` (một form cho mỗi type: bug, feature, docs, style, refactor, perf, test, build, ci, chore, revert).
+- PR: `.github/PULL_REQUEST_TEMPLATE/<type>.md`, chọn theo type của issue.
 
 ## Giọng văn
 

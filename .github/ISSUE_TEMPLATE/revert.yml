@@ -1,0 +1,62 @@
+
+name: Hoàn tác (revert)
+description: Hoàn tác một thay đổi đã merge trước đó
+title: "[Revert]: "
+labels:
+  - triage
+assignees:
+  - dev-nguyenhoanganh
+
+body:
+  # Giới thiệu
+  - type: markdown
+    attributes:
+      value: |
+        Dùng template này khi cần hoàn tác một commit hoặc PR đã merge vào `develop` hoặc `main`.
+
+  - type: input
+    id: commit
+    attributes:
+      label: Commit cần revert
+      description: SHA của commit cần hoàn tác.
+      placeholder: "Ví dụ: 97c0d7a"
+    validations:
+      required: true
+
+  - type: input
+    id: original-pr
+    attributes:
+      label: PR / Issue gốc
+      placeholder: "Ví dụ: #44"
+
+  - type: textarea
+    id: reason
+    attributes:
+      label: Lý do revert
+      description: Thay đổi gốc gây ra vấn đề gì? Kèm bằng chứng (lỗi, log, issue) nếu có.
+    validations:
+      required: true
+
+  - type: textarea
+    id: impact
+    attributes:
+      label: Ảnh hưởng
+      description: Có commit nào sau đó phụ thuộc vào thay đổi gốc không?
+
+  - type: textarea
+    id: next-steps
+    attributes:
+      label: Bước tiếp theo
+      description: Có cần làm lại thay đổi gốc theo cách khác không?
+
+  # Cam kết
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Quy tắc ứng xử
+      description: |
+        Khi tạo issue này, bạn đồng ý tuân theo
+        [Quy tắc ứng xử (Code of Conduct)](https://github.com/dev-nguyenhoanganh/personal-profile/blob/develop/CODE_OF_CONDUCT.md) của dự án.
+      options:
+        - label: Tôi đồng ý tuân theo Quy tắc ứng xử của dự án
+          required: true

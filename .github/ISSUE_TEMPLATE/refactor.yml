@@ -1,0 +1,69 @@
+
+name: Tái cấu trúc (refactor)
+description: Tái cấu trúc code, không thêm tính năng và không sửa lỗi
+title: "[Refactor]: "
+labels:
+  - triage
+assignees:
+  - dev-nguyenhoanganh
+
+body:
+  # Giới thiệu
+  - type: markdown
+    attributes:
+      value: |
+        Dùng template này khi cần cải thiện cấu trúc code mà không thay đổi
+        hành vi bên ngoài.
+
+  - type: textarea
+    id: current-state
+    attributes:
+      label: Hiện trạng
+      description: Code hiện tại có vấn đề gì (khó đọc, trùng lặp, khó test...)?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposed-change
+    attributes:
+      label: Thay đổi đề xuất
+      description: Cấu trúc mới sẽ như thế nào, và vì sao tốt hơn?
+    validations:
+      required: true
+
+  - type: textarea
+    id: scope
+    attributes:
+      label: Phạm vi
+      description: File, module hoặc trang bị ảnh hưởng.
+    validations:
+      required: true
+
+  - type: textarea
+    id: risks
+    attributes:
+      label: Rủi ro
+      description: Phần nào có thể bị ảnh hưởng? Làm sao xác nhận hành vi không đổi?
+
+  - type: textarea
+    id: acceptance-criteria
+    attributes:
+      label: Acceptance Criteria
+      placeholder: |
+        - [ ] Hành vi bên ngoài không thay đổi
+        - [ ] Test hiện có vẫn pass
+        - [ ] ...
+    validations:
+      required: true
+
+  # Cam kết
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Quy tắc ứng xử
+      description: |
+        Khi tạo issue này, bạn đồng ý tuân theo
+        [Quy tắc ứng xử (Code of Conduct)](https://github.com/dev-nguyenhoanganh/personal-profile/blob/develop/CODE_OF_CONDUCT.md) của dự án.
+      options:
+        - label: Tôi đồng ý tuân theo Quy tắc ứng xử của dự án
+          required: true
