@@ -5,6 +5,7 @@ import { useEffect, useRef } from 'react';
 // warm near-black; by day it is a soft apricot silk on cream paper. The ribbon is
 // anchored to the page, so scrolling carries it along like a stream that never ends,
 // light flows slowly along it like water, and the pointer stirs a gentle eddy in it.
+// The home hero keeps its photo clear: the smoke starts below it.
 // It pauses when the tab is hidden and draws still frames (no drift, no eddy) when
 // the user prefers reduced motion. Everything is drawn here: no images.
 
@@ -17,6 +18,7 @@ uniform float uTime;
 uniform vec2 uMouse;
 uniform float uScroll; // page scroll, in viewport heights
 uniform float uStir;   // how fast the pointer has been moving, eased
+uniform float uHide;   // share of the viewport, from the top, still covered by the home hero
 
 uniform float uDark;
 
@@ -110,6 +112,12 @@ void main(){
   // the eddy glows a little where the pointer touches the smoke
   body *= 1.0 + fall * 0.35;
 
+  // no smoke behind the home hero (it has its own photo): it rises out from under the hero's edge
+  float show = smoothstep(uHide, uHide + 0.22, 1.0 - uv.y);
+  strands *= show;
+  body *= show;
+  glow *= show;
+
   vec3 col;
   // night: warm near-black with an ember glow and a white-hot core
   vec3 bgN = mix(vec3(0.047, 0.039, 0.035), vec3(0.075, 0.059, 0.051), uv.y);
@@ -176,6 +184,7 @@ export default function ShaderBackground() {
     const uScroll = gl.getUniformLocation(prog, 'uScroll');
     const uDark = gl.getUniformLocation(prog, 'uDark');
     const uStir = gl.getUniformLocation(prog, 'uStir');
+    const uHide = gl.getUniformLocation(prog, 'uHide');
     let dark = document.documentElement.dataset.theme === 'dark' ? 1 : 0;
 
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -183,6 +192,7 @@ export default function ShaderBackground() {
     const mouse = { x: -2, y: -2, tx: -2, ty: -2 };
     let scroll = window.scrollY / window.innerHeight;
     let stir = 0;
+    let hide = 0;
     let raf = 0;
     const start = performance.now();
 
@@ -211,6 +221,11 @@ export default function ShaderBackground() {
       gl.uniform2f(uMouse, mouse.x, mouse.y);
       gl.uniform1f(uScroll, scroll);
       gl.uniform1f(uStir, stir);
+      // how much of the screen the home hero still covers; eased so page changes fade, not pop
+      const hero = document.querySelector('.hero');
+      const heroBottom = hero ? Math.max(0, hero.getBoundingClientRect().bottom / window.innerHeight) : 0;
+      hide += (heroBottom - hide) * (reduce ? 1 : 0.3);
+      gl.uniform1f(uHide, hide);
       // cross-fade palettes when the theme changes
       const darkTarget = document.documentElement.dataset.theme === 'dark' ? 1 : 0;
       dark += (darkTarget - dark) * (reduce ? 1 : 0.06);
