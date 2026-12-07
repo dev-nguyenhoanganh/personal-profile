@@ -2381,7 +2381,7 @@ a.card:hover {
   color: var(--on-accent);
 }
 
-/* album: justified rows grouped by trip */
+/* album: an even 3:2 grid, grouped by trip */
 .album__wall {
   display: block;
 }
@@ -2412,15 +2412,16 @@ a.card:hover {
   font-size: 0.9rem;
   white-space: nowrap;
 }
-.album__row {
-  display: flex;
+.album__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(240px, 40vw), 1fr));
   gap: 8px;
-  margin-bottom: 8px;
 }
 .album__tile {
   position: relative;
   display: block;
-  flex: none;
+  aspect-ratio: 3 / 2;
+  width: 100%;
   padding: 0;
   border: 0;
   border-radius: 10px;
@@ -2470,9 +2471,9 @@ a.card:hover {
   outline-offset: 2px;
 }
 @media (max-width: 560px) {
-  .album__row {
+  .album__grid {
+    grid-template-columns: repeat(2, 1fr);
     gap: 4px;
-    margin-bottom: 4px;
   }
   .album__tile {
     border-radius: 6px;
@@ -2759,6 +2760,68 @@ a.card:hover {
 @media (prefers-reduced-motion: reduce) {
   .sidebar__fold svg,
   .sidebar__link {
+    transition: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Lightbox: zoom and shooting info
+--------------------------------------------------------------------------- */
+.lightbox__zoom {
+  display: grid;
+  place-items: center;
+  transform-origin: center;
+  transition: transform 0.35s var(--ease);
+  will-change: transform;
+}
+.lightbox__figure {
+  touch-action: none;
+  cursor: zoom-in;
+  user-select: none;
+}
+.lightbox__figure img {
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+.lightbox__figure[data-zoomed] {
+  cursor: grab;
+}
+.lightbox__figure[data-dragging] {
+  cursor: grabbing;
+}
+.lightbox__figure[data-dragging] .lightbox__zoom {
+  transition: none;
+}
+.lightbox__btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.lightbox__exif {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 14px;
+  max-width: min(92vw, 760px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--ink-3);
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+  cursor: default;
+}
+.lightbox .lightbox__exif {
+  color: #cdb8a8;
+}
+.lightbox__exif li:last-child {
+  padding: 1px 9px;
+  border: 1px solid rgb(247 235 223 / 0.35);
+  border-radius: 999px;
+  color: #f7ebdf;
+}
+@media (prefers-reduced-motion: reduce) {
+  .lightbox__zoom {
     transition: none;
   }
 }
