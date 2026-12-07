@@ -48,10 +48,10 @@ npm run dev        # http://localhost:9000
 │       ├── seo.ts           # titles, descriptions, share images per route
 │       ├── i18n.tsx         # VI/EN language context
 │       ├── theme.tsx        # light/dark theme
-│       ├── components/      # Nav, Glass, ShaderBackground, Reveal...
+│       ├── components/      # Sidebar, Glass, ShaderBackground, Reveal...
 │       ├── sections/        # blocks used on the home page (Hero, Story, Work...)
 │       ├── pages/           # one component per route
-│       ├── content/         # all copy and data (see below)
+│       ├── content/         # all copy and data, plus the menu config (see below)
 │       └── styles/          # global.css
 ├── .github/workflows/       # deploy-pages.yml, deploy-firebase.yml
 ├── firebase.json            # Firebase Hosting config (SPA rewrite, asset caching)
@@ -63,6 +63,7 @@ npm run dev        # http://localhost:9000
 Text and data live in `client/src/content/`, separate from components:
 
 - `copy.ts`: every piece of page copy, in both `vi` and `en`. Contact links come from `facts.email` and `facts.linkedin`.
+- `navigation.ts`: the sidebar menu (see [Adding a page](#adding-a-page)).
 - `mountains.ts`: mountain notes.
 - `gallery.ts`: the Photography page.
 - `album.ts` + `album.data.json`: the Album page (the JSON is generated, don't edit it by hand).
@@ -79,15 +80,17 @@ Original photos go in `client/raw-photos/`, which is git-ignored, so full-size f
 
 ## Adding a page
 
-Every page is a route in a single-page app, so a new page touches a few files:
+The site menu is a sidebar built from one config file, `src/content/navigation.ts`. Entries are grouped under small headings, and an entry can hold `children`, which fold open under it. That makes it the place to plug in a new sub-project with several pages of its own.
+
+A new page touches a few files:
 
 1. Create the component in `src/pages/MyPage.tsx`.
-2. Lazy-load it in `src/App.tsx` and add a `case '/my-page'` to `Page`.
-3. Add it to the navigation in `src/components/Nav.tsx`, with labels under `nav` in `copy.ts` for both languages.
+2. Lazy-load it in `src/App.tsx` and add its path to the switch in `Page`.
+3. Add an entry to `navigation` in `src/content/navigation.ts`, in an existing group or a new one. The label is either a key of `nav` in `copy.ts` or the text itself, e.g. `{ vi: 'Đám cưới', en: 'Our wedding' }`.
 4. Add its title, description and share image in `src/seo.ts` (`pageSeo` and `pageImage`).
 5. Add the path to the `pages` list in `scripts/prerender.mjs`, so it gets its own HTML file and a sitemap entry.
 
-The navigation is being reworked into a config-driven sidebar so that sub-projects can be plugged in more easily. Once that lands, steps 3 to 5 should come down to one config entry, and this section will be updated.
+`navigation.ts` has a commented-out example of a sub-project with child pages to copy from.
 
 ## Branches and deployment
 
