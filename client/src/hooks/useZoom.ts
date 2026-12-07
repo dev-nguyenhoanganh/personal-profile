@@ -64,12 +64,17 @@ export function useZoom<S extends HTMLElement, C extends HTMLElement>(resetKey: 
       const [px, py] = fromCentre(e);
       zoomAt(viewRef.current.s * Math.exp(-e.deltaY * 0.0025), px, py);
     };
+    // the caption over the photo is for reading, not for gestures
+    const ignored = (e: Event) => e.target instanceof Element && !!e.target.closest('[data-zoom-ignore]');
     const onDouble = (e: { clientX: number; clientY: number }) => {
       if (viewRef.current.s > 1) setView(REST);
       else zoomAt(2.5, ...fromCentre(e));
     };
+    const onDbl = (e: MouseEvent) => {
+      if (!ignored(e)) onDouble(e);
+    };
     const onDown = (e: PointerEvent) => {
-      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      if ((e.pointerType === 'mouse' && e.button !== 0) || ignored(e)) return;
       stage.setPointerCapture(e.pointerId);
       pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
       if (pts.size === 2) {
@@ -105,14 +110,14 @@ export function useZoom<S extends HTMLElement, C extends HTMLElement>(resetKey: 
     };
 
     stage.addEventListener('wheel', onWheel, { passive: false });
-    stage.addEventListener('dblclick', onDouble);
+    stage.addEventListener('dblclick', onDbl);
     stage.addEventListener('pointerdown', onDown);
     stage.addEventListener('pointermove', onMove);
     stage.addEventListener('pointerup', onUp);
     stage.addEventListener('pointercancel', onUp);
     return () => {
       stage.removeEventListener('wheel', onWheel);
-      stage.removeEventListener('dblclick', onDouble);
+      stage.removeEventListener('dblclick', onDbl);
       stage.removeEventListener('pointerdown', onDown);
       stage.removeEventListener('pointermove', onMove);
       stage.removeEventListener('pointerup', onUp);

@@ -80,6 +80,8 @@ const en = {
     close: 'Close',
     zoomIn: 'Zoom in',
     zoomOut: 'Zoom out',
+    fullscreen: 'Full screen',
+    exitFullscreen: 'Exit full screen',
     hint: 'Use ← → to browse, scroll or double-click to zoom, Esc to close',
   },
   story: {
@@ -341,6 +343,8 @@ const vi: Copy = {
     close: 'Đóng',
     zoomIn: 'Phóng to',
     zoomOut: 'Thu nhỏ',
+    fullscreen: 'Toàn màn hình',
+    exitFullscreen: 'Thoát toàn màn hình',
     hint: 'Dùng ← → để xem tiếp, cuộn chuột hoặc nhấp đúp để zoom, Esc để đóng',
   },
   story: {
