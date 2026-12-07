@@ -2765,23 +2765,28 @@ a.card:hover {
 }
 
 /* ---------------------------------------------------------------------------
-   Lightbox: zoom and shooting info
+   Lightbox: full-screen viewer with zoom and shooting info (components/Lightbox.tsx)
 --------------------------------------------------------------------------- */
-.lightbox__zoom {
-  display: grid;
-  place-items: center;
-  transform-origin: center;
-  transition: transform 0.35s var(--ease);
-  will-change: transform;
+.lightbox {
+  padding: 0;
+  gap: 0;
+  background: rgb(10 8 7 / 0.94);
 }
+.lightbox:fullscreen {
+  background: #0a0807;
+}
+/* the photo fills the screen, whole: as wide as it can be without getting taller than the screen */
 .lightbox__figure {
+  position: relative;
+  width: min(100vw, calc(100dvh * var(--ar)));
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  border-radius: 0;
+  overflow: hidden;
   touch-action: none;
   cursor: zoom-in;
   user-select: none;
-}
-.lightbox__figure img {
-  -webkit-user-drag: none;
-  pointer-events: none;
 }
 .lightbox__figure[data-zoomed] {
   cursor: grab;
@@ -2789,39 +2794,132 @@ a.card:hover {
 .lightbox__figure[data-dragging] {
   cursor: grabbing;
 }
+.lightbox__zoom {
+  display: grid;
+  transform-origin: center;
+  transition: transform 0.35s var(--ease);
+  will-change: transform;
+}
 .lightbox__figure[data-dragging] .lightbox__zoom {
   transition: none;
+}
+.lightbox__figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: none;
+  max-height: 100dvh;
+  border-radius: 0;
+  object-fit: contain;
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+
+/* title + shooting info: one flex strip, exactly as wide as the photo, fading in from transparent */
+.lightbox__info {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 6px 24px;
+  padding: clamp(56px, 12vh, 120px) clamp(16px, 3vw, 32px) clamp(14px, 2.5vh, 24px);
+  background: linear-gradient(to top, rgb(0 0 0 / 0.72) 0%, rgb(0 0 0 / 0.38) 45%, transparent 100%);
+  color: #f7ebdf;
+  cursor: default;
+  transition: opacity 0.35s var(--ease);
+}
+.lightbox__figure[data-zoomed] .lightbox__info {
+  opacity: 0;
+  pointer-events: none;
+}
+.lightbox__title {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0;
+  font-size: clamp(0.95rem, 1.4vw, 1.1rem);
+  font-weight: 600;
+  text-shadow: 0 1px 8px rgb(0 0 0 / 0.4);
+}
+.lightbox__title span {
+  color: #cdb8a8;
+  font-size: 0.8rem;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+.lightbox__exif {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: #e3d3c5;
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+}
+.lightbox__film {
+  padding: 1px 10px;
+  border: 1px solid rgb(247 235 223 / 0.4);
+  border-radius: 999px;
+  color: #f7ebdf;
+}
+
+/* controls float over the photo */
+.lightbox__tools {
+  position: fixed;
+  top: max(12px, env(safe-area-inset-top));
+  right: max(12px, env(safe-area-inset-right));
+  z-index: 2;
+  display: flex;
+  gap: 8px;
+  cursor: default;
+}
+.lightbox__nav {
+  position: fixed;
+  top: 50%;
+  z-index: 2;
+  translate: 0 -50%;
+}
+.lightbox__nav--prev {
+  left: max(12px, env(safe-area-inset-left));
+}
+.lightbox__nav--next {
+  right: max(12px, env(safe-area-inset-right));
+}
+.lightbox .lightbox__btn {
+  background: rgb(20 16 14 / 0.42);
+  border-color: rgb(247 235 223 / 0.22);
+  color: #f7ebdf;
+}
+.lightbox .lightbox__btn:hover:not(:disabled) {
+  background: rgb(20 16 14 / 0.62);
 }
 .lightbox__btn:disabled {
   opacity: 0.4;
   cursor: default;
 }
-.lightbox__exif {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 4px 14px;
-  max-width: min(92vw, 760px);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  color: var(--ink-3);
-  font-size: 0.8rem;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0.01em;
-  cursor: default;
-}
-.lightbox .lightbox__exif {
-  color: #cdb8a8;
-}
-.lightbox__exif li:last-child {
-  padding: 1px 9px;
-  border: 1px solid rgb(247 235 223 / 0.35);
-  border-radius: 999px;
-  color: #f7ebdf;
+@media (max-width: 560px) {
+  .lightbox__info {
+    padding-top: 40px;
+  }
+  .lightbox__exif {
+    gap: 2px 10px;
+    font-size: 0.72rem;
+  }
+  .lightbox__nav {
+    top: auto;
+    bottom: max(16px, env(safe-area-inset-bottom));
+    translate: none;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
-  .lightbox__zoom {
+  .lightbox__zoom,
+  .lightbox__info {
     transition: none;
   }
 }

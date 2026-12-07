@@ -1,0 +1,161 @@
+
+name: Báo lỗi (fix)
+description: Báo cáo lỗi hoặc hành vi không mong muốn
+title: "[Bug]: "
+labels:
+  - bug
+  - triage
+assignees:
+  - dev-nguyenhoanganh
+
+body:
+  # Giới thiệu
+  - type: markdown
+    attributes:
+      value: |
+        Cảm ơn bạn đã dành thời gian báo cáo lỗi!
+
+        Hãy cung cấp càng nhiều chi tiết càng tốt để việc điều tra
+        và tái hiện lỗi được dễ dàng hơn.
+
+  # Mô tả lỗi
+  - type: textarea
+    id: actual-behavior
+    attributes:
+      label: Hành vi thực tế
+      description: Mô tả điều đã thực sự xảy ra.
+      placeholder: Điều gì đã xảy ra?
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected-behavior
+    attributes:
+      label: Hành vi mong đợi
+      description: Mô tả điều bạn mong đợi sẽ xảy ra.
+      placeholder: Đáng lẽ phải xảy ra điều gì?
+    validations:
+      required: true
+
+  # Tái hiện
+  - type: textarea
+    id: reproduction-steps
+    attributes:
+      label: Các bước tái hiện
+      description: Liệt kê rõ ràng các bước để tái hiện lỗi.
+      placeholder: |
+        1. Mở ...
+        2. Click vào ...
+        3. Nhập ...
+        4. Quan sát lỗi.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: reproducibility
+    attributes:
+      label: Tần suất xảy ra
+      description: Lỗi này xảy ra thường xuyên đến mức nào?
+      options:
+        - Luôn luôn
+        - Thỉnh thoảng
+        - Hiếm khi
+        - Chỉ một lần
+      default: 0
+    validations:
+      required: true
+
+  # Mức độ ảnh hưởng
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Mức độ nghiêm trọng
+      description: Lỗi này ảnh hưởng đến hệ thống nghiêm trọng đến mức nào?
+      options:
+        - Critical (nghiêm trọng)
+        - High (cao)
+        - Medium (trung bình)
+        - Low (thấp)
+      default: 2
+    validations:
+      required: true
+
+  # Môi trường
+  - type: dropdown
+    id: version
+    attributes:
+      label: Phiên bản ứng dụng
+      description: Bạn đang dùng phiên bản nào?
+      options:
+        - 1.0.0
+      default: 0
+    validations:
+      required: true
+
+  - type: dropdown
+    id: operating-system
+    attributes:
+      label: Hệ điều hành
+      options:
+        - Windows
+        - macOS
+        - Linux
+        - Android
+        - iOS
+        - Khác
+    validations:
+      required: true
+
+  - type: input
+    id: os-version
+    attributes:
+      label: Phiên bản hệ điều hành
+      placeholder: "Ví dụ: Windows 11 24H2"
+
+  - type: dropdown
+    id: browser
+    attributes:
+      label: Trình duyệt
+      description: Chọn trình duyệt xảy ra lỗi.
+      multiple: true
+      options:
+        - Chrome
+        - Firefox
+        - Safari
+        - Microsoft Edge
+        - Khác
+        - Không áp dụng
+
+  - type: input
+    id: browser-version
+    attributes:
+      label: Phiên bản trình duyệt
+      placeholder: "Ví dụ: Chrome 131.0.6778.86"
+
+  # Log và thông tin bổ sung
+  - type: textarea
+    id: logs
+    attributes:
+      label: Log liên quan
+      description: Dán thông báo lỗi hoặc log liên quan. Nhớ xoá API key, token và thông tin bí mật trước khi dán.
+      render: shell
+
+  - type: textarea
+    id: additional-context
+    attributes:
+      label: Thông tin bổ sung
+      description: |
+        Thêm ảnh chụp màn hình, video, link hoặc bất kỳ thông tin liên quan nào khác.
+        Bạn có thể đính kèm file trực tiếp vào ô này.
+
+  # Cam kết
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Quy tắc ứng xử
+      description: |
+        Khi tạo issue này, bạn đồng ý tuân theo
+        [Quy tắc ứng xử (Code of Conduct)](https://github.com/dev-nguyenhoanganh/personal-profile/blob/develop/CODE_OF_CONDUCT.md) của dự án.
+      options:
+        - label: Tôi đồng ý tuân theo Quy tắc ứng xử của dự án
+          required: true

@@ -1,0 +1,70 @@
+
+name: Kiểm thử (test)
+description: Thêm hoặc sửa test
+title: "[Test]: "
+labels:
+  - triage
+assignees:
+  - dev-nguyenhoanganh
+
+body:
+  # Giới thiệu
+  - type: markdown
+    attributes:
+      value: |
+        Dùng template này để thêm test còn thiếu hoặc sửa test sai, không ổn định (flaky).
+
+  - type: dropdown
+    id: test-type
+    attributes:
+      label: Loại test
+      multiple: true
+      options:
+        - Unit test
+        - Integration test
+        - End-to-end test
+        - Eval (đánh giá output của LLM)
+    validations:
+      required: true
+
+  - type: textarea
+    id: target
+    attributes:
+      label: Đối tượng cần test
+      description: File, hàm, component hoặc hành vi cần được kiểm thử.
+    validations:
+      required: true
+
+  - type: textarea
+    id: scenarios
+    attributes:
+      label: Kịch bản kiểm thử
+      description: Các trường hợp cần kiểm tra, bao gồm edge case.
+      placeholder: |
+        - Input hợp lệ → ...
+        - Input rỗng → ...
+        - API trả lỗi 429 → ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance-criteria
+    attributes:
+      label: Acceptance Criteria
+      placeholder: |
+        - [ ] Test kiểm tra đúng hành vi, không chỉ chạy qua code
+        - [ ] Toàn bộ test pass ổn định
+    validations:
+      required: true
+
+  # Cam kết
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Quy tắc ứng xử
+      description: |
+        Khi tạo issue này, bạn đồng ý tuân theo
+        [Quy tắc ứng xử (Code of Conduct)](https://github.com/dev-nguyenhoanganh/personal-profile/blob/develop/CODE_OF_CONDUCT.md) của dự án.
+      options:
+        - label: Tôi đồng ý tuân theo Quy tắc ứng xử của dự án
+          required: true

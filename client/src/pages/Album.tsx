@@ -1,12 +1,11 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { album, trips, type AlbumPhoto, type TripId } from '@/content/album';
 import { useLang } from '@/i18n';
-import { useZoom } from '@/hooks/useZoom';
-import PhotoInfo from '@/components/PhotoInfo';
 import { asset } from '@/asset';
 import Reveal from '@/components/Reveal';
 import Doodle from '@/components/Doodle';
+import Lightbox from '@/components/Lightbox';
 
 // Every tile has the same 3:2 frame (the Fuji's native shape), so the wall reads as one even grid.
 // Landscape shots fit as they are; portraits are centre-cropped here and shown whole in the lightbox.
@@ -62,26 +61,7 @@ export default function Album() {
   );
 
   const current = open === null ? null : list[open];
-  const zoom = useZoom<HTMLElement, HTMLDivElement>(current ? current.id : null);
-  const { zoomIn, zoomOut, reset } = zoom;
-
-  useEffect(() => {
-    if (open === null) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setOpen(null);
-      if (e.key === 'ArrowRight') go(1);
-      if (e.key === 'ArrowLeft') go(-1);
-      if (e.key === '+' || e.key === '=') zoomIn();
-      if (e.key === '-') zoomOut();
-      if (e.key === '0') reset();
-    };
-    window.addEventListener('keydown', onKey);
-    document.body.style.overflow = 'hidden';
-    return () => {
-      window.removeEventListener('keydown', onKey);
-      document.body.style.overflow = '';
-    };
-  }, [open, go, zoomIn, zoomOut, reset]);
+  const close = useCallback(() => setOpen(null), []);
 
   const tripOf = (id: TripId) => trips.find((x) => x.id === id)!;
   const month = (d: string) => d.split('-').reverse().join('/');
@@ -142,80 +122,23 @@ export default function Album() {
 
       <AnimatePresence>
         {current && open !== null && (
-          <motion.div
-            className="lightbox"
-            role="dialog"
-            aria-modal="true"
-            aria-label={current.title[lang]}
-            onClick={() => setOpen(null)}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}>
-            <motion.figure
-              ref={zoom.stageRef}
-              className="lightbox__figure"
-              data-zoomed={zoom.zoomed || undefined}
-              data-dragging={zoom.dragging || undefined}
-              onClick={(e) => e.stopPropagation()}
-              initial={{ scale: 0.94, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.96, opacity: 0 }}
-              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}>
-              <div ref={zoom.contentRef} className="lightbox__zoom" style={zoom.style}>
-                <AnimatePresence initial={false} mode="popLayout">
-                  <motion.img
-                    key={current.id}
-                    src={asset(current.large)}
-                    alt={current.title[lang]}
-                    style={{ aspectRatio: current.aspect, background: current.color }}
-                    initial={{ opacity: 0, x: dir * 60 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    exit={{ opacity: 0, x: dir * -60 }}
-                    transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-                  />
-                </AnimatePresence>
-              </div>
-            </motion.figure>
-            <PhotoInfo id={current.id} />
-            <div className="lightbox__bar" onClick={(e) => e.stopPropagation()}>
-              <button type="button" className="glass lightbox__btn" onClick={() => go(-1)} aria-label={t.gallery.prev}>
-                ←
-              </button>
-              <p className="lightbox__caption">
-                {current.title[lang]}
-                {!current.title[lang].includes(tripOf(current.trip).name[lang]) &&
-                  ` · ${tripOf(current.trip).name[lang]}`}{' '}
-                · {open + 1}/{list.length}
-                <span>{t.gallery.hint}</span>
-              </p>
-              <button type="button" className="glass lightbox__btn" onClick={() => go(1)} aria-label={t.gallery.next}>
-                →
-              </button>
-              <button
-                type="button"
-                className="glass lightbox__btn"
-                onClick={zoom.zoomOut}
-                disabled={!zoom.canZoomOut}
-                aria-label={t.gallery.zoomOut}>
-                −
-              </button>
-              <button
-                type="button"
-                className="glass lightbox__btn"
-                onClick={zoom.zoomIn}
-                disabled={!zoom.canZoomIn}
-                aria-label={t.gallery.zoomIn}>
-                +
-              </button>
-              <button
-                type="button"
-                className="glass lightbox__btn"
-                onClick={() => setOpen(null)}
-                aria-label={t.gallery.close}>
-                ✕
-              </button>
-            </div>
-          </motion.div>
+          <Lightbox
+            photo={{
+              id: current.id,
+              src: asset(current.large),
+              alt: current.title[lang],
+              aspect: current.aspect,
+              color: current.color,
+              title: current.title[lang].includes(tripOf(current.trip).name[lang])
+                ? current.title[lang]
+                : `${current.title[lang]} · ${tripOf(current.trip).name[lang]}`,
+            }}
+            index={open}
+            total={list.length}
+            dir={dir}
+            onStep={go}
+            onClose={close}
+          />
         )}
       </AnimatePresence>
     </main>
