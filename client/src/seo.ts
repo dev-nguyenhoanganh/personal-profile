@@ -5,7 +5,9 @@
 // Relative imports only: this file also runs under plain Node.
 import { copy, type Lang } from './content/copy';
 
-export const SITE_URL = 'https://dev-nguyenhoanganh.github.io/personal-profile';
+// Public address of the site, no trailing slash. Firebase Hosting by default; the GitHub
+// Pages build passes VITE_SITE_URL. Optional chaining keeps this safe under plain Node.
+export const SITE_URL: string = (import.meta.env?.VITE_SITE_URL as string | undefined) ?? 'https://work-nguyenhoanganh.web.app';
 export const SITE_NAME = 'Nguyen Hoang Anh';
 const DEFAULT_IMAGE = 'images/summit-1600.webp';
 
@@ -70,7 +72,7 @@ export function articleSeo(a: { title: string; excerpt: string; date: string; th
   };
 }
 
-// GitHub Pages serves each page as a folder, so the address it settles on ends in a slash
+// Each page is served as a folder (index.html inside), so the address it settles on ends in a slash
 export const pageUrl = (path: string) => SITE_URL + (path === '/' ? '/' : `${path}/`);
 
 const abs = (p: string) => (/^https?:/.test(p) ? p : `${SITE_URL}/${p.replace(/^\//, '')}`);

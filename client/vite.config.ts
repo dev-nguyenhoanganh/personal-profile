@@ -5,8 +5,9 @@ import react from '@vitejs/plugin-react';
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react()],
-  // GitHub Pages serves the site from /personal-profile/
-  base: '/personal-profile/',
+  // Firebase Hosting serves the site from the domain root. The GitHub Pages build
+  // sets BASE_PATH=/personal-profile/ because Pages serves it from a sub-folder.
+  base: process.env.BASE_PATH || '/',
   resolve: {
     alias: { '@': path.resolve(__dirname, 'src') },
   },
