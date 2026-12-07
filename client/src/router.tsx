@@ -2,8 +2,8 @@ import { createContext, useCallback, useContext, useEffect, useState, type React
 import { jumpTo } from '@/hooks/useSmoothScroll';
 
 // A tiny History-API router. Paths are relative to Vite's BASE_URL so the site works
-// under /personal-profile/ on GitHub Pages. Unknown paths fall back to index.html via
-// the 404.html copy made at build time.
+// at the domain root on Firebase Hosting and under /personal-profile/ on GitHub Pages.
+// Unknown paths fall back to index.html (Firebase rewrite, or the 404.html copy on Pages).
 
 const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
 
