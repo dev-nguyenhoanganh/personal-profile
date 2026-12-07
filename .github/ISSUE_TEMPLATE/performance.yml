@@ -1,0 +1,62 @@
+
+name: Hiệu năng (perf)
+description: Cải thiện hiệu năng, độ trễ, chi phí token hoặc tài nguyên
+title: "[Perf]: "
+labels:
+  - triage
+assignees:
+  - dev-nguyenhoanganh
+
+body:
+  # Giới thiệu
+  - type: markdown
+    attributes:
+      value: |
+        Dùng template này để đề xuất cải thiện hiệu năng. Hãy kèm số liệu đo được
+        thay vì chỉ cảm nhận.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Vấn đề hiệu năng
+      description: Phần nào đang chậm hoặc tốn tài nguyên (thời gian, bộ nhớ, token, chi phí API)?
+    validations:
+      required: true
+
+  - type: textarea
+    id: measurement
+    attributes:
+      label: Số liệu hiện tại
+      description: Đo bằng cách nào và kết quả là bao nhiêu?
+      placeholder: "Ví dụ: thời gian phản hồi trung bình 4.2s qua 20 lần chạy"
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposed-change
+    attributes:
+      label: Giải pháp đề xuất
+      description: Cách cải thiện và trade-off đi kèm.
+
+  - type: textarea
+    id: acceptance-criteria
+    attributes:
+      label: Acceptance Criteria
+      description: Mục tiêu đo được để xác nhận cải thiện.
+      placeholder: |
+        - [ ] Giảm ... từ ... xuống ...
+        - [ ] Hành vi không thay đổi; test hiện có vẫn pass
+    validations:
+      required: true
+
+  # Cam kết
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Quy tắc ứng xử
+      description: |
+        Khi tạo issue này, bạn đồng ý tuân theo
+        [Quy tắc ứng xử (Code of Conduct)](https://github.com/dev-nguyenhoanganh/personal-profile/blob/develop/CODE_OF_CONDUCT.md) của dự án.
+      options:
+        - label: Tôi đồng ý tuân theo Quy tắc ứng xử của dự án
+          required: true

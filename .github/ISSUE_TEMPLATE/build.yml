@@ -1,0 +1,73 @@
+
+name: Build và dependency (build)
+description: Thay đổi build system hoặc dependency
+title: "[Build]: "
+labels:
+  - triage
+assignees:
+  - dev-nguyenhoanganh
+
+body:
+  # Giới thiệu
+  - type: markdown
+    attributes:
+      value: |
+        Dùng template này cho thay đổi cấu hình build (Vite, tsconfig...) hoặc
+        thêm, nâng cấp, gỡ bỏ dependency.
+
+  - type: dropdown
+    id: change-type
+    attributes:
+      label: Loại thay đổi
+      options:
+        - Thêm dependency mới
+        - Nâng cấp dependency
+        - Gỡ bỏ dependency
+        - Thay đổi cấu hình build
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Mô tả
+      description: Thay đổi gì, ở package nào?
+      placeholder: "Ví dụ: nâng motion từ x.y.z lên a.b.c trong client/"
+    validations:
+      required: true
+
+  - type: textarea
+    id: reason
+    attributes:
+      label: Lý do
+      description: Vì sao cần thay đổi này? Với dependency mới, vì sao không dùng giải pháp có sẵn?
+    validations:
+      required: true
+
+  - type: textarea
+    id: impact
+    attributes:
+      label: Ảnh hưởng
+      description: Breaking change, thay đổi cách cài đặt hoặc chạy (nếu có).
+
+  - type: textarea
+    id: acceptance-criteria
+    attributes:
+      label: Acceptance Criteria
+      placeholder: |
+        - [ ] Cài đặt và build thành công
+        - [ ] Test hiện có vẫn pass
+    validations:
+      required: true
+
+  # Cam kết
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Quy tắc ứng xử
+      description: |
+        Khi tạo issue này, bạn đồng ý tuân theo
+        [Quy tắc ứng xử (Code of Conduct)](https://github.com/dev-nguyenhoanganh/personal-profile/blob/develop/CODE_OF_CONDUCT.md) của dự án.
+      options:
+        - label: Tôi đồng ý tuân theo Quy tắc ứng xử của dự án
+          required: true

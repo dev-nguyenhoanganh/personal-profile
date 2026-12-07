@@ -1,0 +1,62 @@
+
+name: Định dạng code (style)
+description: Thay đổi format code, không ảnh hưởng đến logic
+title: "[Style]: "
+labels:
+  - triage
+assignees:
+  - dev-nguyenhoanganh
+
+body:
+  # Giới thiệu
+  - type: markdown
+    attributes:
+      value: |
+        Dùng template này cho thay đổi chỉ liên quan đến định dạng
+        (indent, khoảng trắng, dấu chấm phẩy, thứ tự import...), không thay đổi hành vi.
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Mô tả
+      description: Cần thay đổi định dạng gì, và vì sao?
+    validations:
+      required: true
+
+  - type: textarea
+    id: scope
+    attributes:
+      label: Phạm vi
+      description: File, thư mục hoặc trang bị ảnh hưởng.
+      placeholder: "Ví dụ: client/src/components/**/*.tsx"
+    validations:
+      required: true
+
+  - type: input
+    id: tool
+    attributes:
+      label: Công cụ / Quy tắc áp dụng
+      description: Formatter, linter hoặc quy ước được dùng.
+      placeholder: "Ví dụ: Prettier, ESLint"
+
+  - type: textarea
+    id: acceptance-criteria
+    attributes:
+      label: Acceptance Criteria
+      placeholder: |
+        - [ ] Code được format theo quy ước
+        - [ ] Không thay đổi hành vi; test hiện có vẫn pass
+    validations:
+      required: true
+
+  # Cam kết
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Quy tắc ứng xử
+      description: |
+        Khi tạo issue này, bạn đồng ý tuân theo
+        [Quy tắc ứng xử (Code of Conduct)](https://github.com/dev-nguyenhoanganh/personal-profile/blob/develop/CODE_OF_CONDUCT.md) của dự án.
+      options:
+        - label: Tôi đồng ý tuân theo Quy tắc ứng xử của dự án
+          required: true
