@@ -1,0 +1,194 @@
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
+import { useLang } from '@/i18n';
+import { useZoom } from '@/hooks/useZoom';
+import { FILM_SIM, exifOf, type Exif } from '@/content/exif';
+
+export type LightboxPhoto = {
+  id: string; // also the key for its shooting info
+  src: string;
+  alt: string;
+  aspect: number; // width / height
+  color?: string;
+  title: string;
+};
+
+const EASE = [0.22, 1, 0.36, 1] as const;
+
+function exifItems(e: Exif) {
+  const focal = e.focal && (e.focal35 && e.focal35 !== e.focal ? `${e.focal}mm (${e.focal35}mm FF)` : `${e.focal}mm`);
+  return [
+    e.camera,
+    e.lens,
+    focal,
+    e.aperture && `f/${e.aperture}`,
+    e.shutter && (e.shutter.endsWith('s') ? e.shutter : `${e.shutter}s`),
+    e.iso && `ISO ${e.iso}`,
+  ].filter(Boolean) as string[];
+}
+
+// Full-screen photo viewer shared by the Album and Photography pages: the photo fills the
+// screen (whole, never cropped), its title and shooting info sit on a soft gradient along
+// the bottom edge of the photo, and it zooms / pans (see useZoom). The fullscreen button
+// uses the Fullscreen API where the browser supports it.
+export default function Lightbox({
+  photo,
+  index,
+  total,
+  dir,
+  onStep,
+  onClose,
+}: {
+  photo: LightboxPhoto;
+  index: number;
+  total: number;
+  dir: number;
+  onStep: (step: number) => void;
+  onClose: () => void;
+}) {
+  const { t } = useLang();
+  const g = t.gallery;
+  const rootRef = useRef<HTMLDivElement>(null);
+  const zoom = useZoom<HTMLElement, HTMLDivElement>(photo.id);
+  const { zoomIn, zoomOut, reset } = zoom;
+  const [isFull, setIsFull] = useState(false);
+  const canFull = typeof document !== 'undefined' && document.fullscreenEnabled;
+
+  const toggleFull = useCallback(() => {
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    else rootRef.current?.requestFullscreen().catch(() => {});
+  }, []);
+
+  useEffect(() => {
+    const onChange = () => setIsFull(!!document.fullscreenElement);
+    document.addEventListener('fullscreenchange', onChange);
+    return () => {
+      document.removeEventListener('fullscreenchange', onChange);
+      if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    };
+  }, []);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+      if (e.key === 'ArrowRight') onStep(1);
+      if (e.key === 'ArrowLeft') onStep(-1);
+      if (e.key === '+' || e.key === '=') zoomIn();
+      if (e.key === '-') zoomOut();
+      if (e.key === '0') reset();
+      if (e.key === 'f' || e.key === 'F') toggleFull();
+    };
+    window.addEventListener('keydown', onKey);
+    document.body.style.overflow = 'hidden';
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      document.body.style.overflow = '';
+    };
+  }, [onClose, onStep, zoomIn, zoomOut, reset, toggleFull]);
+
+  const exif = exifOf(photo.id);
+  const stop = (e: { stopPropagation: () => void }) => e.stopPropagation();
+
+  return (
+    <motion.div
+      ref={rootRef}
+      className="lightbox"
+      role="dialog"
+      aria-modal="true"
+      aria-label={photo.title}
+      onClick={onClose}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}>
+      <motion.figure
+        ref={zoom.stageRef}
+        className="lightbox__figure"
+        data-zoomed={zoom.zoomed || undefined}
+        data-dragging={zoom.dragging || undefined}
+        style={{ '--ar': photo.aspect } as CSSProperties}
+        onClick={stop}
+        initial={{ scale: 0.96, opacity: 0 }}
+        animate={{ scale: 1, opacity: 1 }}
+        exit={{ scale: 0.97, opacity: 0 }}
+        transition={{ duration: 0.35, ease: EASE }}>
+        <div ref={zoom.contentRef} className="lightbox__zoom" style={zoom.style}>
+          <AnimatePresence initial={false} mode="popLayout">
+            <motion.img
+              key={photo.id}
+              src={photo.src}
+              alt={photo.alt}
+              style={{ aspectRatio: photo.aspect, background: photo.color }}
+              initial={{ opacity: 0, x: dir * 60 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: dir * -60 }}
+              transition={{ duration: 0.45, ease: EASE }}
+            />
+          </AnimatePresence>
+        </div>
+        <figcaption className="lightbox__info" data-zoom-ignore>
+          <p className="lightbox__title">
+            {photo.title}
+            <span>
+              {index + 1}/{total}
+            </span>
+          </p>
+          {exif && (
+            <ul className="lightbox__exif">
+              {exifItems(exif).map((x) => (
+                <li key={x}>{x}</li>
+              ))}
+              <li className="lightbox__film">{FILM_SIM}</li>
+            </ul>
+          )}
+        </figcaption>
+      </motion.figure>
+
+      <button
+        type="button"
+        className="glass lightbox__btn lightbox__nav lightbox__nav--prev"
+        onClick={(e) => (stop(e), onStep(-1))}
+        aria-label={g.prev}>
+        ←
+      </button>
+      <button
+        type="button"
+        className="glass lightbox__btn lightbox__nav lightbox__nav--next"
+        onClick={(e) => (stop(e), onStep(1))}
+        aria-label={g.next}>
+        →
+      </button>
+
+      <div className="lightbox__tools" onClick={stop}>
+        <button
+          type="button"
+          className="glass lightbox__btn"
+          onClick={zoomOut}
+          disabled={!zoom.canZoomOut}
+          aria-label={g.zoomOut}>
+          −
+        </button>
+        <button
+          type="button"
+          className="glass lightbox__btn"
+          onClick={zoomIn}
+          disabled={!zoom.canZoomIn}
+          aria-label={g.zoomIn}>
+          +
+        </button>
+        {canFull && (
+          <button
+            type="button"
+            className="glass lightbox__btn"
+            onClick={toggleFull}
+            aria-pressed={isFull}
+            aria-label={isFull ? g.exitFullscreen : g.fullscreen}>
+            {isFull ? '⤡' : '⤢'}
+          </button>
+        )}
+        <button type="button" className="glass lightbox__btn" onClick={onClose} aria-label={g.close}>
+          ✕
+        </button>
+      </div>
+    </motion.div>
+  );
+}
