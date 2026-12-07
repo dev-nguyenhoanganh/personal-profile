@@ -78,7 +78,9 @@ const en = {
     prev: 'Previous photo',
     next: 'Next photo',
     close: 'Close',
-    hint: 'Use ← → to browse, Esc to close',
+    zoomIn: 'Zoom in',
+    zoomOut: 'Zoom out',
+    hint: 'Use ← → to browse, scroll or double-click to zoom, Esc to close',
   },
   story: {
     eyebrow: 'My story',
@@ -337,7 +339,9 @@ const vi: Copy = {
     prev: 'Ảnh trước',
     next: 'Ảnh sau',
     close: 'Đóng',
-    hint: 'Dùng ← → để xem tiếp, Esc để đóng',
+    zoomIn: 'Phóng to',
+    zoomOut: 'Thu nhỏ',
+    hint: 'Dùng ← → để xem tiếp, cuộn chuột hoặc nhấp đúp để zoom, Esc để đóng',
   },
   story: {
     eyebrow: 'Câu chuyện',
