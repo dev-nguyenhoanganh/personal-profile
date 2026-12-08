@@ -69,9 +69,15 @@ export const mountainNotes: MountainNote[] = [
   },
 ];
 
-// Japanese summits (photographed, no written note yet)
-export const japanSummits = [
-  { title: 'Mt. Fuji', region: 'Shizuoka · Yamanashi', elevation: '3,776 m', year: '' },
+// Summits climbed but with no written note yet
+export type Summit = { title: string; region: string; elevation: string; year: string };
+
+export const vietnamSummits: Summit[] = [
+  { title: 'Hàm Lợn', region: 'Sóc Sơn, Hà Nội', elevation: '462 m', year: '2025' },
+];
+
+export const japanSummits: Summit[] = [
   { title: 'Tateyama', region: 'Northern Japan Alps', elevation: '3,003 m', year: '2026' },
+  { title: 'Mt. Fuji', region: 'Shizuoka · Yamanashi', elevation: '3,776 m', year: '2026' },
   { title: 'Mt. Omuro', region: 'Izu', elevation: '580 m', year: '2026' },
 ];

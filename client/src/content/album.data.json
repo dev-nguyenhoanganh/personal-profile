@@ -758,5 +758,665 @@
     "trip": "yokohama",
     "aspect": 1.5,
     "color": "#837d86"
+  },
+  "bay-night": {
+    "trip": "dong-lam-ha-long",
+    "aspect": 1.5,
+    "color": "#110d0c"
+  },
+  "flag-hill": {
+    "trip": "dong-lam-ha-long",
+    "aspect": 1.5,
+    "color": "#818b7c"
+  },
+  "ha-long-bay-view": {
+    "trip": "dong-lam-ha-long",
+    "aspect": 1.5,
+    "color": "#72818a"
+  },
+  "ha-long-dusk": {
+    "trip": "dong-lam-ha-long",
+    "aspect": 1.5,
+    "color": "#434142"
+  },
+  "lone-pine": {
+    "trip": "dong-lam-ha-long",
+    "aspect": 0.6667,
+    "color": "#a2a180"
+  },
+  "mountain-ridges": {
+    "trip": "dong-lam-ha-long",
+    "aspect": 1.5,
+    "color": "#929c9f"
+  },
+  "pine-hill": {
+    "trip": "dong-lam-ha-long",
+    "aspect": 1.5,
+    "color": "#848972"
+  },
+  "pines-and-clouds": {
+    "trip": "dong-lam-ha-long",
+    "aspect": 1.5,
+    "color": "#5f635b"
+  },
+  "rice-field": {
+    "trip": "dong-lam-ha-long",
+    "aspect": 1.5,
+    "color": "#a1ae98"
+  },
+  "rolling-hills": {
+    "trip": "dong-lam-ha-long",
+    "aspect": 1.5,
+    "color": "#8a957f"
+  },
+  "young-pines": {
+    "trip": "dong-lam-ha-long",
+    "aspect": 1.5,
+    "color": "#8e9e6b"
+  },
+  "apartment-lights": {
+    "trip": "first-days-japan",
+    "aspect": 1.5,
+    "color": "#2b2726"
+  },
+  "arch-bridge": {
+    "trip": "first-days-japan",
+    "aspect": 1.5,
+    "color": "#696c5d"
+  },
+  "city-from-above": {
+    "trip": "first-days-japan",
+    "aspect": 1.5,
+    "color": "#425156"
+  },
+  "drugstore-night": {
+    "trip": "first-days-japan",
+    "aspect": 1.5,
+    "color": "#302627"
+  },
+  "light-trails": {
+    "trip": "first-days-japan",
+    "aspect": 1.5,
+    "color": "#373432"
+  },
+  "museum-sign": {
+    "trip": "first-days-japan",
+    "aspect": 1.5,
+    "color": "#322e33"
+  },
+  "night-road": {
+    "trip": "first-days-japan",
+    "aspect": 1.5,
+    "color": "#413e35"
+  },
+  "passing-train": {
+    "trip": "first-days-japan",
+    "aspect": 1.5,
+    "color": "#3a2e2c"
+  },
+  "pigeons-on-rock": {
+    "trip": "first-days-japan",
+    "aspect": 1.5,
+    "color": "#697c9b"
+  },
+  "quiet-street": {
+    "trip": "first-days-japan",
+    "aspect": 1.5,
+    "color": "#75797e"
+  },
+  "rail-bridge-blue": {
+    "trip": "first-days-japan",
+    "aspect": 1.5,
+    "color": "#6c8399"
+  },
+  "red-torii": {
+    "trip": "first-days-japan",
+    "aspect": 1.5,
+    "color": "#595a5c"
+  },
+  "riverside-green": {
+    "trip": "first-days-japan",
+    "aspect": 1.5,
+    "color": "#545c55"
+  },
+  "summer-clouds": {
+    "trip": "first-days-japan",
+    "aspect": 1.5,
+    "color": "#7b91a8"
+  },
+  "tama-river-bridge": {
+    "trip": "first-days-japan",
+    "aspect": 1.5,
+    "color": "#9ea49d"
+  },
+  "tokyo-station": {
+    "trip": "first-days-japan",
+    "aspect": 1.5,
+    "color": "#606a82"
+  },
+  "under-the-bridge": {
+    "trip": "first-days-japan",
+    "aspect": 1.5,
+    "color": "#5b646e"
+  },
+  "vending-machine": {
+    "trip": "first-days-japan",
+    "aspect": 1.5,
+    "color": "#22272e"
+  },
+  "wing-at-dawn": {
+    "trip": "first-days-japan",
+    "aspect": 0.6667,
+    "color": "#3c455f"
+  },
+  "above-clouds": {
+    "trip": "fuji-climb",
+    "aspect": 1.5,
+    "color": "#7195c1"
+  },
+  "crater": {
+    "trip": "fuji-climb",
+    "aspect": 1.5,
+    "color": "#9d96a8"
+  },
+  "dawn-arms-open": {
+    "trip": "fuji-climb",
+    "aspect": 1.5,
+    "color": "#424e66"
+  },
+  "descent-view": {
+    "trip": "fuji-climb",
+    "aspect": 1.5,
+    "color": "#70869e"
+  },
+  "fifth-station": {
+    "trip": "fuji-climb",
+    "aspect": 1.5,
+    "color": "#635f6c"
+  },
+  "hiker-and-clouds": {
+    "trip": "fuji-climb",
+    "aspect": 1.5,
+    "color": "#8498bb"
+  },
+  "hut-flowers": {
+    "trip": "fuji-climb",
+    "aspect": 1.5,
+    "color": "#796b74"
+  },
+  "lake-before-sunrise": {
+    "trip": "fuji-climb",
+    "aspect": 1.5,
+    "color": "#6e7287"
+  },
+  "lake-from-fuji": {
+    "trip": "fuji-climb",
+    "aspect": 1.5,
+    "color": "#49556c"
+  },
+  "looking-down": {
+    "trip": "fuji-climb",
+    "aspect": 1.5,
+    "color": "#6389b9"
+  },
+  "moon-over-trail": {
+    "trip": "fuji-climb",
+    "aspect": 1.5,
+    "color": "#282a42"
+  },
+  "mountain-hut-below": {
+    "trip": "fuji-climb",
+    "aspect": 1.5,
+    "color": "#7c8a98"
+  },
+  "red-leaves": {
+    "trip": "fuji-climb",
+    "aspect": 1.5,
+    "color": "#6c7155"
+  },
+  "red-meadow": {
+    "trip": "fuji-climb",
+    "aspect": 1.5,
+    "color": "#b2b8bb"
+  },
+  "silhouette": {
+    "trip": "fuji-climb",
+    "aspect": 1.5,
+    "color": "#5d5b60"
+  },
+  "summit-huts": {
+    "trip": "fuji-climb",
+    "aspect": 1.5,
+    "color": "#5d5e70"
+  },
+  "twisted-trees": {
+    "trip": "fuji-climb",
+    "aspect": 1.5,
+    "color": "#878c7b"
+  },
+  "volcanic-slope": {
+    "trip": "fuji-climb",
+    "aspect": 1.5,
+    "color": "#c7ced2"
+  },
+  "bougainvillea-night": {
+    "trip": "hanoi",
+    "aspect": 1.5,
+    "color": "#3e3a34"
+  },
+  "cafe-alley": {
+    "trip": "hanoi",
+    "aspect": 0.6667,
+    "color": "#453a3b"
+  },
+  "cosmos-field": {
+    "trip": "hanoi",
+    "aspect": 1.5,
+    "color": "#3b480c"
+  },
+  "crape-myrtle-park": {
+    "trip": "hanoi",
+    "aspect": 1.5,
+    "color": "#8f948c"
+  },
+  "crape-myrtle-street": {
+    "trip": "hanoi",
+    "aspect": 1.5,
+    "color": "#7b746f"
+  },
+  "fallen-leaves": {
+    "trip": "hanoi",
+    "aspect": 1.5,
+    "color": "#233e09"
+  },
+  "flame-tree-lake": {
+    "trip": "hanoi",
+    "aspect": 1.5,
+    "color": "#939081"
+  },
+  "flame-tree-reflection": {
+    "trip": "hanoi",
+    "aspect": 1.5,
+    "color": "#535d49"
+  },
+  "flame-tree-sky": {
+    "trip": "hanoi",
+    "aspect": 1.5,
+    "color": "#a7c6cc"
+  },
+  "golden-shower": {
+    "trip": "hanoi",
+    "aspect": 1.5,
+    "color": "#25400b"
+  },
+  "lake-pavilion": {
+    "trip": "hanoi",
+    "aspect": 1.5,
+    "color": "#525854"
+  },
+  "lakeside-angler": {
+    "trip": "hanoi",
+    "aspect": 1.5,
+    "color": "#596a7a"
+  },
+  "metro-station-rain": {
+    "trip": "hanoi",
+    "aspect": 1.5,
+    "color": "#41404f"
+  },
+  "nho-cafe-sign": {
+    "trip": "hanoi",
+    "aspect": 1.5,
+    "color": "#525137"
+  },
+  "old-rail-track": {
+    "trip": "hanoi",
+    "aspect": 0.6667,
+    "color": "#627248"
+  },
+  "peach-blossom-charm": {
+    "trip": "hanoi",
+    "aspect": 0.6667,
+    "color": "#614d4d"
+  },
+  "pumpkin-dolls": {
+    "trip": "hanoi",
+    "aspect": 1.5,
+    "color": "#3e2823"
+  },
+  "red-lantern": {
+    "trip": "hanoi",
+    "aspect": 0.6667,
+    "color": "#432820"
+  },
+  "rooftop-window-frame": {
+    "trip": "hanoi",
+    "aspect": 1.5,
+    "color": "#564d3e"
+  },
+  "skyline-night": {
+    "trip": "hanoi",
+    "aspect": 1.5,
+    "color": "#212733"
+  },
+  "tv-tower": {
+    "trip": "hanoi",
+    "aspect": 0.6667,
+    "color": "#4f607c"
+  },
+  "west-lake-night-fishing": {
+    "trip": "hanoi",
+    "aspect": 1.5,
+    "color": "#554f3e"
+  },
+  "white-orchid-tree": {
+    "trip": "hanoi",
+    "aspect": 1.5,
+    "color": "#26481a"
+  },
+  "beach-from-above": {
+    "trip": "nha-trang",
+    "aspect": 1.5,
+    "color": "#8ba1ae"
+  },
+  "bougainvillea-sky": {
+    "trip": "nha-trang",
+    "aspect": 1.5,
+    "color": "#b8cbd4"
+  },
+  "city-dusk": {
+    "trip": "nha-trang",
+    "aspect": 1.5,
+    "color": "#abb2bb"
+  },
+  "clear-water": {
+    "trip": "nha-trang",
+    "aspect": 1.5,
+    "color": "#a1a9a2"
+  },
+  "coastal-road": {
+    "trip": "nha-trang",
+    "aspect": 1.5,
+    "color": "#77817f"
+  },
+  "crashing-waves": {
+    "trip": "nha-trang",
+    "aspect": 1.5,
+    "color": "#858f9a"
+  },
+  "fishing-boats": {
+    "trip": "nha-trang",
+    "aspect": 1.5,
+    "color": "#69818e"
+  },
+  "flag-street": {
+    "trip": "nha-trang",
+    "aspect": 1.5,
+    "color": "#7e6662"
+  },
+  "foam": {
+    "trip": "nha-trang",
+    "aspect": 0.6667,
+    "color": "#bbbbc0"
+  },
+  "garden-house": {
+    "trip": "nha-trang",
+    "aspect": 1.5,
+    "color": "#5d6051"
+  },
+  "hon-chong-rocks": {
+    "trip": "nha-trang",
+    "aspect": 1.5,
+    "color": "#5f6b5d"
+  },
+  "island-from-plane": {
+    "trip": "nha-trang",
+    "aspect": 1.5,
+    "color": "#363e49"
+  },
+  "long-son-roof": {
+    "trip": "nha-trang",
+    "aspect": 1.5,
+    "color": "#695242"
+  },
+  "lotus-and-tower": {
+    "trip": "nha-trang",
+    "aspect": 1.5,
+    "color": "#818179"
+  },
+  "monkey": {
+    "trip": "nha-trang",
+    "aspect": 1.5,
+    "color": "#697043"
+  },
+  "oceanography-museum": {
+    "trip": "nha-trang",
+    "aspect": 1.5,
+    "color": "#154a9e"
+  },
+  "pagoda-bell": {
+    "trip": "nha-trang",
+    "aspect": 0.6667,
+    "color": "#8f7b6f"
+  },
+  "paraglider": {
+    "trip": "nha-trang",
+    "aspect": 1.5,
+    "color": "#728fb5"
+  },
+  "ponagar-pillars": {
+    "trip": "nha-trang",
+    "aspect": 1.5,
+    "color": "#695e50"
+  },
+  "ponagar-towers": {
+    "trip": "nha-trang",
+    "aspect": 1.5,
+    "color": "#71726f"
+  },
+  "reservoir-view": {
+    "trip": "nha-trang",
+    "aspect": 1.5,
+    "color": "#606c71"
+  },
+  "rock-window": {
+    "trip": "nha-trang",
+    "aspect": 1.5,
+    "color": "#535c5d"
+  },
+  "sunrise-beach": {
+    "trip": "nha-trang",
+    "aspect": 0.6667,
+    "color": "#55402a"
+  },
+  "tree-over-rocks": {
+    "trip": "nha-trang",
+    "aspect": 1.5,
+    "color": "#5f6664"
+  },
+  "truong-sa-marker": {
+    "trip": "nha-trang",
+    "aspect": 1.5,
+    "color": "#98929f"
+  },
+  "fireworks": {
+    "trip": "tokyo-sumida",
+    "aspect": 1.5,
+    "color": "#2c2329"
+  },
+  "garden-pine": {
+    "trip": "tokyo-sumida",
+    "aspect": 1.5,
+    "color": "#79835a"
+  },
+  "guard-tower": {
+    "trip": "tokyo-sumida",
+    "aspect": 1.5,
+    "color": "#878e99"
+  },
+  "hozomon": {
+    "trip": "tokyo-sumida",
+    "aspect": 1.5,
+    "color": "#8d828d"
+  },
+  "kaminarimon-lantern": {
+    "trip": "tokyo-sumida",
+    "aspect": 1.5,
+    "color": "#875965"
+  },
+  "long-guardhouse": {
+    "trip": "tokyo-sumida",
+    "aspect": 1.5,
+    "color": "#7a7a7f"
+  },
+  "moat-and-towers": {
+    "trip": "tokyo-sumida",
+    "aspect": 1.5,
+    "color": "#697466"
+  },
+  "moat-swan": {
+    "trip": "tokyo-sumida",
+    "aspect": 1.5,
+    "color": "#4f5151"
+  },
+  "oleander": {
+    "trip": "tokyo-sumida",
+    "aspect": 1.5,
+    "color": "#3d3c3d"
+  },
+  "palace-moat": {
+    "trip": "tokyo-sumida",
+    "aspect": 1.5,
+    "color": "#556056"
+  },
+  "pink-sky": {
+    "trip": "tokyo-sumida",
+    "aspect": 1.5,
+    "color": "#8a6972"
+  },
+  "river-sunset": {
+    "trip": "tokyo-sumida",
+    "aspect": 1.5,
+    "color": "#534947"
+  },
+  "shrine-gate": {
+    "trip": "tokyo-sumida",
+    "aspect": 1.5,
+    "color": "#756e66"
+  },
+  "skytree": {
+    "trip": "tokyo-sumida",
+    "aspect": 1.5,
+    "color": "#848a9f"
+  },
+  "stone-wall-moat": {
+    "trip": "tokyo-sumida",
+    "aspect": 1.5,
+    "color": "#757c80"
+  },
+  "sumida-boats": {
+    "trip": "tokyo-sumida",
+    "aspect": 1.5,
+    "color": "#a7a8b7"
+  },
+  "tokagakudo": {
+    "trip": "tokyo-sumida",
+    "aspect": 1.5,
+    "color": "#6a7e93"
+  },
+  "white-hydrangea": {
+    "trip": "tokyo-sumida",
+    "aspect": 1.5,
+    "color": "#4c5d3d"
+  },
+  "blue-sky-ridge": {
+    "trip": "yen-tu",
+    "aspect": 1.5,
+    "color": "#6a798e"
+  },
+  "buddha-statue": {
+    "trip": "yen-tu",
+    "aspect": 1.5,
+    "color": "#747279"
+  },
+  "cable-car": {
+    "trip": "yen-tu",
+    "aspect": 1.5,
+    "color": "#686b65"
+  },
+  "forest-slope": {
+    "trip": "yen-tu",
+    "aspect": 1.5,
+    "color": "#6a6f63"
+  },
+  "forest-stream": {
+    "trip": "yen-tu",
+    "aspect": 0.6667,
+    "color": "#524f44"
+  },
+  "grazing-horse": {
+    "trip": "yen-tu",
+    "aspect": 1.5,
+    "color": "#7a804f"
+  },
+  "hoa-yen-roof": {
+    "trip": "yen-tu",
+    "aspect": 1.5,
+    "color": "#b49d9d"
+  },
+  "incense-fans": {
+    "trip": "yen-tu",
+    "aspect": 1.5,
+    "color": "#432834"
+  },
+  "lanterns": {
+    "trip": "yen-tu",
+    "aspect": 1.5,
+    "color": "#5d4849"
+  },
+  "mountain-village": {
+    "trip": "yen-tu",
+    "aspect": 1.5,
+    "color": "#525a55"
+  },
+  "reflection-pool": {
+    "trip": "yen-tu",
+    "aspect": 1.5,
+    "color": "#33363d"
+  },
+  "stairs-to-mountain": {
+    "trip": "yen-tu",
+    "aspect": 1.5,
+    "color": "#586264"
+  },
+  "stone-cairns": {
+    "trip": "yen-tu",
+    "aspect": 1.5,
+    "color": "#635c54"
+  },
+  "stone-trail": {
+    "trip": "yen-tu",
+    "aspect": 1.5,
+    "color": "#454e4a"
+  },
+  "tower-in-mist": {
+    "trip": "yen-tu",
+    "aspect": 0.6667,
+    "color": "#7d8b85"
+  },
+  "tower-on-ridge": {
+    "trip": "yen-tu",
+    "aspect": 1.5,
+    "color": "#95907c"
+  },
+  "tower-valley": {
+    "trip": "yen-tu",
+    "aspect": 1.5,
+    "color": "#7f9194"
+  },
+  "village-gate": {
+    "trip": "yen-tu",
+    "aspect": 1.5,
+    "color": "#7d818b"
   }
 }
