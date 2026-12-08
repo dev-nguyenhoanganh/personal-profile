@@ -62,14 +62,17 @@ function useHeroCovering(path: string) {
     const queue = () => {
       if (!raf) raf = requestAnimationFrame(check);
     };
-    // the page swaps in after the route changes, so look again once it has rendered
-    const late = window.setTimeout(check, 400);
+    // The new page mounts only after the page transition, so a check right after the route
+    // change finds no hero yet. Watch the DOM instead: when the hero appears (or leaves),
+    // measure again. Mutations are batched into one check per frame.
+    const watch = new MutationObserver(queue);
+    watch.observe(document.body, { childList: true, subtree: true });
     check();
     window.addEventListener('scroll', queue, { passive: true });
     window.addEventListener('resize', queue);
     return () => {
       cancelAnimationFrame(raf);
-      window.clearTimeout(late);
+      watch.disconnect();
       window.removeEventListener('scroll', queue);
       window.removeEventListener('resize', queue);
     };

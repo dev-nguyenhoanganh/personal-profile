@@ -3047,7 +3047,8 @@ a.card:hover {
 .sidebar[data-aside] {
   translate: calc(-100% - 2 * var(--sidebar-gap)) 0;
 }
-.sidebar[data-aside]:focus-within {
+/* only keyboard focus brings it back: a mouse click on a link (e.g. the name, to go home) must not */
+.sidebar[data-aside]:has(:focus-visible) {
   translate: 0 0;
 }
 @media (min-width: 1024px) {
