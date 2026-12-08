@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'motion/react';
 import { useLang } from '@/i18n';
-import { japanSummits, mountainNotes } from '@/content/mountains';
+import { japanSummits, mountainNotes, vietnamSummits, type Summit } from '@/content/mountains';
 import { GlassCard } from '@/components/Glass';
 import Reveal from '@/components/Reveal';
 import Doodle from '@/components/Doodle';
@@ -97,19 +97,27 @@ export default function Outdoors() {
             </li>
           ))}
         </ul>
+        <SummitList summits={vietnamSummits} />
         <p className="peaks__group">{o.japan}</p>
-        <ul className="peaks__list peaks__list--compact">
-          {japanSummits.map((m) => (
-            <li key={m.title} className="peak peak--static">
-              <span className="peak__year">{m.year}</span>
-              <span className="peak__name">{m.title}</span>
-              <span className="peak__meta">
-                {m.region} · {m.elevation}
-              </span>
-            </li>
-          ))}
-        </ul>
+        <SummitList summits={japanSummits} />
       </div>
     </section>
+  );
+}
+
+// Summits without a written note: a compact, non-clickable row each.
+function SummitList({ summits }: { summits: Summit[] }) {
+  return (
+    <ul className="peaks__list peaks__list--compact">
+      {summits.map((m) => (
+        <li key={m.title} className="peak peak--static">
+          <span className="peak__year">{m.year}</span>
+          <span className="peak__name">{m.title}</span>
+          <span className="peak__meta">
+            {m.region} · {m.elevation}
+          </span>
+        </li>
+      ))}
+    </ul>
   );
 }
