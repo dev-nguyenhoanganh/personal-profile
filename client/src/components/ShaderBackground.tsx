@@ -4,9 +4,9 @@ import { useEffect, useRef } from 'react';
 // smoke rising up the left of the page in an endless S. By night it burns orange on
 // warm near-black; by day it is a soft apricot silk on cream paper. The ribbon is
 // anchored to the page, so scrolling carries it along like a stream that never ends,
-// light flows slowly along it like water, and the pointer stirs a gentle eddy in it.
+// and the whole stream keeps rising on its own, slowly, like water flowing upward.
 // The home hero keeps its photo clear: the smoke starts below it.
-// It pauses when the tab is hidden and draws still frames (no drift, no eddy) when
+// It pauses when the tab is hidden and draws still frames (no drift) when
 // the user prefers reduced motion. Everything is drawn here: no images.
 
 const VERT = `attribute vec2 p; void main(){ gl_Position = vec4(p, 0.0, 1.0); }`;
@@ -15,9 +15,7 @@ const FRAG = `
 precision highp float;
 uniform vec2 uRes;
 uniform float uTime;
-uniform vec2 uMouse;
 uniform float uScroll; // page scroll, in viewport heights
-uniform float uStir;   // how fast the pointer has been moving, eased
 uniform float uHide;   // share of the viewport, from the top, still covered by the home hero
 
 uniform float uDark;
@@ -64,24 +62,17 @@ void main(){
   vec2 p = (uv - 0.5) * vec2(aspect, 1.0);
   float t = uTime * 0.05;
 
-  // the pointer stirs an eddy: twist space around it, more when it moves fast
-  vec2 mp = (uMouse - 0.5) * vec2(aspect, 1.0);
-  vec2 dm = p - mp;
-  float fall = exp(-dot(dm, dm) / 0.03);
-  float swirl = fall * (0.25 + uStir * 3.0);
-  float cs = cos(swirl), sn = sin(swirl);
-  p = mp + mat2(cs, sn, -sn, cs) * dm;
-  p += normalize(dm + 1e-4) * fall * 0.025; // and gently parts the smoke
-
   // page space: scrolling down carries the ribbon up with the content (a little slower, for depth)
   float pageY = p.y - uScroll * 0.7;
+  // and the stream rises on its own: about a third of a screen every ten seconds
+  float flowY = pageY - t * 0.7;
   float cx = -0.18 * aspect - 0.02; // just right of the sidebar on desktop
   float amp = 0.16 * clamp(aspect, 0.6, 1.1);
 
   // water, not grit: one soft, low-frequency warp that flows upward over time
-  vec2 w = vec2(snoise(vec2(p.x * 0.8, pageY * 0.8 - t * 1.5)),
-                snoise(vec2(p.x * 0.8 + 5.2, pageY * 0.8 - t * 1.2)));
-  vec2 q = vec2(p.x, pageY) + w * 0.04;
+  vec2 w = vec2(snoise(vec2(p.x * 0.8, flowY * 0.8 - t * 0.6)),
+                snoise(vec2(p.x * 0.8 + 5.2, flowY * 0.8 - t * 0.5)));
+  vec2 q = vec2(p.x, flowY) + w * 0.04;
   float along = q.y;
 
   float x = cx + spine(along, amp, t);
@@ -109,8 +100,6 @@ void main(){
   strands *= flow * wisp * body;
   body *= flow * wisp;
   glow *= mix(0.7, 1.0, flow);
-  // the eddy glows a little where the pointer touches the smoke
-  body *= 1.0 + fall * 0.35;
 
   // no smoke behind the home hero (it has its own photo): it rises out from under the hero's edge
   float show = smoothstep(uHide, uHide + 0.22, 1.0 - uv.y);
@@ -180,18 +169,13 @@ export default function ShaderBackground() {
 
     const uRes = gl.getUniformLocation(prog, 'uRes');
     const uTime = gl.getUniformLocation(prog, 'uTime');
-    const uMouse = gl.getUniformLocation(prog, 'uMouse');
     const uScroll = gl.getUniformLocation(prog, 'uScroll');
     const uDark = gl.getUniformLocation(prog, 'uDark');
-    const uStir = gl.getUniformLocation(prog, 'uStir');
     const uHide = gl.getUniformLocation(prog, 'uHide');
     let dark = document.documentElement.dataset.theme === 'dark' ? 1 : 0;
 
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    // start off-screen so there is no eddy until the pointer arrives
-    const mouse = { x: -2, y: -2, tx: -2, ty: -2 };
     let scroll = window.scrollY / window.innerHeight;
-    let stir = 0;
     let hide = 0;
     let raf = 0;
     const start = performance.now();
@@ -205,22 +189,13 @@ export default function ShaderBackground() {
     };
 
     const frame = (now: number) => {
-      // ease everything so nothing jumps: pointer, scroll and page changes
-      const px = mouse.x;
-      const py = mouse.y;
-      mouse.x += (mouse.tx - mouse.x) * (reduce ? 1 : 0.08);
-      mouse.y += (mouse.ty - mouse.y) * (reduce ? 1 : 0.08);
-      // the eddy grows with pointer speed and settles back slowly, like water
-      const speed = Math.hypot(mouse.x - px, mouse.y - py);
-      stir = reduce ? 0 : Math.min(1, stir * 0.96 + speed * 2.5);
+      // ease everything so nothing jumps: scroll and page changes
       // smooth scrolling already eases scrollY, so follow it closely to keep the ribbon glued to the page
       const target = window.scrollY / window.innerHeight;
       scroll += (target - scroll) * (reduce ? 1 : 0.35);
       gl.uniform2f(uRes, canvas.width, canvas.height);
       gl.uniform1f(uTime, reduce ? 12 : (now - start) / 1000);
-      gl.uniform2f(uMouse, mouse.x, mouse.y);
       gl.uniform1f(uScroll, scroll);
-      gl.uniform1f(uStir, stir);
       // how much of the screen the home hero still covers; eased so page changes fade, not pop
       const hero = document.querySelector('.hero');
       const heroBottom = hero ? Math.max(0, hero.getBoundingClientRect().bottom / window.innerHeight) : 0;
@@ -234,16 +209,6 @@ export default function ShaderBackground() {
       if (!reduce) raf = requestAnimationFrame(frame);
     };
 
-    const onMove = (e: PointerEvent) => {
-      if (reduce) return;
-      mouse.tx = e.clientX / window.innerWidth;
-      mouse.ty = 1 - e.clientY / window.innerHeight;
-      // first sighting: jump there instead of sweeping in from off-screen
-      if (mouse.x < -1) {
-        mouse.x = mouse.tx;
-        mouse.y = mouse.ty;
-      }
-    };
     const onVisibility = () => {
       cancelAnimationFrame(raf);
       if (!document.hidden) raf = requestAnimationFrame(frame);
@@ -253,13 +218,11 @@ export default function ShaderBackground() {
     resize();
     raf = requestAnimationFrame(frame);
     window.addEventListener('resize', resize);
-    window.addEventListener('pointermove', onMove, { passive: true });
     window.addEventListener('scroll', onStill, { passive: true });
     document.addEventListener('visibilitychange', onVisibility);
     return () => {
       cancelAnimationFrame(raf);
       window.removeEventListener('resize', resize);
-      window.removeEventListener('pointermove', onMove);
       window.removeEventListener('scroll', onStill);
       document.removeEventListener('visibilitychange', onVisibility);
     };
