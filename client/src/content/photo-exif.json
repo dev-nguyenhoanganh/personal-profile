@@ -1,4 +1,14 @@
 {
+  "above-clouds": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF35mmF1.4 R",
+    "focal": 35,
+    "focal35": 53,
+    "aperture": 8.0,
+    "shutter": "1/250",
+    "iso": 100,
+    "date": "2026-08-01"
+  },
   "afterglow-silhouette": {
     "camera": "Fujifilm X-M5",
     "lens": "XF33mmF1.4 R LM WR",
@@ -18,6 +28,26 @@
     "shutter": "1/640",
     "iso": 160,
     "date": "2026-10-10"
+  },
+  "apartment-lights": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF35mmF1.4 R",
+    "focal": 35,
+    "focal35": 53,
+    "aperture": 1.4,
+    "shutter": "1/180",
+    "iso": 3200,
+    "date": "2026-07-17"
+  },
+  "arch-bridge": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF35mmF1.4 R",
+    "focal": 35,
+    "focal35": 53,
+    "aperture": 7.1,
+    "shutter": "1/180",
+    "iso": 80,
+    "date": "2026-07-19"
   },
   "autumn-maple": {
     "camera": "Fujifilm X-M5",
@@ -59,6 +89,26 @@
     "iso": 160,
     "date": "2026-09-06"
   },
+  "bay-night": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF35mmF1.4 R",
+    "focal": 35,
+    "focal35": 53,
+    "aperture": 1.6,
+    "shutter": "1/160",
+    "iso": 400,
+    "date": "2026-06-06"
+  },
+  "beach-from-above": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF35mmF1.4 R",
+    "focal": 35,
+    "focal35": 53,
+    "aperture": 8.0,
+    "shutter": "1/1600",
+    "iso": 1250,
+    "date": "2026-04-10"
+  },
   "birch-forest": {
     "camera": "Fujifilm X-M5",
     "lens": "XF35mmF1.4 R",
@@ -79,6 +129,16 @@
     "iso": 160,
     "date": "2026-10-11"
   },
+  "blue-sky-ridge": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF35mmF1.4 R",
+    "focal": 35,
+    "focal35": 53,
+    "aperture": 3.2,
+    "shutter": "1/3200",
+    "iso": 125,
+    "date": "2026-06-07"
+  },
   "bonnet-bus": {
     "camera": "Fujifilm X-M5",
     "lens": "XF35mmF1.4 R",
@@ -89,6 +149,36 @@
     "iso": 250,
     "date": "2026-09-13"
   },
+  "bougainvillea-night": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF35mmF1.4 R",
+    "focal": 35,
+    "focal35": 53,
+    "aperture": 1.4,
+    "shutter": "1/125",
+    "iso": 2500,
+    "date": "2026-02-23"
+  },
+  "bougainvillea-sky": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF35mmF1.4 R",
+    "focal": 35,
+    "focal35": 53,
+    "aperture": 5.6,
+    "shutter": "1/800",
+    "iso": 400,
+    "date": "2026-04-10"
+  },
+  "buddha-statue": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF35mmF1.4 R",
+    "focal": 35,
+    "focal35": 53,
+    "aperture": 3.2,
+    "shutter": "1/3200",
+    "iso": 125,
+    "date": "2026-06-07"
+  },
   "butterfly": {
     "camera": "Fujifilm X-M5",
     "lens": "XF55-200mmF3.5-4.8 R LM OIS",
@@ -98,6 +188,26 @@
     "shutter": "1/1100",
     "iso": 400,
     "date": "2026-10-01"
+  },
+  "cable-car": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF35mmF1.4 R",
+    "focal": 35,
+    "focal35": 53,
+    "aperture": 2.0,
+    "shutter": "1/800",
+    "iso": 100,
+    "date": "2026-06-07"
+  },
+  "cafe-alley": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF35mmF1.4 R",
+    "focal": 35,
+    "focal35": 53,
+    "aperture": 1.4,
+    "shutter": "1/125",
+    "iso": 160,
+    "date": "2026-05-09"
   },
   "campsite-entrance": {
     "camera": "Fujifilm X-M5",
@@ -129,6 +239,36 @@
     "iso": 200,
     "date": "2026-10-18"
   },
+  "city-dusk": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF35mmF1.4 R",
+    "focal": 35,
+    "focal35": 53,
+    "aperture": 3.6,
+    "shutter": "1/200",
+    "iso": 125,
+    "date": "2026-04-10"
+  },
+  "city-from-above": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF35mmF1.4 R",
+    "focal": 35,
+    "focal35": 53,
+    "aperture": 4.5,
+    "shutter": "1/500",
+    "iso": 100,
+    "date": "2026-07-15"
+  },
+  "clear-water": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF35mmF1.4 R",
+    "focal": 35,
+    "focal35": 53,
+    "aperture": 2.2,
+    "shutter": "1/250",
+    "iso": 100,
+    "date": "2026-04-10"
+  },
   "clouded-peaks": {
     "camera": "Fujifilm X-M5",
     "lens": "XF35mmF1.4 R",
@@ -138,6 +278,16 @@
     "shutter": "1/280",
     "iso": 160,
     "date": "2026-09-06"
+  },
+  "coastal-road": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF35mmF1.4 R",
+    "focal": 35,
+    "focal35": 53,
+    "aperture": 5.0,
+    "shutter": "1/800",
+    "iso": 125,
+    "date": "2026-04-12"
   },
   "cosmos-bee": {
     "camera": "Fujifilm X-M5",
@@ -149,6 +299,16 @@
     "iso": 400,
     "date": "2026-10-01"
   },
+  "cosmos-field": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF35mmF1.4 R",
+    "focal": 35,
+    "focal35": 53,
+    "aperture": 4.0,
+    "shutter": "1/500",
+    "iso": 160,
+    "date": "2026-05-31"
+  },
   "cosmos-sky": {
     "camera": "Fujifilm X-M5",
     "lens": "XF35mmF1.4 R",
@@ -159,6 +319,46 @@
     "iso": 200,
     "date": "2026-09-13"
   },
+  "crape-myrtle-park": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF35mmF1.4 R",
+    "focal": 35,
+    "focal35": 53,
+    "aperture": 1.4,
+    "shutter": "1/640",
+    "iso": 100,
+    "date": "2026-05-09"
+  },
+  "crape-myrtle-street": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF35mmF1.4 R",
+    "focal": 35,
+    "focal35": 53,
+    "aperture": 1.4,
+    "shutter": "1/160",
+    "iso": 125,
+    "date": "2026-05-09"
+  },
+  "crashing-waves": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF35mmF1.4 R",
+    "focal": 35,
+    "focal35": 53,
+    "aperture": 5.6,
+    "shutter": "1/800",
+    "iso": 160,
+    "date": "2026-04-12"
+  },
+  "crater": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF35mmF1.4 R",
+    "focal": 35,
+    "focal35": 53,
+    "aperture": 2.0,
+    "shutter": "1/1600",
+    "iso": 200,
+    "date": "2026-08-01"
+  },
   "creek-portrait": {
     "camera": "Fujifilm X-M5",
     "lens": "XF35mmF1.4 R",
@@ -168,6 +368,36 @@
     "shutter": "1/180",
     "iso": 400,
     "date": "2026-09-06"
+  },
+  "dawn-arms-open": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF35mmF1.4 R",
+    "focal": 35,
+    "focal35": 53,
+    "aperture": 1.4,
+    "shutter": "1/60",
+    "iso": 1250,
+    "date": "2026-08-01"
+  },
+  "descent-view": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF35mmF1.4 R",
+    "focal": 35,
+    "focal35": 53,
+    "aperture": 5.0,
+    "shutter": "1/500",
+    "iso": 100,
+    "date": "2026-08-01"
+  },
+  "drugstore-night": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF35mmF1.4 R",
+    "focal": 35,
+    "focal35": 53,
+    "aperture": 1.4,
+    "shutter": "1/180",
+    "iso": 200,
+    "date": "2026-07-17"
   },
   "dusk-cheer": {
     "camera": "Fujifilm X-M5",
@@ -279,6 +509,126 @@
     "iso": 160,
     "date": "2026-09-13"
   },
+  "fallen-leaves": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF35mmF1.4 R",
+    "focal": 35,
+    "focal35": 53,
+    "aperture": 5.6,
+    "shutter": "1/320",
+    "iso": 125,
+    "date": "2026-05-31"
+  },
+  "fifth-station": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF18mmF2 R",
+    "focal": 18,
+    "focal35": 27,
+    "aperture": 2.2,
+    "shutter": "1/1250",
+    "iso": 125,
+    "date": "2026-08-01"
+  },
+  "fireworks": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF35mmF1.4 R",
+    "focal": 35,
+    "focal35": 53,
+    "aperture": 1.4,
+    "shutter": "1/160",
+    "iso": 1250,
+    "date": "2026-07-25"
+  },
+  "fishing-boats": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF35mmF1.4 R",
+    "focal": 35,
+    "focal35": 53,
+    "aperture": 5.0,
+    "shutter": "1/1250",
+    "iso": 125,
+    "date": "2026-04-12"
+  },
+  "flag-hill": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF35mmF1.4 R",
+    "focal": 35,
+    "focal35": 53,
+    "aperture": 5.0,
+    "shutter": "1/500",
+    "iso": 160,
+    "date": "2026-06-06"
+  },
+  "flag-street": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF35mmF1.4 R",
+    "focal": 35,
+    "focal35": 53,
+    "aperture": 5.6,
+    "shutter": "1/1250",
+    "iso": 400,
+    "date": "2026-04-10"
+  },
+  "flame-tree-lake": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF35mmF1.4 R",
+    "focal": 35,
+    "focal35": 53,
+    "aperture": 2.8,
+    "shutter": "1/640",
+    "iso": 160,
+    "date": "2026-05-31"
+  },
+  "flame-tree-reflection": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF35mmF1.4 R",
+    "focal": 35,
+    "focal35": 53,
+    "aperture": 5.6,
+    "shutter": "1/200",
+    "iso": 125,
+    "date": "2026-05-31"
+  },
+  "flame-tree-sky": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF35mmF1.4 R",
+    "focal": 35,
+    "focal35": 53,
+    "aperture": 5.6,
+    "shutter": "1/180",
+    "iso": 125,
+    "date": "2026-05-31"
+  },
+  "foam": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF35mmF1.4 R",
+    "focal": 35,
+    "focal35": 53,
+    "aperture": 1.4,
+    "shutter": "1/1000",
+    "iso": 200,
+    "date": "2026-04-11"
+  },
+  "forest-slope": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF35mmF1.4 R",
+    "focal": 35,
+    "focal35": 53,
+    "aperture": 2.0,
+    "shutter": "1/500",
+    "iso": 100,
+    "date": "2026-06-07"
+  },
+  "forest-stream": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF35mmF1.4 R",
+    "focal": 35,
+    "focal35": 53,
+    "aperture": 2.0,
+    "shutter": "1/500",
+    "iso": 100,
+    "date": "2026-06-07"
+  },
   "fuji-blue-sky": {
     "camera": "Fujifilm X-M5",
     "lens": "XF33mmF1.4 R LM WR",
@@ -359,6 +709,26 @@
     "iso": 400,
     "date": "2026-10-01"
   },
+  "garden-house": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF35mmF1.4 R",
+    "focal": 35,
+    "focal35": 53,
+    "aperture": 5.6,
+    "shutter": "1/180",
+    "iso": 160,
+    "date": "2026-04-10"
+  },
+  "garden-pine": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF35mmF1.4 R",
+    "focal": 35,
+    "focal35": 53,
+    "aperture": 5.0,
+    "shutter": "1/320",
+    "iso": 200,
+    "date": "2026-07-25"
+  },
   "ginkgo-avenue": {
     "camera": "Fujifilm X-M5",
     "lens": "XF56mmF1.2 R WR",
@@ -379,6 +749,26 @@
     "iso": 500,
     "date": "2026-10-17"
   },
+  "golden-shower": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF56mmF1.2 R WR",
+    "focal": 56,
+    "focal35": 84,
+    "aperture": 3.6,
+    "shutter": "1/400",
+    "iso": 160,
+    "date": "2026-05-31"
+  },
+  "grazing-horse": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF35mmF1.4 R",
+    "focal": 35,
+    "focal35": 53,
+    "aperture": 5.6,
+    "shutter": "1/320",
+    "iso": 100,
+    "date": "2026-06-07"
+  },
   "green-path": {
     "camera": "Fujifilm X-M5",
     "lens": "XF35mmF1.4 R",
@@ -388,6 +778,36 @@
     "shutter": "1/240",
     "iso": 250,
     "date": "2026-09-13"
+  },
+  "guard-tower": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF35mmF1.4 R",
+    "focal": 35,
+    "focal35": 53,
+    "aperture": 5.6,
+    "shutter": "1/640",
+    "iso": 200,
+    "date": "2026-07-25"
+  },
+  "ha-long-bay-view": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF35mmF1.4 R",
+    "focal": 35,
+    "focal35": 53,
+    "aperture": 5.6,
+    "shutter": "1/320",
+    "iso": 160,
+    "date": "2026-06-06"
+  },
+  "ha-long-dusk": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF35mmF1.4 R",
+    "focal": 35,
+    "focal35": 53,
+    "aperture": 1.4,
+    "shutter": "1/125",
+    "iso": 400,
+    "date": "2026-06-06"
   },
   "hakone": {
     "camera": "Fujifilm X-M5",
@@ -419,6 +839,16 @@
     "iso": 200,
     "date": "2026-10-22"
   },
+  "hiker-and-clouds": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF35mmF1.4 R",
+    "focal": 35,
+    "focal35": 53,
+    "aperture": 8.0,
+    "shutter": "1/200",
+    "iso": 100,
+    "date": "2026-08-01"
+  },
   "hilltop-gazebo": {
     "camera": "Fujifilm X-M5",
     "lens": "XF33mmF1.4 R LM WR",
@@ -428,6 +858,26 @@
     "shutter": "1/500",
     "iso": 160,
     "date": "2026-10-22"
+  },
+  "hoa-yen-roof": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF35mmF1.4 R",
+    "focal": 35,
+    "focal35": 53,
+    "aperture": 2.0,
+    "shutter": "1/2500",
+    "iso": 100,
+    "date": "2026-06-07"
+  },
+  "hon-chong-rocks": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF35mmF1.4 R",
+    "focal": 35,
+    "focal35": 53,
+    "aperture": 5.6,
+    "shutter": "1/400",
+    "iso": 125,
+    "date": "2026-04-10"
   },
   "hotaka-bridge": {
     "camera": "Fujifilm X-M5",
@@ -459,6 +909,26 @@
     "iso": 800,
     "date": "2026-10-10"
   },
+  "hozomon": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF35mmF1.4 R",
+    "focal": 35,
+    "focal35": 53,
+    "aperture": 5.6,
+    "shutter": "1/400",
+    "iso": 400,
+    "date": "2026-07-25"
+  },
+  "hut-flowers": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF35mmF1.4 R",
+    "focal": 35,
+    "focal35": 53,
+    "aperture": 2.2,
+    "shutter": "1/320",
+    "iso": 100,
+    "date": "2026-08-01"
+  },
   "hut-golden-hour": {
     "camera": "Fujifilm X-M5",
     "lens": "XF55-200mmF3.5-4.8 R LM OIS",
@@ -469,6 +939,16 @@
     "iso": 800,
     "date": "2026-10-10"
   },
+  "incense-fans": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF35mmF1.4 R",
+    "focal": 35,
+    "focal35": 53,
+    "aperture": 1.4,
+    "shutter": "1/160",
+    "iso": 100,
+    "date": "2026-06-07"
+  },
   "iron-kettle": {
     "camera": "Fujifilm X-M5",
     "lens": "XF35mmF1.4 R",
@@ -478,6 +958,16 @@
     "shutter": "1/28",
     "iso": 320,
     "date": "2026-09-13"
+  },
+  "island-from-plane": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF35mmF1.4 R",
+    "focal": 35,
+    "focal35": 53,
+    "aperture": 1.4,
+    "shutter": "1/160",
+    "iso": 800,
+    "date": "2026-04-09"
   },
   "jigokudani-steam": {
     "camera": "Fujifilm X-M5",
@@ -508,6 +998,16 @@
     "shutter": "1/400",
     "iso": 160,
     "date": "2026-08-08"
+  },
+  "kaminarimon-lantern": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF35mmF1.4 R",
+    "focal": 35,
+    "focal35": 53,
+    "aperture": 2.8,
+    "shutter": "1/400",
+    "iso": 400,
+    "date": "2026-07-25"
   },
   "kappa-bridge": {
     "camera": "Fujifilm X-M5",
@@ -609,6 +1109,16 @@
     "iso": 160,
     "date": "2026-10-22"
   },
+  "lake-before-sunrise": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF35mmF1.4 R",
+    "focal": 35,
+    "focal35": 53,
+    "aperture": 2.0,
+    "shutter": "1/60",
+    "iso": 250,
+    "date": "2026-08-01"
+  },
   "lake-cruise": {
     "camera": "Fujifilm X-M5",
     "lens": "XF55-200mmF3.5-4.8 R LM OIS",
@@ -618,6 +1128,26 @@
     "shutter": "1/1000",
     "iso": 160,
     "date": "2026-10-01"
+  },
+  "lake-from-fuji": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF35mmF1.4 R",
+    "focal": 35,
+    "focal35": 53,
+    "aperture": 8.0,
+    "shutter": "1/1250",
+    "iso": 100,
+    "date": "2026-08-01"
+  },
+  "lake-pavilion": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF35mmF1.4 R",
+    "focal": 35,
+    "focal35": 53,
+    "aperture": 2.8,
+    "shutter": "1/800",
+    "iso": 100,
+    "date": "2026-05-09"
   },
   "lake-town": {
     "camera": "Fujifilm X-M5",
@@ -639,6 +1169,16 @@
     "iso": 160,
     "date": "2026-10-01"
   },
+  "lakeside-angler": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF35mmF1.4 R",
+    "focal": 35,
+    "focal35": 53,
+    "aperture": 2.0,
+    "shutter": "1/2000",
+    "iso": 125,
+    "date": "2026-05-31"
+  },
   "lakeside-rest": {
     "camera": "Fujifilm X-M5",
     "lens": "XF55-200mmF3.5-4.8 R LM OIS",
@@ -659,6 +1199,16 @@
     "iso": 200,
     "date": "2026-09-13"
   },
+  "lanterns": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF35mmF1.4 R",
+    "focal": 35,
+    "focal35": 53,
+    "aperture": 1.4,
+    "shutter": "1/500",
+    "iso": 100,
+    "date": "2026-06-07"
+  },
   "larch-forest": {
     "camera": "Fujifilm X-M5",
     "lens": "XF33mmF1.4 R LM WR",
@@ -678,6 +1228,66 @@
     "shutter": "1/180",
     "iso": 320,
     "date": "2026-09-06"
+  },
+  "light-trails": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF35mmF1.4 R",
+    "focal": 35,
+    "focal35": 53,
+    "aperture": 14.0,
+    "shutter": "10s",
+    "iso": 80,
+    "date": "2026-07-24"
+  },
+  "lone-pine": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF56mmF1.2 R WR",
+    "focal": 56,
+    "focal35": 84,
+    "aperture": 2.0,
+    "shutter": "1/1600",
+    "iso": 160,
+    "date": "2026-06-06"
+  },
+  "long-guardhouse": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF35mmF1.4 R",
+    "focal": 35,
+    "focal35": 53,
+    "aperture": 5.6,
+    "shutter": "1/320",
+    "iso": 250,
+    "date": "2026-07-25"
+  },
+  "long-son-roof": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF35mmF1.4 R",
+    "focal": 35,
+    "focal35": 53,
+    "aperture": 8.0,
+    "shutter": "1/800",
+    "iso": 400,
+    "date": "2026-04-10"
+  },
+  "looking-down": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF35mmF1.4 R",
+    "focal": 35,
+    "focal35": 53,
+    "aperture": 8.0,
+    "shutter": "1/320",
+    "iso": 100,
+    "date": "2026-08-01"
+  },
+  "lotus-and-tower": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF35mmF1.4 R",
+    "focal": 35,
+    "focal35": 53,
+    "aperture": 5.6,
+    "shutter": "1/800",
+    "iso": 320,
+    "date": "2026-04-10"
   },
   "lucky-cat-shop": {
     "camera": "Fujifilm X-M5",
@@ -729,6 +1339,16 @@
     "iso": 400,
     "date": "2026-10-17"
   },
+  "metro-station-rain": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF35mmF1.4 R",
+    "focal": 35,
+    "focal35": 53,
+    "aperture": 1.4,
+    "shutter": "1/200",
+    "iso": 2000,
+    "date": "2026-02-08"
+  },
   "minato-mirai-night": {
     "camera": "Fujifilm X-M5",
     "lens": "XF35mmF1.4 R",
@@ -738,6 +1358,36 @@
     "shutter": "1/1",
     "iso": 100,
     "date": "2026-08-23"
+  },
+  "moat-and-towers": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF35mmF1.4 R",
+    "focal": 35,
+    "focal35": 53,
+    "aperture": 2.8,
+    "shutter": "1/2500",
+    "iso": 400,
+    "date": "2026-07-25"
+  },
+  "moat-swan": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF35mmF1.4 R",
+    "focal": 35,
+    "focal35": 53,
+    "aperture": 5.6,
+    "shutter": "1/250",
+    "iso": 200,
+    "date": "2026-07-25"
+  },
+  "monkey": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF35mmF1.4 R",
+    "focal": 35,
+    "focal35": 53,
+    "aperture": 2.8,
+    "shutter": "1/320",
+    "iso": 160,
+    "date": "2026-04-12"
   },
   "monkey-baby": {
     "camera": "Fujifilm X-M5",
@@ -759,6 +1409,16 @@
     "iso": 125,
     "date": "2026-09-06"
   },
+  "moon-over-trail": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF35mmF1.4 R",
+    "focal": 35,
+    "focal35": 53,
+    "aperture": 1.4,
+    "shutter": "1/60",
+    "iso": 1600,
+    "date": "2026-08-01"
+  },
   "motohakone-harbour": {
     "camera": "Fujifilm X-M5",
     "lens": "XF33mmF1.4 R LM WR",
@@ -768,6 +1428,16 @@
     "shutter": "1/500",
     "iso": 160,
     "date": "2026-10-22"
+  },
+  "mountain-hut-below": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF35mmF1.4 R",
+    "focal": 35,
+    "focal35": 53,
+    "aperture": 4.0,
+    "shutter": "1/320",
+    "iso": 100,
+    "date": "2026-08-01"
   },
   "mountain-in-water": {
     "camera": "Fujifilm X-M5",
@@ -779,6 +1449,16 @@
     "iso": 80,
     "date": "2026-09-06"
   },
+  "mountain-ridges": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF35mmF1.4 R",
+    "focal": 35,
+    "focal35": 53,
+    "aperture": 5.6,
+    "shutter": "1/640",
+    "iso": 160,
+    "date": "2026-06-06"
+  },
   "mountain-teahouse": {
     "camera": "Fujifilm X-M5",
     "lens": "XF35mmF1.4 R",
@@ -789,6 +1469,16 @@
     "iso": 320,
     "date": "2026-09-06"
   },
+  "mountain-village": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF35mmF1.4 R",
+    "focal": 35,
+    "focal35": 53,
+    "aperture": 5.6,
+    "shutter": "1/640",
+    "iso": 100,
+    "date": "2026-06-07"
+  },
   "murodo-plateau": {
     "camera": "Fujifilm X-M5",
     "lens": "XF33mmF1.4 R LM WR",
@@ -798,6 +1488,16 @@
     "shutter": "1/1000",
     "iso": 160,
     "date": "2026-10-10"
+  },
+  "museum-sign": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF35mmF1.4 R",
+    "focal": 35,
+    "focal35": 53,
+    "aperture": 1.4,
+    "shutter": "1/160",
+    "iso": 320,
+    "date": "2026-07-24"
   },
   "myojin-pier": {
     "camera": "Fujifilm X-M5",
@@ -829,6 +1529,16 @@
     "iso": 320,
     "date": "2026-09-06"
   },
+  "nho-cafe-sign": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF35mmF1.4 R",
+    "focal": 35,
+    "focal35": 53,
+    "aperture": 1.8,
+    "shutter": "1/125",
+    "iso": 500,
+    "date": "2026-03-23"
+  },
   "night-boat": {
     "camera": "Fujifilm X-M5",
     "lens": "XF35mmF1.4 R",
@@ -838,6 +1548,16 @@
     "shutter": "1/3",
     "iso": 160,
     "date": "2026-08-23"
+  },
+  "night-road": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF35mmF1.4 R",
+    "focal": 35,
+    "focal35": 53,
+    "aperture": 1.4,
+    "shutter": "1/60",
+    "iso": 3200,
+    "date": "2026-07-14"
   },
   "nikko-autumn-boardwalk": {
     "camera": "Fujifilm X-M5",
@@ -909,6 +1629,16 @@
     "iso": 320,
     "date": "2026-10-18"
   },
+  "oceanography-museum": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF35mmF1.4 R",
+    "focal": 35,
+    "focal35": 53,
+    "aperture": 1.4,
+    "shutter": "1/125",
+    "iso": 500,
+    "date": "2026-04-10"
+  },
   "old-gate": {
     "camera": "Fujifilm X-M5",
     "lens": "XF35mmF1.4 R",
@@ -918,6 +1648,26 @@
     "shutter": "1/480",
     "iso": 250,
     "date": "2026-09-13"
+  },
+  "old-rail-track": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF35mmF1.4 R",
+    "focal": 35,
+    "focal35": 53,
+    "aperture": 2.8,
+    "shutter": "1/250",
+    "iso": 125,
+    "date": "2026-05-31"
+  },
+  "oleander": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF35mmF1.4 R",
+    "focal": 35,
+    "focal35": 53,
+    "aperture": 4.0,
+    "shutter": "1/320",
+    "iso": 400,
+    "date": "2026-07-25"
   },
   "omuro-hills": {
     "camera": "Fujifilm X-M5",
@@ -949,6 +1699,36 @@
     "iso": 160,
     "date": "2026-10-11"
   },
+  "pagoda-bell": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF35mmF1.4 R",
+    "focal": 35,
+    "focal35": 53,
+    "aperture": 3.2,
+    "shutter": "1/400",
+    "iso": 400,
+    "date": "2026-04-10"
+  },
+  "palace-moat": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF35mmF1.4 R",
+    "focal": 35,
+    "focal35": 53,
+    "aperture": 5.0,
+    "shutter": "1/640",
+    "iso": 200,
+    "date": "2026-07-25"
+  },
+  "paraglider": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF35mmF1.4 R",
+    "focal": 35,
+    "focal35": 53,
+    "aperture": 4.0,
+    "shutter": "1/4000",
+    "iso": 400,
+    "date": "2026-04-13"
+  },
   "park-train": {
     "camera": "Fujifilm X-M5",
     "lens": "XF35mmF1.4 R",
@@ -958,6 +1738,26 @@
     "shutter": "1/400",
     "iso": 160,
     "date": "2026-09-13"
+  },
+  "passing-train": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF35mmF1.4 R",
+    "focal": 35,
+    "focal35": 53,
+    "aperture": 1.4,
+    "shutter": "1/80",
+    "iso": 1000,
+    "date": "2026-07-14"
+  },
+  "peach-blossom-charm": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF56mmF1.2 R WR",
+    "focal": 56,
+    "focal35": 84,
+    "aperture": 1.2,
+    "shutter": "1/200",
+    "iso": 400,
+    "date": "2026-02-21"
   },
   "peacock-doors": {
     "camera": "Fujifilm X-M5",
@@ -969,6 +1769,36 @@
     "iso": 400,
     "date": "2026-09-13"
   },
+  "pigeons-on-rock": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF35mmF1.4 R",
+    "focal": 35,
+    "focal35": 53,
+    "aperture": 4.0,
+    "shutter": "1/160",
+    "iso": 160,
+    "date": "2026-07-19"
+  },
+  "pine-hill": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF35mmF1.4 R",
+    "focal": 35,
+    "focal35": 53,
+    "aperture": 4.0,
+    "shutter": "1/1250",
+    "iso": 125,
+    "date": "2026-06-06"
+  },
+  "pines-and-clouds": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF35mmF1.4 R",
+    "focal": 35,
+    "focal35": 53,
+    "aperture": 5.6,
+    "shutter": "1/1000",
+    "iso": 160,
+    "date": "2026-06-06"
+  },
   "pink-cosmos": {
     "camera": "Fujifilm X-M5",
     "lens": "XF55-200mmF3.5-4.8 R LM OIS",
@@ -978,6 +1808,16 @@
     "shutter": "1/1100",
     "iso": 400,
     "date": "2026-10-01"
+  },
+  "pink-sky": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF35mmF1.4 R",
+    "focal": 35,
+    "focal35": 53,
+    "aperture": 16.0,
+    "shutter": "1/2",
+    "iso": 80,
+    "date": "2026-07-25"
   },
   "pirate-ship": {
     "camera": "Fujifilm X-M5",
@@ -989,6 +1829,26 @@
     "iso": 80,
     "date": "2026-10-22"
   },
+  "ponagar-pillars": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF35mmF1.4 R",
+    "focal": 35,
+    "focal35": 53,
+    "aperture": 5.6,
+    "shutter": "1/180",
+    "iso": 80,
+    "date": "2026-04-10"
+  },
+  "ponagar-towers": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF35mmF1.4 R",
+    "focal": 35,
+    "focal35": 53,
+    "aperture": 5.6,
+    "shutter": "1/640",
+    "iso": 160,
+    "date": "2026-04-10"
+  },
   "pond-rocks": {
     "camera": "Fujifilm X-M5",
     "lens": "XF35mmF1.4 R",
@@ -998,6 +1858,16 @@
     "shutter": "1/1000",
     "iso": 200,
     "date": "2026-09-06"
+  },
+  "pumpkin-dolls": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF35mmF1.4 R",
+    "focal": 35,
+    "focal35": 53,
+    "aperture": 1.4,
+    "shutter": "1/320",
+    "iso": 125,
+    "date": "2026-05-09"
   },
   "quiet-stream": {
     "camera": "Fujifilm X-M5",
@@ -1009,6 +1879,16 @@
     "iso": 200,
     "date": "2026-09-13"
   },
+  "quiet-street": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF35mmF1.4 R",
+    "focal": 35,
+    "focal35": 53,
+    "aperture": 5.6,
+    "shutter": "1/100",
+    "iso": 80,
+    "date": "2026-07-14"
+  },
   "raicho-campsite": {
     "camera": "Fujifilm X-M5",
     "lens": "XF33mmF1.4 R LM WR",
@@ -1018,6 +1898,16 @@
     "shutter": "1/150",
     "iso": 1600,
     "date": "2026-10-10"
+  },
+  "rail-bridge-blue": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF35mmF1.4 R",
+    "focal": 35,
+    "focal35": 53,
+    "aperture": 8.0,
+    "shutter": "1/160",
+    "iso": 100,
+    "date": "2026-07-19"
   },
   "red-brick-warehouse": {
     "camera": "Fujifilm X-M5",
@@ -1039,6 +1929,26 @@
     "iso": 200,
     "date": "2026-09-19"
   },
+  "red-lantern": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF56mmF1.2 R WR",
+    "focal": 56,
+    "focal35": 84,
+    "aperture": 1.2,
+    "shutter": "1/640",
+    "iso": 200,
+    "date": "2026-01-18"
+  },
+  "red-leaves": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF35mmF1.4 R",
+    "focal": 35,
+    "focal35": 53,
+    "aperture": 3.6,
+    "shutter": "1/180",
+    "iso": 125,
+    "date": "2026-08-01"
+  },
   "red-maple": {
     "camera": "Fujifilm X-M5",
     "lens": "XF55-200mmF3.5-4.8 R LM OIS",
@@ -1048,6 +1958,16 @@
     "shutter": "1/250",
     "iso": 800,
     "date": "2026-10-17"
+  },
+  "red-meadow": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF35mmF1.4 R",
+    "focal": 35,
+    "focal35": 53,
+    "aperture": 5.0,
+    "shutter": "1/180",
+    "iso": 100,
+    "date": "2026-08-01"
   },
   "red-peaks-mist": {
     "camera": "Fujifilm X-M5",
@@ -1069,6 +1989,46 @@
     "iso": 800,
     "date": "2026-10-10"
   },
+  "red-torii": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF35mmF1.4 R",
+    "focal": 35,
+    "focal35": 53,
+    "aperture": 4.0,
+    "shutter": "1/500",
+    "iso": 500,
+    "date": "2026-07-19"
+  },
+  "reflection-pool": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF18mmF2 R",
+    "focal": 18,
+    "focal35": 27,
+    "aperture": 2.0,
+    "shutter": "1/3200",
+    "iso": 100,
+    "date": "2026-06-07"
+  },
+  "reservoir-view": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF35mmF1.4 R",
+    "focal": 35,
+    "focal35": 53,
+    "aperture": 4.0,
+    "shutter": "1/4000",
+    "iso": 400,
+    "date": "2026-04-13"
+  },
+  "rice-field": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF35mmF1.4 R",
+    "focal": 35,
+    "focal35": 53,
+    "aperture": 5.6,
+    "shutter": "1/400",
+    "iso": 125,
+    "date": "2026-06-06"
+  },
   "rice-fields": {
     "camera": "Fujifilm X-M5",
     "lens": "XF35mmF1.4 R",
@@ -1088,6 +2048,56 @@
     "shutter": "1/1700",
     "iso": 800,
     "date": "2026-10-10"
+  },
+  "river-sunset": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF35mmF1.4 R",
+    "focal": 35,
+    "focal35": 53,
+    "aperture": 5.6,
+    "shutter": "1/1600",
+    "iso": 160,
+    "date": "2026-07-25"
+  },
+  "riverside-green": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF35mmF1.4 R",
+    "focal": 35,
+    "focal35": 53,
+    "aperture": 1.4,
+    "shutter": "1/1600",
+    "iso": 80,
+    "date": "2026-07-14"
+  },
+  "rock-window": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF35mmF1.4 R",
+    "focal": 35,
+    "focal35": 53,
+    "aperture": 5.6,
+    "shutter": "1/180",
+    "iso": 125,
+    "date": "2026-04-10"
+  },
+  "rolling-hills": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF35mmF1.4 R",
+    "focal": 35,
+    "focal35": 53,
+    "aperture": 4.0,
+    "shutter": "1/640",
+    "iso": 160,
+    "date": "2026-06-06"
+  },
+  "rooftop-window-frame": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF56mmF1.2 R WR",
+    "focal": 56,
+    "focal35": 84,
+    "aperture": 1.2,
+    "shutter": "1/170",
+    "iso": 2500,
+    "date": "2026-02-23"
   },
   "rowboats-fuji": {
     "camera": "Fujifilm X-M5",
@@ -1249,6 +2259,16 @@
     "iso": 200,
     "date": "2026-09-13"
   },
+  "shrine-gate": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF35mmF1.4 R",
+    "focal": 35,
+    "focal35": 53,
+    "aperture": 7.1,
+    "shutter": "1/250",
+    "iso": 200,
+    "date": "2026-07-25"
+  },
   "shrine-shelf": {
     "camera": "Fujifilm X-M5",
     "lens": "XF35mmF1.4 R",
@@ -1258,6 +2278,36 @@
     "shutter": "1/38",
     "iso": 200,
     "date": "2026-09-13"
+  },
+  "silhouette": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF35mmF1.4 R",
+    "focal": 35,
+    "focal35": 53,
+    "aperture": 9.0,
+    "shutter": "1/320",
+    "iso": 100,
+    "date": "2026-08-01"
+  },
+  "skyline-night": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF56mmF1.2 R WR",
+    "focal": 56,
+    "focal35": 84,
+    "aperture": 1.2,
+    "shutter": "1/160",
+    "iso": 1600,
+    "date": "2026-02-23"
+  },
+  "skytree": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF35mmF1.4 R",
+    "focal": 35,
+    "focal35": 53,
+    "aperture": 11.0,
+    "shutter": "1/400",
+    "iso": 400,
+    "date": "2026-07-25"
   },
   "snow-monkeys": {
     "camera": "Fujifilm X-M5",
@@ -1279,6 +2329,66 @@
     "iso": 200,
     "date": "2026-09-06"
   },
+  "stairs-to-mountain": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF35mmF1.4 R",
+    "focal": 35,
+    "focal35": 53,
+    "aperture": 5.6,
+    "shutter": "1/500",
+    "iso": 100,
+    "date": "2026-06-07"
+  },
+  "stone-cairns": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF35mmF1.4 R",
+    "focal": 35,
+    "focal35": 53,
+    "aperture": 1.4,
+    "shutter": "1/320",
+    "iso": 125,
+    "date": "2026-06-07"
+  },
+  "stone-trail": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF56mmF1.2 R WR",
+    "focal": 56,
+    "focal35": 84,
+    "aperture": 2.0,
+    "shutter": "1/4000",
+    "iso": 100,
+    "date": "2026-06-07"
+  },
+  "stone-wall-moat": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF35mmF1.4 R",
+    "focal": 35,
+    "focal35": 53,
+    "aperture": 2.8,
+    "shutter": "1/800",
+    "iso": 400,
+    "date": "2026-07-25"
+  },
+  "sumida-boats": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF35mmF1.4 R",
+    "focal": 35,
+    "focal35": 53,
+    "aperture": 5.6,
+    "shutter": "1/1000",
+    "iso": 400,
+    "date": "2026-07-25"
+  },
+  "summer-clouds": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF35mmF1.4 R",
+    "focal": 35,
+    "focal35": 53,
+    "aperture": 11.0,
+    "shutter": "1/180",
+    "iso": 80,
+    "date": "2026-07-19"
+  },
   "summer-lawn": {
     "camera": "Fujifilm X-M5",
     "lens": "XF35mmF1.4 R",
@@ -1288,6 +2398,16 @@
     "shutter": "1/680",
     "iso": 200,
     "date": "2026-09-13"
+  },
+  "summit-huts": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF35mmF1.4 R",
+    "focal": 35,
+    "focal35": 53,
+    "aperture": 5.6,
+    "shutter": "1/1600",
+    "iso": 200,
+    "date": "2026-08-01"
   },
   "sunflower-field": {
     "camera": "Fujifilm X-M5",
@@ -1308,6 +2428,16 @@
     "shutter": "1/200",
     "iso": 125,
     "date": "2026-09-13"
+  },
+  "sunrise-beach": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF35mmF1.4 R",
+    "focal": 35,
+    "focal35": 53,
+    "aperture": 8.0,
+    "shutter": "1/1600",
+    "iso": 200,
+    "date": "2026-04-11"
   },
   "suwa-lake": {
     "camera": "Fujifilm X-M5",
@@ -1348,6 +2478,16 @@
     "shutter": "1/125",
     "iso": 80,
     "date": "2026-09-06"
+  },
+  "tama-river-bridge": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF35mmF1.4 R",
+    "focal": 35,
+    "focal35": 53,
+    "aperture": 1.4,
+    "shutter": "1/2000",
+    "iso": 80,
+    "date": "2026-07-14"
   },
   "tashiro-marsh": {
     "camera": "Fujifilm X-M5",
@@ -1479,6 +2619,26 @@
     "iso": 640,
     "date": "2026-09-19"
   },
+  "tokagakudo": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF35mmF1.4 R",
+    "focal": 35,
+    "focal35": 53,
+    "aperture": 4.0,
+    "shutter": "1/1600",
+    "iso": 400,
+    "date": "2026-07-25"
+  },
+  "tokyo-station": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF35mmF1.4 R",
+    "focal": 35,
+    "focal35": 53,
+    "aperture": 1.4,
+    "shutter": "1/180",
+    "iso": 1600,
+    "date": "2026-07-15"
+  },
   "toshogu-gate": {
     "camera": "Fujifilm X-M5",
     "lens": "XF55-200mmF3.5-4.8 R LM OIS",
@@ -1489,6 +2649,36 @@
     "iso": 1250,
     "date": "2026-10-17"
   },
+  "tower-in-mist": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF35mmF1.4 R",
+    "focal": 35,
+    "focal35": 53,
+    "aperture": 5.6,
+    "shutter": "1/320",
+    "iso": 100,
+    "date": "2026-06-07"
+  },
+  "tower-on-ridge": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF35mmF1.4 R",
+    "focal": 35,
+    "focal35": 53,
+    "aperture": 1.4,
+    "shutter": "1/3200",
+    "iso": 100,
+    "date": "2026-06-07"
+  },
+  "tower-valley": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF56mmF1.2 R WR",
+    "focal": 56,
+    "focal35": 84,
+    "aperture": 2.0,
+    "shutter": "1/1250",
+    "iso": 100,
+    "date": "2026-06-07"
+  },
   "toyama-city-lights": {
     "camera": "Fujifilm X-M5",
     "lens": "XF33mmF1.4 R LM WR",
@@ -1498,6 +2688,26 @@
     "shutter": "4s",
     "iso": 800,
     "date": "2026-10-11"
+  },
+  "tree-over-rocks": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF35mmF1.4 R",
+    "focal": 35,
+    "focal35": 53,
+    "aperture": 5.6,
+    "shutter": "1/640",
+    "iso": 160,
+    "date": "2026-04-12"
+  },
+  "truong-sa-marker": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF35mmF1.4 R",
+    "focal": 35,
+    "focal35": 53,
+    "aperture": 5.6,
+    "shutter": "1/640",
+    "iso": 160,
+    "date": "2026-04-12"
   },
   "turquoise-pond": {
     "camera": "Fujifilm X-M5",
@@ -1519,6 +2729,36 @@
     "iso": 80,
     "date": "2026-09-06"
   },
+  "tv-tower": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF35mmF1.4 R",
+    "focal": 35,
+    "focal35": 53,
+    "aperture": 2.0,
+    "shutter": "1/4000",
+    "iso": 125,
+    "date": "2026-05-31"
+  },
+  "twisted-trees": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF35mmF1.4 R",
+    "focal": 35,
+    "focal35": 53,
+    "aperture": 2.0,
+    "shutter": "1/180",
+    "iso": 125,
+    "date": "2026-08-01"
+  },
+  "under-the-bridge": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF35mmF1.4 R",
+    "focal": 35,
+    "focal35": 53,
+    "aperture": 14.0,
+    "shutter": "1/160",
+    "iso": 160,
+    "date": "2026-07-19"
+  },
   "valley-under-cloud": {
     "camera": "Fujifilm X-M5",
     "lens": "XF35mmF1.4 R",
@@ -1529,6 +2769,16 @@
     "iso": 160,
     "date": "2026-09-06"
   },
+  "vending-machine": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF35mmF1.4 R",
+    "focal": 35,
+    "focal35": 53,
+    "aperture": 1.4,
+    "shutter": "1/180",
+    "iso": 80,
+    "date": "2026-07-17"
+  },
   "vermilion-bridge": {
     "camera": "Fujifilm X-M5",
     "lens": "XF35mmF1.4 R",
@@ -1538,6 +2788,26 @@
     "shutter": "1/480",
     "iso": 200,
     "date": "2026-09-19"
+  },
+  "village-gate": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF35mmF1.4 R",
+    "focal": 35,
+    "focal35": 53,
+    "aperture": 5.6,
+    "shutter": "1/500",
+    "iso": 100,
+    "date": "2026-06-07"
+  },
+  "volcanic-slope": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF35mmF1.4 R",
+    "focal": 35,
+    "focal35": 53,
+    "aperture": 4.0,
+    "shutter": "1/320",
+    "iso": 100,
+    "date": "2026-08-01"
   },
   "warehouse-waterfront": {
     "camera": "Fujifilm X-M5",
@@ -1559,6 +2829,36 @@
     "iso": 100,
     "date": "2026-10-17"
   },
+  "west-lake-night-fishing": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF35mmF1.4 R",
+    "focal": 35,
+    "focal35": 53,
+    "aperture": 3.6,
+    "shutter": "1.5s",
+    "iso": 200,
+    "date": "2026-01-17"
+  },
+  "white-hydrangea": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF35mmF1.4 R",
+    "focal": 35,
+    "focal35": 53,
+    "aperture": 4.0,
+    "shutter": "1/320",
+    "iso": 250,
+    "date": "2026-07-25"
+  },
+  "white-orchid-tree": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF35mmF1.4 R",
+    "focal": 35,
+    "focal35": 53,
+    "aperture": 4.0,
+    "shutter": "1/500",
+    "iso": 160,
+    "date": "2026-05-31"
+  },
   "white-wildflower": {
     "camera": "Fujifilm X-M5",
     "lens": "XF35mmF1.4 R",
@@ -1578,6 +2878,16 @@
     "shutter": "1/200",
     "iso": 320,
     "date": "2026-09-13"
+  },
+  "wing-at-dawn": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF35mmF1.4 R",
+    "focal": 35,
+    "focal35": 53,
+    "aperture": 1.4,
+    "shutter": "1/500",
+    "iso": 125,
+    "date": "2026-07-13"
   },
   "yellow-cosmos": {
     "camera": "Fujifilm X-M5",
@@ -1608,6 +2918,16 @@
     "shutter": "1/160",
     "iso": 1250,
     "date": "2026-08-23"
+  },
+  "young-pines": {
+    "camera": "Fujifilm X-M5",
+    "lens": "XF35mmF1.4 R",
+    "focal": 35,
+    "focal35": 53,
+    "aperture": 5.6,
+    "shutter": "1/160",
+    "iso": 160,
+    "date": "2026-06-06"
   },
   "yumoto-town": {
     "camera": "Fujifilm X-M5",
