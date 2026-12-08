@@ -244,7 +244,7 @@ const en = {
     open: 'Open photo',
   },
   album: {
-    eyebrow: 'Japan, 2026',
+    eyebrow: 'Japan & Vietnam, 2025–2026',
     title: 'Album',
     lede: 'Everything I kept from a year of weekend trips: lakes and ridges, old houses, small flowers, nights in a tent. Pick a trip, or just keep scrolling.',
     all: 'All',
@@ -507,7 +507,7 @@ const vi: Copy = {
     open: 'Mở ảnh',
   },
   album: {
-    eyebrow: 'Nhật Bản, 2026',
+    eyebrow: 'Nhật Bản & Việt Nam, 2025–2026',
     title: 'Album',
     lede: 'Đây là những tấm mình giữ lại sau một năm đi chơi cuối tuần: hồ nước, sườn núi, mấy ngôi nhà cổ, vài bông hoa nhỏ, và cả những đêm ngủ lều. Bạn chọn một chuyến đi, hoặc cứ thong thả cuộn xuống nhé.',
     all: 'Tất cả',
