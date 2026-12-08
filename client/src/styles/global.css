@@ -3060,3 +3060,72 @@ a.card:hover {
     transition: none;
   }
 }
+
+/* ---------------------------------------------------------------------------
+   Cards in the same liquid glass as the menu chrome. Cards hold longer text than
+   the menu, so the pane is a touch more opaque to keep it easy to read over the smoke.
+--------------------------------------------------------------------------- */
+:root {
+  --lg-card: rgb(255 255 255 / 0.46);
+  --lg-card-2: rgb(255 255 255 / 0.24);
+}
+:root[data-theme='dark'] {
+  --lg-card: rgb(36 29 25 / 0.55);
+  --lg-card-2: rgb(36 29 25 / 0.38);
+}
+.card,
+.tile,
+.post-card {
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(160deg, var(--lg-card), var(--lg-card-2) 45%, var(--lg-card));
+  -webkit-backdrop-filter: blur(22px) saturate(185%) brightness(1.04);
+  backdrop-filter: blur(22px) saturate(185%) brightness(1.04);
+  border: 1px solid var(--lg-edge);
+  box-shadow:
+    inset 0 1px 0.5px var(--lg-rim),
+    inset 0 -1px 0.5px var(--lg-rim-2),
+    inset 1px 0 0.5px var(--lg-rim-2),
+    0 12px 40px -12px var(--lg-shade),
+    0 2px 6px -2px var(--lg-shade);
+}
+/* the same sheen along the top edge as the sidebar */
+.card::before,
+.tile::before,
+.post-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: -1;
+  background: radial-gradient(120% 60% at 20% 0%, var(--lg-rim-2), transparent 60%);
+}
+/* photo tiles: the rim sits on top of the photo too, so the glass edge reads all the way round */
+.tile::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: inset 0 1px 0.5px var(--lg-rim);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .card,
+  .tile,
+  .post-card {
+    background: var(--card);
+  }
+}
+/* hover keeps the glass rims and only lifts the shadow */
+.tile:hover,
+.tile-cell:nth-child(even) .tile:hover,
+a.card:hover,
+.card:not(a):hover {
+  box-shadow:
+    inset 0 1px 0.5px var(--lg-rim),
+    inset 0 -1px 0.5px var(--lg-rim-2),
+    inset 1px 0 0.5px var(--lg-rim-2),
+    0 18px 48px -14px var(--lg-shade),
+    0 2px 6px -2px var(--lg-shade);
+}
