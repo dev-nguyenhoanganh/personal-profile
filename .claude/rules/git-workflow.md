@@ -42,6 +42,7 @@ Follow this workflow when working on a GitHub Issue:
    - Select the corresponding PR template based on the GitHub Issue type.
    - Complete all relevant sections and checklist items in the template.
    - Include `Closes #<issue-id>` in the PR description.
+   - If the change affects the UI, take before/after screenshots (desktop and mobile) and attach them to the PR as described in `pull-request.md` (**Ảnh giao diện**). Never commit screenshots to the repo.
    - Ensure the PR Issue ID and type match the branch and commits.
 
 8. **Hand Off for Review (Claude stops here)**

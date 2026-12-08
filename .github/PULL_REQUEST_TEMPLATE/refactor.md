@@ -29,10 +29,26 @@ Closes #&lt;issue-id&gt;
 - [ ] Các test hiện có vẫn pass
 - [ ] Đã chạy regression test
 
+## Ảnh giao diện
+
+<!--
+Bắt buộc khi PR làm thay đổi những gì hiển thị trên site (xem mục "Ảnh giao diện" trong `.claude/rules/pull-request.md`).
+Kéo thả ảnh vào ô tương ứng khi sửa mô tả PR trên GitHub. Không commit ảnh vào repo.
+Thêm dòng cho dark mode hoặc trang khác nếu cần. Ô "Trước" để trống khi là màn hình mới.
+Animation hoặc tương tác: thêm GIF hoặc video ngắn bên dưới bảng.
+Nếu PR không đổi giao diện: xóa bảng và ghi "Không thay đổi giao diện".
+-->
+
+| Màn hình | Trước | Sau |
+|---|---|---|
+| Desktop (1440px) | | |
+| Mobile (390px) | | |
+
 ## Checklist
 
 - [ ] Không chứa thay đổi tính năng ngoài phạm vi
 - [ ] Code tuân theo quy ước của dự án
+- [ ] Đã đính kèm ảnh giao diện trước/sau (hoặc ghi rõ không thay đổi giao diện)
 
 ## Hướng dẫn review
 
@@ -44,3 +60,4 @@ Closes #&lt;issue-id&gt;
 - [ ] **API contract:** export, props, tham số và kiểu trả về công khai vẫn tương thích; nếu không, mọi chỗ gọi đã được cập nhật.
 - [ ] **Đơn giản hơn thật:** code sau refactor dễ đọc hơn, không thêm abstraction thừa.
 - [ ] **Commit:** các bước refactor nên được tách thành commit nhỏ để review từng bước.
+- [ ] **Ảnh giao diện:** ảnh trong PR khớp với bản chạy thật (`npm run dev`) ở desktop và mobile; nếu PR có đổi giao diện mà thiếu ảnh, yêu cầu bổ sung.
