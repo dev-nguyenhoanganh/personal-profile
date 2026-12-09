@@ -2,9 +2,9 @@ import { useEffect, useRef } from 'react';
 
 // A lightweight full-screen WebGL background (no three.js): one glowing ribbon of
 // smoke rising up the left of the page in an endless S. By night it burns orange on
-// warm near-black; by day it is a soft apricot silk on cream paper. The ribbon is
-// anchored to the page, so scrolling carries it along like a stream that never ends,
-// and the whole stream keeps rising on its own, slowly, like water flowing upward.
+// warm near-black; by day it is a soft apricot silk on cream paper. The ribbon sits
+// still behind the content, untouched by page scroll, and keeps rising on its own,
+// slowly and continuously, like water flowing upward.
 // The home hero keeps its photo clear: the smoke starts below it.
 // It pauses when the tab is hidden and draws still frames (no drift) when
 // the user prefers reduced motion. Everything is drawn here: no images.
@@ -15,7 +15,6 @@ const FRAG = `
 precision highp float;
 uniform vec2 uRes;
 uniform float uTime;
-uniform float uScroll; // page scroll, in viewport heights
 uniform float uHide;   // share of the viewport, from the top, still covered by the home hero
 
 uniform float uDark;
@@ -49,8 +48,7 @@ float fbm(vec2 p){
   return f;
 }
 
-// the ribbon's spine: an S that repeats forever up the page (one bend per ~0.6 screens).
-// y is page height in viewport units, so the curve stays put on the page as it scrolls.
+// the ribbon's spine: an S that repeats forever up the screen (one bend per ~0.6 screens).
 float spine(float y, float amp, float t){
   return amp * sin(y * 5.2 + 0.3 * sin(t * 0.7)) * (1.0 + 0.1 * sin(y * 1.7 + t * 0.5))
        + 0.02 * sin(y * 10.0 - t * 0.9);
@@ -62,10 +60,8 @@ void main(){
   vec2 p = (uv - 0.5) * vec2(aspect, 1.0);
   float t = uTime * 0.05;
 
-  // page space: scrolling down carries the ribbon up with the content (a little slower, for depth)
-  float pageY = p.y - uScroll * 0.7;
-  // and the stream rises on its own: about a third of a screen every ten seconds
-  float flowY = pageY - t * 0.7;
+  // the stream rises on its own, independent of scroll: about a third of a screen every ten seconds
+  float flowY = p.y - t * 0.7;
   float cx = -0.18 * aspect - 0.02; // just right of the sidebar on desktop
   float amp = 0.16 * clamp(aspect, 0.6, 1.1);
 
@@ -169,13 +165,11 @@ export default function ShaderBackground() {
 
     const uRes = gl.getUniformLocation(prog, 'uRes');
     const uTime = gl.getUniformLocation(prog, 'uTime');
-    const uScroll = gl.getUniformLocation(prog, 'uScroll');
     const uDark = gl.getUniformLocation(prog, 'uDark');
     const uHide = gl.getUniformLocation(prog, 'uHide');
     let dark = document.documentElement.dataset.theme === 'dark' ? 1 : 0;
 
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let scroll = window.scrollY / window.innerHeight;
     let hide = 0;
     let raf = 0;
     const start = performance.now();
@@ -189,17 +183,14 @@ export default function ShaderBackground() {
     };
 
     const frame = (now: number) => {
-      // ease everything so nothing jumps: scroll and page changes
-      // smooth scrolling already eases scrollY, so follow it closely to keep the ribbon glued to the page
-      const target = window.scrollY / window.innerHeight;
-      scroll += (target - scroll) * (reduce ? 1 : 0.35);
       gl.uniform2f(uRes, canvas.width, canvas.height);
       gl.uniform1f(uTime, reduce ? 12 : (now - start) / 1000);
-      gl.uniform1f(uScroll, scroll);
-      // how much of the screen the home hero still covers; eased so page changes fade, not pop
+      // how much of the screen the home hero still covers. While the hero is on screen the
+      // mask follows its edge exactly (no lag behind the scroll); when it leaves (page change)
+      // the mask eases away so the smoke fades in instead of popping.
       const hero = document.querySelector('.hero');
       const heroBottom = hero ? Math.max(0, hero.getBoundingClientRect().bottom / window.innerHeight) : 0;
-      hide += (heroBottom - hide) * (reduce ? 1 : 0.3);
+      hide = hero || reduce ? heroBottom : hide + (heroBottom - hide) * 0.08;
       gl.uniform1f(uHide, hide);
       // cross-fade palettes when the theme changes
       const darkTarget = document.documentElement.dataset.theme === 'dark' ? 1 : 0;
