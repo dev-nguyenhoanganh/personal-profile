@@ -3031,6 +3031,102 @@ a.card:hover {
     inset 0 1px 0 var(--lg-rim),
     0 1px 3px var(--lg-shade);
 }
+/* Aurora glass: the pane gathers the smoke's warm light. A thin luminous rim runs
+   round the edge and slowly drifts in hue, a soft halo of the same light spills
+   outside, and a faint glow breathes inside the frosted pane. */
+@property --lg-spin {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+@property --lg-drift {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 0%;
+}
+:root {
+  --lg-aura-1: rgb(233 161 95 / 0.95); /* apricot */
+  --lg-aura-2: rgb(198 95 55 / 0.85); /* terracotta */
+  --lg-aura-3: rgb(243 194 166 / 0.9); /* peach */
+  --lg-aura-4: rgb(255 255 255 / 0.9);
+  --lg-halo: rgb(233 140 80 / 0.32);
+  --lg-glow: rgb(240 150 90 / 0.22);
+  --lg-edge-glow: rgb(233 150 90 / 0.28);
+}
+:root[data-theme='dark'] {
+  --lg-tint: rgb(24 17 13 / 0.5);
+  --lg-tint-2: rgb(255 200 160 / 0.05);
+  --lg-aura-1: rgb(255 168 104 / 0.9);
+  --lg-aura-2: rgb(240 110 70 / 0.8);
+  --lg-aura-3: rgb(255 210 170 / 0.75);
+  --lg-aura-4: rgb(255 140 90 / 0.25);
+  --lg-halo: rgb(240 130 70 / 0.3);
+  --lg-glow: rgb(240 138 93 / 0.2);
+  --lg-edge-glow: rgb(255 150 90 / 0.24);
+}
+.lglass {
+  -webkit-backdrop-filter: blur(28px) saturate(200%) brightness(1.05);
+  backdrop-filter: blur(28px) saturate(200%) brightness(1.05);
+  border-color: transparent;
+  box-shadow:
+    inset 0 1px 0.5px var(--lg-rim),
+    inset 0 -1px 0.5px var(--lg-rim-2),
+    inset 0 0 18px var(--lg-tint-2),
+    inset 0 0 14px -2px var(--lg-edge-glow),
+    0 0 36px -4px var(--lg-halo),
+    0 12px 40px -12px var(--lg-shade),
+    0 2px 6px -2px var(--lg-shade);
+}
+.lglass::before {
+  background:
+    radial-gradient(110% 45% at 50% calc(-10% + var(--lg-drift)), var(--lg-glow), transparent 70%),
+    radial-gradient(120% 60% at 20% 0%, var(--lg-rim-2), transparent 60%),
+    linear-gradient(to bottom, transparent 70%, var(--lg-tint-2));
+  animation: lg-breathe 14s ease-in-out infinite alternate;
+}
+/* the rim: a conic gradient shown only on a 1px ring, slowly turning */
+.lglass::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  pointer-events: none;
+  background: conic-gradient(
+    from var(--lg-spin),
+    var(--lg-aura-4),
+    var(--lg-aura-1) 18%,
+    var(--lg-aura-2) 32%,
+    var(--lg-aura-4) 50%,
+    var(--lg-aura-3) 68%,
+    var(--lg-aura-1) 84%,
+    var(--lg-aura-4)
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  animation: lg-spin 24s linear infinite;
+}
+@keyframes lg-spin {
+  to {
+    --lg-spin: 360deg;
+  }
+}
+@keyframes lg-breathe {
+  to {
+    --lg-drift: 60%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lglass::before,
+  .lglass::after {
+    animation: none;
+  }
+}
 /* no backdrop-filter support: fall back to a mostly solid pane so text stays readable */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .lglass,
