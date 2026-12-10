@@ -2224,9 +2224,18 @@ a.card:hover {
   }
 }
 
-/* album: the full photo wall */
+/* album: the full photo wall, a section under the prints on the Photography page */
 .gallery-page__cta {
   margin-top: 20px;
+}
+.gallery-page .album {
+  margin-top: clamp(96px, 16vh, 180px);
+}
+/* below 1024px the menu is a fixed bar on top: land the section clear of it */
+@media (max-width: 1023px) {
+  .gallery-page .album {
+    scroll-margin-top: 56px;
+  }
 }
 .album__filters {
   margin-bottom: clamp(32px, 5vh, 48px);

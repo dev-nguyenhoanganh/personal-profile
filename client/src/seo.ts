@@ -29,7 +29,6 @@ const pageImage: Record<string, string> = {
   '/story': 'images/hakone-1800.webp',
   '/work': 'images/summit-1600.webp',
   '/photography': 'images/tateyama-sunset-2000.webp',
-  '/album': 'images/album/fuji-pampas-1600.webp',
   '/mountains': 'images/tateyama-climb-1400.webp',
   '/writing': 'images/edo-tokyo-1400.webp',
 };
@@ -48,8 +47,6 @@ export function pageSeo(path: string, lang: Lang): Seo {
       return { title: `${t.nav.work[0]} · ${name}`, description: clip(`${tiles.work} ${t.career.lede}`), image: pageImage['/work'], type: 'profile' };
     case '/photography':
       return { title: `${t.nav.photography[0]} · ${name}`, description: clip(t.photography.lede), image };
-    case '/album':
-      return { title: `${t.album.title} · ${name}`, description: clip(t.album.lede), image };
     case '/mountains':
       return { title: `${t.nav.mountains[0]} · ${name}`, description: clip(tiles.mountains), image };
     case '/writing':

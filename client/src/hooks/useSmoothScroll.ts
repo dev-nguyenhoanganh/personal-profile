@@ -5,8 +5,11 @@ let instance: Lenis | null = null;
 
 // Jump to a position without animation (used on page changes).
 export function jumpTo(target: number | string) {
-  if (instance) instance.scrollTo(target, { immediate: true, force: true, offset: typeof target === 'string' ? -24 : 0 });
-  else if (typeof target === 'number') window.scrollTo(0, target);
+  if (instance) {
+    // re-measure first: the new page may be taller than the one Lenis last measured
+    instance.resize();
+    instance.scrollTo(target, { immediate: true, force: true, offset: typeof target === 'string' ? -24 : 0 });
+  } else if (typeof target === 'number') window.scrollTo(0, target);
   else document.querySelector(target)?.scrollIntoView();
 }
 

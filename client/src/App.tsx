@@ -13,7 +13,6 @@ import { applySeo, pageSeo } from '@/seo';
 const StoryPage = lazy(() => import('@/pages/StoryPage'));
 const WorkPage = lazy(() => import('@/pages/WorkPage'));
 const Gallery = lazy(() => import('@/pages/Gallery'));
-const Album = lazy(() => import('@/pages/Album'));
 const MountainsPage = lazy(() => import('@/pages/MountainsPage'));
 const WritingIndex = lazy(() => import('@/pages/WritingIndex'));
 const Article = lazy(() => import('@/pages/Article'));
@@ -27,8 +26,6 @@ function Page({ path }: { path: string }) {
       return <WorkPage />;
     case '/photography':
       return <Gallery />;
-    case '/album':
-      return <Album />;
     case '/mountains':
       return <MountainsPage />;
     case '/writing':
