@@ -3270,61 +3270,103 @@ a.card:hover,
   flex: none;
   scroll-snap-align: center;
   scroll-snap-stop: always;
+  /* neighbours only fade, never shrink, so every card keeps the same height */
   opacity: 0.5;
-  scale: 0.92;
-  transition:
-    opacity 0.45s var(--ease),
-    scale 0.45s var(--ease);
+  transition: opacity 0.45s var(--ease);
 }
 .photo-slider__slide[data-active] {
   opacity: 1;
-  scale: 1;
 }
+/* full-bleed card: the photo fills it edge to edge, no frame, every card the same height */
 .photo-slider__card {
-  width: auto;
+  position: relative;
+  display: block;
+  height: var(--slide-h);
+  aspect-ratio: var(--ar);
+  max-width: var(--slide-max);
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 22px;
+  background: rgba(0, 0, 0, 0.2);
+  color: #fff;
+  text-align: left;
   cursor: pointer;
+  box-shadow: var(--shadow-md);
+  transition: box-shadow 0.3s var(--ease);
 }
 .photo-slider__slide[data-active] .photo-slider__card {
   cursor: zoom-in;
 }
-.photo-slider__img {
-  height: var(--slide-h);
-  aspect-ratio: var(--ar);
-  max-width: var(--slide-max);
+.photo-slider__card:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
 }
-.photo-slider__img img {
+.photo-slider__img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
   user-select: none;
   -webkit-user-drag: none;
+  transition: transform 1.2s var(--ease);
 }
-.photo-slider__card .polaroid__caption,
-.photo-slider__exif {
-  /* text wraps to the photo's width instead of widening the card */
-  width: 0;
-  min-width: 100%;
-  box-sizing: border-box;
+.photo-slider__slide[data-active] .photo-slider__card:hover .photo-slider__img {
+  transform: scale(1.03);
 }
-.photo-slider__card .polaroid__caption {
-  padding-bottom: 4px;
+.photo-slider__info {
+  position: absolute;
+  inset: auto 0 0;
+  display: grid;
+  gap: 6px;
+  padding: 56px 18px 16px;
+  /* always dark under the text so it reads in light and dark mode alike */
+  background: linear-gradient(
+    to top,
+    rgba(8, 6, 4, 0.78) 0%,
+    rgba(8, 6, 4, 0.5) 45%,
+    rgba(8, 6, 4, 0) 100%
+  );
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+  /* only the centred card shows its info, the neighbours stay clean */
+  opacity: 0;
+  transition: opacity 0.45s var(--ease);
+}
+.photo-slider__slide[data-active] .photo-slider__info {
+  opacity: 1;
+}
+.photo-slider__caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  font-family: var(--font-hand);
+  font-size: 1.15rem;
+  line-height: 1.2;
+}
+.photo-slider__caption span {
+  color: rgba(255, 255, 255, 0.75);
+  white-space: nowrap;
 }
 .photo-slider__exif {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 2px 12px;
-  padding: 0 4px 14px;
   font-family: var(--font-mono, ui-monospace, monospace);
   font-size: 0.72rem;
   line-height: 1.6;
-  color: var(--ink-3);
+  color: rgba(255, 255, 255, 0.78);
 }
 .photo-slider__film {
   padding: 0 9px;
-  border: 1px solid var(--line);
+  border: 1px solid rgba(255, 255, 255, 0.4);
   border-radius: 999px;
-  color: var(--ink-2);
+  background: rgba(255, 255, 255, 0.1);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  color: #fff;
 }
 .photo-slider__controls {
   display: flex;
@@ -3361,12 +3403,18 @@ a.card:hover,
   color: var(--ink-3);
 }
 @media (max-width: 700px) {
-  /* phones: cards are about the same width (a wide print fills ~70% of the screen, the next
-     one peeks in), tall prints grow taller instead of turning into a thin strip */
-  .photo-slider__img {
-    width: min(70vw, calc(80vw * var(--ar)));
-    height: auto;
+  /* phones: one fixed card size, so every photo has the same height and width; wide
+     photos are cropped to fit (the full frame is in the lightbox) */
+  .photo-slider {
+    --slide-h: clamp(380px, 58svh, 520px);
+  }
+  .photo-slider__card {
+    width: min(80vw, calc(var(--slide-h) * var(--ar)));
     max-width: none;
+    aspect-ratio: auto;
+  }
+  .photo-slider__info {
+    padding: 48px 14px 14px;
   }
   .photo-slider__exif {
     font-size: 0.68rem;
@@ -3377,7 +3425,12 @@ a.card:hover,
 }
 @media (prefers-reduced-motion: reduce) {
   .photo-slider__slide,
-  .photo-slider__btn {
+  .photo-slider__btn,
+  .photo-slider__info,
+  .photo-slider__img {
     transition: none;
+  }
+  .photo-slider__slide[data-active] .photo-slider__card:hover .photo-slider__img {
+    transform: none;
   }
 }
