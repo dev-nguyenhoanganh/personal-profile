@@ -114,20 +114,10 @@
     "aspect": 1.5,
     "color": "#6b7b8e"
   },
-  "lake-ashi-boats": {
-    "trip": "hakone",
-    "aspect": 1.5,
-    "color": "#5c6e74"
-  },
   "lake-ashi-hill": {
     "trip": "hakone",
     "aspect": 1.5,
     "color": "#627472"
-  },
-  "lake-ashi-overlook": {
-    "trip": "hakone",
-    "aspect": 1.5,
-    "color": "#577393"
   },
   "lake-ashi-shore": {
     "trip": "hakone",
@@ -154,11 +144,6 @@
     "aspect": 1.5,
     "color": "#527e9b"
   },
-  "sengokuhara-grass": {
-    "trip": "hakone",
-    "aspect": 0.6667,
-    "color": "#717f78"
-  },
   "sengokuhara-hill": {
     "trip": "hakone",
     "aspect": 1.5,
@@ -173,11 +158,6 @@
     "trip": "hakone",
     "aspect": 1.5,
     "color": "#76807d"
-  },
-  "ship-fuji-torii": {
-    "trip": "hakone",
-    "aspect": 1.7775,
-    "color": "#5a829a"
   },
   "yumoto-town": {
     "trip": "hakone",
@@ -198,11 +178,6 @@
     "trip": "kamikochi",
     "aspect": 1.5,
     "color": "#899085"
-  },
-  "campsite-entrance": {
-    "trip": "kamikochi",
-    "aspect": 1.5,
-    "color": "#5d713e"
   },
   "clouded-peaks": {
     "trip": "kamikochi",
@@ -258,11 +233,6 @@
     "trip": "kamikochi",
     "aspect": 1.5,
     "color": "#2b3923"
-  },
-  "myojin-pier": {
-    "trip": "kamikochi",
-    "aspect": 0.6667,
-    "color": "#4e6a50"
   },
   "myojin-prayer": {
     "trip": "kamikochi",
@@ -348,11 +318,6 @@
     "trip": "kawaguchi",
     "aspect": 0.5626,
     "color": "#5594c0"
-  },
-  "fuji-cloud-belt": {
-    "trip": "kawaguchi",
-    "aspect": 0.5625,
-    "color": "#7ba0bf"
   },
   "fuji-clouds-lake": {
     "trip": "kawaguchi",
@@ -619,11 +584,6 @@
     "aspect": 1.5,
     "color": "#070707"
   },
-  "tents-under-stars": {
-    "trip": "tateyama",
-    "aspect": 0.6667,
-    "color": "#0f0f0e"
-  },
   "tents-valley": {
     "trip": "tateyama",
     "aspect": 1.5,
@@ -719,11 +679,6 @@
     "aspect": 1.5,
     "color": "#1e1b1a"
   },
-  "vermilion-bridge": {
-    "trip": "tokyo",
-    "aspect": 1.5,
-    "color": "#6e7454"
-  },
   "yellow-cosmos": {
     "trip": "tokyo",
     "aspect": 0.6667,
@@ -733,11 +688,6 @@
     "trip": "yokohama",
     "aspect": 1.5,
     "color": "#5c5156"
-  },
-  "night-boat": {
-    "trip": "yokohama",
-    "aspect": 1.5,
-    "color": "#52464a"
   },
   "red-brick-warehouse": {
     "trip": "yokohama",
@@ -948,11 +898,6 @@
     "trip": "fuji-climb",
     "aspect": 1.5,
     "color": "#6e7287"
-  },
-  "lake-from-fuji": {
-    "trip": "fuji-climb",
-    "aspect": 1.5,
-    "color": "#49556c"
   },
   "looking-down": {
     "trip": "fuji-climb",
@@ -1448,16 +1393,6 @@
     "trip": "kawaguchi-maple",
     "aspect": 1.5003,
     "color": "#a05a68"
-  },
-  "maple-over-lake": {
-    "trip": "kawaguchi-maple",
-    "aspect": 1.5003,
-    "color": "#718ba3"
-  },
-  "fuji-lake-portrait": {
-    "trip": "kawaguchi-maple",
-    "aspect": 0.6665,
-    "color": "#6a758b"
   },
   "facing-fuji": {
     "trip": "kawaguchi-maple",

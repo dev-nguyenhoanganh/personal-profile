@@ -86,18 +86,6 @@ export const gallery: GalleryPhoto[] = [
     },
   },
   {
-    name: 'tokyo-tower-day',
-    small: 720,
-    large: 1440,
-    aspect: 1449 / 2576,
-    date: '2026-09',
-    place: { vi: 'Tháp Tokyo cuối chiều', en: 'Tokyo Tower in late afternoon' },
-    alt: {
-      vi: 'Cận cảnh tháp Tokyo trong nắng cuối chiều, phía sau là các tòa nhà kính',
-      en: 'Close view of Tokyo Tower in late afternoon light, glass towers behind',
-    },
-  },
-  {
     name: 'shinjuku',
     small: 800,
     large: 1600,

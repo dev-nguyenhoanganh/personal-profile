@@ -241,6 +241,8 @@ const en = {
     title: 'Photography',
     lede: 'I like heading out alone, with no plan, and catching moments as they happen: a quiet street in the morning, the corner of a café, late sun on a rooftop. I lean toward soft, slightly faded colours that feel like an old memory.',
     open: 'Open photo',
+    slider: 'Favourite photos',
+    swipe: 'Swipe to see more',
   },
   album: {
     eyebrow: 'Japan & Vietnam, 2025–2026',
@@ -503,6 +505,8 @@ const vi: Copy = {
     title: 'Nhiếp ảnh',
     lede: 'Mình thích đi một mình, không cần kế hoạch, cứ gặp gì đẹp thì bấm máy: một con phố buổi sớm, một góc quán cà phê, chút nắng chiều rơi trên mái nhà. Mình hay chỉnh màu nhẹ, hơi trầm, để ảnh trông như một kỷ niệm cũ.',
     open: 'Mở ảnh',
+    slider: 'Những tấm mình thích nhất',
+    swipe: 'Vuốt để xem tiếp',
   },
   album: {
     eyebrow: 'Nhật Bản & Việt Nam, 2025–2026',

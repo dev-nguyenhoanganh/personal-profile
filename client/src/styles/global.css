@@ -3238,3 +3238,199 @@ a.card:hover,
     0 18px 48px -14px var(--lg-shade),
     0 2px 6px -2px var(--lg-shade);
 }
+
+/* photography: favourite prints as a swipeable slider (PhotoSlider) */
+.gallery-page {
+  overflow-x: clip;
+}
+.photo-slider {
+  --slide-h: clamp(300px, 52vh, 480px);
+  --slide-max: calc(86vw - 24px);
+  position: relative;
+  /* full-bleed, so the neighbours peek in from the edges of the screen */
+  margin-inline: calc(50% - 50vw);
+}
+.photo-slider__track {
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 2.4vw, 28px);
+  margin: 0;
+  padding-block: 18px 26px;
+  list-style: none;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.photo-slider__track::-webkit-scrollbar {
+  display: none;
+}
+.photo-slider__slide {
+  flex: none;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+  /* neighbours only fade, never shrink, so every card keeps the same height */
+  opacity: 0.5;
+  transition: opacity 0.45s var(--ease);
+}
+.photo-slider__slide[data-active] {
+  opacity: 1;
+}
+/* full-bleed card: the photo fills it edge to edge, no frame, every card the same height */
+.photo-slider__card {
+  position: relative;
+  display: block;
+  height: var(--slide-h);
+  aspect-ratio: var(--ar);
+  max-width: var(--slide-max);
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 22px;
+  background: rgba(0, 0, 0, 0.2);
+  color: #fff;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: var(--shadow-md);
+  transition: box-shadow 0.3s var(--ease);
+}
+.photo-slider__slide[data-active] .photo-slider__card {
+  cursor: zoom-in;
+}
+.photo-slider__card:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+}
+.photo-slider__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+  -webkit-user-drag: none;
+  transition: transform 1.2s var(--ease);
+}
+.photo-slider__slide[data-active] .photo-slider__card:hover .photo-slider__img {
+  transform: scale(1.03);
+}
+.photo-slider__info {
+  position: absolute;
+  inset: auto 0 0;
+  display: grid;
+  gap: 6px;
+  padding: 56px 18px 16px;
+  /* always dark under the text so it reads in light and dark mode alike */
+  background: linear-gradient(
+    to top,
+    rgba(8, 6, 4, 0.78) 0%,
+    rgba(8, 6, 4, 0.5) 45%,
+    rgba(8, 6, 4, 0) 100%
+  );
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+  /* only the centred card shows its info, the neighbours stay clean */
+  opacity: 0;
+  transition: opacity 0.45s var(--ease);
+}
+.photo-slider__slide[data-active] .photo-slider__info {
+  opacity: 1;
+}
+.photo-slider__caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  font-family: var(--font-hand);
+  font-size: 1.15rem;
+  line-height: 1.2;
+}
+.photo-slider__caption span {
+  color: rgba(255, 255, 255, 0.75);
+  white-space: nowrap;
+}
+.photo-slider__exif {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 12px;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.72rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.78);
+}
+.photo-slider__film {
+  padding: 0 9px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  color: #fff;
+}
+.photo-slider__controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 6px;
+}
+.photo-slider__btn {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 999px;
+  color: var(--ink);
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: transform 0.2s var(--ease);
+}
+.photo-slider__btn:active {
+  transform: scale(0.94);
+}
+.photo-slider__count {
+  display: grid;
+  justify-items: center;
+  min-width: 9ch;
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-2);
+}
+.photo-slider__hint {
+  display: none;
+  font-size: 0.75rem;
+  color: var(--ink-3);
+}
+@media (max-width: 700px) {
+  /* phones: one fixed card size, so every photo has the same height and width; wide
+     photos are cropped to fit (the full frame is in the lightbox) */
+  .photo-slider {
+    --slide-h: clamp(380px, 58svh, 520px);
+  }
+  .photo-slider__card {
+    width: min(80vw, calc(var(--slide-h) * var(--ar)));
+    max-width: none;
+    aspect-ratio: auto;
+  }
+  .photo-slider__info {
+    padding: 48px 14px 14px;
+  }
+  .photo-slider__exif {
+    font-size: 0.68rem;
+  }
+  .photo-slider__hint {
+    display: block;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .photo-slider__slide,
+  .photo-slider__btn,
+  .photo-slider__info,
+  .photo-slider__img {
+    transition: none;
+  }
+  .photo-slider__slide[data-active] .photo-slider__card:hover .photo-slider__img {
+    transform: none;
+  }
+}
