@@ -41,9 +41,10 @@ Với mỗi PR mở vào `develop` (bỏ qua draft):
    - Không có finding mức lỗi (bug, vi phạm rules).
    - Mọi check đã xong và pass.
    - Issue liên kết có label `approved`, hoặc là issue chủ repo tự tạo/giao.
-   - Ảnh giao diện đã được đính kèm (PR đổi giao diện) hoặc ghi "Không thay đổi giao diện".
+   - PR đổi giao diện: ảnh trước/sau đã đính kèm trên PR, **hoặc** đã có trong thư mục `pr-screenshots/<issue-id>/` của project files (chủ repo chấp nhận như vậy là đủ, reviewer ghi rõ trong comment). PR không đổi giao diện ghi "Không thay đổi giao diện".
    - Không có comment chưa xử lý từ chủ repo.
-6. Không đạt: không merge, comment lý do. Lần chạy sau review lại nếu có commit mới.
+6. Không đạt: không merge, comment lý do. Nếu cần implementer sửa code, báo cho coordinator để nó chuyển việc. Lần chạy sau review lại nếu có commit mới.
+   Reviewer chủ động merge khi đủ điều kiện, không chờ chủ repo.
 7. Sau khi merge, kiểm tra issue liên kết đã đóng.
 
 Release `develop` → `main` giữ quy trình cũ: chỉ làm khi chủ repo yêu cầu, merge bằng merge commit sau khi CodeQL pass.
