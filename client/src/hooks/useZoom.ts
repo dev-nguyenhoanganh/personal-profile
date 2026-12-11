@@ -7,11 +7,16 @@ const STEP = 1.5;
 type View = { s: number; x: number; y: number };
 const REST: View = { s: 1, x: 0, y: 0 };
 
-// Zoom and pan for a photo in the lightbox. The stage (the frame that clips the photo) takes the
-// gestures: wheel or pinch to zoom toward the pointer, double-click / double-tap to toggle,
-// drag to pan once zoomed. `content` is moved with a CSS transform, and the view resets
+// Zoom and pan for a photo in the lightbox. Gestures are read on `surface` (the whole lightbox,
+// so a pinch works wherever the fingers land, even on the dark area around a wide photo or on
+// the caption): wheel or two-finger pinch to zoom toward the fingers / pointer, double-click /
+// double-tap on the photo to toggle, drag to pan once zoomed. `stage` (the frame that clips the
+// photo) gives the geometry, `content` is moved with a CSS transform, and the view resets
 // whenever `resetKey` changes (a new photo).
-export function useZoom<S extends HTMLElement, C extends HTMLElement>(resetKey: unknown) {
+export function useZoom<S extends HTMLElement, C extends HTMLElement, G extends HTMLElement = HTMLElement>(
+  resetKey: unknown,
+) {
+  const surfaceRef = useRef<G>(null);
   const stageRef = useRef<S>(null);
   const contentRef = useRef<C>(null);
   const [view, setView] = useState<View>(REST);
@@ -53,35 +58,59 @@ export function useZoom<S extends HTMLElement, C extends HTMLElement>(resetKey: 
   useEffect(() => setView(REST), [resetKey]);
 
   useEffect(() => {
+    const surface = surfaceRef.current ?? stageRef.current;
     const stage = stageRef.current;
-    if (!stage) return;
+    if (!surface || !stage) return;
     const pts = new Map<number, { x: number; y: number }>();
-    let pinch: { d: number; s: number } | null = null;
+    // the view, the finger spread and their midpoint when the second finger landed
+    let pinch: { d: number; m: readonly [number, number]; v: View } | null = null;
     let lastTap = 0;
+    let lastType = '';
+    let moved = false; // a pan or pinch happened, so the tap that ends it must not close the viewer
+    let downOnPhoto = false; // the press started on the photo, so its click must not close the viewer
 
     const onWheel = (e: WheelEvent) => {
       e.preventDefault();
       const [px, py] = fromCentre(e);
       zoomAt(viewRef.current.s * Math.exp(-e.deltaY * 0.0025), px, py);
     };
-    // the caption over the photo is for reading, not for gestures
-    const ignored = (e: Event) => e.target instanceof Element && !!e.target.closest('[data-zoom-ignore]');
+    // buttons keep their own clicks; the caption is for reading (selecting text) with a mouse,
+    // but a finger landing on it can still start a pinch
+    const ignored = (e: PointerEvent | MouseEvent) =>
+      e.target instanceof Element &&
+      (!!e.target.closest('button') ||
+        (!('pointerType' in e && e.pointerType === 'touch') && !!e.target.closest('[data-zoom-ignore]')));
+    const onPhoto = (e: Event) => e.target instanceof Node && stage.contains(e.target);
     const onDouble = (e: { clientX: number; clientY: number }) => {
       if (viewRef.current.s > 1) setView(REST);
       else zoomAt(2.5, ...fromCentre(e));
     };
     const onDbl = (e: MouseEvent) => {
-      if (!ignored(e)) onDouble(e);
+      // a double tap is handled on pointerdown; phones also send dblclick after it, which
+      // would toggle the zoom straight back
+      if (lastType === 'touch' || ignored(e) || !onPhoto(e)) return;
+      onDouble(e);
+    };
+    const startPinch = () => {
+      const [a, b] = [...pts.values()];
+      pinch = {
+        d: Math.max(1, Math.hypot(a.x - b.x, a.y - b.y)),
+        m: fromCentre({ clientX: (a.x + b.x) / 2, clientY: (a.y + b.y) / 2 }),
+        v: viewRef.current,
+      };
     };
     const onDown = (e: PointerEvent) => {
+      lastType = e.pointerType;
+      if (pts.size === 0) downOnPhoto = false;
       if ((e.pointerType === 'mouse' && e.button !== 0) || ignored(e)) return;
-      stage.setPointerCapture(e.pointerId);
-      pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
-      if (pts.size === 2) {
-        const [a, b] = [...pts.values()];
-        pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), s: viewRef.current.s };
+      if (pts.size === 0) {
+        moved = false;
+        downOnPhoto = onPhoto(e);
       }
-      if (e.pointerType === 'touch' && pts.size === 1) {
+      surface.setPointerCapture(e.pointerId);
+      pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (pts.size === 2) startPinch();
+      if (e.pointerType === 'touch' && pts.size === 1 && onPhoto(e)) {
         const now = performance.now();
         if (now - lastTap < 300) onDouble(e);
         lastTap = now;
@@ -92,14 +121,20 @@ export function useZoom<S extends HTMLElement, C extends HTMLElement>(resetKey: 
       if (!prev) return;
       pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
       if (pts.size === 2 && pinch) {
+        // the point of the photo that was under the fingers' midpoint stays under it, so the
+        // photo follows the hand: spreading zooms, moving both fingers pans
         const [a, b] = [...pts.values()];
-        const [px, py] = fromCentre({ clientX: (a.x + b.x) / 2, clientY: (a.y + b.y) / 2 });
+        const [mx, my] = fromCentre({ clientX: (a.x + b.x) / 2, clientY: (a.y + b.y) / 2 });
+        const s = Math.min(MAX, Math.max(MIN, (pinch.v.s * Math.hypot(a.x - b.x, a.y - b.y)) / pinch.d));
+        const k = s / pinch.v.s;
+        moved = true;
         setDragging(true);
-        zoomAt((pinch.s * Math.hypot(a.x - b.x, a.y - b.y)) / pinch.d, px, py);
+        setView(clamp({ s, x: mx - (pinch.m[0] - pinch.v.x) * k, y: my - (pinch.m[1] - pinch.v.y) * k }));
       } else if (pts.size === 1 && viewRef.current.s > 1) {
-        setDragging(true);
         const dx = e.clientX - prev.x;
         const dy = e.clientY - prev.y;
+        if (Math.abs(dx) + Math.abs(dy) > 0) moved = true;
+        setDragging(true);
         setView((v) => clamp({ s: v.s, x: v.x + dx, y: v.y + dy }));
       }
     };
@@ -108,20 +143,38 @@ export function useZoom<S extends HTMLElement, C extends HTMLElement>(resetKey: 
       if (pts.size < 2) pinch = null;
       if (pts.size === 0) setDragging(false);
     };
+    // The pointer is captured on the surface, so the click that follows lands on the surface
+    // itself, not on the photo (whose own handler keeps the viewer open). Swallow it when the
+    // press began on the photo, or when it ended a pinch or a pan: only a plain tap or click on
+    // the dark backdrop closes the viewer.
+    const onClick = (e: MouseEvent) => {
+      const keep = moved || downOnPhoto;
+      moved = false;
+      downOnPhoto = false;
+      if (keep && !ignored(e)) e.stopPropagation();
+    };
+    // iOS Safari zooms the whole page on its own gesture events, even with touch-action: none
+    const noPageZoom = (e: Event) => e.preventDefault();
 
-    stage.addEventListener('wheel', onWheel, { passive: false });
-    stage.addEventListener('dblclick', onDbl);
-    stage.addEventListener('pointerdown', onDown);
-    stage.addEventListener('pointermove', onMove);
-    stage.addEventListener('pointerup', onUp);
-    stage.addEventListener('pointercancel', onUp);
+    surface.addEventListener('wheel', onWheel, { passive: false });
+    surface.addEventListener('dblclick', onDbl);
+    surface.addEventListener('pointerdown', onDown);
+    surface.addEventListener('pointermove', onMove);
+    surface.addEventListener('pointerup', onUp);
+    surface.addEventListener('pointercancel', onUp);
+    surface.addEventListener('click', onClick, true);
+    surface.addEventListener('gesturestart', noPageZoom, { passive: false });
+    surface.addEventListener('gesturechange', noPageZoom, { passive: false });
     return () => {
-      stage.removeEventListener('wheel', onWheel);
-      stage.removeEventListener('dblclick', onDbl);
-      stage.removeEventListener('pointerdown', onDown);
-      stage.removeEventListener('pointermove', onMove);
-      stage.removeEventListener('pointerup', onUp);
-      stage.removeEventListener('pointercancel', onUp);
+      surface.removeEventListener('wheel', onWheel);
+      surface.removeEventListener('dblclick', onDbl);
+      surface.removeEventListener('pointerdown', onDown);
+      surface.removeEventListener('pointermove', onMove);
+      surface.removeEventListener('pointerup', onUp);
+      surface.removeEventListener('pointercancel', onUp);
+      surface.removeEventListener('click', onClick, true);
+      surface.removeEventListener('gesturestart', noPageZoom);
+      surface.removeEventListener('gesturechange', noPageZoom);
     };
     // re-attach when the lightbox opens on a new photo (the stage mounts with it)
   }, [zoomAt, clamp, resetKey]);
@@ -129,6 +182,7 @@ export function useZoom<S extends HTMLElement, C extends HTMLElement>(resetKey: 
   const style: CSSProperties = { transform: `translate3d(${view.x}px, ${view.y}px, 0) scale(${view.s})` };
 
   return {
+    surfaceRef,
     stageRef,
     contentRef,
     style,
