@@ -26,7 +26,6 @@ const jobs = [
   { name: 'hakone-station', widths: [400, 960, 2000] },
   { name: 'tokyo-tower-dusk', widths: [400, 720, 1440] },
   { name: 'tokyo-tower-city', widths: [400, 720, 1440] },
-  { name: 'tokyo-tower-day', widths: [400, 720, 1440] },
   { name: 'tokyo-tower-bokeh', widths: [400, 960, 2000] },
   { name: 'shinjuku', widths: [400, 800, 1600] },
 ];

@@ -78,8 +78,6 @@ const titles: Record<string, T> = {
   'ginkgo-red-car': { vi: 'Chiếc xe đỏ giữa mùa lá vàng', en: 'A red car in the yellow season' },
   // Red maples at Lake Kawaguchi
   'maple-frame-fuji': { vi: 'Phú Sĩ trong khung lá phong', en: 'Fuji framed by maples' },
-  'fuji-lake-portrait': { vi: 'Phú Sĩ bên kia hồ', en: 'Fuji across the lake' },
-  'maple-over-lake': { vi: 'Lá phong trên mặt hồ', en: 'Maples over the lake' },
   'facing-fuji': { vi: 'Đứng nhìn Phú Sĩ', en: 'Facing Fuji' },
   'maple-veil-fuji': { vi: 'Phú Sĩ sau tán lá đỏ', en: 'Fuji behind a veil of red' },
   // Kamikochi
@@ -89,7 +87,6 @@ const titles: Record<string, T> = {
   'hotaka-bridge': { vi: 'Cầu nhìn về dãy Hotaka', en: 'A bridge facing the Hotaka range' },
   'kappa-bridge': { vi: 'Cầu Kappa', en: 'Kappa Bridge' },
   'turquoise-pond': { vi: 'Mặt ao xanh ngọc', en: 'A turquoise pond' },
-  'myojin-pier': { vi: 'Bến thuyền ao Myojin', en: 'The pier at Myojin Pond' },
   'myojin-prayer': { vi: 'Lời cầu nguyện ở đền Hotaka', en: 'Prayers at Hotaka Shrine' },
   'hotaka-shrine-posts': { vi: 'Đền Hotaka', en: 'Hotaka Shrine' },
   'snow-monkeys': { vi: 'Bầy khỉ ven sông', en: 'Monkeys by the river' },
@@ -100,7 +97,6 @@ const titles: Record<string, T> = {
   'dusk-cheer': { vi: 'Chào hoàng hôn', en: 'Cheering the sunset' },
   'raicho-campsite': { vi: 'Bãi lều Raichozawa', en: 'Raichozawa campsite' },
   'tent-village-night': { vi: 'Làng lều lúc nửa đêm', en: 'A tent village at midnight' },
-  'tents-under-stars': { vi: 'Lều dưới trời sao', en: 'Tents under the stars' },
   'afterglow-silhouette': { vi: 'Ánh hồng sau hoàng hôn', en: 'Afterglow' },
   'blue-hour-silhouette': { vi: 'Giờ xanh', en: 'Blue hour' },
   'open-arms-dusk': { vi: 'Dang tay đón gió', en: 'Arms open to the wind' },
@@ -112,7 +108,6 @@ const titles: Record<string, T> = {
   'pink-cosmos': { vi: 'Cúc hồng', en: 'Pink cosmos' },
   'fuji-pink-muhly': { vi: 'Phú Sĩ và cỏ hồng', en: 'Fuji over pink muhly' },
   'fuji-blue-sky': { vi: 'Phú Sĩ giữa trời xanh', en: 'Fuji in a blue sky' },
-  'fuji-cloud-belt': { vi: 'Phú Sĩ thắt đai mây', en: 'Fuji wearing a belt of cloud' },
   'fuji-pier-kite': { vi: 'Cánh diều hâu trước Phú Sĩ', en: 'A kite bird before Fuji' },
   'lakeside-rest': { vi: 'Ngồi ngắm núi', en: 'Sitting with the mountain' },
   // Edo-Tokyo
@@ -131,15 +126,12 @@ const titles: Record<string, T> = {
   'quiet-stream': { vi: 'Dòng suối giữa phố', en: 'A quiet stream in the city' },
   'kochia-field': { vi: 'Đồi cỏ kochia', en: 'Kochia field' },
   'cosmos-sky': { vi: 'Cúc vàng và trời rộng', en: 'Cosmos under a wide sky' },
-  'vermilion-bridge': { vi: 'Cây cầu đỏ son', en: 'A vermilion bridge' },
   // Hakone
   'hakone-yumoto-river': { vi: 'Cây cầu đỏ ở Hakone-Yumoto', en: 'A red bridge in Hakone-Yumoto' },
   'pirate-ship': { vi: 'Tàu hải tặc trên hồ Ashi', en: 'The pirate ship on Lake Ashi' },
-  'ship-fuji-torii': { vi: 'Tàu, cổng torii và Phú Sĩ', en: 'Ship, torii and Fuji' },
   'rowboats-fuji': { vi: 'Thuyền nhỏ dưới chân Phú Sĩ', en: 'Rowboats below Fuji' },
   'lake-ashi-hill': { vi: 'Hồ Ashi nhìn từ trên đồi', en: 'Lake Ashi from the hill' },
   'cedar-avenue': { vi: 'Con đường tuyết tùng cổ', en: 'The old cedar avenue' },
-  'sengokuhara-grass': { vi: 'Đồi cỏ lau Sengokuhara', en: 'Sengokuhara pampas grass' },
   'sengokuhara-hill': { vi: 'Sengokuhara lúc chiều', en: 'Sengokuhara in the afternoon' },
   // Kawaguchi (more)
   'lucky-cat-shop': { vi: 'Mèo vẫy tay trước quán', en: 'A lucky cat by the shop' },
@@ -197,7 +189,6 @@ const titles: Record<string, T> = {
   'clouded-peaks': { vi: 'Mây phủ đỉnh núi', en: 'Cloud over the peaks' },
   'birch-forest': { vi: 'Rừng cây thân trắng', en: 'A pale forest' },
   'valley-under-cloud': { vi: 'Thung lũng dưới mây', en: 'A valley under cloud' },
-  'campsite-entrance': { vi: 'Lối vào bãi cắm trại', en: 'The way into the campsite' },
   'spring-pool': { vi: 'Hồ nước suối ngầm', en: 'A spring-fed pool' },
   'creek-portrait': { vi: 'Suối trong rừng tuyết tùng', en: 'A creek among cedars' },
   'myojin-torii': { vi: 'Cổng torii đền Myojin', en: 'The Myojin torii' },
@@ -230,7 +221,6 @@ const titles: Record<string, T> = {
   'the-moon': { vi: 'Mặt trăng', en: 'The moon' },
   'minato-mirai-night': { vi: 'Minato Mirai về đêm', en: 'Minato Mirai at night' },
   'yokohama-bay-lights': { vi: 'Đèn vịnh Yokohama', en: 'Yokohama bay lights' },
-  'night-boat': { vi: 'Con thuyền sáng đèn', en: 'A lit-up boat at night' },
   'yokohama-dusk': { vi: 'Yokohama lúc chạng vạng', en: 'Yokohama at dusk' },
   'red-brick-warehouse': { vi: 'Nhà kho gạch đỏ', en: 'The Red Brick Warehouse' },
   'warehouse-waterfront': { vi: 'Bến cảng và nhà kho gạch', en: 'The waterfront warehouses' },
@@ -238,11 +228,9 @@ const titles: Record<string, T> = {
   'sengokuhara-sea-of-grass': { vi: 'Biển cỏ lau', en: 'A sea of silver grass' },
   'motohakone-harbour': { vi: 'Bến Motohakone', en: 'Motohakone harbour' },
   'onshi-park-museum': { vi: 'Toà nhà ở công viên Onshi', en: 'The building in Onshi Park' },
-  'lake-ashi-overlook': { vi: 'Hồ Ashi từ trên cao', en: 'Lake Ashi from above' },
   'lake-ashi-afternoon': { vi: 'Hồ Ashi buổi chiều', en: 'Lake Ashi in the afternoon' },
   'hilltop-gazebo': { vi: 'Chòi nghỉ trên đồi', en: 'A hilltop gazebo' },
   'fuji-over-lake-ashi': { vi: 'Phú Sĩ nhìn qua hồ Ashi', en: 'Fuji across Lake Ashi' },
-  'lake-ashi-boats': { vi: 'Thuyền neo trên hồ', en: 'Boats moored on the lake' },
   'lake-ashi-shore': { vi: 'Bờ hồ Ashi', en: 'The Lake Ashi shore' },
   'yumoto-town': { vi: 'Phố Hakone-Yumoto', en: 'Hakone-Yumoto town' },
   // Nikko
@@ -255,7 +243,6 @@ const titles: Record<string, T> = {
   'hut-flowers': { vi: 'Hoa trước trạm nghỉ', en: 'Flowers at a mountain hut' },
   'mountain-hut-below': { vi: 'Trạm nghỉ nhìn từ trên cao', en: 'A mountain hut far below' },
   'volcanic-slope': { vi: 'Sườn núi lửa', en: 'The volcanic slope' },
-  'lake-from-fuji': { vi: 'Hồ nhìn từ lưng chừng Phú Sĩ', en: 'A lake seen from halfway up Fuji' },
   'above-clouds': { vi: 'Trên tầng mây', en: 'Above the clouds' },
   'hiker-and-clouds': { vi: 'Người leo núi và biển mây', en: 'A hiker above the clouds' },
   'looking-down': { vi: 'Nhìn xuống thung lũng', en: 'Looking down at the valley' },
@@ -402,7 +389,6 @@ const curatedTrip: Record<string, TripId> = {
   'tokyo-tower-dusk': 'tokyo',
   'tokyo-tower-city': 'tokyo',
   'tokyo-tower-bokeh': 'tokyo',
-  'tokyo-tower-day': 'tokyo',
   shinjuku: 'tokyo',
 };
 
