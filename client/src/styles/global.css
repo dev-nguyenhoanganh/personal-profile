@@ -2771,6 +2771,9 @@ a.card:hover {
   padding: 0;
   gap: 0;
   background: rgb(10 8 7 / 0.94);
+  /* every touch in the viewer is a photo gesture: never pinch-zoom or scroll the page behind */
+  touch-action: none;
+  overscroll-behavior: contain;
 }
 .lightbox:fullscreen {
   background: #0a0807;

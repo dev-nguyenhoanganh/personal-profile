@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
+import { useCallback, useEffect, useState, type CSSProperties } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { useLang } from '@/i18n';
 import { useZoom } from '@/hooks/useZoom';
@@ -91,8 +91,8 @@ export default function Lightbox({
 }) {
   const { t } = useLang();
   const g = t.gallery;
-  const rootRef = useRef<HTMLDivElement>(null);
-  const zoom = useZoom<HTMLElement, HTMLDivElement>(photo.id);
+  const zoom = useZoom<HTMLElement, HTMLDivElement, HTMLDivElement>(photo.id);
+  const rootRef = zoom.surfaceRef;
   const { zoomIn, zoomOut, reset } = zoom;
   const [isFull, setIsFull] = useState(false);
   const canFull = typeof document !== 'undefined' && document.fullscreenEnabled;
@@ -100,7 +100,7 @@ export default function Lightbox({
   const toggleFull = useCallback(() => {
     if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
     else rootRef.current?.requestFullscreen().catch(() => {});
-  }, []);
+  }, [rootRef]);
 
   useEffect(() => {
     const onChange = () => setIsFull(!!document.fullscreenElement);
