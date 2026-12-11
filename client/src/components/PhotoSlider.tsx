@@ -143,31 +143,33 @@ export default function PhotoSlider({
             style={{ '--ar': clampAspect(s.aspect) } as CSSProperties}>
             <button
               type="button"
-              className="polaroid photo-slider__card"
+              className="photo-slider__card"
               tabIndex={i === active ? 0 : -1}
               aria-label={i === active ? `${labels.open}: ${s.title}` : s.title}
               onClick={() => (i === active ? onOpen?.(i) : go(i))}>
-              <span className="polaroid__img photo-slider__img">
-                <img
-                  src={s.src}
-                  srcSet={s.srcSet}
-                  sizes={sizes}
-                  alt={s.alt}
-                  loading={i < 2 ? 'eager' : 'lazy'}
-                  draggable={false}
-                />
-              </span>
-              <span className="polaroid__caption">
-                {s.title} {s.date && <span>{s.date}</span>}
-              </span>
-              {(s.exif?.length || s.film) && (
-                <span className="photo-slider__exif">
-                  {s.exif?.map((x) => (
-                    <span key={x}>{x}</span>
-                  ))}
-                  {s.film && <span className="photo-slider__film">{s.film}</span>}
+              <img
+                className="photo-slider__img"
+                src={s.src}
+                srcSet={s.srcSet}
+                sizes={sizes}
+                alt={s.alt}
+                loading={i < 2 ? 'eager' : 'lazy'}
+                draggable={false}
+              />
+              {/* the info sits on the bottom of the photo, over a soft dark gradient */}
+              <span className="photo-slider__info">
+                <span className="photo-slider__caption">
+                  {s.title} {s.date && <span>{s.date}</span>}
                 </span>
-              )}
+                {(s.exif?.length || s.film) && (
+                  <span className="photo-slider__exif">
+                    {s.exif?.map((x) => (
+                      <span key={x}>{x}</span>
+                    ))}
+                    {s.film && <span className="photo-slider__film">{s.film}</span>}
+                  </span>
+                )}
+              </span>
             </button>
           </li>
         ))}
