@@ -22,7 +22,7 @@ Example:
 - Include `Closes #<issue-id>` in the PR description to automatically close the issue after merging.
 - All relevant checklist items must be completed before requesting review.
 - Do not merge unrelated changes into the same Pull Request.
-- Claude never merges Pull Requests. The user reviews and merges with **Squash and merge** (the only allowed method); the PR title becomes the squash commit title, so it must follow the PR title format.
+- PRs into `develop` are merged only by the reviewer agent (see `agent-roles.md`) or the user, with **Squash and merge** (the only allowed method); the PR title becomes the squash commit title, so it must follow the PR title format. The implementer agent never merges its own PR.
 - Do not merge without passing CI checks, when checks are configured.
 - Breaking changes must be explicitly documented.
 - PRs that change the UI must include screenshots (see **Ảnh giao diện** below).
@@ -64,6 +64,7 @@ Example:
 - Claude gửi ảnh cho chủ repo cùng lúc báo link PR (trong project của Claude: lưu ở `pr-screenshots/<issue-id>/` của thư mục project files và đính kèm vào tin nhắn).
 - Trong mô tả PR, Claude giữ bảng **Ảnh giao diện** và ghi tên file vào từng ô để chủ repo kéo thả đúng ảnh, kèm dòng "Ảnh chờ đính kèm".
 - Chỉ khi có trình duyệt đã đăng nhập GitHub của chủ repo và chủ repo đồng ý, Claude mới tự sửa mô tả PR trên giao diện web để đính kèm ảnh.
+- Ảnh đã nằm trong `pr-screenshots/<issue-id>/` của project files là đủ để agent reviewer merge (xem `agent-roles.md`). Chủ repo vẫn có thể kéo ảnh vào PR sau để lưu lại trên GitHub.
 - Không chụp được (ví dụ WebGL không chạy trong headless browser) thì ghi rõ lý do trong mục này.
 
 ### Template Selection

@@ -7,8 +7,8 @@ import { asset } from '@/asset';
 import Reveal from '@/components/Reveal';
 import Doodle from '@/components/Doodle';
 import { GlassButton } from '@/components/Glass';
-import { href } from '@/router';
 import { album } from '@/content/album';
+import AlbumSection from '@/components/AlbumSection';
 
 // a slightly different tilt for each print, like photos pinned to a wall
 const tilts = [-2.4, 1.8, -1.2, 2.6, -2, 1.1, -1.6, 2.2];
@@ -18,8 +18,9 @@ const GRID_SIZES = '(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw';
 const srcSetOf = (ph: (typeof gallery)[number]) =>
   [400, ph.small, ph.large].map((w) => `${src(ph.name, w)} ${w}w`).join(', ');
 
-// Landscape gallery: a masonry wall that reveals as you scroll, and a lightbox with a
-// shared-element zoom, arrow-key / button navigation and a crossfade between photos.
+// Photography: a masonry wall of favourite prints that reveals as you scroll, then the full
+// trip-by-trip album below it. Each has its own lightbox with zoom, arrow-key / button
+// navigation and a crossfade between photos.
 export default function Gallery() {
   const { t, lang } = useLang();
   const p = t.photography;
@@ -50,8 +51,8 @@ export default function Gallery() {
             {gallery.length} {t.gallery.count}
           </p>
           <div className="gallery-page__cta">
-            <GlassButton href={href('/album')} variant="primary">
-              {t.album.cta} · {album.length} {t.gallery.count} →
+            <GlassButton href="#album" variant="primary">
+              {t.album.cta} · {album.length} {t.gallery.count} ↓
             </GlassButton>
           </div>
         </Reveal>
@@ -103,6 +104,8 @@ export default function Gallery() {
           />
         )}
       </AnimatePresence>
+
+      <AlbumSection />
     </main>
   );
 }

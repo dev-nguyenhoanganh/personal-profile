@@ -40,7 +40,6 @@ const en = {
     story: ['My story', 'Story'],
     work: ['Work & career', 'Work'],
     photography: ['Photography', 'Photos'],
-    album: ['Album', 'Album'],
     mountains: ['Mountains', 'Peaks'],
     writing: ['Writing', 'Writing'],
   },
@@ -250,7 +249,7 @@ const en = {
     all: 'All',
     filter: 'Trips',
     loading: 'more on the way as you scroll',
-    cta: 'See the whole album',
+    cta: 'Browse by trip',
   },
   outdoors: {
     eyebrow: 'On weekends',
@@ -303,7 +302,6 @@ const vi: Copy = {
     story: ['Câu chuyện', 'Chuyện'],
     work: ['Công việc', 'Việc'],
     photography: ['Nhiếp ảnh', 'Ảnh'],
-    album: ['Album', 'Album'],
     mountains: ['Leo núi', 'Núi'],
     writing: ['Bài viết', 'Viết'],
   },
@@ -513,7 +511,7 @@ const vi: Copy = {
     all: 'Tất cả',
     filter: 'Chuyến đi',
     loading: 'cuộn tiếp để xem thêm',
-    cta: 'Xem cả album',
+    cta: 'Xem theo từng chuyến đi',
   },
   outdoors: {
     eyebrow: 'Những ngày cuối tuần',

@@ -53,7 +53,7 @@ async function write(route, seo, lang) {
   fs.writeFileSync(path.join(dir, 'index.html'), html);
 }
 
-const pages = ['/', '/story', '/work', '/photography', '/album', '/mountains', '/writing'];
+const pages = ['/', '/story', '/work', '/photography', '/mountains', '/writing'];
 for (const p of pages) await write(p, pageSeo(p, 'en'), 'en');
 
 // writing: posts, mountain notes and essays, in their original Vietnamese
