@@ -14,7 +14,7 @@ export type NavIcon = 'story' | 'work' | 'camera' | 'album' | 'mountain' | 'pen'
 
 export type NavItem = {
   id: string;
-  path: string; // without the base, e.g. '/album'
+  path: string; // without the base, e.g. '/photography'
   // a key of `nav` in copy.ts, or the text itself in both languages
   label: keyof Copy['nav'] | Text;
   icon?: NavIcon;
@@ -41,7 +41,6 @@ export const navigation: NavGroup[] = [
     label: { vi: 'Khoảnh khắc', en: 'Moments' },
     items: [
       { id: 'photography', path: '/photography', label: 'photography', icon: 'camera' },
-      { id: 'album', path: '/album', label: 'album', icon: 'album' },
       { id: 'mountains', path: '/mountains', label: 'mountains', icon: 'mountain' },
     ],
   },

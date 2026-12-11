@@ -38,7 +38,9 @@ function Tile({ ph, onOpen }: { ph: AlbumPhoto; onOpen: () => void }) {
   );
 }
 
-export default function Album() {
+// The trip-by-trip album, shown on the Photography page right under the wall of prints.
+// It keeps its own lightbox, so stepping through photos stays inside the album.
+export default function AlbumSection() {
   const { t, lang } = useLang();
   const a = t.album;
   const [trip, setTrip] = useState<TripId | 'all'>('all');
@@ -73,14 +75,14 @@ export default function Album() {
   const month = (d: string) => d.split('-').reverse().join('/');
 
   return (
-    <main id="main" className="section page album" aria-labelledby="album-title">
+    <section id="album" className="album" aria-labelledby="album-title">
       <div className="section__head">
         <Reveal>
           <p className="eyebrow">{a.eyebrow}</p>
-          <h1 id="album-title" className="page__title doodled">
+          <h2 id="album-title" className="doodled">
             {a.title}
             <Doodle kind="sparkle" />
-          </h1>
+          </h2>
         </Reveal>
         <Reveal delay={0.1}>
           <p className="lede">{a.lede}</p>
@@ -149,6 +151,6 @@ export default function Album() {
           />
         )}
       </AnimatePresence>
-    </main>
+    </section>
   );
 }
