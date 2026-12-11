@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState, type CSSProperties } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { useLang } from '@/i18n';
 import { useZoom } from '@/hooks/useZoom';
-import { FILM_SIM, exifOf, type Exif } from '@/content/exif';
+import { FILM_SIM, exifItems, exifOf } from '@/content/exif';
 
 export type LightboxPhoto = {
   id: string; // also the key for its shooting info
@@ -16,18 +16,6 @@ export type LightboxPhoto = {
 };
 
 const EASE = [0.22, 1, 0.36, 1] as const;
-
-function exifItems(e: Exif) {
-  const focal = e.focal && (e.focal35 && e.focal35 !== e.focal ? `${e.focal}mm (${e.focal35}mm FF)` : `${e.focal}mm`);
-  return [
-    e.camera,
-    e.lens,
-    focal,
-    e.aperture && `f/${e.aperture}`,
-    e.shutter && (e.shutter.endsWith('s') ? e.shutter : `${e.shutter}s`),
-    e.iso && `ISO ${e.iso}`,
-  ].filter(Boolean) as string[];
-}
 
 // Three layers, smallest first: the grid thumbnail (already cached) shows at once, blurred;
 // the viewer-size file fades in over it when it has loaded; the hi-res file is only requested

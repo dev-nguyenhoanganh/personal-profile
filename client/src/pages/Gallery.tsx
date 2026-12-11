@@ -1,4 +1,4 @@
-import { useCallback, useState, type CSSProperties } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { AnimatePresence } from 'motion/react';
 import { gallery } from '@/content/gallery';
 import { useLang } from '@/i18n';
@@ -9,16 +9,15 @@ import Doodle from '@/components/Doodle';
 import { GlassButton } from '@/components/Glass';
 import { album } from '@/content/album';
 import AlbumSection from '@/components/AlbumSection';
-
-// a slightly different tilt for each print, like photos pinned to a wall
-const tilts = [-2.4, 1.8, -1.2, 2.6, -2, 1.1, -1.6, 2.2];
+import PhotoSlider, { type Slide } from '@/components/PhotoSlider';
+import { FILM_SIM, exifItems, exifOf } from '@/content/exif';
 
 const src = (name: string, w: number) => asset(`images/${name}-${w}.webp`);
-const GRID_SIZES = '(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw';
+const SLIDE_SIZES = '(max-width: 700px) 80vw, 720px';
 const srcSetOf = (ph: (typeof gallery)[number]) =>
   [400, ph.small, ph.large].map((w) => `${src(ph.name, w)} ${w}w`).join(', ');
 
-// Photography: a masonry wall of favourite prints that reveals as you scroll, then the full
+// Photography: a swipeable slider of favourite prints with their shooting info, then the full
 // trip-by-trip album below it. Each has its own lightbox with zoom, arrow-key / button
 // navigation and a crossfade between photos.
 export default function Gallery() {
@@ -31,6 +30,25 @@ export default function Gallery() {
     setDir(step);
     setOpen((i) => (i === null ? i : (i + step + gallery.length) % gallery.length));
   }, []);
+
+  const slides = useMemo<Slide[]>(
+    () =>
+      gallery.map((ph) => {
+        const exif = exifOf(ph.name);
+        return {
+          id: ph.name,
+          src: src(ph.name, ph.small),
+          srcSet: srcSetOf(ph),
+          alt: ph.alt[lang],
+          aspect: ph.aspect,
+          title: ph.place[lang],
+          date: ph.date.split('-').reverse().join('/'),
+          exif: exif && exifItems(exif),
+          film: exif && FILM_SIM,
+        };
+      }),
+    [lang],
+  );
 
   const current = open === null ? null : gallery[open];
   const close = useCallback(() => setOpen(null), []);
@@ -58,32 +76,15 @@ export default function Gallery() {
         </Reveal>
       </div>
 
-      <div className="masonry">
-        {gallery.map((ph, i) => (
-          <Reveal key={ph.name} delay={(i % 3) * 0.08} className="masonry__item">
-            <button
-              type="button"
-              className="polaroid"
-              style={{ '--tilt': `${tilts[i % tilts.length]}deg` } as CSSProperties}
-              onClick={() => setOpen(i)}
-              aria-label={`${p.open}: ${ph.place[lang]}`}>
-              <span className="polaroid__img">
-                <img
-                  src={src(ph.name, ph.small)}
-                  srcSet={srcSetOf(ph)}
-                  sizes={GRID_SIZES}
-                  alt={ph.alt[lang]}
-                  loading="lazy"
-                  style={{ aspectRatio: ph.aspect }}
-                />
-              </span>
-              <span className="polaroid__caption">
-                {ph.place[lang]} <span>{ph.date.split('-').reverse().join('/')}</span>
-              </span>
-            </button>
-          </Reveal>
-        ))}
-      </div>
+      <Reveal delay={0.15}>
+        <PhotoSlider
+          slides={slides}
+          label={p.slider}
+          labels={{ prev: t.gallery.prev, next: t.gallery.next, open: p.open, hint: p.swipe }}
+          sizes={SLIDE_SIZES}
+          onOpen={(i) => (setDir(0), setOpen(i))}
+        />
+      </Reveal>
 
       <AnimatePresence>
         {current && open !== null && (
@@ -91,7 +92,7 @@ export default function Gallery() {
             photo={{
               id: current.name,
               src: src(current.name, current.large),
-              thumb: { srcSet: srcSetOf(current), sizes: GRID_SIZES },
+              thumb: { srcSet: srcSetOf(current), sizes: SLIDE_SIZES },
               alt: current.alt[lang],
               aspect: current.aspect,
               title: current.place[lang],
