@@ -8,6 +8,8 @@ import { gallery } from './gallery';
 type T = { vi: string; en: string };
 
 export type TripId =
+  | 'kawaguchi-maple'
+  | 'ginkgo-season'
   | 'kamikochi'
   | 'tateyama'
   | 'kawaguchi'
@@ -26,6 +28,12 @@ export type TripId =
   | 'nha-trang';
 
 export const trips: { id: TripId; date: string; name: T }[] = [
+  { id: 'ginkgo-season', date: '2026-11', name: { vi: 'Mùa ginkgo ở Tokyo', en: 'Ginkgo season in Tokyo' } },
+  {
+    id: 'kawaguchi-maple',
+    date: '2026-11',
+    name: { vi: 'Lá phong đỏ ở hồ Kawaguchi', en: 'Red maples at Lake Kawaguchi' },
+  },
   { id: 'hakone', date: '2026-10', name: { vi: 'Hakone', en: 'Hakone' } },
   { id: 'nikko', date: '2026-10', name: { vi: 'Nikko', en: 'Nikko' } },
   { id: 'tateyama', date: '2026-10', name: { vi: 'Tateyama', en: 'Tateyama' } },
@@ -63,6 +71,17 @@ export type AlbumPhoto = {
 };
 
 const titles: Record<string, T> = {
+  // Ginkgo season in Tokyo
+  'gaien-park-road': { vi: 'Con đường ven công viên', en: 'A road along the park' },
+  'ginkgo-avenue-gallery': { vi: 'Hàng ginkgo dẫn về Kaigakan', en: 'Ginkgo avenue to the Kaigakan' },
+  'ginkgo-avenue-walk': { vi: 'Dạo dưới vòm ginkgo', en: 'Walking under the ginkgo' },
+  'ginkgo-red-car': { vi: 'Chiếc xe đỏ giữa mùa lá vàng', en: 'A red car in the yellow season' },
+  // Red maples at Lake Kawaguchi
+  'maple-frame-fuji': { vi: 'Phú Sĩ trong khung lá phong', en: 'Fuji framed by maples' },
+  'fuji-lake-portrait': { vi: 'Phú Sĩ bên kia hồ', en: 'Fuji across the lake' },
+  'maple-over-lake': { vi: 'Lá phong trên mặt hồ', en: 'Maples over the lake' },
+  'facing-fuji': { vi: 'Đứng nhìn Phú Sĩ', en: 'Facing Fuji' },
+  'maple-veil-fuji': { vi: 'Phú Sĩ sau tán lá đỏ', en: 'Fuji behind a veil of red' },
   // Kamikochi
   'lake-town': { vi: 'Buổi sáng ở Kamikochi', en: 'Morning in Kamikochi' },
   'taisho-pond': { vi: 'Ao Taisho', en: 'Taisho Pond' },

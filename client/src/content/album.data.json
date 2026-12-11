@@ -1418,5 +1418,50 @@
     "trip": "yen-tu",
     "aspect": 1.5,
     "color": "#7d818b"
+  },
+  "ginkgo-avenue-walk": {
+    "trip": "ginkgo-season",
+    "aspect": 1.5003,
+    "color": "#987e36"
+  },
+  "ginkgo-avenue-gallery": {
+    "trip": "ginkgo-season",
+    "aspect": 0.6665,
+    "color": "#737f78"
+  },
+  "ginkgo-red-car": {
+    "trip": "ginkgo-season",
+    "aspect": 1.5003,
+    "color": "#a99245"
+  },
+  "gaien-park-road": {
+    "trip": "ginkgo-season",
+    "aspect": 1.5003,
+    "color": "#50504a"
+  },
+  "maple-frame-fuji": {
+    "trip": "kawaguchi-maple",
+    "aspect": 1.5003,
+    "color": "#736c7a"
+  },
+  "maple-veil-fuji": {
+    "trip": "kawaguchi-maple",
+    "aspect": 1.5003,
+    "color": "#a05a68"
+  },
+  "maple-over-lake": {
+    "trip": "kawaguchi-maple",
+    "aspect": 1.5003,
+    "color": "#718ba3"
+  },
+  "fuji-lake-portrait": {
+    "trip": "kawaguchi-maple",
+    "aspect": 0.6665,
+    "color": "#6a758b"
+  },
+  "facing-fuji": {
+    "trip": "kawaguchi-maple",
+    "aspect": 0.6665,
+    "color": "#796b85"
   }
 }
