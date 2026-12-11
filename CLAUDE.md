@@ -23,7 +23,8 @@ Trang cá nhân song ngữ (VI/EN) của Nguyễn Hoàng Anh: câu chuyện, kin
 
 Mọi thay đổi bắt đầu từ một GitHub Issue. Quy tắc chi tiết nằm trong `.claude/rules/`:
 
-- `git-workflow.md`: quy trình từ issue → branch → commit → PR → review. Claude không tự merge PR.
+- `git-workflow.md`: quy trình từ issue → branch → commit → PR → review. Agent implement không tự merge PR của mình.
+- `agent-roles.md`: ba vai trò agent (reviewer/merger, UI planner, implementer), điều kiện merge và quy ước label `proposal` / `approved`.
 - `git-branch.md`: tên nhánh `<type>/<issue-id>-<short-description>`, ví dụ `feat/38-add-album-lightbox`.
 - `git-commit.md`: commit message `(#<issue-id>) <type>: <message>`, tiếng Anh, viết thường, dạng mệnh lệnh.
 - `pull-request.md`: tiêu đề PR cùng format với commit; mô tả PR viết bằng tiếng Việt theo template. PR thay đổi giao diện phải có ảnh trước/sau (desktop và mobile) đính kèm trên GitHub, không commit ảnh vào repo.
