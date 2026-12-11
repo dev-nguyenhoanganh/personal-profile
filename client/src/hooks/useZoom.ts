@@ -67,6 +67,7 @@ export function useZoom<S extends HTMLElement, C extends HTMLElement, G extends 
     let lastTap = 0;
     let lastType = '';
     let moved = false; // a pan or pinch happened, so the tap that ends it must not close the viewer
+    let downOnPhoto = false; // the press started on the photo, so its click must not close the viewer
 
     const onWheel = (e: WheelEvent) => {
       e.preventDefault();
@@ -100,8 +101,12 @@ export function useZoom<S extends HTMLElement, C extends HTMLElement, G extends 
     };
     const onDown = (e: PointerEvent) => {
       lastType = e.pointerType;
+      if (pts.size === 0) downOnPhoto = false;
       if ((e.pointerType === 'mouse' && e.button !== 0) || ignored(e)) return;
-      if (pts.size === 0) moved = false;
+      if (pts.size === 0) {
+        moved = false;
+        downOnPhoto = onPhoto(e);
+      }
       surface.setPointerCapture(e.pointerId);
       pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
       if (pts.size === 2) startPinch();
@@ -138,11 +143,15 @@ export function useZoom<S extends HTMLElement, C extends HTMLElement, G extends 
       if (pts.size < 2) pinch = null;
       if (pts.size === 0) setDragging(false);
     };
-    // after a pinch or a pan, swallow the click it ends in (it would close the viewer)
+    // The pointer is captured on the surface, so the click that follows lands on the surface
+    // itself, not on the photo (whose own handler keeps the viewer open). Swallow it when the
+    // press began on the photo, or when it ended a pinch or a pan: only a plain tap or click on
+    // the dark backdrop closes the viewer.
     const onClick = (e: MouseEvent) => {
-      if (!moved) return;
+      const keep = moved || downOnPhoto;
       moved = false;
-      if (!ignored(e)) e.stopPropagation();
+      downOnPhoto = false;
+      if (keep && !ignored(e)) e.stopPropagation();
     };
     // iOS Safari zooms the whole page on its own gesture events, even with touch-action: none
     const noPageZoom = (e: Event) => e.preventDefault();
