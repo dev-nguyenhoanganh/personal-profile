@@ -22,7 +22,7 @@ Example:
 - Include `Closes #<issue-id>` in the PR description to automatically close the issue after merging.
 - All relevant checklist items must be completed before requesting review.
 - Do not merge unrelated changes into the same Pull Request.
-- Claude never merges Pull Requests. The user reviews and merges with **Squash and merge** (the only allowed method); the PR title becomes the squash commit title, so it must follow the PR title format.
+- PRs into `develop` are merged only by the reviewer agent (see `agent-roles.md`) or the user, with **Squash and merge** (the only allowed method); the PR title becomes the squash commit title, so it must follow the PR title format. The implementer agent never merges its own PR.
 - Do not merge without passing CI checks, when checks are configured.
 - Breaking changes must be explicitly documented.
 - PRs that change the UI must include screenshots (see **Ảnh giao diện** below).

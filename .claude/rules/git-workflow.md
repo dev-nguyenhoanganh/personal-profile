@@ -45,16 +45,17 @@ Follow this workflow when working on a GitHub Issue:
    - If the change affects the UI, take before/after screenshots (desktop and mobile) and attach them to the PR as described in `pull-request.md` (**Ảnh giao diện**). Never commit screenshots to the repo.
    - Ensure the PR Issue ID and type match the branch and commits.
 
-8. **Hand Off for Review (Claude stops here)**
+8. **Hand Off for Review (the implementer stops here)**
    - Report the PR URL to the user and summarize what changed and what was not verified.
    - Address review comments by pushing new commits to the same branch.
-   - **Claude never merges a Pull Request.** Do not run `gh pr merge` or merge through the GitHub UI.
+   - The implementer agent never merges its own Pull Request. Review and merge belong to the reviewer agent (see `agent-roles.md`) or the user.
 
-9. **Review and Merge (user)**
-   - The user reviews the PR on GitHub.
-   - Feature, fix and other issue PRs target `develop`. The user merges them with **Squash and merge**.
+9. **Review and Merge (reviewer agent or user)**
+   - The reviewer agent reviews open PRs into `develop` on a schedule and merges the ones that pass, with **Squash and merge**, under the conditions in `agent-roles.md`. The user can still review and merge by hand.
+   - Feature, fix and other issue PRs target `develop` and are merged with **Squash and merge**.
    - A release is a PR from `develop` to `main`. Merge it with **Create a merge commit** (not squash), so `develop` and `main` keep a shared history.
-   - The user's merge counts as the approval: `gh` runs under the user's own account, so PRs opened by Claude are authored by the user, and GitHub does not allow authors to approve their own PRs. The ruleset therefore requires a PR with 0 approvals.
+   - A release PR keeps the existing process: the user asks for it, and it is merged only after CodeQL passes.
+   - The merge counts as the approval: `gh` runs under the user's own account, so PRs opened by Claude are authored by the user, and GitHub does not allow authors to approve their own PRs. The ruleset therefore requires a PR with 0 approvals.
    - Before merging, check that the squash commit title follows the commit format `(#<issue-id>) <type>: <message>`.
    - After merging, verify that the associated GitHub Issue is closed.
 
@@ -121,13 +122,13 @@ PR template:
 
 ### 5. Review and Merge
 
-Claude:
+Implementer agent:
 
 - Complete the PR checklist.
 - Ensure CI checks pass, if any are configured.
 - Report the PR URL to the user and stop.
 
-User:
+Reviewer agent (or the user):
 
 - Review the Pull Request.
 - Merge with **Squash and merge**, keeping the title `(#38) feat: add album lightbox`.
@@ -142,6 +143,6 @@ User:
 - Always follow the repository's existing branching and merging strategy.
 - Always use the correct PR template based on the Issue type.
 - Never create a Pull Request before verifying the implementation and relevant checks.
-- Never merge a Pull Request. Merging is done only by the user, after review, using Squash and merge.
+- Only the reviewer agent (under the conditions in `agent-roles.md`) or the user merges a Pull Request into `develop`, using Squash and merge. An agent never merges its own PR, and never merges into `main` without the user's request.
 - Ask for clarification whenever the Issue, scope, target branch, or intended changes are ambiguous.
 - Do not perform destructive Git operations such as `reset --hard`, force push, or branch deletion without explicit authorization.
