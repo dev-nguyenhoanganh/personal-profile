@@ -64,6 +64,7 @@ Example:
 - Claude gửi ảnh cho chủ repo cùng lúc báo link PR (trong project của Claude: lưu ở `pr-screenshots/<issue-id>/` của thư mục project files và đính kèm vào tin nhắn).
 - Trong mô tả PR, Claude giữ bảng **Ảnh giao diện** và ghi tên file vào từng ô để chủ repo kéo thả đúng ảnh, kèm dòng "Ảnh chờ đính kèm".
 - Chỉ khi có trình duyệt đã đăng nhập GitHub của chủ repo và chủ repo đồng ý, Claude mới tự sửa mô tả PR trên giao diện web để đính kèm ảnh.
+- Ảnh đã nằm trong `pr-screenshots/<issue-id>/` của project files là đủ để agent reviewer merge (xem `agent-roles.md`). Chủ repo vẫn có thể kéo ảnh vào PR sau để lưu lại trên GitHub.
 - Không chụp được (ví dụ WebGL không chạy trong headless browser) thì ghi rõ lý do trong mục này.
 
 ### Template Selection
