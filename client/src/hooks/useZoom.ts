@@ -10,8 +10,8 @@ const REST: View = { s: 1, x: 0, y: 0 };
 // Zoom and pan for a photo in the lightbox. Gestures are read on `surface` (the whole lightbox,
 // so a pinch works wherever the fingers land, even on the dark area around a wide photo or on
 // the caption): wheel or two-finger pinch to zoom toward the fingers / pointer, double-click /
-// double-tap on the photo to toggle, drag to pan once zoomed. `stage` (the frame that clips the
-// photo) gives the geometry, `content` is moved with a CSS transform, and the view resets
+// double-tap on the photo to toggle, drag to pan once zoomed. `stage` (the photo's frame, which
+// lets the photo spill over the whole viewer once zoomed) gives the geometry, `content` is moved with a CSS transform, and the view resets
 // whenever `resetKey` changes (a new photo).
 export function useZoom<S extends HTMLElement, C extends HTMLElement, G extends HTMLElement = HTMLElement>(
   resetKey: unknown,
@@ -24,14 +24,27 @@ export function useZoom<S extends HTMLElement, C extends HTMLElement, G extends 
   const viewRef = useRef(view);
   viewRef.current = view;
 
-  // keep the photo covering the frame: it can't be dragged past its own edges
+  // Once zoomed, the photo spills out of its frame and fills the whole viewer (the surface), so
+  // it may be dragged until its edges meet the screen's edges, never further. Along an axis where
+  // the zoomed photo is still smaller than the screen it stays centred.
   const clamp = useCallback((v: View): View => {
     const el = contentRef.current;
+    const stage = stageRef.current;
     const s = Math.min(MAX, Math.max(MIN, v.s));
-    if (!el || s === 1) return { s, x: 0, y: 0 };
-    const mx = ((s - 1) * el.offsetWidth) / 2;
-    const my = ((s - 1) * el.offsetHeight) / 2;
-    return { s, x: Math.min(mx, Math.max(-mx, v.x)), y: Math.min(my, Math.max(-my, v.y)) };
+    if (!el || !stage || s === 1) return { s, x: 0, y: 0 };
+    const view = (surfaceRef.current ?? stage).getBoundingClientRect();
+    const frame = stage.getBoundingClientRect();
+    const axis = (pos: number, size: number, start: number, length: number, centre: number) => {
+      const half = (s * size) / 2;
+      const lo = start + length - centre - half; // right / bottom edge still reaches the screen's
+      const hi = start - centre + half; // left / top edge still reaches the screen's
+      return lo > hi ? (lo + hi) / 2 : Math.min(hi, Math.max(lo, pos));
+    };
+    return {
+      s,
+      x: axis(v.x, el.offsetWidth, view.left, view.width, frame.left + frame.width / 2),
+      y: axis(v.y, el.offsetHeight, view.top, view.height, frame.top + frame.height / 2),
+    };
   }, []);
 
   // zoom to scale `s`, keeping the point (px, py) — measured from the stage centre — still

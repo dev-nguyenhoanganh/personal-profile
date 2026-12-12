@@ -2783,6 +2783,7 @@ a.card:hover {
   /* every touch in the viewer is a photo gesture: never pinch-zoom or scroll the page behind */
   touch-action: none;
   overscroll-behavior: contain;
+  overflow: hidden;
 }
 .lightbox:fullscreen {
   background: #0a0807;
@@ -2795,12 +2796,18 @@ a.card:hover {
   max-height: none;
   margin: 0;
   border-radius: 0;
-  overflow: hidden;
+  /* clipped to the photo at rest (so the slide to the next photo stays inside it); once zoomed
+     the clip opens past the screen and the photo fills the whole viewer. A clip-path, unlike
+     overflow, animates, so the photo never gets cut while it eases back into its frame. */
+  overflow: visible;
+  clip-path: inset(0);
+  transition: clip-path 0.35s var(--ease);
   touch-action: none;
   cursor: zoom-in;
   user-select: none;
 }
 .lightbox__figure[data-zoomed] {
+  clip-path: inset(-200vh -200vw);
   cursor: grab;
 }
 .lightbox__figure[data-dragging] {
@@ -2964,6 +2971,7 @@ a.card:hover {
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  .lightbox__figure,
   .lightbox__zoom,
   .lightbox__info,
   .lightbox__thumb,
