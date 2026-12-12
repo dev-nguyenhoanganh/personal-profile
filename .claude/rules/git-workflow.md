@@ -54,7 +54,7 @@ Follow this workflow when working on a GitHub Issue:
    - The reviewer agent reviews open PRs into `develop` on a schedule and merges the ones that pass, with **Squash and merge**, under the conditions in `agent-roles.md`. The user can still review and merge by hand.
    - Feature, fix and other issue PRs target `develop` and are merged with **Squash and merge**.
    - A release is a PR from `develop` to `main`. Merge it with **Create a merge commit** (not squash), so `develop` and `main` keep a shared history.
-   - A release PR keeps the existing process: the user asks for it, and it is merged only after CodeQL passes.
+   - Releases are done by the reviewer agent on its own after merging into `develop` (see `agent-roles.md`): it opens or reuses the release PR, merges it only after CodeQL passes, watches the Deploy to Firebase Hosting workflow, and closes the release issue by hand. The user can still release by hand.
    - The merge counts as the approval: `gh` runs under the user's own account, so PRs opened by Claude are authored by the user, and GitHub does not allow authors to approve their own PRs. The ruleset therefore requires a PR with 0 approvals.
    - Before merging, check that the squash commit title follows the commit format `(#<issue-id>) <type>: <message>`.
    - After merging, verify that the associated GitHub Issue is closed.
@@ -143,6 +143,6 @@ Reviewer agent (or the user):
 - Always follow the repository's existing branching and merging strategy.
 - Always use the correct PR template based on the Issue type.
 - Never create a Pull Request before verifying the implementation and relevant checks.
-- Only the reviewer agent (under the conditions in `agent-roles.md`) or the user merges a Pull Request into `develop`, using Squash and merge. An agent never merges its own PR, and never merges into `main` without the user's request.
+- Only the reviewer agent (under the conditions in `agent-roles.md`) or the user merges a Pull Request into `develop`, using Squash and merge. An agent never merges its own PR. Only the reviewer agent (or the user) merges the release PR from `develop` into `main`, with a merge commit.
 - Ask for clarification whenever the Issue, scope, target branch, or intended changes are ambiguous.
 - Do not perform destructive Git operations such as `reset --hard`, force push, or branch deletion without explicit authorization.

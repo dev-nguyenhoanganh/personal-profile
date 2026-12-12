@@ -1,8 +1,9 @@
 import { useEffect, useRef } from 'react';
 
-// A lightweight full-screen WebGL background (no three.js): one glowing ribbon of
-// smoke rising up the left of the page in an endless S. By night it burns orange on
-// warm near-black; by day it is a soft apricot silk on cream paper. The ribbon sits
+// A lightweight full-screen WebGL background (no three.js): two glowing ribbons of
+// smoke, orange and pale blue, braided around each other as they rise up the left of
+// the page in an endless S. By night the orange burns on warm near-black beside an ice
+// blue; by day they are apricot and pale-blue silk on cream paper. The ribbon sits
 // still behind the content, untouched by page scroll, and keeps rising on its own,
 // slowly and continuously, like water flowing upward.
 // The home hero keeps its photo clear: the smoke starts below it.
@@ -54,6 +55,38 @@ float spine(float y, float amp, float t){
        + 0.02 * sin(y * 10.0 - t * 0.9);
 }
 
+// one ribbon of smoke around the spine: returns (strands, body, glow).
+// amp sets which way it bends, size scales its width, seed shifts its folds and swells.
+vec3 ribbon(vec2 q, float cx, float amp, float size, float seed, float t){
+  float along = q.y;
+  float x = cx + spine(along, amp, t);
+  float slope = (cx + spine(along + 0.01, amp, t) - x) / 0.01;
+  float d = (q.x - x) / sqrt(1.0 + slope * slope);
+
+  // the ribbon twists: its width breathes along its length
+  float twist = 0.5 + 0.5 * sin(along * 4.0 - t * 1.3 + seed);
+  float width = mix(0.025, 0.08, twist) * size;
+
+  // fine strands inside the ribbon, like folds of silk, sliding along it
+  float strands = 0.0;
+  for (int i = 0; i < 5; i++) {
+    float fi = float(i);
+    float o = (fi - 2.0) / 2.0 * width * (0.75 + 0.25 * sin(along * 5.0 + fi * 1.7 - t * 2.0 + seed));
+    float sw = (0.007 + 0.012 * fract(fi * 0.618 + 0.2 + seed)) * size;
+    strands += exp(-pow((d - o) / sw, 2.0)) * (0.45 + 0.55 * fract(fi * 0.37 + 0.5 + seed));
+  }
+  float body = exp(-pow(d / width, 2.0));
+  float glow = exp(-pow(d / (0.16 * size), 2.0));
+
+  // light travels up the ribbon in slow, smooth swells, like current in a stream
+  float flow = 0.72 + 0.28 * sin(along * 3.2 - t * 6.0 + seed) * sin(along * 1.3 - t * 2.5 + 1.0);
+  float wisp = 0.8 + 0.2 * snoise(vec2(along * 1.6 - t * 2.0 + seed * 3.0, d * 5.0));
+  strands *= flow * wisp * body;
+  body *= flow * wisp;
+  glow *= mix(0.7, 1.0, flow);
+  return vec3(strands, body, glow);
+}
+
 void main(){
   vec2 uv = gl_FragCoord.xy / uRes;
   float aspect = uRes.x / uRes.y;
@@ -71,37 +104,25 @@ void main(){
   vec2 q = vec2(p.x, flowY) + w * 0.04;
   float along = q.y;
 
-  float x = cx + spine(along, amp, t);
-  float slope = (cx + spine(along + 0.01, amp, t) - x) / 0.01;
-  float d = (q.x - x) / sqrt(1.0 + slope * slope);
+  // two ribbons share one S but run in opposite phase, so they cross every half bend and braid
+  // around each other: the orange one, and a thinner pale-blue one beside it.
+  vec3 orange = ribbon(q, cx, amp, 1.0, 0.0, t);
+  vec3 blue = ribbon(q, cx, -amp * 0.9, 0.8, 2.1, t);
 
-  // the ribbon twists: its width breathes along its length
-  float twist = 0.5 + 0.5 * sin(along * 4.0 - t * 1.3);
-  float width = mix(0.025, 0.08, twist);
-
-  // fine strands inside the ribbon, like folds of silk, sliding along it
-  float strands = 0.0;
-  for (int i = 0; i < 5; i++) {
-    float fi = float(i);
-    float o = (fi - 2.0) / 2.0 * width * (0.75 + 0.25 * sin(along * 5.0 + fi * 1.7 - t * 2.0));
-    float sw = 0.007 + 0.012 * fract(fi * 0.618 + 0.2);
-    strands += exp(-pow((d - o) / sw, 2.0)) * (0.45 + 0.55 * fract(fi * 0.37 + 0.5));
-  }
-  float body = exp(-pow(d / width, 2.0));
-  float glow = exp(-pow(d / 0.16, 2.0));
-
-  // light travels up the ribbon in slow, smooth swells, like current in a stream
-  float flow = 0.72 + 0.28 * sin(along * 3.2 - t * 6.0) * sin(along * 1.3 - t * 2.5 + 1.0);
-  float wisp = 0.8 + 0.2 * snoise(vec2(along * 1.6 - t * 2.0, d * 5.0));
-  strands *= flow * wisp * body;
-  body *= flow * wisp;
-  glow *= mix(0.7, 1.0, flow);
+  // weave: at each crossing the ribbon on top takes turns, so they read as braided, not stacked.
+  // The spines cross where spine()'s main sine is 0; its cosine there alternates between +1 and -1.
+  float blueOnTop = smoothstep(-0.35, 0.35, cos(along * 5.2 + 0.3 * sin(t * 0.7)));
+  float hideOrange = 1.0 - 0.85 * blueOnTop * clamp(blue.y * 1.4, 0.0, 1.0);
+  float hideBlue = 1.0 - 0.85 * (1.0 - blueOnTop) * clamp(orange.y * 1.4, 0.0, 1.0);
+  orange.xy *= hideOrange;
+  blue.xy *= hideBlue;
 
   // no smoke behind the home hero (it has its own photo): it rises out from under the hero's edge
   float show = smoothstep(uHide, uHide + 0.22, 1.0 - uv.y);
-  strands *= show;
-  body *= show;
-  glow *= show;
+  orange *= show;
+  blue *= show;
+  float strands = orange.x, body = orange.y, glow = orange.z;
+  float bStrands = blue.x, bBody = blue.y, bGlow = blue.z * 0.8;
 
   vec3 col;
   // night: warm near-black with an ember glow and a white-hot core
@@ -110,6 +131,11 @@ void main(){
   vec3 orangeN = vec3(1.0, 0.42, 0.12);
   vec3 hotN = vec3(1.0, 0.80, 0.58);
   vec3 night = bgN + emberN * glow * 0.4 + orangeN * body * 0.75 + hotN * strands * 0.7;
+  // ice blue: a cool glow, a sky-blue body and near-white folds
+  vec3 deepN = vec3(0.03, 0.12, 0.30);
+  vec3 blueN = vec3(0.28, 0.62, 1.0);
+  vec3 iceN = vec3(0.78, 0.92, 1.0);
+  night += deepN * bGlow * 0.4 + blueN * bBody * 0.75 + iceN * bStrands * 0.5;
   night = 1.0 - exp(-night * 1.25); // soft tone map so highlights bloom instead of clipping
 
   // day: cream paper with apricot silk and terracotta folds
@@ -117,6 +143,10 @@ void main(){
   vec3 day = mix(bgD, vec3(0.973, 0.855, 0.757), glow * 0.5);
   day = mix(day, vec3(0.940, 0.600, 0.380), body * 0.6);
   day = mix(day, vec3(0.780, 0.380, 0.200), clamp(strands, 0.0, 1.0) * 0.5);
+  // pale-blue silk with slate-blue folds
+  day = mix(day, vec3(0.850, 0.910, 0.965), bGlow * 0.45);
+  day = mix(day, vec3(0.620, 0.780, 0.930), bBody * 0.6);
+  day = mix(day, vec3(0.300, 0.500, 0.720), clamp(bStrands, 0.0, 1.0) * 0.45);
 
   col = mix(day, night, uDark);
 
