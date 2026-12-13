@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState, type CSSProperties } from 'react';
-import { AnimatePresence, motion } from 'motion/react';
+import { AnimatePresence, motion, useReducedMotion, type Variants } from 'motion/react';
 import { useLang } from '@/i18n';
 import { useZoom } from '@/hooks/useZoom';
 import { FILM_SIM, exifItems, exifOf } from '@/content/exif';
@@ -16,6 +16,15 @@ export type LightboxPhoto = {
 };
 
 const EASE = [0.22, 1, 0.36, 1] as const;
+const NUDGE = 60; // px a photo slides in / out by when changed with a button or a key
+
+// The next photo comes in from the side the old one leaves towards. After a swipe it slides the
+// whole frame, carrying on from where the finger let go of the old one.
+type Slide = { dir: number; dist: number };
+const slide: Variants = {
+  enter: ({ dir, dist }: Slide) => ({ opacity: 0, x: dir * dist }),
+  exit: ({ dir, dist }: Slide) => ({ opacity: 0, x: dir * -dist }),
+};
 
 // Three layers, smallest first: the grid thumbnail (already cached) shows at once, blurred;
 // the viewer-size file fades in over it when it has loaded; the hi-res file is only requested
@@ -79,7 +88,20 @@ export default function Lightbox({
 }) {
   const { t } = useLang();
   const g = t.gallery;
-  const zoom = useZoom<HTMLElement, HTMLDivElement, HTMLDivElement>(photo.id);
+  const [dist, setDist] = useState(NUDGE);
+  const step = useCallback(
+    (n: number) => {
+      setDist(NUDGE);
+      onStep(n);
+    },
+    [onStep],
+  );
+  // a swipe on a phone: the finger was already dragging the photo, so it slides a full frame
+  const zoom = useZoom<HTMLElement, HTMLDivElement, HTMLDivElement>(photo.id, (n) => {
+    setDist(zoom.stageRef.current?.offsetWidth ?? NUDGE);
+    onStep(n);
+  });
+  const reduced = useReducedMotion();
   const rootRef = zoom.surfaceRef;
   const { zoomIn, zoomOut, reset } = zoom;
   const [isFull, setIsFull] = useState(false);
@@ -102,8 +124,8 @@ export default function Lightbox({
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
-      if (e.key === 'ArrowRight') onStep(1);
-      if (e.key === 'ArrowLeft') onStep(-1);
+      if (e.key === 'ArrowRight') step(1);
+      if (e.key === 'ArrowLeft') step(-1);
       if (e.key === '+' || e.key === '=') zoomIn();
       if (e.key === '-') zoomOut();
       if (e.key === '0') reset();
@@ -115,7 +137,7 @@ export default function Lightbox({
       window.removeEventListener('keydown', onKey);
       document.body.style.overflow = '';
     };
-  }, [onClose, onStep, zoomIn, zoomOut, reset, toggleFull]);
+  }, [onClose, step, zoomIn, zoomOut, reset, toggleFull]);
 
   const exif = exifOf(photo.id);
   const stop = (e: { stopPropagation: () => void }) => e.stopPropagation();
@@ -143,15 +165,18 @@ export default function Lightbox({
         exit={{ scale: 0.97, opacity: 0 }}
         transition={{ duration: 0.35, ease: EASE }}>
         <div ref={zoom.contentRef} className="lightbox__zoom" style={zoom.style}>
-          <AnimatePresence initial={false} mode="popLayout">
+          <AnimatePresence initial={false} mode="popLayout" custom={{ dir, dist } satisfies Slide}>
             <motion.div
               key={photo.id}
               className="lightbox__photo"
               style={{ aspectRatio: photo.aspect, background: photo.color }}
-              initial={{ opacity: 0, x: dir * 60 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: dir * -60 }}
-              transition={{ duration: 0.45, ease: EASE }}>
+              custom={{ dir, dist } satisfies Slide}
+              variants={slide}
+              initial="enter"
+              // follows the finger while swiping (not with reduced motion), then eases back
+              animate={{ opacity: 1, x: reduced ? 0 : zoom.swipe }}
+              exit="exit"
+              transition={zoom.swiping ? { duration: 0 } : { duration: 0.45, ease: EASE }}>
               <ProgressivePhoto photo={photo} zoomed={zoom.zoomed} />
             </motion.div>
           </AnimatePresence>
@@ -177,14 +202,14 @@ export default function Lightbox({
       <button
         type="button"
         className="glass lightbox__btn lightbox__nav lightbox__nav--prev"
-        onClick={(e) => (stop(e), onStep(-1))}
+        onClick={(e) => (stop(e), step(-1))}
         aria-label={g.prev}>
         ←
       </button>
       <button
         type="button"
         className="glass lightbox__btn lightbox__nav lightbox__nav--next"
-        onClick={(e) => (stop(e), onStep(1))}
+        onClick={(e) => (stop(e), step(1))}
         aria-label={g.next}>
         →
       </button>
