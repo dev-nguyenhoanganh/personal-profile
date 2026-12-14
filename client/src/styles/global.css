@@ -3439,7 +3439,9 @@ a.card:hover,
 .archive__tools {
   align-items: center;
 }
-.filters,
+/* scoped to the Silence Times archive: the album trip chips keep their own
+   separate pills with the accent-filled active chip */
+.archive__tools .filters,
 .search {
   border-radius: 999px;
   background: linear-gradient(160deg, var(--lg-card), var(--lg-card-2) 45%, var(--lg-card));
@@ -3452,19 +3454,19 @@ a.card:hover,
     0 12px 40px -12px var(--lg-shade),
     0 2px 6px -2px var(--lg-shade);
 }
-.filters {
+.archive__tools .filters {
   flex-wrap: nowrap;
   padding: 4px;
   gap: 2px;
 }
-.filters button {
+.archive__tools .filters button {
   flex: none;
   border-radius: 999px;
   padding: 9px 16px;
   white-space: nowrap;
   scroll-snap-align: start;
 }
-.filters .nav__pill {
+.archive__tools .filters .nav__pill {
   border-radius: 999px;
   background: var(--lg-fill);
   box-shadow:
@@ -3479,7 +3481,7 @@ a.card:hover,
   border-radius: 999px;
 }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .filters,
+  .archive__tools .filters,
   .search {
     background: var(--card);
   }
@@ -3489,7 +3491,7 @@ a.card:hover,
     gap: 12px;
   }
   /* one row of filters that scrolls sideways instead of wrapping */
-  .filters {
+  .archive__tools .filters {
     flex: 1 1 100%;
     max-width: 100%;
     overflow-x: auto;
@@ -3499,13 +3501,13 @@ a.card:hover,
     -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
     mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
   }
-  .filters::-webkit-scrollbar {
+  .archive__tools .filters::-webkit-scrollbar {
     display: none;
   }
-  .filters button {
+  .archive__tools .filters button {
     padding: 8px 14px;
   }
-  .filters button:last-child {
+  .archive__tools .filters button:last-child {
     margin-right: 24px;
   }
   .search {
