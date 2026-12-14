@@ -3775,3 +3775,86 @@ a.card:hover,
     height: 22px;
   }
 }
+
+/* Home: favourite photos in tall cards, like prints standing in a row. The centred card is
+   full size; its neighbours sit a little smaller and dimmer and peek in from the sides. */
+.featured {
+  padding-bottom: clamp(24px, 4vh, 48px);
+}
+.featured__head {
+  margin-bottom: clamp(4px, 1.5vh, 16px);
+}
+.featured h2 {
+  font-size: clamp(2.4rem, 5vw, 4.2rem);
+  margin-bottom: clamp(12px, 2vh, 20px);
+}
+.featured__cta {
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(18px, 3vh, 28px);
+}
+.photo-slider--tall {
+  --slide-h: clamp(380px, 62vh, 560px);
+}
+.photo-slider--tall .photo-slider__track {
+  padding-block: 28px 30px;
+}
+.photo-slider--tall .photo-slider__card {
+  aspect-ratio: 5 / 7;
+  border-radius: 32px;
+}
+/* a liquid-glass rim and a little light along the top edge, over the photo */
+.photo-slider--tall .photo-slider__card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  border: 1px solid var(--lg-edge);
+  box-shadow:
+    inset 0 1px 0.5px var(--lg-rim),
+    inset 0 -1px 0.5px var(--lg-rim-2),
+    inset 0 0 24px rgba(255, 255, 255, 0.12);
+  background: radial-gradient(120% 40% at 30% 0%, rgba(255, 255, 255, 0.16), transparent 60%);
+}
+.photo-slider--tall .photo-slider__slide {
+  opacity: 0.55;
+  transform: scale(0.88);
+  transition:
+    opacity 0.5s var(--ease),
+    transform 0.6s var(--ease);
+}
+.photo-slider--tall .photo-slider__slide[data-active] {
+  opacity: 1;
+  transform: none;
+}
+.photo-slider--tall .photo-slider__info {
+  padding: 72px 22px 20px;
+}
+.photo-slider--tall .photo-slider__caption {
+  display: grid;
+  gap: 2px;
+  font-size: 1.3rem;
+}
+.photo-slider--tall .photo-slider__caption span {
+  font-family: var(--font-body, inherit);
+  font-size: 0.8rem;
+  white-space: normal;
+}
+@media (max-width: 700px) {
+  .photo-slider--tall {
+    --slide-h: clamp(360px, 56svh, 500px);
+  }
+  .photo-slider--tall .photo-slider__card {
+    width: min(78vw, calc(var(--slide-h) * 5 / 7));
+    border-radius: 28px;
+  }
+  .photo-slider--tall .photo-slider__slide {
+    transform: scale(0.92);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .photo-slider--tall .photo-slider__slide {
+    transition: none;
+  }
+}
