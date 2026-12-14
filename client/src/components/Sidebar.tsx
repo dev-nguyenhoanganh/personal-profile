@@ -48,15 +48,17 @@ function Mark() {
   );
 }
 
-// True while the home hero still fills most of the screen. The hero has its own photo and
-// introduction, so the wide sidebar steps aside there and slides in with the next section.
-function useHeroCovering(path: string) {
+// True while the given part of the home hero still fills most of the screen. The hero is
+// meant to be quiet, so the menu steps aside there and slides in with the next section. The
+// wide sidebar waits for the whole hero (its About pane sits where the sidebar would); the
+// phone top bar only for the first screen.
+function useHeroCovering(path: string, selector: string) {
   const [covering, setCovering] = useState(false);
   useEffect(() => {
     let raf = 0;
     const check = () => {
       raf = 0;
-      const hero = document.querySelector('.hero');
+      const hero = document.querySelector(selector) ?? document.querySelector('.hero');
       setCovering(!!hero && hero.getBoundingClientRect().bottom > window.innerHeight * 0.45);
     };
     const queue = () => {
@@ -76,7 +78,7 @@ function useHeroCovering(path: string) {
       window.removeEventListener('scroll', queue);
       window.removeEventListener('resize', queue);
     };
-  }, [path]);
+  }, [path, selector]);
   return covering;
 }
 
@@ -218,7 +220,8 @@ export default function Sidebar() {
   const closeBtn = useRef<HTMLButtonElement>(null);
   const drawerOpen = open && !wide;
   const { path } = useRouter();
-  const stepAside = useHeroCovering(path) && wide;
+  const stepAside = useHeroCovering(path, '.hero') && wide;
+  const barAside = useHeroCovering(path, '.intro__screen') && !wide && !open ? '' : undefined;
 
   useEffect(() => {
     if (!drawerOpen) return;
@@ -261,6 +264,7 @@ export default function Sidebar() {
     <>
       <motion.div
         className="topbar lglass"
+        data-aside={barAside}
         initial={{ y: -24, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ delay: 0.5, duration: 0.8, ease }}>
@@ -282,6 +286,7 @@ export default function Sidebar() {
       </motion.div>
       <motion.div
         className="topbar-tools"
+        data-aside={barAside}
         initial={{ y: -24, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ delay: 0.6, duration: 0.8, ease }}>

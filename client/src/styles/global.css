@@ -2939,13 +2939,34 @@ a.card:hover {
 .sidebar[data-aside]:has(:focus-visible) {
   translate: 0 0;
 }
+/* phones: the top bar does the same, lifting out of the way */
+.topbar,
+.topbar-tools {
+  transition:
+    translate 0.6s var(--ease),
+    opacity 0.4s var(--ease);
+}
+.topbar[data-aside],
+.topbar-tools[data-aside] {
+  translate: 0 -140%;
+  opacity: 0;
+  pointer-events: none;
+}
+.topbar[data-aside]:has(:focus-visible),
+.topbar-tools[data-aside]:has(:focus-visible) {
+  translate: 0 0;
+  opacity: 1;
+  pointer-events: auto;
+}
 @media (min-width: 1024px) {
   .shell .hero {
     margin-left: calc(-1 * (var(--sidebar-w) + var(--sidebar-gap)));
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .sidebar {
+  .sidebar,
+  .topbar,
+  .topbar-tools {
     transition: none;
   }
 }
