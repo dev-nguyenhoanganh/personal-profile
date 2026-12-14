@@ -102,6 +102,8 @@ const en = {
     eyebrow: 'My story',
     title: 'From circuit boards to lines of code',
     lede: 'I’m not a particularly special person. But I believe everyone walks their own road, and this is a little corner where I write mine down.',
+    indexLabel: 'Chapters',
+    jumpLabel: 'Chapter',
     chapters: [
       {
         label: 'Growing up',
@@ -308,6 +310,7 @@ const en = {
     big: 'Let’s build something, or climb something.',
     cta: 'Say hello',
     note: 'This isn’t meant to be a perfect portfolio. It’s just a small corner where I keep what I’ve made, what I’m learning, and what I think about life. Thank you for stopping by.',
+    quote: 'Life is more than the things we achieve.',
     meta: 'Photos and words are my own',
   },
 };
@@ -381,6 +384,8 @@ const vi: Copy = {
     eyebrow: 'Câu chuyện',
     title: 'Từ bảng mạch đến những dòng code',
     lede: 'Mình không nghĩ mình là người đặc biệt. Nhưng mình tin ai cũng có một con đường riêng, và đây là góc nhỏ để mình ghi lại con đường của mình.',
+    indexLabel: 'Các chương',
+    jumpLabel: 'Chương',
     chapters: [
       {
         label: 'Tuổi thơ',
@@ -587,6 +592,7 @@ const vi: Copy = {
     big: 'Cùng làm ra điều gì đó, hoặc cùng leo một ngọn núi nhé.',
     cta: 'Chào mình một câu',
     note: 'Trang này không phải một portfolio hoàn hảo. Nó chỉ là một góc nhỏ để mình giữ lại những gì đã làm, đang học, và nghĩ về cuộc sống. Cảm ơn bạn đã ghé chơi.',
+    quote: 'Cuộc sống còn nhiều điều hơn những thành tựu ta đạt được.',
     meta: 'Ảnh và chữ đều là của mình',
   },
 };
