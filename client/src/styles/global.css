@@ -3220,7 +3220,8 @@ a.card:hover,
    with only a round portrait and a hello in the middle and a caption at the foot.
 --------------------------------------------------------------------------- */
 .hero.intro {
-  --intro-veil: 0.5;
+  /* the dusk photo is dark already, so the veil stays light: the photo shows at 80% */
+  --intro-veil: 0.2;
   display: grid;
   place-items: center;
   padding: 96px var(--gutter);
@@ -3233,11 +3234,21 @@ a.card:hover,
   inset: 0;
   z-index: -1;
 }
+.intro__photo {
+  overflow: hidden;
+}
+/* the photo is portrait: on wide screens show its lower part so the whole figure, head to
+   boots, stays in the frame */
 .intro__photo img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 62% 40%;
+  object-position: 50% 78%;
+}
+@media (max-aspect-ratio: 4/5) {
+  .intro__photo img {
+    object-position: 52% 50%;
+  }
 }
 .intro__veil,
 .intro__dim {
@@ -3251,11 +3262,11 @@ a.card:hover,
 .intro__center {
   display: grid;
   justify-items: center;
-  gap: 22px;
+  gap: 26px;
 }
 .intro__avatar {
-  width: 112px;
-  height: 112px;
+  width: clamp(132px, 14vw, 184px);
+  height: clamp(132px, 14vw, 184px);
   border-radius: 50%;
   object-fit: cover;
   box-shadow:
@@ -3272,6 +3283,7 @@ a.card:hover,
   letter-spacing: -0.02em;
   line-height: 1.2;
   color: #fff;
+  text-shadow: 0 2px 24px rgb(0 0 0 / 0.45);
   -webkit-mask-image: linear-gradient(90deg, #000 40%, transparent 60%);
   mask-image: linear-gradient(90deg, #000 40%, transparent 60%);
   -webkit-mask-size: 250% 100%;
@@ -3295,18 +3307,26 @@ a.card:hover,
   left: 50%;
   bottom: clamp(28px, 6vh, 56px);
   translate: -50% 0;
-  width: min(42ch, calc(100% - 2 * var(--gutter)));
-  font-size: 0.9rem;
+  width: min(44ch, calc(100% - 2 * var(--gutter)));
+  margin: 0;
+  font-size: 0.95rem;
   line-height: 1.6;
-  color: rgb(246 239 232 / 0.72);
+  color: rgb(246 239 232 / 0.85);
+  text-shadow: 0 1px 12px rgb(0 0 0 / 0.5);
+}
+.intro__caption blockquote {
+  margin: 0;
+  font-style: italic;
+}
+.intro__caption figcaption {
+  margin-top: 6px;
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  color: rgb(246 239 232 / 0.65);
 }
 @media (max-width: 560px) {
-  .intro__avatar {
-    width: 96px;
-    height: 96px;
-  }
   .intro__caption {
-    font-size: 0.85rem;
+    font-size: 0.88rem;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -3314,4 +3334,26 @@ a.card:hover,
     -webkit-mask-image: none;
     mask-image: none;
   }
+}
+
+/* About: the rest of the hello, a single quiet column with room to breathe */
+.about {
+  max-width: 40rem;
+  display: grid;
+  gap: clamp(72px, 14vh, 140px);
+}
+.about__part {
+  display: grid;
+  gap: 28px;
+}
+.about__line {
+  font-size: clamp(1.05rem, 1.4vw, 1.2rem);
+  line-height: 1.85;
+  color: var(--ink);
+}
+.about__line--last {
+  margin-top: 12px;
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  line-height: 1.5;
+  font-weight: 500;
 }

@@ -7,7 +7,8 @@ const ease = [0.22, 1, 0.36, 1] as const;
 const glide = [0.45, 0, 0.25, 1] as const;
 
 // The opening, in beats: the photo, then a soft band of light glides across and leaves the
-// greeting behind it, then the face, then the caption. Everything else is left out on purpose.
+// greeting behind it, then the face, then a line that keeps me going. Everything else is left
+// out on purpose; the rest of the hello waits just below, in About.
 const LIGHT_AT = 0.5;
 const LIGHT_FOR = 1.4;
 const FACE_AT = LIGHT_AT + LIGHT_FOR * 0.7;
@@ -15,8 +16,9 @@ const FACE_AT = LIGHT_AT + LIGHT_FOR * 0.7;
 export default function Hero() {
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
-  // the photo darkens a little more as you scroll away
+  // the photo darkens a little more as you scroll away, and drifts slower than the page
   const dim = useTransform(scrollYProgress, [0, 1], [0, 0.6]);
+  const drift = useTransform(scrollYProgress, [0, 1], ['0%', '30%']);
 
   const { t } = useLang();
   const reduced = useReducedMotion();
@@ -26,7 +28,8 @@ export default function Hero() {
   return (
     <header id="top" className="hero intro" ref={ref}>
       <div className="intro__photo">
-        <img
+        <motion.img
+          style={reduced ? undefined : { y: drift }}
           src={asset('images/summit-1600.webp')}
           srcSet={`${asset('images/summit-960.webp')} 960w, ${asset('images/summit-1600.webp')} 1600w, ${asset('images/summit-2400.webp')} 2400w`}
           sizes="100vw"
@@ -42,8 +45,8 @@ export default function Hero() {
           className="intro__avatar"
           src={asset('images/avatar-480.webp')}
           alt={t.hero.avatarAlt}
-          width={112}
-          height={112}
+          width={168}
+          height={168}
           initial={reduced ? false : { opacity: 0, scale: 0.92 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={at(FACE_AT)}
@@ -73,13 +76,14 @@ export default function Hero() {
         </div>
       </div>
 
-      <motion.p
+      <motion.figure
         className="intro__caption"
         initial={reduced ? false : { opacity: 0, y: 6 }}
         animate={{ opacity: 1, y: 0 }}
         transition={at(FACE_AT + 0.4)}>
-        {t.hero.tagline}
-      </motion.p>
+        <blockquote>{t.hero.quote}</blockquote>
+        <figcaption>— {t.hero.quoteBy}</figcaption>
+      </motion.figure>
     </header>
   );
 }

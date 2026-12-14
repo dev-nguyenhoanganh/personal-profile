@@ -50,6 +50,24 @@ const en = {
     tagline: 'I build things for the web, and I love the small, quiet moments in life. Still learning, day by day.',
     photoAlt: 'Me sitting on the rocky summit of Tateyama at dusk, looking out over the valleys toward the sea',
     avatarAlt: 'Portrait of Nguyen Hoang Anh',
+    quote: '“The darkest day, if you live till tomorrow, will have passed away.”',
+    quoteBy: 'William Cowper',
+  },
+  about: {
+    label: 'About me',
+    parts: [
+      [
+        'Like everyone else, my days run from early morning until late at night. I go to work, I turn over the little stories of everyday life, and I try to live happily and healthily each day.',
+        'I have goals I’m still reaching for, and plenty of hard things I’m still finding my way through.',
+        'I work, I push, I wrestle with life to rise a little higher. Some days I move forward, some days I’m left behind, but tomorrow still comes, the crowds still rush along, and so do I, slipping back into that stream of people every day.',
+        'Outside of work, I love listening to music, reading stories, taking photos and lingering over the frames, noticing beautiful things, being close to nature, running, cycling and getting outdoors. I love finding the small things that make this life more interesting.',
+      ],
+      [
+        'In the middle of busy days, I keep reminding myself to learn balance: between work and life, between wanting to rise and learning to be content with what I already have, learning to find stillness, inner balance, emotional balance.',
+        'As each day passes, I try to give my life a few more small joys. It might be an afternoon run, a quiet walk in the park with my camera, a photo I’m happy with, a good page in a book, and sometimes the joy comes from a smile from the man selling things at the end of the lane, or a passing hello from the familiar lady at her stall...',
+        'When all is said and done, I only come into this world once, and I’m going to live a really good life!',
+      ],
+    ],
   },
   explore: {
     eyebrow: 'Come on in',
@@ -311,6 +329,24 @@ const vi: Copy = {
     tagline: 'Mình làm web, thích những khoảnh khắc nhỏ bình yên. Vẫn đang học, từng ngày một.',
     photoAlt: 'Mình ngồi trên đỉnh núi đá Tateyama lúc hoàng hôn, nhìn xuống thung lũng và biển phía xa',
     avatarAlt: 'Ảnh chân dung Nguyễn Hoàng Anh',
+    quote: '“Những ngày đen tối nhất rồi cũng sẽ qua đi, nếu bạn sống đến ngày mai”',
+    quoteBy: 'William Cowper',
+  },
+  about: {
+    label: 'Giới thiệu',
+    parts: [
+      [
+        'Cũng như bao người khác, mỗi ngày của mình bắt đầu từ sáng sớm đến tối khuya. Mình cũng đi làm, cũng đắn đo những câu chuyện đời thường, cuộc sống; và cũng cố gắng sống vui khoẻ mỗi ngày.',
+        'Mình có những mục tiêu vẫn đang cố gắng chạm tới và nhiều khó khăn vẫn đang tìm cách vượt qua.',
+        'Mình cũng đi làm, cũng nỗ lực, cũng vật lộn trong cuộc sống để vươn lên. Có những lúc tiến về phía trước, có những khi bị bỏ lại phía sau, nhưng ngày mai vẫn đến, dòng người vẫn tấp nập, và mình cũng vậy, mỗi ngày vẫn hoà vào dòng người ấy.',
+        'Ngoài công việc, mình thích nghe nhạc, đọc truyện, thích chụp ảnh và ngồi ngắm nghía những khung hình, thích cảm nhận những điều đẹp đẽ, thích được gần gũi với thiên nhiên, thích chạy bộ, đạp xe và các hoạt động ngoài trời (outdoor activity). Mình thích khám phá những điều nhỏ bé khiến cuộc sống này trở nên thú vị hơn.',
+      ],
+      [
+        'Giữa những ngày bận rộn, mình vẫn luôn nhắc nhở bản thân phải học cách cân bằng, giữa công việc và cuộc sống giữa mong muốn vươn lên và học cách hài lòng với những điều mình đang có, học cách đạt được sự tĩnh tại, cân bằng nội tâm, cân bằng cảm xúc.',
+        'Mỗi ngày qua đi, mình đều cố gắng để cuộc sống có thêm một vài niềm vui nho nhỏ. Có thể là một buổi chiều chạy bộ, là một thoáng cầm máy ảnh đi tản bộ công viên, là một bức ảnh ưng ý, là một trang sách hay, và đôi lúc niềm vui đến từ một nụ cười của chú bán hàng đầu ngõ, một lời chào hỏi bâng quơ của cô bán hàng quen thuộc ...',
+        'Suy cho cùng, mình cũng chỉ đến thế giới này một lần, mình sẽ sống một cuộc đời thật tốt!',
+      ],
+    ],
   },
   explore: {
     eyebrow: 'Mời bạn vào chơi',
