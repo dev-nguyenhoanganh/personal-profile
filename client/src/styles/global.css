@@ -3426,7 +3426,7 @@ a.card:hover,
   position: relative;
   max-width: var(--intro-col);
   display: grid;
-  gap: clamp(56px, 10vh, 104px);
+  gap: 1.1em;
   padding: clamp(28px, 4vw, 52px);
   border-radius: 28px;
   background: linear-gradient(160deg, var(--lg-card), var(--lg-card-2) 45%, var(--lg-card));
@@ -3438,18 +3438,16 @@ a.card:hover,
     inset 0 -1px 0.5px var(--lg-rim-2),
     0 24px 60px -24px rgb(0 0 0 / 0.55);
 }
+.about__glass,
+.about__part {
+  font-size: clamp(1.02rem, 1.3vw, 1.15rem);
+}
+/* one size for everything, paragraphs close enough to read as one letter */
 .about__part {
   display: grid;
-  gap: 24px;
+  gap: 1.1em;
 }
 .about__line {
-  font-size: clamp(1.02rem, 1.3vw, 1.15rem);
-  line-height: 1.85;
+  line-height: 1.8;
   color: var(--ink);
-}
-.about__line--last {
-  margin-top: 8px;
-  font-size: clamp(1.2rem, 1.9vw, 1.45rem);
-  line-height: 1.5;
-  font-weight: 500;
 }
