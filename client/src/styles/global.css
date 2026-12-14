@@ -804,39 +804,120 @@ a {
   grid-template-columns: 220px 1fr;
   gap: 64px;
 }
+/* the index sits in a frosted pane of the card glass, a touch more opaque so the
+   chapter names stay readable while the smoke drifts behind them */
+.story__index,
+.story__jump-toggle,
+.story__jump-list {
+  --story-glass: rgb(255 252 247 / 0.7);
+  --story-glass-2: rgb(255 250 244 / 0.56);
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(160deg, var(--story-glass), var(--story-glass-2) 50%, var(--story-glass));
+  -webkit-backdrop-filter: blur(22px) saturate(170%);
+  backdrop-filter: blur(22px) saturate(170%);
+  border: 1px solid var(--lg-edge, var(--line));
+  box-shadow:
+    inset 0 1px 0.5px var(--lg-rim, transparent),
+    0 12px 36px -14px var(--glass-shadow);
+}
+:root[data-theme='dark'] :is(.story__index, .story__jump-toggle, .story__jump-list) {
+  --story-glass: rgb(30 23 19 / 0.78);
+  --story-glass-2: rgb(30 23 19 / 0.68);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .story__index,
+  .story__jump-toggle,
+  .story__jump-list {
+    background: var(--night);
+  }
+}
 .story__index {
   position: sticky;
   top: 120px;
   align-self: start;
+  padding: 8px;
+  border-radius: 28px;
+}
+.story__index ol,
+.story__jump-list ol {
   margin: 0;
   padding: 0;
   list-style: none;
   display: grid;
-  gap: 4px;
+  gap: 2px;
 }
-.story__index li {
+.story__index a,
+.story__jump-list a {
   position: relative;
   display: flex;
+  align-items: baseline;
   gap: 12px;
-  padding: 10px 0 10px 18px;
-  color: var(--ink-3);
+  padding: 10px 16px;
+  border-radius: 999px;
+  color: var(--ink-2);
+  text-decoration: none;
   transition: color 0.4s var(--ease);
 }
-.story__index li.is-active {
+.story__index a:hover,
+.story__jump-list a:hover {
   color: var(--ink);
+}
+.story__index a[aria-current],
+.story__jump-list a[aria-current] {
+  color: var(--ink);
+  font-weight: 600;
+}
+.story__index a:focus-visible,
+.story__jump-list a:focus-visible,
+.story__jump-toggle:focus-visible {
+  outline: 2px solid var(--dusk);
+  outline-offset: 2px;
+  border-radius: 999px;
+}
+.story__index a > span:not(.story__pill),
+.story__jump-list a > span:not(.story__pill) {
+  position: relative;
 }
 .story__num {
   font-family: var(--font-display);
   font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
 }
-.story__bar {
+.story__index a[aria-current] .story__num,
+.story__jump-list a[aria-current] .story__num {
+  color: var(--dusk-strong);
+}
+/* the active chapter: a fully rounded pill that glides between chapters */
+.story__pill {
   position: absolute;
-  left: 0;
-  top: 8px;
-  bottom: 8px;
-  width: 3px;
-  border-radius: 3px;
-  background: var(--dusk);
+  inset: 0;
+  border-radius: 999px;
+  background: var(--pill-bg);
+  box-shadow:
+    inset 0 1px 0 var(--lg-rim, transparent),
+    0 1px 3px var(--glass-shadow);
+}
+.chapter {
+  scroll-margin-top: 24px;
+}
+.chapter:focus {
+  outline: none;
+}
+/* phone/tablet chapter pill, under the fixed top bar */
+.story__jump {
+  display: none;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
 }
 .story__chapters {
   display: grid;
@@ -1078,19 +1159,11 @@ a.peak:hover {
 .entry:hover {
   background: var(--hover-bg);
 }
-.entry img,
-.entry__ph {
+.entry img {
   width: 120px;
   aspect-ratio: 4 / 3;
   object-fit: cover;
   border-radius: 12px;
-}
-.entry__ph {
-  display: block;
-  background: linear-gradient(135deg, var(--peach), var(--haze));
-}
-.entry__ph--mountains {
-  background: linear-gradient(160deg, var(--haze), var(--dusk));
 }
 .entry__text {
   display: grid;
@@ -1205,6 +1278,20 @@ a.peak:hover {
 .footer__meta {
   margin-top: 28px;
 }
+.footer__quote {
+  margin: clamp(56px, 9vh, 96px) 0 0;
+  max-width: 60ch;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-style: italic;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+  text-wrap: balance;
+  color: var(--ink-2);
+}
+.footer__quote + .footer__meta {
+  margin-top: 12px;
+}
 
 /* ---------------------------------------------------------------------------
    Responsive
@@ -1243,6 +1330,83 @@ a.peak:hover {
   .story__index {
     display: none;
   }
+  .story__jump {
+    display: block;
+    position: fixed;
+    z-index: 49;
+    top: 68px;
+    left: 12px;
+    max-width: calc(100vw - 24px);
+  }
+  .story__jump-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 40px;
+    padding: 0 14px 0 16px;
+    overflow: hidden;
+    border-radius: 999px;
+    color: var(--ink);
+    font: 600 0.88rem var(--font-body);
+    cursor: pointer;
+  }
+  .story__jump-toggle .story__num {
+    color: var(--dusk-strong);
+  }
+  .story__jump-label {
+    white-space: nowrap;
+  }
+  .story__jump-toggle svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: rotate 0.3s var(--ease);
+  }
+  .story__jump-toggle[aria-expanded='true'] svg {
+    rotate: 180deg;
+  }
+  /* thin reading-progress line along the bottom of the pill */
+  .story__progress {
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    bottom: 5px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--line);
+    overflow: hidden;
+  }
+  .story__progress > span {
+    display: block;
+    height: 100%;
+    background: var(--dusk);
+    transform-origin: left;
+    transition: transform 0.2s linear;
+  }
+  .story__jump-list {
+    margin-top: 8px;
+    width: min(260px, calc(100vw - 24px));
+    padding: 6px;
+    border-radius: 24px;
+  }
+  .chapter {
+    scroll-margin-top: 104px;
+  }
+}
+@media (max-width: 1023px) and (min-width: 901px) {
+  .chapter {
+    scroll-margin-top: 56px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .story__jump-toggle svg,
+  .story__progress > span {
+    transition: none;
+  }
+}
+@media (max-width: 900px) {
   .peak,
   .peaks__list--compact .peak {
     grid-template-columns: 56px 1fr;
@@ -1253,8 +1417,7 @@ a.peak:hover {
     gap: 16px;
     padding: 12px 4px;
   }
-  .entry img,
-  .entry__ph {
+  .entry img {
     width: 84px;
   }
 }
@@ -2105,23 +2268,9 @@ a.card:hover {
   transform: none;
 }
 
-/* writing archive controls */
-.filters,
-.search {
-  border-radius: 12px;
-  background: var(--card);
-  border: 1px solid var(--line);
-  box-shadow: none;
-}
-.filters button {
-  border-radius: 8px;
-  padding: 8px 12px;
-}
-.search {
-  padding: 12px 16px;
-}
+/* writing archive controls: see "Silence Times archive" near the end */
 .entry {
-  border-radius: 12px;
+  border-radius: 16px;
 }
 .lightbox__btn {
   border-radius: 10px;
@@ -3440,6 +3589,190 @@ a.card:hover,
   }
   .photo-slider__slide[data-active] .photo-slider__card:hover .photo-slider__img {
     transform: none;
+  }
+}
+
+/* Silence Times archive (/writing): header on two lines, pill controls in the same
+   liquid glass as the cards, and typographic covers for posts without a photo. */
+.archive .back {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+/* accent colour, so the label stays readable over the smoke in dark mode too */
+.archive .eyebrow {
+  display: flex;
+  width: fit-content;
+  margin-bottom: 14px;
+  color: var(--dusk);
+}
+.archive__tools {
+  align-items: center;
+}
+/* scoped to the Silence Times archive: the album trip chips keep their own
+   separate pills with the accent-filled active chip */
+.archive__tools .filters,
+.search {
+  border-radius: 999px;
+  background: linear-gradient(160deg, var(--lg-card), var(--lg-card-2) 45%, var(--lg-card));
+  -webkit-backdrop-filter: blur(22px) saturate(185%) brightness(1.04);
+  backdrop-filter: blur(22px) saturate(185%) brightness(1.04);
+  border: 1px solid var(--lg-edge);
+  box-shadow:
+    inset 0 1px 0.5px var(--lg-rim),
+    inset 0 -1px 0.5px var(--lg-rim-2),
+    0 12px 40px -12px var(--lg-shade),
+    0 2px 6px -2px var(--lg-shade);
+}
+.archive__tools .filters {
+  flex-wrap: nowrap;
+  padding: 4px;
+  gap: 2px;
+}
+.archive__tools .filters button {
+  flex: none;
+  border-radius: 999px;
+  padding: 9px 16px;
+  white-space: nowrap;
+  scroll-snap-align: start;
+}
+.archive__tools .filters .nav__pill {
+  border-radius: 999px;
+  background: var(--lg-fill);
+  box-shadow:
+    inset 0 1px 0 var(--lg-rim),
+    0 1px 3px var(--lg-shade);
+}
+.search {
+  padding: 12px 20px;
+}
+.search:focus-visible {
+  outline-offset: 2px;
+  border-radius: 999px;
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .archive__tools .filters,
+  .search {
+    background: var(--card);
+  }
+}
+@media (max-width: 720px) {
+  .archive__tools {
+    gap: 12px;
+  }
+  /* one row of filters that scrolls sideways instead of wrapping */
+  .archive__tools .filters {
+    flex: 1 1 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+  }
+  .archive__tools .filters::-webkit-scrollbar {
+    display: none;
+  }
+  .archive__tools .filters button {
+    padding: 8px 14px;
+  }
+  .archive__tools .filters button:last-child {
+    margin-right: 24px;
+  }
+  .search {
+    flex: 1 1 100%;
+    min-width: 0;
+    width: 100%;
+  }
+}
+
+.entry:focus-visible {
+  outline: 2px solid var(--dusk);
+  outline-offset: 2px;
+  border-radius: 16px;
+  background: var(--hover-bg);
+}
+/* typographic covers: warm paper tones fixed in both themes, so the dark ink
+   always reads well above AA; the angle and light shift per post */
+.entry__cover {
+  position: relative;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 2px;
+  width: 120px;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 12px;
+  color: #3b2a21;
+  background:
+    radial-gradient(70% 90% at var(--cover-glow-x, 30%) 0%, rgb(255 248 240 / 0.7), transparent 70%),
+    linear-gradient(var(--cover-angle, 135deg), #f6d2bb, #efb98e var(--cover-stop, 50%), #e9a15f);
+  box-shadow: inset 0 1px 0.5px rgb(255 255 255 / 0.6);
+  line-height: 1;
+  user-select: none;
+}
+.entry__cover--mountains {
+  background:
+    radial-gradient(70% 90% at var(--cover-glow-x, 30%) 0%, rgb(255 248 240 / 0.65), transparent 70%),
+    linear-gradient(var(--cover-angle, 160deg), #f3c9ad, #e9ab78 var(--cover-stop, 50%), #dc9a6a);
+}
+.entry__cover--reflections {
+  background:
+    radial-gradient(70% 90% at var(--cover-glow-x, 30%) 0%, rgb(255 250 244 / 0.75), transparent 70%),
+    linear-gradient(var(--cover-angle, 135deg), #f8e0cf, #f3c2a6 var(--cover-stop, 50%), #ecb08a);
+}
+.entry__cover small {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.entry__cover b {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 2.1rem;
+  letter-spacing: -0.03em;
+}
+.entry__cover .entry__cover-letter {
+  font-size: 2.6rem;
+  font-weight: 600;
+}
+.entry__cover .entry__cover-word {
+  font-size: 1.5rem;
+}
+.entry__cover svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+:root[data-theme='dark'] .entry__cover {
+  box-shadow: inset 0 1px 0.5px rgb(255 255 255 / 0.35);
+  filter: brightness(0.92) saturate(0.95);
+}
+@media (max-width: 900px) {
+  .entry__cover {
+    width: 84px;
+  }
+  .entry__cover b {
+    font-size: 1.6rem;
+  }
+  .entry__cover .entry__cover-letter {
+    font-size: 2rem;
+  }
+  .entry__cover .entry__cover-word {
+    font-size: 1.15rem;
+  }
+  .entry__cover small {
+    font-size: 0.62rem;
+  }
+  .entry__cover svg {
+    width: 22px;
+    height: 22px;
   }
 }
 
