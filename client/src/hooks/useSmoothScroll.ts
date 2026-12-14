@@ -13,6 +13,13 @@ export function jumpTo(target: number | string) {
   else document.querySelector(target)?.scrollIntoView();
 }
 
+// Glide to an element (instantly for reduced-motion users, who have no Lenis). Both paths
+// honour the element's CSS scroll-margin-top, so it lands clear of any fixed bar.
+export function scrollToElement(el: HTMLElement) {
+  if (instance) instance.scrollTo(el, { offset: -24 });
+  else el.scrollIntoView({ block: 'start' });
+}
+
 // Hold the page still while an overlay (the mobile menu) is open.
 export function lockScroll(locked: boolean) {
   if (instance) {
@@ -34,6 +41,7 @@ export default function useSmoothScroll() {
       raf = requestAnimationFrame(loop);
     });
     const onClick = (e: MouseEvent) => {
+      if (e.defaultPrevented) return;
       const a = (e.target as HTMLElement).closest('a[href^="#"]');
       if (!a) return;
       const id = a.getAttribute('href')!;
