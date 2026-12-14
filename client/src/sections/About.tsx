@@ -20,24 +20,27 @@ function Line({ text, depth, last }: { text: string; depth: number; last?: boole
   );
 }
 
-// The rest of the hello, right under the intro photo: who I am, in my own words.
+// The rest of the hello, on a pane of liquid glass that scrolls over the pinned intro photo:
+// who I am, in my own words.
 export default function About() {
   const { t } = useLang();
   const parts = t.about.parts;
   return (
-    <section className="section about" aria-label={t.about.label}>
+    <section className="about" aria-label={t.about.label}>
+      <div className="about__glass">
       {parts.map((part, pi) => (
         <div className="about__part" key={pi}>
           {part.map((text, i) => (
             <Line
               key={i}
               text={text}
-              depth={24 + ((i + pi) % 3) * 18}
+              depth={10 + ((i + pi) % 3) * 8}
               last={pi === parts.length - 1 && i === part.length - 1}
             />
           ))}
         </div>
       ))}
+      </div>
     </section>
   );
 }

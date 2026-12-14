@@ -3216,38 +3216,65 @@ a.card:hover,
 }
 
 /* ---------------------------------------------------------------------------
-   Home intro: negative space. The summit photo fills the screen under a dark veil,
-   with only a round portrait and a hello in the middle and a caption at the foot.
+   Home intro: negative space. The summit photo fills the screen under a light veil,
+   the figure to the right; on the left only a round portrait, a hello and a quote.
+   The photo stays pinned while the About pane scrolls over it.
 --------------------------------------------------------------------------- */
 .hero.intro {
   /* the dusk photo is dark already, so the veil stays light: the photo shows at 80% */
   --intro-veil: 0.2;
-  display: grid;
-  place-items: center;
-  padding: 96px var(--gutter);
-  color: #f6efe8;
-  text-align: center;
+  --intro-left: clamp(24px, 7vw, 120px);
+  display: block;
+  min-height: 0;
+  padding: 0;
+  position: relative;
   isolation: isolate;
+  /* clip, not hidden: hidden would make this a scroll box and stop the photo pinning */
+  overflow: clip;
 }
-.intro__photo {
+.intro__bg {
   position: absolute;
   inset: 0;
   z-index: -1;
 }
-.intro__photo {
+.intro__pin {
+  position: sticky;
+  top: 0;
+  height: 100svh;
   overflow: hidden;
+  background: #0c0a09;
 }
-/* the photo is portrait: on wide screens show its lower part so the whole figure, head to
-   boots, stays in the frame */
-.intro__photo img {
-  width: 100%;
+.intro__blur {
+  position: absolute;
+  inset: -40px;
+  width: calc(100% + 80px);
+  height: calc(100% + 80px);
+  object-fit: cover;
+  object-position: 50% 70%;
+  filter: blur(28px) brightness(0.75);
+}
+/* the photo is portrait: on wide screens it takes the right part of the screen, scaled so
+   the whole figure, head to boots, stays in the frame, and melts into the blur on its left */
+.intro__img {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 64%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 78%;
+  object-position: 50% 100%;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 38%);
+  mask-image: linear-gradient(90deg, transparent, #000 38%);
 }
 @media (max-aspect-ratio: 4/5) {
-  .intro__photo img {
-    object-position: 52% 50%;
+  .intro__blur {
+    display: none;
+  }
+  .intro__img {
+    width: 100%;
+    object-position: 20% 50%;
+    -webkit-mask-image: none;
+    mask-image: none;
   }
 }
 .intro__veil,
@@ -3259,14 +3286,29 @@ a.card:hover,
 .intro__veil {
   opacity: var(--intro-veil);
 }
-.intro__center {
+/* a little extra shade behind the text on the left */
+.intro__pin::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgb(0 0 0 / 0.35), transparent 55%);
+}
+.intro__screen {
+  position: relative;
+  min-height: 100svh;
   display: grid;
-  justify-items: center;
+  align-items: center;
+  padding: 96px var(--gutter) 96px var(--intro-left);
+  color: #f6efe8;
+}
+.intro__lead {
+  display: grid;
+  justify-items: start;
   gap: 26px;
 }
 .intro__avatar {
-  width: clamp(132px, 14vw, 184px);
-  height: clamp(132px, 14vw, 184px);
+  width: clamp(132px, 13vw, 184px);
+  height: clamp(132px, 13vw, 184px);
   border-radius: 50%;
   object-fit: cover;
   box-shadow:
@@ -3304,10 +3346,9 @@ a.card:hover,
 }
 .intro__caption {
   position: absolute;
-  left: 50%;
+  left: var(--intro-left);
   bottom: clamp(28px, 6vh, 56px);
-  translate: -50% 0;
-  width: min(44ch, calc(100% - 2 * var(--gutter)));
+  width: min(40ch, calc(100% - var(--intro-left) - var(--gutter)));
   margin: 0;
   font-size: 0.95rem;
   line-height: 1.6;
@@ -3336,24 +3377,38 @@ a.card:hover,
   }
 }
 
-/* About: the rest of the hello, a single quiet column with room to breathe */
+/* About: the rest of the hello, on a pane of liquid glass over the pinned photo */
 .about {
+  padding: 8vh var(--gutter) 18vh var(--intro-left);
+}
+.about__glass {
+  position: relative;
   max-width: 40rem;
   display: grid;
-  gap: clamp(72px, 14vh, 140px);
+  gap: clamp(56px, 10vh, 104px);
+  padding: clamp(28px, 4vw, 52px);
+  border-radius: 28px;
+  background: linear-gradient(160deg, var(--lg-card), var(--lg-card-2) 45%, var(--lg-card));
+  -webkit-backdrop-filter: blur(22px) saturate(185%) brightness(1.04);
+  backdrop-filter: blur(22px) saturate(185%) brightness(1.04);
+  border: 1px solid var(--lg-edge);
+  box-shadow:
+    inset 0 1px 0.5px var(--lg-rim),
+    inset 0 -1px 0.5px var(--lg-rim-2),
+    0 24px 60px -24px rgb(0 0 0 / 0.55);
 }
 .about__part {
   display: grid;
-  gap: 28px;
+  gap: 24px;
 }
 .about__line {
-  font-size: clamp(1.05rem, 1.4vw, 1.2rem);
+  font-size: clamp(1.02rem, 1.3vw, 1.15rem);
   line-height: 1.85;
   color: var(--ink);
 }
 .about__line--last {
-  margin-top: 12px;
-  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  margin-top: 8px;
+  font-size: clamp(1.2rem, 1.9vw, 1.45rem);
   line-height: 1.5;
   font-weight: 500;
 }
