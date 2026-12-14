@@ -3301,10 +3301,16 @@ a.card:hover,
   padding: 96px var(--gutter) 96px var(--intro-left);
   color: #f6efe8;
 }
+.hero.intro {
+  --intro-col: 40rem;
+}
+/* the left column lines up with the About pane below it; inside it, things sit centred */
 .intro__lead {
+  width: min(var(--intro-col), 100%);
   display: grid;
-  justify-items: start;
+  justify-items: center;
   gap: 26px;
+  text-align: center;
 }
 .intro__avatar {
   width: clamp(132px, 13vw, 184px);
@@ -3348,8 +3354,10 @@ a.card:hover,
   position: absolute;
   left: var(--intro-left);
   bottom: clamp(28px, 6vh, 56px);
-  width: min(40ch, calc(100% - var(--intro-left) - var(--gutter)));
+  width: min(var(--intro-col), calc(100% - var(--intro-left) - var(--gutter)));
   margin: 0;
+  text-align: center;
+  text-wrap: balance;
   font-size: 0.95rem;
   line-height: 1.6;
   color: rgb(246 239 232 / 0.85);
@@ -3364,6 +3372,18 @@ a.card:hover,
   font-size: 0.8rem;
   letter-spacing: 0.06em;
   color: rgb(246 239 232 / 0.65);
+}
+/* phones: no left column, everything centred */
+@media (max-width: 760px) {
+  .hero.intro {
+    --intro-left: var(--gutter);
+  }
+  .intro__screen {
+    justify-items: center;
+  }
+  .about__glass {
+    margin-inline: auto;
+  }
 }
 @media (max-width: 560px) {
   .intro__caption {
@@ -3383,7 +3403,7 @@ a.card:hover,
 }
 .about__glass {
   position: relative;
-  max-width: 40rem;
+  max-width: var(--intro-col);
   display: grid;
   gap: clamp(56px, 10vh, 104px);
   padding: clamp(28px, 4vw, 52px);
