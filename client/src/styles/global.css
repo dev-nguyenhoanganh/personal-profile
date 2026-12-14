@@ -266,28 +266,6 @@ a {
 .hero__content {
   max-width: 760px;
 }
-.hero__id {
-  display: inline-flex;
-  align-items: center;
-  gap: 14px;
-  padding: 8px 20px 8px 8px;
-  border-radius: 999px;
-  margin-bottom: 28px;
-}
-.hero__id img {
-  width: 56px;
-  height: 56px;
-  border-radius: 50%;
-  object-fit: cover;
-  box-shadow: 0 0 0 3px var(--frame);
-}
-.hero__role {
-  font-weight: 600;
-}
-.hero__native {
-  font-size: 0.85rem;
-  color: var(--ink-2);
-}
 .hero__name {
   font-size: clamp(3.2rem, 9vw, 8.6rem);
   line-height: 0.92;
@@ -1693,12 +1671,6 @@ h3,
 }
 
 /* the avatar pill always gets a solid-ish backing so its text stays readable over the photo */
-.hero__id {
-  background-color: color-mix(in srgb, var(--night) 78%, transparent);
-}
-.hero__role {
-  color: var(--ink);
-}
 
 @media (max-width: 900px) {
   /* on phones the photo sits behind the text: tone it toward the page colour */
@@ -1722,14 +1694,6 @@ h3,
 
 /* compact phone hero: everything fits on one screen */
 @media (max-width: 560px) {
-  .hero__id {
-    margin-bottom: 14px;
-    padding: 6px 16px 6px 6px;
-  }
-  .hero__id img {
-    width: 44px;
-    height: 44px;
-  }
   .hero__hello {
     font-size: 1.35rem;
   }
@@ -1885,16 +1849,6 @@ h3,
   height: 36px;
   background: transparent;
   color: var(--ink-2);
-}
-.hero__id {
-  background: var(--card);
-  border-radius: 14px;
-  padding: 8px 16px 8px 8px;
-  margin-bottom: 24px;
-}
-.hero__id img {
-  border-radius: 10px;
-  box-shadow: none;
 }
 .hero__dim {
   background: var(--night);
@@ -3440,5 +3394,51 @@ a.card:hover,
   }
   .photo-slider__slide[data-active] .photo-slider__card:hover .photo-slider__img {
     transform: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Home hero opening: a spark of current runs across and leaves the greeting
+   behind it, then the face and the name arrive.
+--------------------------------------------------------------------------- */
+.hero__hello-wrap {
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+}
+.hero__hello-wrap .hero__hello {
+  text-wrap: pretty;
+}
+.hero__spark {
+  position: absolute;
+  inset: auto -4% -0.35em -2%;
+  width: 106%;
+  height: 0.7em;
+  overflow: visible;
+  pointer-events: none;
+  fill: none;
+  stroke: #fff6ec;
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 4px var(--dusk)) drop-shadow(0 0 10px var(--dusk)) drop-shadow(0 0 22px var(--dusk));
+}
+.hero__avatar {
+  display: block;
+  width: 64px;
+  height: 64px;
+  margin: 18px 0 14px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow:
+    0 0 0 2px color-mix(in srgb, var(--dusk) 70%, transparent),
+    0 0 0 6px color-mix(in srgb, var(--dusk) 14%, transparent),
+    0 10px 30px -10px rgb(0 0 0 / 0.45);
+}
+@media (max-width: 560px) {
+  .hero__avatar {
+    width: 52px;
+    height: 52px;
+    margin: 12px 0 10px;
   }
 }

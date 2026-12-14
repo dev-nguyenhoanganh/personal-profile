@@ -44,7 +44,7 @@ const en = {
     writing: ['Writing', 'Writing'],
   },
   hero: {
-    greeting: 'Hi there, I’m Hoàng Anh',
+    greeting: 'Hi there, I’m Hoàng Anh. So glad you found your way here',
     name: 'Nguyen Hoang Anh',
     role: 'Frontend engineer · Hanoi',
     tagline:
@@ -308,7 +308,7 @@ const vi: Copy = {
     writing: ['Bài viết', 'Viết'],
   },
   hero: {
-    greeting: 'Xin chào, mình là Hoàng Anh',
+    greeting: 'Xin chào, mình là Hoàng Anh, thật vui vì gặp được bạn ở đây',
     name: 'Nguyễn Hoàng Anh',
     role: 'Frontend engineer · Hà Nội',
     tagline:
