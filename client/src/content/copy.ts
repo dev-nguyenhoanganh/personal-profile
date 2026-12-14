@@ -293,6 +293,7 @@ const en = {
     big: 'Let’s build something, or climb something.',
     cta: 'Say hello',
     note: 'This isn’t meant to be a perfect portfolio. It’s just a small corner where I keep what I’ve made, what I’m learning, and what I think about life. Thank you for stopping by.',
+    quote: 'Life is more than the things we achieve.',
     meta: 'Photos and words are my own',
   },
 };
@@ -557,6 +558,7 @@ const vi: Copy = {
     big: 'Cùng làm ra điều gì đó, hoặc cùng leo một ngọn núi nhé.',
     cta: 'Chào mình một câu',
     note: 'Trang này không phải một portfolio hoàn hảo. Nó chỉ là một góc nhỏ để mình giữ lại những gì đã làm, đang học, và nghĩ về cuộc sống. Cảm ơn bạn đã ghé chơi.',
+    quote: 'Cuộc sống còn nhiều điều hơn những thành tựu ta đạt được.',
     meta: 'Ảnh và chữ đều là của mình',
   },
 };

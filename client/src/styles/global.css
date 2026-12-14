@@ -1197,6 +1197,20 @@ a.peak:hover {
 .footer__meta {
   margin-top: 28px;
 }
+.footer__quote {
+  margin: clamp(56px, 9vh, 96px) 0 0;
+  max-width: 60ch;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-style: italic;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+  text-wrap: balance;
+  color: var(--ink-2);
+}
+.footer__quote + .footer__meta {
+  margin-top: 12px;
+}
 
 /* ---------------------------------------------------------------------------
    Responsive
