@@ -87,6 +87,8 @@ const en = {
     eyebrow: 'My story',
     title: 'From circuit boards to lines of code',
     lede: 'I’m not a particularly special person. But I believe everyone walks their own road, and this is a little corner where I write mine down.',
+    indexLabel: 'Chapters',
+    jumpLabel: 'Chapter',
     chapters: [
       {
         label: 'Growing up',
@@ -351,6 +353,8 @@ const vi: Copy = {
     eyebrow: 'Câu chuyện',
     title: 'Từ bảng mạch đến những dòng code',
     lede: 'Mình không nghĩ mình là người đặc biệt. Nhưng mình tin ai cũng có một con đường riêng, và đây là góc nhỏ để mình ghi lại con đường của mình.',
+    indexLabel: 'Các chương',
+    jumpLabel: 'Chương',
     chapters: [
       {
         label: 'Tuổi thơ',
