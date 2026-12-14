@@ -35,6 +35,7 @@ export default function Footer() {
         </div>
       </Reveal>
       <p className="footer__note">{f.note}</p>
+      <p className="footer__quote">{f.quote}</p>
       <p className="footer__meta">
         © {new Date().getFullYear()} {t.hero.name} · {f.meta}
       </p>
