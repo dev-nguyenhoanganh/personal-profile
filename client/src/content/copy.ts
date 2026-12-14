@@ -236,6 +236,12 @@ const en = {
     languagesLabel: 'Languages',
     languages: 'Vietnamese (native) · English (working) · Japanese (basic)',
   },
+  featured: {
+    eyebrow: 'From the album',
+    title: 'A few frames I keep coming back to',
+    lede: 'Maples around Fuji, the Alps going red at sunset, a summer flame tree back home in Hà Nội. Swipe through, or tap the middle one to see it big.',
+    cta: 'See all photos',
+  },
   photography: {
     eyebrow: 'Shot on a Fujifilm X-M5',
     title: 'Photography',
@@ -499,6 +505,12 @@ const vi: Copy = {
     degree: 'Điện tử – Viễn thông · 2020',
     languagesLabel: 'Ngôn ngữ',
     languages: 'Tiếng Việt (bản ngữ) · Tiếng Anh (làm việc) · Tiếng Nhật (cơ bản)',
+  },
+  featured: {
+    eyebrow: 'Trích từ album',
+    title: 'Vài khung hình mình cứ muốn ngắm lại',
+    lede: 'Lá phong ôm lấy Phú Sĩ, dãy Alps đỏ rực lúc hoàng hôn, chùm phượng mùa hè ở Hà Nội. Bạn cứ vuốt qua, hoặc bấm vào tấm ở giữa để xem ảnh lớn nhé.',
+    cta: 'Xem toàn bộ ảnh',
   },
   photography: {
     eyebrow: 'Chụp bằng Fujifilm X-M5',
