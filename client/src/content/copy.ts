@@ -47,8 +47,7 @@ const en = {
     greeting: 'Hi there, I’m Hoàng Anh. So glad you found your way here',
     name: 'Nguyen Hoang Anh',
     role: 'Frontend engineer · Hanoi',
-    tagline:
-      'I spend my days building web apps with React, and my weekends somewhere on a mountain trail with a camera around my neck. This little site is where I keep both.',
+    tagline: 'I build things for the web, and I love the small, quiet moments in life. Still learning, day by day.',
     primary: 'Let’s work together',
     secondary: 'Read my story',
     photoAlt: 'Me sitting on the rocky summit of Tateyama at dusk, looking out over the valleys toward the sea',
@@ -311,8 +310,7 @@ const vi: Copy = {
     greeting: 'Xin chào, mình là Hoàng Anh, thật vui vì gặp được bạn ở đây',
     name: 'Nguyễn Hoàng Anh',
     role: 'Frontend engineer · Hà Nội',
-    tagline:
-      'Ngày thường mình viết web bằng React, cuối tuần thì đeo máy ảnh lên núi. Trang nhỏ này là nơi mình cất giữ cả hai điều đó.',
+    tagline: 'Mình làm web, thích những khoảnh khắc nhỏ bình yên. Vẫn đang học, từng ngày một.',
     primary: 'Cùng làm việc nhé',
     secondary: 'Đọc chuyện của mình',
     photoAlt: 'Mình ngồi trên đỉnh núi đá Tateyama lúc hoàng hôn, nhìn xuống thung lũng và biển phía xa',

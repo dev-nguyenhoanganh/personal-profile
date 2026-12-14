@@ -3127,6 +3127,10 @@ a.card:hover {
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  .hero__hello-wrap .hero__hello {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
   .sidebar {
     transition: none;
   }
@@ -3406,22 +3410,25 @@ a.card:hover,
   width: fit-content;
   max-width: 100%;
 }
+/* the greeting fades in behind a soft edge that moves with the light */
 .hero__hello-wrap .hero__hello {
-  text-wrap: pretty;
+  -webkit-mask-image: linear-gradient(90deg, #000 40%, transparent 60%);
+  mask-image: linear-gradient(90deg, #000 40%, transparent 60%);
+  -webkit-mask-size: 250% 100%;
+  mask-size: 250% 100%;
+  -webkit-mask-position: 0% 0;
+  mask-position: 0% 0;
 }
-.hero__spark {
+.hero__light {
   position: absolute;
-  inset: auto -4% -0.35em -2%;
-  width: 106%;
-  height: 0.7em;
-  overflow: visible;
+  top: -35%;
+  bottom: -35%;
+  width: 26%;
   pointer-events: none;
-  fill: none;
-  stroke: #fff6ec;
-  stroke-width: 1.2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  filter: drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 4px var(--dusk)) drop-shadow(0 0 10px var(--dusk)) drop-shadow(0 0 22px var(--dusk));
+  background: radial-gradient(closest-side, rgb(255 244 230 / 0.42), rgb(255 220 190 / 0.12) 60%, transparent);
+  filter: blur(6px);
+  transform: skewX(-18deg);
+  mix-blend-mode: screen;
 }
 .hero__avatar {
   display: block;

@@ -7,17 +7,13 @@ import { GlassButton } from '@/components/Glass';
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
-// The opening, in beats: the photo, then a spark of current runs across and writes the
-// greeting behind it, then the face and name, then the rest.
-const SPARK_AT = 0.6;
-const SPARK_FOR = 0.7;
-const WHO_AT = SPARK_AT + SPARK_FOR + 0.15;
+// The opening, in beats: the photo, then a soft band of light glides across and leaves
+// the greeting behind it, then the face and name, then the rest.
+const LIGHT_AT = 0.5;
+const LIGHT_FOR = 1.4;
+const WHO_AT = LIGHT_AT + LIGHT_FOR * 0.7;
+const glide = [0.45, 0, 0.25, 1] as const;
 
-// a jagged line across a 100×10 box, stretched to the greeting's width
-const BOLT = 'M0 5 L7 3.2 L12 6.6 L19 3.8 L26 6 L33 2.4 L40 7 L47 4 L54 6.4 L61 2.8 L68 6.8 L75 3.6 L82 6.2 L89 3 L95 6 L100 5';
-
-// The page is built around one picture: the summit at dusk. The photo sits behind the
-// headline, scales down and dims as you scroll away, while the name rises letter by letter.
 export default function Hero() {
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
@@ -47,28 +43,19 @@ export default function Hero() {
         <div className="hero__hello-wrap">
           <motion.p
             className="hero__hello"
-            initial={reduced ? false : { clipPath: 'inset(-20% 100% -20% 0)' }}
-            animate={{ clipPath: 'inset(-20% 0% -20% 0)' }}
-            transition={reduced ? { duration: 0 } : { duration: SPARK_FOR, delay: SPARK_AT, ease: [0.5, 0, 0.3, 1] }}>
+            initial={reduced ? false : { maskPosition: '100% 0' }}
+            animate={{ maskPosition: '0% 0' }}
+            transition={reduced ? { duration: 0 } : { duration: LIGHT_FOR, delay: LIGHT_AT, ease: glide }}>
             {t.hero.greeting}
           </motion.p>
           {!reduced && (
-            <motion.svg
-              className="hero__spark"
-              viewBox="0 0 100 10"
-              preserveAspectRatio="none"
+            <motion.span
+              className="hero__light"
               aria-hidden="true"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: [0, 1, 0.55, 1, 0] }}
-              transition={{ duration: SPARK_FOR + 0.35, delay: SPARK_AT, times: [0, 0.1, 0.35, 0.6, 1] }}>
-              <motion.path
-                d={BOLT}
-                pathLength={1}
-                initial={{ pathLength: 0, pathOffset: 0 }}
-                animate={{ pathLength: [0, 0.35, 0.2], pathOffset: [0, 0.5, 0.8] }}
-                transition={{ duration: SPARK_FOR + 0.15, delay: SPARK_AT, ease: [0.5, 0, 0.3, 1] }}
-              />
-            </motion.svg>
+              initial={{ left: '-45%', opacity: 0 }}
+              animate={{ left: '105%', opacity: [0, 1, 1, 0] }}
+              transition={{ duration: LIGHT_FOR, delay: LIGHT_AT, ease: glide, opacity: { duration: LIGHT_FOR, delay: LIGHT_AT, times: [0, 0.2, 0.75, 1] } }}
+            />
           )}
         </div>
 
