@@ -1078,19 +1078,11 @@ a.peak:hover {
 .entry:hover {
   background: var(--hover-bg);
 }
-.entry img,
-.entry__ph {
+.entry img {
   width: 120px;
   aspect-ratio: 4 / 3;
   object-fit: cover;
   border-radius: 12px;
-}
-.entry__ph {
-  display: block;
-  background: linear-gradient(135deg, var(--peach), var(--haze));
-}
-.entry__ph--mountains {
-  background: linear-gradient(160deg, var(--haze), var(--dusk));
 }
 .entry__text {
   display: grid;
@@ -1253,8 +1245,7 @@ a.peak:hover {
     gap: 16px;
     padding: 12px 4px;
   }
-  .entry img,
-  .entry__ph {
+  .entry img {
     width: 84px;
   }
 }
@@ -2105,23 +2096,9 @@ a.card:hover {
   transform: none;
 }
 
-/* writing archive controls */
-.filters,
-.search {
-  border-radius: 12px;
-  background: var(--card);
-  border: 1px solid var(--line);
-  box-shadow: none;
-}
-.filters button {
-  border-radius: 8px;
-  padding: 8px 12px;
-}
-.search {
-  padding: 12px 16px;
-}
+/* writing archive controls: see "Silence Times archive" near the end */
 .entry {
-  border-radius: 12px;
+  border-radius: 16px;
 }
 .lightbox__btn {
   border-radius: 10px;
@@ -3440,5 +3417,187 @@ a.card:hover,
   }
   .photo-slider__slide[data-active] .photo-slider__card:hover .photo-slider__img {
     transform: none;
+  }
+}
+
+/* Silence Times archive (/writing): header on two lines, pill controls in the same
+   liquid glass as the cards, and typographic covers for posts without a photo. */
+.archive .back {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+/* accent colour, so the label stays readable over the smoke in dark mode too */
+.archive .eyebrow {
+  display: flex;
+  width: fit-content;
+  margin-bottom: 14px;
+  color: var(--dusk);
+}
+.archive__tools {
+  align-items: center;
+}
+.filters,
+.search {
+  border-radius: 999px;
+  background: linear-gradient(160deg, var(--lg-card), var(--lg-card-2) 45%, var(--lg-card));
+  -webkit-backdrop-filter: blur(22px) saturate(185%) brightness(1.04);
+  backdrop-filter: blur(22px) saturate(185%) brightness(1.04);
+  border: 1px solid var(--lg-edge);
+  box-shadow:
+    inset 0 1px 0.5px var(--lg-rim),
+    inset 0 -1px 0.5px var(--lg-rim-2),
+    0 12px 40px -12px var(--lg-shade),
+    0 2px 6px -2px var(--lg-shade);
+}
+.filters {
+  flex-wrap: nowrap;
+  padding: 4px;
+  gap: 2px;
+}
+.filters button {
+  flex: none;
+  border-radius: 999px;
+  padding: 9px 16px;
+  white-space: nowrap;
+  scroll-snap-align: start;
+}
+.filters .nav__pill {
+  border-radius: 999px;
+  background: var(--lg-fill);
+  box-shadow:
+    inset 0 1px 0 var(--lg-rim),
+    0 1px 3px var(--lg-shade);
+}
+.search {
+  padding: 12px 20px;
+}
+.search:focus-visible {
+  outline-offset: 2px;
+  border-radius: 999px;
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .filters,
+  .search {
+    background: var(--card);
+  }
+}
+@media (max-width: 720px) {
+  .archive__tools {
+    gap: 12px;
+  }
+  /* one row of filters that scrolls sideways instead of wrapping */
+  .filters {
+    flex: 1 1 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+  }
+  .filters::-webkit-scrollbar {
+    display: none;
+  }
+  .filters button {
+    padding: 8px 14px;
+  }
+  .filters button:last-child {
+    margin-right: 24px;
+  }
+  .search {
+    flex: 1 1 100%;
+    min-width: 0;
+    width: 100%;
+  }
+}
+
+.entry:focus-visible {
+  outline: 2px solid var(--dusk);
+  outline-offset: 2px;
+  border-radius: 16px;
+  background: var(--hover-bg);
+}
+/* typographic covers: warm paper tones fixed in both themes, so the dark ink
+   always reads well above AA; the angle and light shift per post */
+.entry__cover {
+  position: relative;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 2px;
+  width: 120px;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 12px;
+  color: #3b2a21;
+  background:
+    radial-gradient(70% 90% at var(--cover-glow-x, 30%) 0%, rgb(255 248 240 / 0.7), transparent 70%),
+    linear-gradient(var(--cover-angle, 135deg), #f6d2bb, #efb98e var(--cover-stop, 50%), #e9a15f);
+  box-shadow: inset 0 1px 0.5px rgb(255 255 255 / 0.6);
+  line-height: 1;
+  user-select: none;
+}
+.entry__cover--mountains {
+  background:
+    radial-gradient(70% 90% at var(--cover-glow-x, 30%) 0%, rgb(255 248 240 / 0.65), transparent 70%),
+    linear-gradient(var(--cover-angle, 160deg), #f3c9ad, #e9ab78 var(--cover-stop, 50%), #dc9a6a);
+}
+.entry__cover--reflections {
+  background:
+    radial-gradient(70% 90% at var(--cover-glow-x, 30%) 0%, rgb(255 250 244 / 0.75), transparent 70%),
+    linear-gradient(var(--cover-angle, 135deg), #f8e0cf, #f3c2a6 var(--cover-stop, 50%), #ecb08a);
+}
+.entry__cover small {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.entry__cover b {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 2.1rem;
+  letter-spacing: -0.03em;
+}
+.entry__cover .entry__cover-letter {
+  font-size: 2.6rem;
+  font-weight: 600;
+}
+.entry__cover .entry__cover-word {
+  font-size: 1.5rem;
+}
+.entry__cover svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+:root[data-theme='dark'] .entry__cover {
+  box-shadow: inset 0 1px 0.5px rgb(255 255 255 / 0.35);
+  filter: brightness(0.92) saturate(0.95);
+}
+@media (max-width: 900px) {
+  .entry__cover {
+    width: 84px;
+  }
+  .entry__cover b {
+    font-size: 1.6rem;
+  }
+  .entry__cover .entry__cover-letter {
+    font-size: 2rem;
+  }
+  .entry__cover .entry__cover-word {
+    font-size: 1.15rem;
+  }
+  .entry__cover small {
+    font-size: 0.62rem;
+  }
+  .entry__cover svg {
+    width: 22px;
+    height: 22px;
   }
 }
