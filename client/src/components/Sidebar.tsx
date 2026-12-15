@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { useLang } from '@/i18n';
 import { href, useRouter } from '@/router';
 import { useTheme } from '@/theme';
+import { toggleMusic, useMusic } from '@/music';
 import { lockScroll } from '@/hooks/useSmoothScroll';
 import { isWithin, navigation, navLabel, type NavIcon, type NavItem } from '@/content/navigation';
 
@@ -82,7 +83,39 @@ function useHeroCovering(path: string, selector: string) {
   return covering;
 }
 
-// Language switch and light/dark toggle
+// Soft piano on/off: a note while off, three little bars that breathe while it plays
+function MusicToggle() {
+  const { lang } = useLang();
+  const on = useMusic();
+  const label = lang === 'vi' ? (on ? 'Tắt nhạc' : 'Bật nhạc nhẹ') : on ? 'Turn music off' : 'Play soft music';
+  return (
+    <motion.button
+      type="button"
+      className="theme-toggle music-toggle"
+      data-on={on ? '' : undefined}
+      onClick={toggleMusic}
+      whileTap={{ scale: 0.85 }}
+      aria-label={label}
+      title={label}
+      aria-pressed={on}>
+      {on ? (
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" className="music-toggle__bars">
+          <rect x="5" y="8" width="2.6" height="8" rx="1.3" />
+          <rect x="10.7" y="5" width="2.6" height="14" rx="1.3" />
+          <rect x="16.4" y="9" width="2.6" height="6" rx="1.3" />
+        </svg>
+      ) : (
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+          <path d="M9 18.5V6.2l10-2.2v12.2" />
+          <circle cx="6.6" cy="18.5" r="2.4" />
+          <circle cx="16.6" cy="16.2" r="2.4" />
+        </svg>
+      )}
+    </motion.button>
+  );
+}
+
+// Language switch, music and light/dark toggle
 function Tools() {
   const { lang, setLang } = useLang();
   const { theme, toggle } = useTheme();
@@ -95,6 +128,7 @@ function Tools() {
           </button>
         ))}
       </div>
+      <MusicToggle />
       <motion.button
         type="button"
         className="theme-toggle"

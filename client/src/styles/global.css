@@ -4080,3 +4080,34 @@ a.card:hover,
     transition: none;
   }
 }
+
+/* music toggle: same round glass button as the theme toggle; the bars breathe while it plays */
+.music-toggle__bars rect {
+  fill: currentColor;
+  stroke: none;
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: music-bar 1.4s ease-in-out infinite alternate;
+}
+.music-toggle__bars rect:nth-child(2) {
+  animation-delay: -0.5s;
+}
+.music-toggle__bars rect:nth-child(3) {
+  animation-delay: -0.9s;
+}
+@keyframes music-bar {
+  from {
+    transform: scaleY(0.45);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .music-toggle__bars rect {
+    animation: none;
+  }
+}
+.nav-tools .music-toggle {
+  margin-left: auto;
+}
