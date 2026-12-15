@@ -1,8 +1,9 @@
-import { useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
 import { useLang } from '@/i18n';
 import { asset } from '@/asset';
 import About from '@/sections/About';
+import { registerSmokeHero } from '@/smokeHero';
 
 const ease = [0.22, 1, 0.36, 1] as const;
 const glide = [0.45, 0, 0.25, 1] as const;
@@ -23,6 +24,9 @@ export default function Hero() {
   const { scrollYProgress } = useScroll({ target: screen, offset: ['start start', 'end start'] });
   // the photo darkens a little once you scroll on to read
   const dim = useTransform(scrollYProgress, [0, 1], [0, 0.35]);
+
+  // the smoke background starts below the hero, so it needs to know where the hero ends
+  useEffect(() => registerSmokeHero(ref.current!), []);
 
   const { t } = useLang();
   const reduced = useReducedMotion();
