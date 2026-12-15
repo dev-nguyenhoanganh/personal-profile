@@ -2,6 +2,7 @@ import { facts } from '@/content/copy';
 import { useLang } from '@/i18n';
 import { GlassButton } from '@/components/Glass';
 import Reveal from '@/components/Reveal';
+import SakuraTree from '@/components/SakuraTree';
 import { href } from '@/router';
 
 export default function Footer() {
@@ -9,6 +10,8 @@ export default function Footer() {
   const f = t.footer;
   return (
     <footer className="footer">
+      <SakuraTree />
+      <div className="footer__body">
       <Reveal>
         <p className="footer__big">{f.big}</p>
         <div className="footer__actions">
@@ -28,6 +31,7 @@ export default function Footer() {
       <p className="footer__meta">
         © {new Date().getFullYear()} {t.hero.name} · {f.meta}
       </p>
+      </div>
     </footer>
   );
 }
