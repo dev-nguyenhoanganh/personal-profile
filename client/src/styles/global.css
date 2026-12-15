@@ -2113,40 +2113,21 @@ a.card:hover {
   height: clamp(220px, 24vw, 320px);
   pointer-events: none;
 }
-.sakura > img {
+.sakura svg {
   position: absolute;
-  display: block;
-  user-select: none;
-}
-/* torn strip of grass along the bottom, fading out at the far end */
-.sakura__grass {
-  left: 0;
-  bottom: -6px;
-  width: 100%;
-  height: clamp(64px, 7vw, 100px);
-  object-fit: cover;
-  object-position: 50% 0;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  left: 50%;
+  bottom: 0;
+  height: 100%;
+  max-width: 100%;
+  aspect-ratio: 640 / 400;
+  transform: translateX(-50%);
+  /* the grass fades out at both ends instead of stopping in a hard edge */
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
 }
 .sakura__tree {
-  left: 50%;
-  translate: -50% 0;
-  bottom: clamp(40px, 4.4vw, 62px);
-  width: auto;
-  max-width: none;
-  height: 78%;
-  object-fit: contain;
-  transform-origin: 46% 100%;
+  transform-origin: 30% 88%;
   animation: sakura-sway 8s ease-in-out infinite alternate;
-}
-.sakura__cloud {
-  height: auto;
-  top: 10%;
-  right: 8%;
-  width: min(30%, 320px);
-  opacity: 0.95;
-  animation: sakura-drift 30s ease-in-out infinite alternate;
 }
 .sakura__petal {
   position: absolute;
@@ -2164,14 +2145,6 @@ a.card:hover {
     transform: rotate(0.8deg);
   }
 }
-@keyframes sakura-drift {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-24px);
-  }
-}
 @keyframes sakura-fall {
   0% {
     opacity: 0;
@@ -2187,8 +2160,7 @@ a.card:hover {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .sakura__tree,
-  .sakura__cloud {
+  .sakura__tree {
     animation: none;
   }
   .sakura__petal {
