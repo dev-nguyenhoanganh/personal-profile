@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'motion/react';
 import { useLang } from '@/i18n';
-import { japanSummits, mountainNotes, vietnamSummits, type Summit } from '@/content/mountains';
+import { japanSummits, mountainNotes, vietnamSummits, type MountainNote, type Summit } from '@/content/mountains';
 import { GlassCard } from '@/components/Glass';
 import Reveal from '@/components/Reveal';
 import Doodle from '@/components/Doodle';
@@ -75,49 +75,60 @@ export default function Outdoors() {
 
       <div className="peaks">
         <p className="peaks__group">{o.vietnam}</p>
-        <ul className="peaks__list">
-          {mountainNotes.map((m, i) => (
-            <li key={m.slug}>
-              <Reveal delay={i * 0.06}>
-                <a className="peak" href={href(`/writing/${m.slug}`)}>
-                  <span className="peak__year">{m.year}</span>
-                  <span className="peak__name">{m.title}</span>
-                  <span className="peak__meta">
-                    {m.region} · {m.elevation}
-                  </span>
-                  <span className="peak__excerpt" lang="vi">
-                    {m.paragraphs[0]}
-                  </span>
-                  <span className="peak__cta">
-                    {o.read}
-                    {lang === 'en' && <em> · {o.viOnly}</em>} →
-                  </span>
-                </a>
-              </Reveal>
-            </li>
-          ))}
-        </ul>
-        <SummitList summits={vietnamSummits} />
+        <PeakList rows={vietnamRows} readLabel={o.read} viOnly={lang === 'en' ? o.viOnly : undefined} />
         <p className="peaks__group">{o.japan}</p>
-        <SummitList summits={japanSummits} />
+        <PeakList rows={japanRows} readLabel={o.read} viOnly={lang === 'en' ? o.viOnly : undefined} />
       </div>
     </section>
   );
 }
 
-// Summits without a written note: a compact, non-clickable row each.
-function SummitList({ summits }: { summits: Summit[] }) {
+type PeakRow = Summit & { note?: MountainNote };
+
+// One timeline per country: summits with a note and summits without one share a row
+// shape, newest year first. Array.prototype.sort is stable, so same-year rows keep
+// their order from mountains.ts.
+const byYearDesc = (a: PeakRow, b: PeakRow) => Number(b.year) - Number(a.year);
+const vietnamRows: PeakRow[] = [
+  ...mountainNotes.map((note) => ({ title: note.title, region: note.region, elevation: note.elevation, year: note.year, note })),
+  ...vietnamSummits,
+].sort(byYearDesc);
+const japanRows: PeakRow[] = [...japanSummits].sort(byYearDesc);
+
+function PeakList({ rows, readLabel, viOnly }: { rows: PeakRow[]; readLabel: string; viOnly?: string }) {
   return (
-    <ul className="peaks__list peaks__list--compact">
-      {summits.map((m) => (
-        <li key={m.title} className="peak peak--static">
-          <span className="peak__year">{m.year}</span>
-          <span className="peak__name">{m.title}</span>
-          <span className="peak__meta">
-            {m.region} · {m.elevation}
-          </span>
-        </li>
-      ))}
+    <ul className="peaks__list">
+      {rows.map((m, i) => {
+        const body = (
+          <>
+            <span className="peak__year">{m.year}</span>
+            <span className="peak__name">{m.title}</span>
+            <span className="peak__meta">
+              {m.region} · {m.elevation}
+            </span>
+          </>
+        );
+        return (
+          <li key={m.note?.slug ?? m.title} className="peaks__item">
+            <Reveal delay={i * 0.06}>
+              {m.note ? (
+                <a className="peak" href={href(`/writing/${m.note.slug}`)}>
+                  {body}
+                  <span className="peak__excerpt" lang="vi">
+                    {m.note.paragraphs[0]}
+                  </span>
+                  <span className="peak__cta">
+                    {readLabel}
+                    {viOnly && <em> · {viOnly}</em>} <span className="peak__arrow" aria-hidden="true">→</span>
+                  </span>
+                </a>
+              ) : (
+                <div className="peak peak--static">{body}</div>
+              )}
+            </Reveal>
+          </li>
+        );
+      })}
     </ul>
   );
 }
