@@ -1180,24 +1180,6 @@ a.peak:focus-visible .peak__arrow {
   text-align: right;
 }
 
-/* Footer thought */
-.thought {
-  margin: 0 0 clamp(80px, 12vh, 140px);
-  max-width: 880px;
-}
-.thought blockquote {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: clamp(1.4rem, 2.6vw, 2.2rem);
-  font-weight: 500;
-  line-height: 1.3;
-  color: var(--ink);
-}
-.footer__note {
-  margin-top: 64px;
-  max-width: 60ch;
-  color: var(--ink-2);
-}
 .footer__meta {
   margin-top: 28px;
 }
@@ -1209,7 +1191,7 @@ a.peak:focus-visible .peak__arrow {
   font-style: italic;
   line-height: 1.5;
   letter-spacing: 0.01em;
-  text-wrap: balance;
+  text-wrap: pretty;
   color: var(--ink-2);
 }
 .footer__quote + .footer__meta {
@@ -2096,13 +2078,119 @@ a.card:hover {
   border: 1px solid rgb(255 255 255 / 0.14);
 }
 
-/* footer */
-.footer__big {
-  font-size: clamp(2rem, 4.5vw, 3.5rem);
-  line-height: 1.1;
+/* footer: its own band of liquid glass with a cherry tree on the grass at the left;
+   the words sit on the right in plain body type, clear of the smoke */
+.footer {
+  position: relative;
+  max-width: none;
+  margin: clamp(48px, 8vh, 96px) 0 0;
+  padding: clamp(36px, 6vh, 56px) max(var(--gutter), calc((100% - var(--max)) / 2 + var(--gutter))) 28px;
+  overflow: hidden;
+  border-top: 1px solid var(--lg-edge);
+  background: linear-gradient(160deg, var(--lg-card), var(--lg-card-2) 45%, var(--lg-card));
+  -webkit-backdrop-filter: blur(26px) saturate(170%);
+  backdrop-filter: blur(26px) saturate(170%);
+  box-shadow: inset 0 1px 0.5px var(--lg-rim);
 }
-.thought blockquote {
-  font-weight: 400;
+.footer__body {
+  position: relative;
+  display: grid;
+  justify-items: end;
+  text-align: right;
+  margin-left: auto;
+  width: min(100%, 640px);
+}
+.footer .footer__big {
+  max-width: 60ch;
+  font-family: var(--font-body);
+  font-size: 1.1rem;
+  font-weight: 500;
+  line-height: 1.6;
+  letter-spacing: 0;
+}
+.footer__actions {
+  justify-content: flex-end;
+  margin-top: 20px;
+}
+.footer .footer__quote {
+  margin-top: 36px;
+}
+.sakura {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: min(46%, 600px);
+  height: 100%;
+  pointer-events: none;
+}
+.sakura svg {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 100%;
+  max-width: 100%;
+  aspect-ratio: 640 / 400;
+  /* the grass fades out at both ends instead of stopping in a hard edge */
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+.sakura__tree {
+  transform-origin: 30% 88%;
+  animation: sakura-sway 8s ease-in-out infinite alternate;
+}
+.sakura__petal {
+  position: absolute;
+  top: -12px;
+  border-radius: 70% 0 70% 0;
+  background: linear-gradient(135deg, #fde4ec, #f3a9bf);
+  opacity: 0;
+  animation: sakura-fall linear infinite;
+}
+@keyframes sakura-sway {
+  from {
+    transform: rotate(-0.8deg);
+  }
+  to {
+    transform: rotate(0.8deg);
+  }
+}
+@keyframes sakura-fall {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(0deg);
+  }
+  10%,
+  80% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--drift), 340px) rotate(420deg);
+  }
+}
+/* phones: the tree sits above the words instead of beside them */
+@media (max-width: 760px) {
+  .footer {
+    padding-top: 0;
+  }
+  .sakura {
+    position: relative;
+    width: calc(100% + 2 * var(--gutter));
+    height: 190px;
+    margin: 0 calc(-1 * var(--gutter)) 12px;
+  }
+  .sakura svg {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sakura__tree {
+    animation: none;
+  }
+  .sakura__petal {
+    display: none;
+  }
 }
 
 /* spacing on the 4px grid */

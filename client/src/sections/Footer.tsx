@@ -2,7 +2,7 @@ import { facts } from '@/content/copy';
 import { useLang } from '@/i18n';
 import { GlassButton } from '@/components/Glass';
 import Reveal from '@/components/Reveal';
-import Doodle from '@/components/Doodle';
+import SakuraTree from '@/components/SakuraTree';
 import { href } from '@/router';
 
 export default function Footer() {
@@ -10,17 +10,10 @@ export default function Footer() {
   const f = t.footer;
   return (
     <footer className="footer">
+      <SakuraTree />
+      <div className="footer__body">
       <Reveal>
-        <figure className="thought">
-          <figcaption className="eyebrow">{f.thoughtEyebrow}</figcaption>
-          <blockquote>{f.thought}</blockquote>
-        </figure>
-      </Reveal>
-      <Reveal>
-        <p className="footer__big doodled">
-          {f.big}
-          <Doodle kind="peak" />
-        </p>
+        <p className="footer__big">{f.big}</p>
         <div className="footer__actions">
           <GlassButton href={facts.email ? `mailto:${facts.email}` : href('/work')} variant="primary">
             {f.cta}
@@ -34,11 +27,11 @@ export default function Footer() {
           <GlassButton href={href('/writing')}>Silence Times</GlassButton>
         </div>
       </Reveal>
-      <p className="footer__note">{f.note}</p>
       <p className="footer__quote">{f.quote}</p>
       <p className="footer__meta">
         © {new Date().getFullYear()} {t.hero.name} · {f.meta}
       </p>
+      </div>
     </footer>
   );
 }
