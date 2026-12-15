@@ -1319,23 +1319,12 @@ a.peak:focus-visible .peak__arrow {
   }
 }
 @media (max-width: 900px) {
-  /* No year column on phones: the year joins the meta line ("2026 · Quảng Ninh · 1,068 m")
-     so the name, excerpt and CTA get the full width. */
   .peak {
-    grid-template-columns: auto 1fr;
-    grid-template-areas: 'name name' 'year meta' 'excerpt excerpt' 'cta cta';
-    gap: 4px 0;
-    padding: 20px 4px;
+    grid-template-columns: 56px 1fr;
+    grid-template-areas: 'year name' 'year meta' 'year excerpt' 'year cta';
   }
-  .peak__name {
-    margin-bottom: 2px;
-  }
-  .peak__excerpt {
-    margin-top: 6px;
-  }
-  .peak__year::after {
-    content: '\00a0·\00a0';
-    color: var(--ink-3);
+  .peak__cta {
+    white-space: normal;
   }
   .entry {
     grid-template-columns: 84px 1fr;
