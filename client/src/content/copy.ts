@@ -310,12 +310,8 @@ const en = {
     prev: 'Previous',
   },
   footer: {
-    thoughtEyebrow: 'Something I keep coming back to',
-    thought:
-      'I used to think a person’s worth was how much joy they gave to others. Now I think we also need to make things that matter, and leave a small trace of ourselves behind: a product, a piece of writing, or just one kind thing done for someone.',
     big: 'Let’s build something, or climb something.',
     cta: 'Say hello',
-    note: 'This isn’t meant to be a perfect portfolio. It’s just a small corner where I keep what I’ve made, what I’m learning, and what I think about life. Thank you for stopping by.',
     quote: 'Life is more than the things we achieve.',
     meta: 'Photos and words are my own',
   },
@@ -598,12 +594,8 @@ const vi: Copy = {
     prev: 'Bài trước',
   },
   footer: {
-    thoughtEyebrow: 'Điều mình hay nghĩ tới',
-    thought:
-      'Đã có lúc mình nghĩ giá trị của một người nằm ở việc mang lại bao nhiêu niềm vui cho người khác. Giờ mình nghĩ ta còn cần làm ra những thứ có ý nghĩa, để lại một dấu vết nhỏ của mình trên đời: một sản phẩm, một bài viết, hay chỉ là một điều tử tế dành cho ai đó.',
     big: 'Cùng làm ra điều gì đó, hoặc cùng leo một ngọn núi nhé.',
     cta: 'Chào mình một câu',
-    note: 'Trang này không phải một portfolio hoàn hảo. Nó chỉ là một góc nhỏ để mình giữ lại những gì đã làm, đang học, và nghĩ về cuộc sống. Cảm ơn bạn đã ghé chơi.',
     quote: 'Cuộc sống còn nhiều điều hơn những thành tựu ta đạt được.',
     meta: 'Ảnh và chữ đều là của mình',
   },

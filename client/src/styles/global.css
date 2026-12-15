@@ -1147,24 +1147,6 @@ a.peak:hover {
   text-align: right;
 }
 
-/* Footer thought */
-.thought {
-  margin: 0 0 clamp(80px, 12vh, 140px);
-  max-width: 880px;
-}
-.thought blockquote {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: clamp(1.4rem, 2.6vw, 2.2rem);
-  font-weight: 500;
-  line-height: 1.3;
-  color: var(--ink);
-}
-.footer__note {
-  margin-top: 64px;
-  max-width: 60ch;
-  color: var(--ink-2);
-}
 .footer__meta {
   margin-top: 28px;
 }
@@ -2065,9 +2047,6 @@ a.card:hover {
 .footer__big {
   font-size: clamp(2rem, 4.5vw, 3.5rem);
   line-height: 1.1;
-}
-.thought blockquote {
-  font-weight: 400;
 }
 
 /* spacing on the 4px grid */

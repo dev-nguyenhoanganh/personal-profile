@@ -11,12 +11,6 @@ export default function Footer() {
   return (
     <footer className="footer">
       <Reveal>
-        <figure className="thought">
-          <figcaption className="eyebrow">{f.thoughtEyebrow}</figcaption>
-          <blockquote>{f.thought}</blockquote>
-        </figure>
-      </Reveal>
-      <Reveal>
         <p className="footer__big doodled">
           {f.big}
           <Doodle kind="peak" />
@@ -34,7 +28,6 @@ export default function Footer() {
           <GlassButton href={href('/writing')}>Silence Times</GlassButton>
         </div>
       </Reveal>
-      <p className="footer__note">{f.note}</p>
       <p className="footer__quote">{f.quote}</p>
       <p className="footer__meta">
         © {new Date().getFullYear()} {t.hero.name} · {f.meta}
