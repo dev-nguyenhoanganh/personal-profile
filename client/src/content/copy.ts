@@ -594,7 +594,7 @@ const vi: Copy = {
     prev: 'Bài trước',
   },
   footer: {
-    big: 'Cùng làm ra điều gì đó, hoặc cùng leo một ngọn núi nhé.',
+    big: 'Nếu bạn muốn trò chuyện, hay rủ mình đi leo núi, mình luôn sẵn lòng.',
     cta: 'Chào mình một câu',
     quote: 'Cuộc sống còn nhiều điều hơn những thành tựu ta đạt được.',
     meta: 'Ảnh và chữ đều là của mình',

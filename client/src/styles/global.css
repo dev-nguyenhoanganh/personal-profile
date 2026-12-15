@@ -1158,7 +1158,7 @@ a.peak:hover {
   font-style: italic;
   line-height: 1.5;
   letter-spacing: 0.01em;
-  text-wrap: balance;
+  text-wrap: pretty;
   color: var(--ink-2);
 }
 .footer__quote + .footer__meta {
@@ -2043,10 +2043,22 @@ a.card:hover {
   border: 1px solid rgb(255 255 255 / 0.14);
 }
 
-/* footer */
-.footer__big {
-  font-size: clamp(2rem, 4.5vw, 3.5rem);
-  line-height: 1.1;
+/* footer: plain body type, set to the right so it stays clear of the smoke on the left */
+.footer {
+  display: grid;
+  justify-items: end;
+  text-align: right;
+}
+.footer .footer__big {
+  max-width: 60ch;
+  font-family: var(--font-body);
+  font-size: 1.1rem;
+  font-weight: 500;
+  line-height: 1.6;
+  letter-spacing: 0;
+}
+.footer__actions {
+  justify-content: flex-end;
 }
 
 /* spacing on the 4px grid */

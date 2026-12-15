@@ -2,7 +2,6 @@ import { facts } from '@/content/copy';
 import { useLang } from '@/i18n';
 import { GlassButton } from '@/components/Glass';
 import Reveal from '@/components/Reveal';
-import Doodle from '@/components/Doodle';
 import { href } from '@/router';
 
 export default function Footer() {
@@ -11,10 +10,7 @@ export default function Footer() {
   return (
     <footer className="footer">
       <Reveal>
-        <p className="footer__big doodled">
-          {f.big}
-          <Doodle kind="peak" />
-        </p>
+        <p className="footer__big">{f.big}</p>
         <div className="footer__actions">
           <GlassButton href={facts.email ? `mailto:${facts.email}` : href('/work')} variant="primary">
             {f.cta}
