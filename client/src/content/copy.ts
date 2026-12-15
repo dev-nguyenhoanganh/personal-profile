@@ -8,6 +8,7 @@ export const facts = {
   // optional, e.g. 'https://www.linkedin.com/in/your-handle'
   linkedin: '',
   facebook: 'https://www.facebook.com/ldcapt',
+  messenger: 'https://m.me/ldcapt',
   nameNative: 'グエン・ホアン・アン',
   stack: [
     'React',
@@ -311,6 +312,7 @@ const en = {
   },
   footer: {
     big: 'If you’d like one more friend, don’t hesitate to send me a message',
+    reply: 'Tap to reply on Messenger',
     quote: 'Life is more than the things we achieve.',
     meta: 'Photos and words are my own',
   },
@@ -594,6 +596,7 @@ const vi: Copy = {
   },
   footer: {
     big: 'Nếu bạn muốn có thêm một người bạn, đừng ngần ngại và nhắn cho mình một câu nhé',
+    reply: 'Chạm để trả lời trên Messenger',
     quote: 'Cuộc sống còn nhiều điều hơn những thành tựu ta đạt được.',
     meta: 'Ảnh và chữ đều là của mình',
   },

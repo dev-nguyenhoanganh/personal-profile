@@ -2070,16 +2070,72 @@ a.card:hover {
 .invite__inner {
   display: grid;
   justify-items: end;
-  gap: 20px;
-  text-align: right;
+}
+/* the invitation as a chat bubble: avatar at the bottom left, tail pointing at it */
+.invite__chat {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  max-width: 520px;
+  color: inherit;
+  text-decoration: none;
+  text-align: left;
+  border-radius: 24px;
+}
+.invite__avatar {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.invite__bubble {
+  display: grid;
+  gap: 10px;
+  padding: 16px 20px;
+  border-radius: 22px 22px 22px 6px;
+  background: var(--lg-card);
+  border: 1px solid var(--lg-edge);
+  box-shadow: inset 0 1px 0 var(--lg-rim), 0 18px 40px -28px rgb(0 0 0 / 0.5);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  backdrop-filter: blur(18px) saturate(1.4);
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease;
 }
 .invite__text {
-  max-width: 40ch;
-  margin: 0;
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   font-weight: 500;
-  line-height: 1.6;
+  line-height: 1.55;
   text-wrap: pretty;
+}
+.invite__reply {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  color: var(--ink-2);
+  transition: color 0.3s ease;
+}
+.invite__chat:hover .invite__bubble,
+.invite__chat:focus-visible .invite__bubble {
+  transform: translateY(-2px);
+  background: var(--lg-card-2);
+}
+.invite__chat:hover .invite__reply,
+.invite__chat:focus-visible .invite__reply {
+  color: var(--dusk);
+}
+.invite__chat:focus-visible {
+  outline: 2px solid var(--dusk);
+  outline-offset: 6px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .invite__bubble {
+    transition: none;
+  }
+  .invite__chat:hover .invite__bubble,
+  .invite__chat:focus-visible .invite__bubble {
+    transform: none;
+  }
 }
 
 /* footer: its own band of liquid glass with a cherry tree on the grass at the left;
