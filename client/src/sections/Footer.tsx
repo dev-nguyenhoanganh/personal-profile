@@ -34,11 +34,11 @@ export default function Footer() {
       </section>
       <footer className="footer">
         <SakuraTree />
-        <div className="footer__body">
-          <p className="footer__quote">{f.quote}</p>
-          <p className="footer__meta">
-            © {new Date().getFullYear()} {t.hero.name} · {f.meta}
+        <div className="footer__bar">
+          <p>
+            © {new Date().getFullYear()} {f.credit}
           </p>
+          <p>{f.made}</p>
         </div>
       </footer>
     </>
