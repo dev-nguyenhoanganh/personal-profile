@@ -3467,8 +3467,9 @@ a.card:hover,
   position: relative;
   min-height: 100svh;
   display: grid;
-  align-items: center;
-  padding: 96px var(--gutter) 96px var(--intro-left);
+  /* avatar and hello up in the sky, clear of the person in the photo */
+  align-items: start;
+  padding: clamp(104px, 15svh, 170px) var(--gutter) 96px var(--intro-left);
   color: #f6efe8;
 }
 .hero.intro {
@@ -3599,6 +3600,87 @@ a.card:hover,
 .about__line {
   line-height: 1.8;
   color: var(--ink);
+}
+
+/* photos from the album with the About text: inline between paragraphs on phones,
+   a column of two staggered stacks beside the pane on wide screens */
+.about__item {
+  display: grid;
+  gap: 1.1em;
+}
+.about__inline,
+.about__float {
+  margin: 0;
+  display: grid;
+  gap: 8px;
+}
+.about__inline img,
+.about__float img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  border-radius: 18px;
+}
+.about__inline figcaption,
+.about__float figcaption {
+  font-size: 0.8rem;
+  font-style: italic;
+  color: var(--ink);
+  opacity: 0.72;
+}
+.about__inline {
+  margin-block: 0.3em;
+}
+.about__photos {
+  display: none;
+}
+@media (min-width: 761px) {
+  .about {
+    display: flex;
+    align-items: flex-start;
+    gap: clamp(32px, 5vw, 96px);
+    padding-right: var(--gutter);
+  }
+  .about__glass {
+    flex: 1 1 var(--intro-col);
+  }
+  .about__inline {
+    display: none;
+  }
+  .about__photos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(16px, 1.6vw, 24px);
+    align-items: start;
+    flex: 0 1 min(34vw, 520px);
+    margin-left: auto;
+    padding-top: 4vh;
+  }
+  .about__col {
+    display: grid;
+    gap: clamp(20px, 2vw, 30px);
+  }
+  .about__col + .about__col {
+    margin-top: 14vh;
+  }
+  .about__float img {
+    border-radius: 16px;
+    box-shadow:
+      0 0 0 1px rgb(255 255 255 / 0.18),
+      0 24px 60px -24px rgb(0 0 0 / 0.65);
+  }
+  .about__float:nth-child(odd) {
+    transform: rotate(-1.5deg);
+  }
+  .about__float:nth-child(even) {
+    transform: rotate(1.5deg);
+  }
+  .about__float figcaption {
+    opacity: 1;
+    color: rgb(246 239 232 / 0.8);
+    text-shadow: 0 1px 10px rgb(0 0 0 / 0.6);
+  }
 }
 
 /* Silence Times archive (/writing): header on two lines, pill controls in the same
