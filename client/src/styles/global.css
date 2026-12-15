@@ -875,20 +875,38 @@ a {
   list-style: none;
   border-top: 1px solid var(--line);
 }
+/* The divider lives on the <li> so it stays straight; the rounded hover wash is a
+   separate layer on the row, so hovering never moves the text. */
+.peaks__item {
+  border-bottom: 1px solid var(--line);
+}
 .peak {
+  position: relative;
+  isolation: isolate;
   display: grid;
   grid-template-columns: 80px minmax(200px, 1fr) 2fr;
   grid-template-areas: 'year name excerpt' 'year meta cta';
+  align-items: start;
   gap: 4px 32px;
   padding: 24px 8px;
-  border-bottom: 1px solid var(--line);
   text-decoration: none;
-  transition: background 0.4s var(--ease), padding 0.4s var(--ease);
-  border-radius: 12px;
 }
-a.peak:hover {
+.peak::before {
+  content: '';
+  position: absolute;
+  inset: 4px 0;
+  z-index: -1;
+  border-radius: 12px;
   background: var(--hover-bg);
-  padding-left: 20px;
+  opacity: 0;
+  transition: opacity 0.4s var(--ease);
+}
+.peak--static::before {
+  content: none;
+}
+a.peak:hover::before,
+a.peak:focus-visible::before {
+  opacity: 1;
 }
 .peak__year {
   grid-area: year;
@@ -921,16 +939,31 @@ a.peak:hover {
   color: var(--dusk);
   font-weight: 600;
   font-size: 0.92rem;
+  white-space: nowrap;
 }
 .peak__cta em {
   font-style: normal;
   color: var(--ink-3);
   font-weight: 400;
 }
-.peaks__list--compact .peak {
-  grid-template-areas: 'year name meta';
-  grid-template-columns: 80px minmax(200px, 1fr) 2fr;
-  align-items: baseline;
+.peak__arrow {
+  display: inline-block;
+  transition: transform 0.4s var(--ease);
+}
+a.peak:hover .peak__arrow,
+a.peak:focus-visible .peak__arrow {
+  transform: translateX(4px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .peak::before {
+    transition: none;
+  }
+  .peak__arrow,
+  a.peak:hover .peak__arrow,
+  a.peak:focus-visible .peak__arrow {
+    transition: none;
+    transform: none;
+  }
 }
 
 /* Writing teaser */
@@ -1286,10 +1319,23 @@ a.peak:hover {
   }
 }
 @media (max-width: 900px) {
-  .peak,
-  .peaks__list--compact .peak {
-    grid-template-columns: 56px 1fr;
-    grid-template-areas: 'year name' 'year meta' 'year excerpt' 'year cta';
+  /* No year column on phones: the year joins the meta line ("2026 · Quảng Ninh · 1,068 m")
+     so the name, excerpt and CTA get the full width. */
+  .peak {
+    grid-template-columns: auto 1fr;
+    grid-template-areas: 'name name' 'year meta' 'excerpt excerpt' 'cta cta';
+    gap: 4px 0;
+    padding: 20px 4px;
+  }
+  .peak__name {
+    margin-bottom: 2px;
+  }
+  .peak__excerpt {
+    margin-top: 6px;
+  }
+  .peak__year::after {
+    content: '\00a0·\00a0';
+    color: var(--ink-3);
   }
   .entry {
     grid-template-columns: 84px 1fr;
