@@ -3577,7 +3577,8 @@ a.card:hover,
   max-width: var(--intro-col);
   display: grid;
   gap: 1.1em;
-  padding: clamp(28px, 4vw, 52px);
+  --about-pad: clamp(28px, 4vw, 52px);
+  padding: var(--about-pad);
   border-radius: 28px;
   background: linear-gradient(160deg, var(--lg-card), var(--lg-card-2) 45%, var(--lg-card));
   -webkit-backdrop-filter: blur(22px) saturate(185%) brightness(1.04);
@@ -3629,8 +3630,15 @@ a.card:hover,
   color: var(--ink);
   opacity: 0.72;
 }
+/* on phones the photo runs edge to edge across the pane, no frame inside a frame */
 .about__inline {
-  margin-block: 0.3em;
+  margin: 0.3em calc(-1 * var(--about-pad));
+}
+.about__inline img {
+  border-radius: 0;
+}
+.about__inline figcaption {
+  padding-inline: var(--about-pad);
 }
 .about__photos {
   display: none;
