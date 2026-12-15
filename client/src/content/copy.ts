@@ -310,8 +310,7 @@ const en = {
     prev: 'Previous',
   },
   footer: {
-    big: 'Let’s build something, or climb something.',
-    cta: 'Say hello',
+    big: 'If you’d like one more friend, don’t hesitate to send me a message',
     quote: 'Life is more than the things we achieve.',
     meta: 'Photos and words are my own',
   },
@@ -594,8 +593,7 @@ const vi: Copy = {
     prev: 'Bài trước',
   },
   footer: {
-    big: 'Nếu bạn muốn trò chuyện, hay rủ mình đi leo núi, mình luôn sẵn lòng.',
-    cta: 'Chào mình một câu',
+    big: 'Nếu bạn muốn có thêm một người bạn, đừng ngần ngại và nhắn cho mình một câu nhé',
     quote: 'Cuộc sống còn nhiều điều hơn những thành tựu ta đạt được.',
     meta: 'Ảnh và chữ đều là của mình',
   },
