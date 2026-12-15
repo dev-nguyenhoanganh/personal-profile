@@ -2069,7 +2069,7 @@ a.card:hover {
 }
 .invite__inner {
   display: grid;
-  justify-items: end;
+  justify-items: start;
 }
 /* the invitation as a chat bubble: avatar at the bottom left, tail pointing at it */
 .invite__chat {
@@ -2107,6 +2107,26 @@ a.card:hover {
   line-height: 1.55;
   text-wrap: pretty;
 }
+/* a little wink at the end of the message, tilting now and then */
+.invite__wink {
+  display: inline-block;
+  margin-left: 4px;
+  transform-origin: 50% 80%;
+  animation: invite-wink 4.8s ease-in-out 1.2s infinite;
+}
+@keyframes invite-wink {
+  0%,
+  78%,
+  100% {
+    transform: rotate(0) scale(1);
+  }
+  84% {
+    transform: rotate(-14deg) scale(1.12);
+  }
+  90% {
+    transform: rotate(10deg) scale(1.12);
+  }
+}
 .invite__reply {
   display: inline-flex;
   align-items: center;
@@ -2132,54 +2152,85 @@ a.card:hover {
   .invite__bubble {
     transition: none;
   }
+  .invite__wink {
+    animation: none;
+  }
   .invite__chat:hover .invite__bubble,
   .invite__chat:focus-visible .invite__bubble {
     transform: none;
   }
 }
 
-/* footer: its own band of liquid glass with a cherry tree on the grass at the left;
-   the words sit on the right in plain body type, clear of the smoke */
+/* footer: its own band of liquid glass running the full width of the window (under the
+   sidebar too); the words sit in the bottom-left corner, the cherry tree in the right one */
 .footer {
+  --footer-left: var(--gutter);
   position: relative;
   max-width: none;
   margin: clamp(48px, 8vh, 96px) 0 0;
-  padding: 0;
+  padding: 0 var(--gutter) 0 var(--footer-left);
   overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 0 clamp(24px, 4vw, 64px);
   border-top: 1px solid var(--lg-edge);
   background: linear-gradient(160deg, var(--lg-card), var(--lg-card-2) 45%, var(--lg-card));
   -webkit-backdrop-filter: blur(26px) saturate(170%);
   backdrop-filter: blur(26px) saturate(170%);
   box-shadow: inset 0 1px 0.5px var(--lg-rim);
 }
+@media (min-width: 1024px) {
+  /* reach back under the fixed sidebar, then keep the words clear of it */
+  .footer {
+    --footer-left: calc(var(--sidebar-w) + var(--sidebar-gap) + var(--gutter));
+    margin-left: calc(-1 * (var(--sidebar-w) + var(--sidebar-gap)));
+  }
+}
 .footer__body {
   position: relative;
+  grid-column: 1;
+  grid-row: 1;
   display: grid;
-  justify-items: end;
-  text-align: right;
-  padding: clamp(28px, 5vh, 44px) max(var(--gutter), calc((100% - var(--max)) / 2 + var(--gutter))) 28px;
-  /* the words get their own block, set apart from the tree by a hairline */
-  border-top: 1px solid var(--lg-edge);
+  justify-items: start;
+  text-align: left;
+  padding: clamp(28px, 5vh, 44px) 0 28px;
 }
 .footer__body .footer__quote {
   margin-top: 0;
 }
 .sakura {
   position: relative;
-  height: clamp(220px, 24vw, 320px);
+  grid-column: 2;
+  grid-row: 1;
+  width: clamp(300px, 34vw, 520px);
+  aspect-ratio: 640 / 400;
   pointer-events: none;
 }
 .sakura svg {
   position: absolute;
-  left: 50%;
-  bottom: 0;
+  inset: 0;
+  width: 100%;
   height: 100%;
-  max-width: 100%;
-  aspect-ratio: 640 / 400;
-  transform: translateX(-50%);
   /* the grass fades out at both ends instead of stopping in a hard edge */
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
   mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+@media (max-width: 720px) {
+  /* phones: the tree sits on top in the right corner, the words below on the left */
+  .footer {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sakura {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: end;
+    width: min(100%, 420px);
+  }
+  .footer__body {
+    grid-row: 2;
+    padding-top: 8px;
+  }
 }
 .sakura__tree {
   transform-origin: 30% 88%;
