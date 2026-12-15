@@ -4,7 +4,7 @@ import { asset } from '@/asset';
 // A soft piano track for the site, off until the visitor turns it on (browsers block sound
 // that starts by itself anyway). One audio element for the whole app, so it keeps playing
 // across page changes; the file is only fetched on the first play.
-export const TRACK = 'audio/gymnopedie-1.mp3';
+export const TRACK = 'audio/background.mp3';
 const VOLUME = 0.35;
 const FADE_MS = 1200;
 
