@@ -16,9 +16,12 @@ const Gallery = lazy(() => import('@/pages/Gallery'));
 const MountainsPage = lazy(() => import('@/pages/MountainsPage'));
 const WritingIndex = lazy(() => import('@/pages/WritingIndex'));
 const Article = lazy(() => import('@/pages/Article'));
+const NotFound = lazy(() => import('@/pages/NotFound'));
 
 function Page({ path }: { path: string }) {
   switch (path) {
+    case '/':
+      return <Home />;
     case '/story':
       return <StoryPage />;
     case '/work':
@@ -33,7 +36,7 @@ function Page({ path }: { path: string }) {
   }
   const m = path.match(/^\/writing\/(.+)$/);
   if (m) return <Article slug={decodeURIComponent(m[1])} />;
-  return <Home />;
+  return <NotFound />;
 }
 
 function Routes() {

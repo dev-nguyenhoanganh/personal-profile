@@ -67,7 +67,7 @@ for (const a of articles) await write(`/writing/${a.slug}`, articleSeo(a), 'vi')
 // unknown paths still load the app, but should not be indexed
 fs.writeFileSync(
   `${DIST}/404.html`,
-  base.replace('</head>', '    <title>Not found · Nguyen Hoang Anh</title>\n    <meta name="robots" content="noindex" />\n  </head>'),
+  base.replace('</head>', `    <title>${pageSeo('/404', 'en').title}</title>\n    <meta name="robots" content="noindex" />\n  </head>`),
 );
 
 const today = new Date().toISOString().slice(0, 10);
