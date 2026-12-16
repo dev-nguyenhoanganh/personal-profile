@@ -17,6 +17,7 @@ export type Seo = {
   image: string; // path under the site root, no leading slash
   type?: 'website' | 'article' | 'profile';
   published?: string; // ISO date, articles only
+  noindex?: boolean; // keep the page out of search results (the 404 page)
 };
 
 const clip = (s: string, n = 160) => {
@@ -33,7 +34,7 @@ const pageImage: Record<string, string> = {
   '/writing': 'images/edo-tokyo-1400.webp',
 };
 
-// Meta for a fixed page. Unknown paths fall back to the home page.
+// Meta for a fixed page. Unknown paths get the "not found" page, kept out of search results.
 export function pageSeo(path: string, lang: Lang): Seo {
   const t = copy[lang];
   const name = t.hero.name;
@@ -51,8 +52,10 @@ export function pageSeo(path: string, lang: Lang): Seo {
       return { title: `${t.nav.mountains[0]} · ${name}`, description: clip(tiles.mountains), image };
     case '/writing':
       return { title: `${t.nav.writing[0]} · ${name}`, description: clip(`${tiles.writing} ${t.writing.lede}`), image };
-    default:
+    case '/':
       return { title: `${name} — Frontend engineer`, description: clip(t.hero.tagline), image: DEFAULT_IMAGE, type: 'profile' };
+    default:
+      return { title: `${t.notFound.seo} · ${name}`, description: clip(t.notFound.body), image: DEFAULT_IMAGE, noindex: true };
   }
 }
 
@@ -119,4 +122,7 @@ export function applySeo(path: string, seo: Seo, lang: Lang) {
   set('meta[property="og:title"]', 'property', 'og:title', seo.title);
   set('meta[property="og:description"]', 'property', 'og:description', seo.description);
   set('meta[property="og:image"]', 'property', 'og:image', abs(seo.image));
+  // only the 404 page asks not to be indexed; leaving it takes the tag away again
+  if (seo.noindex) set('meta[name="robots"]', 'name', 'robots', 'noindex');
+  else document.head.querySelector('meta[name="robots"]')?.remove();
 }

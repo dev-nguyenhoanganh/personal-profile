@@ -310,6 +310,13 @@ const en = {
     next: 'Next',
     prev: 'Previous',
   },
+  notFound: {
+    eyebrow: '404',
+    title: 'This trail doesn’t lead anywhere yet',
+    body: 'Maybe the link is old, or a letter slipped while typing. Head back home, or wander into another corner of mine.',
+    home: 'Back to home',
+    seo: 'Page not found',
+  },
   footer: {
     big: 'If you’d like one more friend, don’t hesitate to send me a message',
     reply: 'Tap to reply on Messenger',
@@ -593,6 +600,13 @@ const vi: Copy = {
     loading: 'Đang tải…',
     next: 'Bài sau',
     prev: 'Bài trước',
+  },
+  notFound: {
+    eyebrow: '404',
+    title: 'Xin lỗi, trang này không tồn tại',
+    body: 'Có thể link đã cũ hoặc gõ nhầm một chữ. Bạn quay về trang chủ, hoặc ghé một góc khác của mình nhé.',
+    home: 'Về trang chủ',
+    seo: 'Không tìm thấy trang',
   },
   footer: {
     big: 'Nếu bạn muốn có thêm một người bạn, đừng ngần ngại và nhắn cho mình một câu nhé',
