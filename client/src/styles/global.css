@@ -3784,6 +3784,13 @@ a.card:hover,
   letter-spacing: 0.06em;
   color: rgb(246 239 232 / 0.65);
 }
+/* desktop: avatar and hello sit in the vertical middle of the screen, in the left column */
+@media (min-width: 761px) {
+  .intro__screen {
+    align-items: center;
+    padding-block: 96px;
+  }
+}
 /* phones: no left column, everything centred */
 @media (max-width: 760px) {
   .hero.intro {
