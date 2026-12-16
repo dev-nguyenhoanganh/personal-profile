@@ -76,7 +76,7 @@ export default function AlbumSection() {
 
   return (
     <section id="album" className="album" aria-labelledby="album-title">
-      <div className="section__head">
+      <div className="section__head text-pane">
         <Reveal>
           <p className="eyebrow">{a.eyebrow}</p>
           <h2 id="album-title" className="doodled">
@@ -113,7 +113,7 @@ export default function AlbumSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '0px 0px -80px 0px' }}
             transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}>
-            <header className="album__trip-head">
+            <header className="album__trip-head text-pane">
               <h2>{g.trip.name[lang]}</h2>
               <p>
                 {month(g.trip.date)} · {g.photos.length} {t.gallery.count}

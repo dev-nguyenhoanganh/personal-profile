@@ -15,7 +15,7 @@ export default function Career() {
 
   return (
     <section id="career" className="section career" aria-labelledby="career-title">
-      <div className="section__head">
+      <div className="section__head text-pane">
         <Reveal>
           <p className="eyebrow">{c.eyebrow}</p>
           <h2 id="career-title" className="doodled">{c.title}
@@ -62,7 +62,7 @@ export default function Career() {
         ))}
       </ol>
 
-      <div className="career__extra">
+      <div className="career__extra text-pane">
         <Reveal>
           <div className="education">
             <div>

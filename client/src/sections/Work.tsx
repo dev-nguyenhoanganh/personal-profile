@@ -8,7 +8,7 @@ export default function Work() {
   const { t } = useLang();
   return (
     <section id="work" className="section work" aria-labelledby="work-title">
-      <div className="section__head">
+      <div className="section__head text-pane">
         <Reveal>
           <p className="eyebrow">
             <span className="status-dot" aria-hidden="true" />{t.work.status}
@@ -33,7 +33,7 @@ export default function Work() {
         ))}
       </div>
 
-      <Reveal className="stack" aria-label={t.work.stackLabel}>
+      <Reveal className="stack text-pane" aria-label={t.work.stackLabel}>
         <p className="stack__label">{t.work.stackLabel}</p>
         <ul className="stack__list">
           {facts.stack.map((s) => (

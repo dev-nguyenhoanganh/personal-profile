@@ -52,7 +52,7 @@ export default function FeaturedPhotos() {
 
   return (
     <section className="section featured" aria-labelledby="featured-title">
-      <Reveal className="featured__head">
+      <Reveal className="featured__head text-pane">
         <p className="eyebrow">{f.eyebrow}</p>
         <h2 id="featured-title" className="doodled">
           {f.title}
