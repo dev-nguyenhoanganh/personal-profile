@@ -2181,6 +2181,31 @@ a.card:hover {
 .footer__bar p {
   margin: 0;
 }
+/* the old life motto, set quietly on the right beside the tree */
+.footer__quote {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: end;
+  margin: 0;
+  padding: clamp(28px, 5vh, 44px) 0 28px;
+  max-width: 46ch;
+  text-align: right;
+}
+.footer__quote blockquote {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-style: italic;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+  text-wrap: pretty;
+  color: var(--ink-2);
+}
+.footer__quote figcaption {
+  margin-top: 8px;
+  font-size: 0.85rem;
+  color: var(--ink-3);
+}
 .sakura {
   position: relative;
   grid-column: 1;
@@ -2208,6 +2233,14 @@ a.card:hover {
     grid-row: 1;
     justify-self: start;
     width: min(100%, 420px);
+  }
+  .footer__quote {
+    grid-column: 1;
+    grid-row: 2;
+    padding: 4px 0 24px;
+  }
+  .footer__bar {
+    grid-row: 3;
   }
 }
 .sakura__tree {
@@ -3751,6 +3784,13 @@ a.card:hover,
   letter-spacing: 0.06em;
   color: rgb(246 239 232 / 0.65);
 }
+/* desktop: avatar and hello sit in the vertical middle of the screen, in the left column */
+@media (min-width: 761px) {
+  .intro__screen {
+    align-items: center;
+    padding-block: 96px;
+  }
+}
 /* phones: no left column, everything centred */
 @media (max-width: 760px) {
   .hero.intro {
@@ -4163,4 +4203,189 @@ a.card:hover,
   .photo-slider--tall .photo-slider__slide {
     transition: none;
   }
+}
+
+/* 404: one glass pane with a way home and a few other corners of the site */
+.not-found {
+  display: grid;
+  align-content: center;
+}
+.not-found__pane {
+  max-width: 880px;
+  display: grid;
+  grid-template-columns: 1fr minmax(180px, 260px);
+  align-items: center;
+  gap: 8px 32px;
+}
+.not-found__text {
+  grid-row: 1;
+}
+.not-found__art {
+  grid-column: 2;
+  grid-row: 1;
+  width: 100%;
+  height: auto;
+}
+@media (max-width: 720px) {
+  .not-found__pane {
+    grid-template-columns: 1fr;
+  }
+  .not-found__art {
+    grid-column: 1;
+    width: min(220px, 70%);
+    justify-self: center;
+  }
+  .not-found__text {
+    grid-row: 2;
+  }
+}
+
+/* the little seeker: a sticker with its own fixed colours, so it reads the same in both themes */
+.seeker * {
+  transform-box: view-box;
+}
+.seeker__body,
+.seeker__foot {
+  fill: #fff3e7;
+  stroke: #3b2a21;
+  stroke-width: 3;
+}
+.seeker__hat,
+.seeker__hat-brim {
+  fill: #c65f37;
+  stroke: #3b2a21;
+  stroke-width: 3;
+}
+.seeker__pack {
+  fill: #8a5a3c;
+  stroke: #3b2a21;
+  stroke-width: 3;
+}
+.seeker__line {
+  stroke: #3b2a21;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.seeker__torch {
+  fill: #f2c14e;
+  stroke: #3b2a21;
+  stroke-width: 3;
+}
+.seeker__torch-head {
+  fill: #3b2a21;
+}
+.seeker__beam {
+  fill: url(#seeker-beam);
+}
+.seeker__eye,
+.seeker__mouth {
+  fill: #3b2a21;
+}
+.seeker__blush {
+  fill: #f08a5d;
+  opacity: 0.45;
+}
+.seeker__shadow {
+  fill: var(--ink);
+  opacity: 0.12;
+}
+.seeker__steps {
+  fill: var(--ink);
+  opacity: 0.14;
+}
+.seeker__ask {
+  fill: var(--dusk);
+  font-family: var(--font-hand, inherit);
+  font-size: 34px;
+  font-weight: 700;
+}
+
+.seeker__sweep {
+  transform-origin: 128px 140px;
+  animation: seeker-sweep 3.6s ease-in-out infinite;
+}
+.seeker__look {
+  animation: seeker-look 3.6s ease-in-out infinite;
+}
+.seeker__blink {
+  transform-origin: 104px 136px;
+  animation: seeker-blink 4.2s ease-in-out infinite;
+}
+.seeker__bob {
+  animation: seeker-bob 1.8s ease-in-out infinite;
+}
+.seeker__ask {
+  transform-origin: 140px 70px;
+  animation: seeker-ask 3.6s ease-in-out infinite;
+}
+@keyframes seeker-sweep {
+  0%,
+  100% {
+    transform: rotate(-12deg);
+  }
+  50% {
+    transform: rotate(10deg);
+  }
+}
+@keyframes seeker-look {
+  0%,
+  100% {
+    transform: translate(0, -2px);
+  }
+  50% {
+    transform: translate(4px, 1px);
+  }
+}
+@keyframes seeker-blink {
+  0%,
+  44%,
+  50%,
+  100% {
+    transform: scaleY(1);
+  }
+  47% {
+    transform: scaleY(0.1);
+  }
+}
+@keyframes seeker-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+@keyframes seeker-ask {
+  0%,
+  100% {
+    opacity: 0;
+    transform: translateY(6px) rotate(-8deg);
+  }
+  30%,
+  70% {
+    opacity: 1;
+    transform: translateY(0) rotate(6deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .seeker * {
+    animation: none !important;
+  }
+}
+.not-found__title {
+  font-size: clamp(2rem, 4.6vw, 3.4rem);
+  line-height: 1.1;
+  margin: 8px 0 16px;
+  text-wrap: balance;
+}
+.not-found__body {
+  color: var(--ink-2);
+  max-width: 48ch;
+  margin-bottom: 28px;
+}
+.not-found__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
 }
