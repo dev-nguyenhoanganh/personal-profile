@@ -77,7 +77,7 @@ export default function Story() {
 
   return (
     <section id="story" className="section story" aria-labelledby="story-title">
-      <div className="section__head">
+      <div className="section__head text-pane">
         <Reveal>
           <p className="eyebrow">{t.story.eyebrow}</p>
           <h2 id="story-title" className="doodled">{t.story.title}
@@ -99,7 +99,7 @@ export default function Story() {
             <article
               key={c.label}
               id={`chapter-${i + 1}`}
-              className="chapter"
+              className="chapter text-pane"
               tabIndex={-1}
               ref={(el) => {
                 refs.current[i] = el;
