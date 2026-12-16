@@ -51,8 +51,9 @@ const en = {
     tagline: 'I build things for the web, and I love the small, quiet moments in life. Still learning, day by day.',
     photoAlt: 'Me sitting on the rocky summit of Tateyama at dusk, looking out over the valleys toward the sea',
     avatarAlt: 'Portrait of Nguyen Hoang Anh',
-    quote: '“The darkest day, if you live till tomorrow, will have passed away.”',
-    quoteBy: 'William Cowper',
+    quote:
+      '“There are only two ways to live your life. One is as though nothing is a miracle. The other is as though everything is a miracle.”',
+    quoteBy: 'Albert Einstein',
   },
   about: {
     label: 'About me',
@@ -320,6 +321,8 @@ const en = {
   footer: {
     big: 'If you’d like one more friend, don’t hesitate to send me a message',
     reply: 'Tap to reply on Messenger',
+    quote: '“The darkest day, if you live till tomorrow, will have passed away.”',
+    quoteBy: 'William Cowper',
     credit: 'Hoang Anh',
     made: 'Made with curiosity & care',
   },
@@ -342,8 +345,9 @@ const vi: Copy = {
     tagline: 'Mình làm web, thích những khoảnh khắc nhỏ bình yên. Vẫn đang học, từng ngày một.',
     photoAlt: 'Mình ngồi trên đỉnh núi đá Tateyama lúc hoàng hôn, nhìn xuống thung lũng và biển phía xa',
     avatarAlt: 'Ảnh chân dung Nguyễn Hoàng Anh',
-    quote: '“Những ngày đen tối nhất rồi cũng sẽ qua đi, nếu bạn sống đến ngày mai”',
-    quoteBy: 'William Cowper',
+    quote:
+      '“Chỉ có hai cách để sống cuộc đời bạn. Một là sống như thể không có gì là phép màu. Hai là sống như thể mọi thứ đều là phép màu.”',
+    quoteBy: 'Albert Einstein',
   },
   about: {
     label: 'Giới thiệu',
@@ -611,6 +615,8 @@ const vi: Copy = {
   footer: {
     big: 'Nếu bạn muốn có thêm một người bạn, đừng ngần ngại và nhắn cho mình một câu nhé',
     reply: 'Chạm để trả lời trên Messenger',
+    quote: '“Những ngày đen tối nhất rồi cũng sẽ qua đi, nếu bạn sống đến ngày mai”',
+    quoteBy: 'William Cowper',
     credit: 'Hoang Anh',
     made: 'Made with curiosity & care',
   },
