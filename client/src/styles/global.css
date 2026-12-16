@@ -2181,6 +2181,31 @@ a.card:hover {
 .footer__bar p {
   margin: 0;
 }
+/* the old life motto, set quietly on the right beside the tree */
+.footer__quote {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: end;
+  margin: 0;
+  padding: clamp(28px, 5vh, 44px) 0 28px;
+  max-width: 46ch;
+  text-align: right;
+}
+.footer__quote blockquote {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-style: italic;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+  text-wrap: pretty;
+  color: var(--ink-2);
+}
+.footer__quote figcaption {
+  margin-top: 8px;
+  font-size: 0.85rem;
+  color: var(--ink-3);
+}
 .sakura {
   position: relative;
   grid-column: 1;
@@ -2208,6 +2233,14 @@ a.card:hover {
     grid-row: 1;
     justify-self: start;
     width: min(100%, 420px);
+  }
+  .footer__quote {
+    grid-column: 1;
+    grid-row: 2;
+    padding: 4px 0 24px;
+  }
+  .footer__bar {
+    grid-row: 3;
   }
 }
 .sakura__tree {
