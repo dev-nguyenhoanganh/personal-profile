@@ -67,7 +67,7 @@ export default function Article({ slug }: { slug: string }) {
       <a className="back" href={href('/writing')}>
         ← {w.backArchive}
       </a>
-      <Reveal key={entry.slug}>
+      <Reveal key={entry.slug} className="article__body text-pane">
         <header className="article__head">
           <p className="eyebrow">
             {w.categories[entry.category]} · {entry.dateLabel ?? formatDate(entry.date, lang)}
@@ -87,7 +87,7 @@ export default function Article({ slug }: { slug: string }) {
         )}
       </Reveal>
 
-      <nav className="article__pager" aria-label="Posts">
+      <nav className="article__pager text-pane" aria-label="Posts">
         {newer ? (
           <a href={href(`/writing/${newer.slug}`)}>
             <small>← {w.prev}</small>

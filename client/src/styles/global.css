@@ -3317,7 +3317,8 @@ a.card:hover {
 }
 .card,
 .tile,
-.post-card {
+.post-card,
+.text-pane {
   position: relative;
   isolation: isolate;
   background: linear-gradient(160deg, var(--lg-card), var(--lg-card-2) 45%, var(--lg-card));
@@ -3334,7 +3335,8 @@ a.card:hover {
 /* the same sheen along the top edge as the sidebar */
 .card::before,
 .tile::before,
-.post-card::before {
+.post-card::before,
+.text-pane::before {
   content: '';
   position: absolute;
   inset: 0;
@@ -3355,7 +3357,8 @@ a.card:hover {
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .card,
   .tile,
-  .post-card {
+  .post-card,
+  .text-pane {
     background: var(--card);
   }
 }
@@ -3370,6 +3373,27 @@ a.card:hover,
     inset 1px 0 0.5px var(--lg-rim-2),
     0 18px 48px -14px var(--lg-shade),
     0 2px 6px -2px var(--lg-shade);
+}
+
+/* Text panes: every block of reading text (section heads, story chapters, article body,
+   archive entries, album trip heads...) sits on the same glass as the cards, so the
+   orange smoke never runs straight behind the letters. */
+.text-pane {
+  border-radius: 20px;
+  padding: clamp(18px, 2.4vw, 32px);
+}
+.text-pane > :last-child,
+.text-pane > div > :last-child {
+  margin-bottom: 0;
+}
+/* the Explore heading pane sits on its own above the tiles */
+.explore__head {
+  margin-bottom: 20px;
+}
+@media (max-width: 640px) {
+  .text-pane {
+    border-radius: 16px;
+  }
 }
 
 /* photography: favourite prints as a swipeable slider (PhotoSlider) */

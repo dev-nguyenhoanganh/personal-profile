@@ -83,7 +83,7 @@ export default function WritingIndex() {
 
   return (
     <main id="main" className="section archive">
-      <Reveal>
+      <Reveal className="archive__head text-pane">
         <a className="back" href={href('/')}>
           ← {w.back}
         </a>
@@ -123,7 +123,7 @@ export default function WritingIndex() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.35 }}>
-              <a className="entry" href={href(`/writing/${e.slug}`)}>
+              <a className="entry text-pane" href={href(`/writing/${e.slug}`)}>
                 {e.thumb ? <img src={e.thumb} alt="" loading="lazy" /> : <Cover entry={e} lang={lang} />}
                 <span className="entry__text">
                   <span className="entry__meta">

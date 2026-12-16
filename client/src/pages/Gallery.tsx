@@ -55,7 +55,7 @@ export default function Gallery() {
 
   return (
     <main id="main" className="section page gallery-page" aria-labelledby="gallery-title">
-      <div className="section__head">
+      <div className="section__head text-pane">
         <Reveal>
           <p className="eyebrow">{p.eyebrow}</p>
           <h1 id="gallery-title" className="page__title doodled">

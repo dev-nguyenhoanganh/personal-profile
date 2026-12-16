@@ -19,7 +19,7 @@ export default function Explore() {
   const { t } = useLang();
   return (
     <section id="explore" className="section explore" aria-labelledby="explore-title">
-      <ul className="stats">
+      <ul className="stats text-pane">
         {t.explore.stats.map((s, i) => (
           <li key={s.label} className="stat">
             <Reveal delay={i * 0.08}>
@@ -33,7 +33,7 @@ export default function Explore() {
         ))}
       </ul>
 
-      <Reveal>
+      <Reveal className="explore__head text-pane">
         <p className="eyebrow">{t.explore.eyebrow}</p>
         <h2 id="explore-title" className="doodled">
           {t.explore.title}

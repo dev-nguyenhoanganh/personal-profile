@@ -21,7 +21,7 @@ export default function Outdoors() {
 
   return (
     <section id="outdoors" className="section outdoors" ref={ref} aria-labelledby="outdoors-title">
-      <div className="section__head">
+      <div className="section__head text-pane">
         <Reveal>
           <p className="eyebrow">{o.eyebrow}</p>
           <h2 id="outdoors-title" className="doodled">{o.title}
@@ -60,7 +60,7 @@ export default function Outdoors() {
           />
         </div>
         <div className="climb__text">
-          <Reveal>
+          <Reveal className="text-pane">
             <h3>{o.climbTitle}</h3>
             <p>{o.climbBody}</p>
           </Reveal>
@@ -73,7 +73,7 @@ export default function Outdoors() {
         </div>
       </div>
 
-      <div className="peaks">
+      <div className="peaks text-pane">
         <p className="peaks__group">{o.vietnam}</p>
         <PeakList rows={vietnamRows} readLabel={o.read} viOnly={lang === 'en' ? o.viOnly : undefined} />
         <p className="peaks__group">{o.japan}</p>
