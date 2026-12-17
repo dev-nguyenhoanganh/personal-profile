@@ -3434,8 +3434,9 @@ a.card:hover,
   --slide-h: clamp(300px, 52vh, 480px);
   --slide-max: calc(86vw - 24px);
   position: relative;
-  /* full-bleed, so the neighbours peek in from the edges of the screen */
-  margin-inline: calc(50% - 50vw);
+  /* out to the edges of the page column (not 100vw, which ignores the sidebar and the
+     scrollbar and made the page scroll sideways), so the neighbours peek in from the sides */
+  margin-inline: calc(var(--gutter) * -1);
 }
 .photo-slider__track {
   display: flex;
