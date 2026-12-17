@@ -1557,35 +1557,6 @@ h3,
   transition: background 0.3s;
 }
 
-/* count-up stats */
-.stats {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 16px;
-  margin: 0 0 clamp(56px, 9vh, 96px);
-  padding: 0;
-  list-style: none;
-}
-.stat {
-  padding: 18px 4px;
-  border-top: 2px dashed var(--line);
-}
-.stat__value {
-  display: block;
-  font-family: var(--font-display);
-  font-weight: 900;
-  font-size: clamp(2.6rem, 5vw, 4rem);
-  line-height: 1;
-  color: var(--dusk);
-}
-.stat__label {
-  display: block;
-  margin-top: 8px;
-  font-family: var(--font-hand);
-  font-size: 1.15rem;
-  color: var(--ink-2);
-}
-
 /* polaroid gallery */
 .masonry__item {
   margin-bottom: 34px;
@@ -1654,12 +1625,6 @@ h3,
 }
 .lightbox__btn {
   color: #f7ebdf;
-}
-
-@media (max-width: 900px) {
-  .stats {
-    grid-template-columns: repeat(2, 1fr);
-  }
 }
 
 .chapter__link {
@@ -1757,8 +1722,7 @@ h3,
 .tile__title,
 .peak__name,
 .entry__title,
-.summits__name,
-.stat__value {
+.summits__name {
   font-weight: 600;
 }
 .section__head h2,
@@ -1905,21 +1869,6 @@ a.card:hover {
 .offers,
 .posts {
   gap: 16px;
-}
-
-/* stats: plain figures */
-.stat {
-  border-top: 1px solid var(--line);
-  padding: 16px 0;
-}
-.stat__value {
-  font-variant-numeric: tabular-nums;
-  font-size: clamp(2.25rem, 4vw, 3rem);
-}
-.stat__label {
-  font-family: var(--font-body);
-  font-size: 0.875rem;
-  color: var(--ink-3);
 }
 
 /* work: tools as a quiet list, status dot without pulse */
@@ -4385,4 +4334,114 @@ a.card:hover,
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
+}
+
+/* Home: hobbies, one small illustrated glass card each, inside the glass pane */
+.hobbies {
+  margin: 0 0 clamp(56px, 9vh, 96px);
+}
+.explore .hobbies__title {
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  line-height: 1.2;
+  margin: 0 0 14px;
+  max-width: 24ch;
+}
+.hobbies__lead {
+  max-width: 62ch;
+  margin: 0 0 10px;
+  color: var(--ink-2);
+  line-height: 1.65;
+}
+.hobbies__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin: clamp(22px, 3vw, 32px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.hobby {
+  position: relative;
+  isolation: isolate;
+  border-radius: 20px;
+  background: linear-gradient(160deg, var(--lg-card), var(--lg-card-2) 45%, var(--lg-card));
+  border: 1px solid var(--lg-edge);
+  box-shadow:
+    inset 0 1px 0.5px var(--lg-rim),
+    inset 0 -1px 0.5px var(--lg-rim-2);
+}
+.hobby__inner {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 14px 18px 20px;
+}
+.hobby__scene {
+  display: block;
+  margin: 0 -4px 4px;
+  border-radius: 14px;
+  background: radial-gradient(120% 90% at 30% 0%, var(--pill-bg), transparent 70%);
+  color: var(--dusk);
+}
+.hobby__art {
+  display: block;
+  width: 100%;
+  max-height: 140px;
+  height: auto;
+}
+.hobby__line {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.hobby__line--dashed {
+  stroke-dasharray: 2 6;
+  opacity: 0.6;
+}
+.hobby__fill--sun {
+  fill: var(--peach);
+  opacity: 0.55;
+}
+.hobby__fill--soft {
+  fill: var(--haze);
+  opacity: 0.16;
+}
+.explore .hobby__title {
+  margin: 12px 0 8px;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+.hobby__text {
+  margin: 0 0 8px;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+.hobby__link {
+  align-self: flex-start;
+  margin-top: auto;
+  padding-top: 6px;
+  font-family: var(--font-hand);
+  font-size: 1.1rem;
+  color: var(--dusk);
+  text-decoration: none;
+}
+.hobby__link:hover span {
+  display: inline-block;
+  transform: translateX(3px);
+}
+@media (max-width: 640px) {
+  .hobbies__grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .hobby {
+    border-radius: 16px;
+  }
+  .hobby__inner {
+    padding: 10px 14px 16px;
+  }
 }

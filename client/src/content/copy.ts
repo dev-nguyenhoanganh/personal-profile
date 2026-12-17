@@ -2,6 +2,8 @@
 // Shared, untranslated facts (links, tech names) live in `facts`.
 // Voice: warm and personal. Vietnamese uses "mình" for me and "bạn" for the reader.
 
+import type { HobbyId } from '@/components/HobbyArt';
+
 export const facts = {
   github: 'https://github.com/dev-nguyenhoanganh',
   email: 'work.nguyenhoanganh@gmail.com',
@@ -74,12 +76,53 @@ const en = {
   explore: {
     eyebrow: 'Come on in',
     title: 'Pick a room, any room',
-    stats: [
-      { value: 6, suffix: '', label: 'years writing frontend code' },
-      { value: 7, suffix: '', label: 'mountains climbed so far' },
-      { value: 14, suffix: '', label: 'photos I’m happy to share' },
-      { value: 17, suffix: '', label: 'old blog posts still standing' },
-    ],
+    hobbies: {
+      title: 'Little patches of sky outside of work',
+      lead: [
+        'Some days I just want to step away from the screen, head outside and spend time on the things I love.',
+        'A bit of movement, a long trip, a camera by my side, or simply an afternoon walk with nowhere in particular to go. Those simple things help me find my balance again and enjoy life in my own way.',
+      ],
+      more: 'See more',
+      items: [
+        {
+          id: 'running',
+          title: 'Running',
+          body: [
+            'Whenever my mood takes a dip, I go for a run.',
+            'Just lacing up my shoes and stepping onto the road is enough to make my mind a little lighter. People do say running is a kind of meditation in motion.',
+          ],
+          link: '',
+        },
+        {
+          id: 'mountains',
+          title: 'Mountain climbing',
+          body: [
+            'I stumbled into this one after a coworker talked me into a climb.',
+            'It took a trip or two before I started to love it, to miss it, and to notice how lovely the people out there are.',
+            'The views are beautiful, sure, but I’ve grown even fonder of the people I meet along the way.',
+          ],
+          link: '/mountains',
+        },
+        {
+          id: 'photography',
+          title: 'Photography',
+          body: [
+            'Photography found me on a work trip to Japan, a country I’ve come to adore.',
+            'Without that trip I probably would never have thought of buying a camera. Then after a shoot or two I was hooked, and the world around me suddenly looked so vivid.',
+          ],
+          link: '/photography',
+        },
+        {
+          id: 'walking',
+          title: 'Slow walks',
+          body: [
+            'On weekends I love taking my camera for a slow loop or two around the park.',
+            'Often I go alone, then run into a few people fiddling with their own angles. I get curious and want to walk over and chat… Maybe, besides the nice frames, I love those chance encounters too.',
+          ],
+          link: '',
+        },
+      ] as { id: HobbyId; title: string; body: string[]; link: string }[],
+    },
     tiles: {
       story: 'How a quiet kid who loved circuit boards ended up writing code for a living.',
       work: 'What I’ve built over six years, and how we might build something together.',
@@ -367,12 +410,53 @@ const vi: Copy = {
   explore: {
     eyebrow: 'Mời bạn vào chơi',
     title: 'Bạn muốn ghé góc nào trước?',
-    stats: [
-      { value: 6, suffix: '', label: 'năm viết code frontend' },
-      { value: 7, suffix: '', label: 'ngọn núi mình đã leo' },
-      { value: 14, suffix: '', label: 'bức ảnh mình muốn khoe' },
-      { value: 17, suffix: '', label: 'bài blog cũ vẫn còn đây' },
-    ],
+    hobbies: {
+      title: 'Những khoảng trời riêng bên ngoài công việc',
+      lead: [
+        'Có những ngày mình muốn rời khỏi màn hình máy tính, bước ra ngoài và dành thời gian cho những điều mình thích.',
+        'Một chút vận động, một chuyến đi xa, chiếc máy ảnh mang theo bên mình hay đơn giản là một buổi chiều đi bộ không cần điểm đến. Những điều bình dị ấy giúp mình tìm lại sự cân bằng và tận hưởng cuộc sống theo cách riêng.',
+      ],
+      more: 'Xem thêm',
+      items: [
+        {
+          id: 'running',
+          title: 'Chạy bộ',
+          body: [
+            'Mỗi khi tâm trạng xuống dốc, mình lại tìm đến chạy bộ.',
+            'Chỉ cần xỏ giày bước xuống đường, cũng đủ để tâm trí mình nhẹ nhàng thêm một chút. Người ta vẫn bảo, chạy bộ là hình thức thiền bằng vận động mà.',
+          ],
+          link: '',
+        },
+        {
+          id: 'mountains',
+          title: 'Leo núi',
+          body: [
+            'Mình vô tình tìm đến bộ môn này qua lời rủ rê của một bạn đồng nghiệp.',
+            'Trải nghiệm một hai lần mình mới thấy thích, thấy nhớ, thấy mọi người ở đó dễ thương ghê.',
+            'Cảnh thì đẹp đấy, nhưng mình lại thấy mến những con người ở đó hơn kìa.',
+          ],
+          link: '/mountains',
+        },
+        {
+          id: 'photography',
+          title: 'Nhiếp ảnh',
+          body: [
+            'Mình bén duyên với nhiếp ảnh từ một chuyến công tác đến đất nước Nhật Bản xinh tươi.',
+            'Nếu không có chuyến đi này, có lẽ chẳng bao giờ mình nghĩ đến việc sẽ mua một chiếc máy ảnh. Rồi chụp một hai lần lại thấy ghiền, thấy thế giới xung quanh mình rực rỡ biết bao.',
+          ],
+          link: '/photography',
+        },
+        {
+          id: 'walking',
+          title: 'Tản bộ',
+          body: [
+            'Mỗi cuối tuần, mình lại thích cảm giác cầm máy ảnh đi tản bộ vài vòng công viên.',
+            'Nhiều khi là đi một mình, rồi gặp một vài bạn ở đó cũng đang loay hoay với những góc máy của riêng họ. Mình lại thấy tò mò, lại muốn bước đến gần trò chuyện ... Có lẽ, ngoài những khung hình đẹp, mình cũng thích cả những cuộc gặp gỡ tình cờ như thế.',
+          ],
+          link: '',
+        },
+      ],
+    },
     tiles: {
       story: 'Một cậu bé ít nói, mê mạch điện, rồi lại thành người viết code như thế nào.',
       work: 'Sáu năm qua mình đã làm những gì, và biết đâu mình có thể cùng bạn làm gì đó.',

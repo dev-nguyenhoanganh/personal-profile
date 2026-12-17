@@ -2,7 +2,7 @@ import { useLang } from '@/i18n';
 import { href } from '@/router';
 import { asset } from '@/asset';
 import Reveal from '@/components/Reveal';
-import CountUp from '@/components/CountUp';
+import Hobbies from '@/sections/Hobbies';
 import Doodle from '@/components/Doodle';
 
 const tiles = [
@@ -13,25 +13,13 @@ const tiles = [
   { id: 'writing', img: 'images/edo-tokyo-800.webp' },
 ] as const;
 
-// Home page index: a row of numbers that count up, then one card per page. Cards bounce
+// Home page index: my hobbies, then one card per page. Cards bounce
 // up a little on hover and the photo zooms in.
 export default function Explore() {
   const { t } = useLang();
   return (
     <section id="explore" className="section explore" aria-labelledby="explore-title">
-      <ul className="stats text-pane">
-        {t.explore.stats.map((s, i) => (
-          <li key={s.label} className="stat">
-            <Reveal delay={i * 0.08}>
-              <span className="stat__value">
-                <CountUp value={s.value} />
-                {s.suffix}
-              </span>
-              <span className="stat__label">{s.label}</span>
-            </Reveal>
-          </li>
-        ))}
-      </ul>
+      <Hobbies />
 
       <Reveal className="explore__head text-pane">
         <p className="eyebrow">{t.explore.eyebrow}</p>
