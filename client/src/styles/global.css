@@ -1397,9 +1397,6 @@ a.peak:focus-visible .peak__arrow {
 }
 
 /* Gallery */
-.gallery-page__count {
-  margin-top: 10px;
-}
 .masonry {
   columns: 3 320px;
   column-gap: 22px;
@@ -3437,8 +3434,9 @@ a.card:hover,
   --slide-h: clamp(300px, 52vh, 480px);
   --slide-max: calc(86vw - 24px);
   position: relative;
-  /* full-bleed, so the neighbours peek in from the edges of the screen */
-  margin-inline: calc(50% - 50vw);
+  /* out to the edges of the page column (not 100vw, which ignores the sidebar and the
+     scrollbar and made the page scroll sideways), so the neighbours peek in from the sides */
+  margin-inline: calc(var(--gutter) * -1);
 }
 .photo-slider__track {
   display: flex;
@@ -3455,6 +3453,11 @@ a.card:hover,
 }
 .photo-slider__track::-webkit-scrollbar {
   display: none;
+}
+/* the loop swaps an outer card for its twin in the middle copy: no fade or grow for that */
+.photo-slider__track[data-jumping] *,
+.photo-slider__track[data-jumping] {
+  transition: none !important;
 }
 .photo-slider__slide {
   flex: none;
@@ -4127,18 +4130,19 @@ a.card:hover,
   justify-content: center;
   margin-top: clamp(18px, 3vh, 28px);
 }
-.photo-slider--tall {
-  --slide-h: clamp(380px, 62vh, 560px);
+.photo-slider--home {
+  --slide-h: clamp(320px, 56vh, 520px);
 }
-.photo-slider--tall .photo-slider__track {
+.photo-slider--home .photo-slider__track {
   padding-block: 28px 30px;
 }
-.photo-slider--tall .photo-slider__card {
-  aspect-ratio: 5 / 7;
+.photo-slider--home .photo-slider__card {
+  /* landscape 3:2 like every photo in it, so nothing is cropped */
+  aspect-ratio: 3 / 2;
   border-radius: 32px;
 }
 /* a liquid-glass rim and a little light along the top edge, over the photo */
-.photo-slider--tall .photo-slider__card::after {
+.photo-slider--home .photo-slider__card::after {
   content: '';
   position: absolute;
   inset: 0;
@@ -4151,44 +4155,49 @@ a.card:hover,
     inset 0 0 24px rgba(255, 255, 255, 0.12);
   background: radial-gradient(120% 40% at 30% 0%, rgba(255, 255, 255, 0.16), transparent 60%);
 }
-.photo-slider--tall .photo-slider__slide {
+.photo-slider--home .photo-slider__slide {
   opacity: 0.55;
   transform: scale(0.88);
   transition:
     opacity 0.5s var(--ease),
     transform 0.6s var(--ease);
 }
-.photo-slider--tall .photo-slider__slide[data-active] {
+.photo-slider--home .photo-slider__slide[data-active] {
   opacity: 1;
   transform: none;
 }
-.photo-slider--tall .photo-slider__info {
+.photo-slider--home .photo-slider__info {
   padding: 72px 22px 20px;
 }
-.photo-slider--tall .photo-slider__caption {
+.photo-slider--home .photo-slider__caption {
   display: grid;
   gap: 2px;
   font-size: 1.3rem;
 }
-.photo-slider--tall .photo-slider__caption span {
+.photo-slider--home .photo-slider__caption span {
   font-family: var(--font-body, inherit);
   font-size: 0.8rem;
   white-space: normal;
 }
 @media (max-width: 700px) {
-  .photo-slider--tall {
-    --slide-h: clamp(360px, 56svh, 500px);
+  .photo-slider--home .photo-slider__card {
+    width: 78vw;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    border-radius: 24px;
   }
-  .photo-slider--tall .photo-slider__card {
-    width: min(78vw, calc(var(--slide-h) * 5 / 7));
-    border-radius: 28px;
+  .photo-slider--home .photo-slider__info {
+    padding: 40px 16px 14px;
   }
-  .photo-slider--tall .photo-slider__slide {
+  .photo-slider--home .photo-slider__caption {
+    font-size: 1.1rem;
+  }
+  .photo-slider--home .photo-slider__slide {
     transform: scale(0.92);
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .photo-slider--tall .photo-slider__slide {
+  .photo-slider--home .photo-slider__slide {
     transition: none;
   }
 }
