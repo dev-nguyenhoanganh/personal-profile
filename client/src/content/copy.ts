@@ -346,7 +346,7 @@ const vi: Copy = {
     photoAlt: 'Mình ngồi trên đỉnh núi đá Tateyama lúc hoàng hôn, nhìn xuống thung lũng và biển phía xa',
     avatarAlt: 'Ảnh chân dung Nguyễn Hoàng Anh',
     quote:
-      '“Chỉ có hai cách để sống cuộc đời bạn. Một là sống như thể không có gì là phép màu. Hai là sống như thể mọi thứ đều là phép màu.”',
+      '“Bạn có thể lựa chọn sống cuộc đời của mình theo 2 cách. Một là nhìn mọi thứ như thể chẳng có phép màu nào tồn tại. Hai là nhìn mọi thứ như thể tất cả đều là phép màu”',
     quoteBy: 'Albert Einstein',
   },
   about: {
