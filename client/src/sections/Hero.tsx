@@ -15,8 +15,12 @@ const LIGHT_AT = 0.5;
 const LIGHT_FOR = 1.4;
 const FACE_AT = LIGHT_AT + LIGHT_FOR * 0.7;
 
+// phones (portrait screens) keep the summit portrait; wide screens get the red Tateyama ridge,
+// a landscape that fills the whole screen
 const SRC = 'images/summit-1600.webp';
 const SRCSET = ['960', '1600', '2400'].map((w) => `${asset(`images/summit-${w}.webp`)} ${w}w`).join(', ');
+const WIDE = '(min-aspect-ratio: 4/5)';
+const WIDE_SRCSET = ['640', '1600', '2560'].map((w) => `${asset(`images/album/red-ridge-${w}.webp`)} ${w}w`).join(', ');
 
 export default function Hero() {
   const ref = useRef<HTMLDivElement>(null);
@@ -37,9 +41,10 @@ export default function Hero() {
     <div id="top" className="hero intro" ref={ref}>
       <div className="intro__bg" aria-hidden="true">
         <div className="intro__pin">
-          {/* a soft, blurred copy fills the screen; the sharp photo sits to the right */}
-          <img className="intro__blur" src={asset('images/summit-960.webp')} alt="" />
-          <img className="intro__img" src={asset(SRC)} srcSet={SRCSET} sizes="(max-aspect-ratio: 4/5) 100vw, 64vw" alt="" fetchPriority="high" />
+          <picture>
+            <source media={WIDE} srcSet={WIDE_SRCSET} sizes="100vw" />
+            <img className="intro__img" src={asset(SRC)} srcSet={SRCSET} sizes="100vw" alt="" fetchPriority="high" />
+          </picture>
           <div className="intro__veil" />
           <motion.div className="intro__dim" style={{ opacity: dim }} />
         </div>
