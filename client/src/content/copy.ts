@@ -258,7 +258,7 @@ const en = {
   featured: {
     eyebrow: 'From the album',
     title: 'A few frames I keep coming back to',
-    lede: 'Maples around Fuji, the Alps going red at sunset, a summer flame tree back home in Hà Nội. Swipe through, or tap the middle one to see it big.',
+    lede: 'Maples around Fuji, a sea of clouds below the summit, a summer flame tree back home in Hà Nội. Swipe through as long as you like, it comes back round, or tap the middle one to see it big.',
     cta: 'See all photos',
   },
   photography: {
@@ -266,7 +266,6 @@ const en = {
     title: 'Photography',
     lede: 'I like heading out alone, with no plan, and catching moments as they happen: a quiet street in the morning, the corner of a café, late sun on a rooftop. I lean toward soft, slightly faded colours that feel like an old memory.',
     open: 'Open photo',
-    slider: 'Favourite photos',
     swipe: 'Swipe to see more',
   },
   album: {
@@ -552,7 +551,7 @@ const vi: Copy = {
   featured: {
     eyebrow: 'Trích từ album',
     title: 'Vài khung hình mình cứ muốn ngắm lại',
-    lede: 'Lá phong ôm lấy Phú Sĩ, dãy Alps đỏ rực lúc hoàng hôn, chùm phượng mùa hè ở Hà Nội. Bạn cứ vuốt qua, hoặc bấm vào tấm ở giữa để xem ảnh lớn nhé.',
+    lede: 'Lá phong ôm lấy Phú Sĩ, biển mây dưới chân đỉnh núi, chùm phượng mùa hè ở Hà Nội. Bạn cứ vuốt mãi, hết vòng ảnh lại quay về từ đầu, hoặc bấm vào tấm ở giữa để xem ảnh lớn nhé.',
     cta: 'Xem toàn bộ ảnh',
   },
   photography: {
@@ -560,7 +559,6 @@ const vi: Copy = {
     title: 'Nhiếp ảnh',
     lede: 'Mình thích đi một mình, không cần kế hoạch, cứ gặp gì đẹp thì bấm máy: một con phố buổi sớm, một góc quán cà phê, chút nắng chiều rơi trên mái nhà. Mình hay chỉnh màu nhẹ, hơi trầm, để ảnh trông như một kỷ niệm cũ.',
     open: 'Mở ảnh',
-    slider: 'Những tấm mình thích nhất',
     swipe: 'Vuốt để xem tiếp',
   },
   album: {

@@ -11,15 +11,15 @@ import Reveal from '@/components/Reveal';
 import Doodle from '@/components/Doodle';
 import { GlassButton } from '@/components/Glass';
 
-const SIZES = '(max-width: 700px) 78vw, 400px';
+const SIZES = '(max-width: 700px) 78vw, 780px';
 const photos = featured.map((id) => album.find((p) => p.id === id)).filter((p): p is AlbumPhoto => !!p);
 const srcSetOf = (p: AlbumPhoto) =>
   [...p.thumbs, [p.large, p.largeW] as const].map(([f, w]) => `${asset(f)} ${w}w`).join(', ');
 const tripOf = (p: AlbumPhoto) => trips.find((t) => t.id === p.trip);
 
-// Home: a few favourite photos in tall cards, the centred one larger and its neighbours
-// peeking in from the sides. Slides on its own slowly (never with reduced motion);
-// the centred card opens the photo viewer.
+// Home: a ring of favourite landscape photos in 3:2 cards, the centred one larger and its
+// neighbours peeking in from both sides; after the last photo it carries on to the first.
+// Slides on its own slowly (never with reduced motion); the centred card opens the viewer.
 export default function FeaturedPhotos() {
   const { t, lang } = useLang();
   const f = t.featured;
@@ -63,7 +63,7 @@ export default function FeaturedPhotos() {
 
       <Reveal delay={0.1}>
         <PhotoSlider
-          className="photo-slider--tall"
+          className="photo-slider--home"
           slides={slides}
           label={f.title}
           labels={{ prev: t.gallery.prev, next: t.gallery.next, open: t.photography.open, hint: t.photography.swipe }}
