@@ -3626,8 +3626,9 @@ a.card:hover,
 }
 
 /* ---------------------------------------------------------------------------
-   Home intro: negative space. The summit photo fills the screen under a light veil,
-   the figure to the right; on the left only a round portrait, a hello and a quote.
+   Home intro: negative space. A photo fills the screen under a light veil (the red
+   Tateyama ridge on wide screens, the summit portrait on phones); in the middle only a
+   round portrait, a hello and a quote.
    The photo stays pinned while the About pane scrolls over it.
 --------------------------------------------------------------------------- */
 .hero.intro {
@@ -3654,39 +3655,19 @@ a.card:hover,
   overflow: hidden;
   background: #0c0a09;
 }
-.intro__blur {
-  position: absolute;
-  inset: -40px;
-  width: calc(100% + 80px);
-  height: calc(100% + 80px);
-  object-fit: cover;
-  /* only the sky and the far haze, so no blurred ghost of the figure sits beside the sharp one */
-  object-position: 50% 0%;
-  filter: blur(28px) brightness(0.55);
-}
-/* the photo is portrait: on wide screens it takes a narrow column on the right, sized by the
-   screen height so nearly the whole photo shows (sky, mountains and the figure, centred
-   vertically), and melts into the blur on its left */
 .intro__img {
   position: absolute;
-  top: 0;
-  right: 0;
-  width: min(64%, 77svh);
+  inset: 0;
+  width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 50%;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 30%);
-  mask-image: linear-gradient(90deg, transparent, #000 30%);
+  /* wide screens: the red Tateyama ridge, sky on top, the glowing slopes in the middle */
+  object-position: 50% 40%;
 }
+/* portrait screens: the summit portrait, the figure kept in frame */
 @media (max-aspect-ratio: 4/5) {
-  .intro__blur {
-    display: none;
-  }
   .intro__img {
-    width: 100%;
     object-position: 20% 50%;
-    -webkit-mask-image: none;
-    mask-image: none;
   }
 }
 .intro__veil,
@@ -3698,12 +3679,18 @@ a.card:hover,
 .intro__veil {
   opacity: var(--intro-veil);
 }
-/* a little extra shade behind the text on the left */
+/* a little extra shade behind the text: a soft pool in the middle on wide screens,
+   a wash from the left on phones */
 .intro__pin::after {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, rgb(0 0 0 / 0.35), transparent 55%);
+  background: radial-gradient(ellipse 60% 70% at 50% 50%, rgb(0 0 0 / 0.38), transparent 75%);
+}
+@media (max-aspect-ratio: 4/5) {
+  .intro__pin::after {
+    background: linear-gradient(90deg, rgb(0 0 0 / 0.35), transparent 55%);
+  }
 }
 .intro__screen {
   position: relative;
@@ -3711,13 +3698,15 @@ a.card:hover,
   display: grid;
   /* avatar and hello up in the sky, clear of the person in the photo */
   align-items: start;
-  padding: clamp(104px, 15svh, 170px) var(--gutter) 96px var(--intro-left);
+  /* avatar, hello and quote sit in the horizontal middle; only About keeps to the left */
+  justify-items: center;
+  padding: clamp(104px, 15svh, 170px) var(--gutter) 96px;
   color: #f6efe8;
 }
 .hero.intro {
   --intro-col: 40rem;
 }
-/* the left column lines up with the About pane below it; inside it, things sit centred */
+/* avatar and hello, centred */
 .intro__lead {
   width: min(var(--intro-col), 100%);
   display: grid;
@@ -3765,10 +3754,10 @@ a.card:hover,
 }
 .intro__caption {
   position: absolute;
-  left: var(--intro-left);
+  inset-inline: 0;
   bottom: clamp(28px, 6vh, 56px);
-  width: min(var(--intro-col), calc(100% - var(--intro-left) - var(--gutter)));
-  margin: 0;
+  width: min(var(--intro-col), calc(100% - 2 * var(--gutter)));
+  margin: 0 auto;
   text-align: center;
   text-wrap: balance;
   font-size: 0.95rem;
@@ -3786,7 +3775,7 @@ a.card:hover,
   letter-spacing: 0.06em;
   color: rgb(246 239 232 / 0.65);
 }
-/* desktop: avatar and hello sit in the vertical middle of the screen, in the left column */
+/* desktop: avatar and hello sit in the middle of the screen */
 @media (min-width: 761px) {
   .intro__screen {
     align-items: center;
@@ -3797,9 +3786,6 @@ a.card:hover,
 @media (max-width: 760px) {
   .hero.intro {
     --intro-left: var(--gutter);
-  }
-  .intro__screen {
-    justify-items: center;
   }
   .about__glass {
     margin-inline: auto;
