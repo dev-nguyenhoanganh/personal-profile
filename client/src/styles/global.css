@@ -4377,36 +4377,54 @@ a.card:hover,
   padding: 14px 18px 20px;
 }
 .hobby__scene {
-  display: block;
-  margin: 0 -4px 4px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  margin: 0 -6px 4px;
+  padding: 12px 4px 4px;
+  overflow: hidden;
   border-radius: 14px;
-  background: radial-gradient(120% 90% at 30% 0%, var(--pill-bg), transparent 70%);
-  color: var(--dusk);
+  background: radial-gradient(90% 80% at 50% 45%, var(--pill-bg), transparent 75%);
 }
-.hobby__art {
-  display: block;
+.hobby__isle {
   width: 100%;
-  max-height: 140px;
-  height: auto;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+  animation: hobby-float 7s ease-in-out infinite;
 }
-.hobby__line {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2.2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+@keyframes hobby-float {
+  50% {
+    transform: translateY(-6px);
+  }
 }
-.hobby__line--dashed {
-  stroke-dasharray: 2 6;
-  opacity: 0.6;
+.hobby__petals i {
+  position: absolute;
+  top: -8%;
+  width: 7px;
+  height: 5px;
+  border-radius: 60% 0 60% 0;
+  background: #f4b6c9;
+  opacity: 0;
+  animation: hobby-petal linear infinite;
 }
-.hobby__fill--sun {
-  fill: var(--peach);
-  opacity: 0.55;
+@keyframes hobby-petal {
+  10% {
+    opacity: 0.9;
+  }
+  to {
+    transform: translate(-48px, 340px) rotate(320deg);
+    opacity: 0;
+  }
 }
-.hobby__fill--soft {
-  fill: var(--haze);
-  opacity: 0.16;
+@media (prefers-reduced-motion: reduce) {
+  .hobby__isle {
+    animation: none;
+  }
+  .hobby__petals {
+    display: none;
+  }
 }
 .explore .hobby__title {
   margin: 12px 0 8px;

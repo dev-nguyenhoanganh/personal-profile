@@ -2,7 +2,7 @@
 // Shared, untranslated facts (links, tech names) live in `facts`.
 // Voice: warm and personal. Vietnamese uses "mình" for me and "bạn" for the reader.
 
-import type { HobbyId } from '@/components/HobbyArt';
+import type { HobbyId } from '@/components/HobbyScene';
 
 export const facts = {
   github: 'https://github.com/dev-nguyenhoanganh',
