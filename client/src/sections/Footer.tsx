@@ -1,6 +1,7 @@
 import { facts } from '@/content/copy';
 import { useLang } from '@/i18n';
 import { asset } from '@/asset';
+import { openMessenger } from '@/messenger';
 import Reveal from '@/components/Reveal';
 import SakuraTree from '@/components/SakuraTree';
 
@@ -12,8 +13,14 @@ export default function Footer() {
       {/* the invitation belongs to the page itself; the footer below is only the tree and the small print */}
       <section className="invite" aria-label={f.big}>
         <Reveal className="invite__inner">
-          {/* the invitation reads like a message already waiting for a reply; the whole bubble opens Messenger */}
-          <a className="invite__chat" href={facts.messenger} target="_blank" rel="noopener noreferrer">
+          {/* the invitation reads like a message already waiting for a reply; the whole bubble opens Messenger (the app on phones) */}
+          <a
+            className="invite__chat"
+            href={facts.messenger}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={(e) => openMessenger(e, facts.messenger)}
+          >
             <img className="invite__avatar" src={asset('images/avatar-480.webp')} alt="" width={48} height={48} loading="lazy" />
             <span className="invite__bubble">
               <span className="invite__text">
