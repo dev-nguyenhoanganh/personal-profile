@@ -1,9 +1,9 @@
 import { useLang } from '@/i18n';
 import { href } from '@/router';
 import Reveal from '@/components/Reveal';
-import HobbyArt from '@/components/HobbyArt';
+import HobbyScene from '@/components/HobbyScene';
 
-// Home: the things I do away from the screen, one small illustrated glass card each.
+// Home: the things I do away from the screen, one glass card each with the owner's isometric illustration.
 export default function Hobbies() {
   const { t } = useLang();
   const h = t.explore.hobbies;
@@ -23,9 +23,7 @@ export default function Hobbies() {
         {h.items.map((item, i) => (
           <li key={item.id} className="hobby">
             <Reveal delay={i * 0.08} className="hobby__inner">
-              <span className="hobby__scene">
-                <HobbyArt id={item.id} />
-              </span>
+              <HobbyScene id={item.id} index={i} />
               <h3 className="hobby__title">{item.title}</h3>
               {item.body.map((p) => (
                 <p key={p} className="hobby__text">
