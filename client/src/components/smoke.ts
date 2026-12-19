@@ -220,8 +220,7 @@ export function startSmoke(
     gl.viewport(0, 0, canvas.width, canvas.height);
   };
 
-  const frame = (now: number) => {
-    id = 0;
+  const draw = (now: number) => {
     gl.uniform2f(uRes, canvas.width, canvas.height);
     gl.uniform1f(uTime, reduce ? 12 : (now - start) / 1000);
     // While the home hero is on screen the mask follows its edge exactly; when it leaves
@@ -232,6 +231,11 @@ export function startSmoke(
     dark += (darkTarget - dark) * (reduce ? 1 : 0.06);
     gl.uniform1f(uDark, dark);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
+  };
+
+  const frame = (now: number) => {
+    id = 0;
+    draw(now);
     if (!reduce && visible) id = raf(frame);
   };
 
@@ -244,9 +248,14 @@ export function startSmoke(
 
   return (input) => {
     if (input.width !== undefined && input.height !== undefined) {
-      width = input.width;
-      height = input.height;
-      resize();
+      if (input.width !== width || input.height !== height) {
+        width = input.width;
+        height = input.height;
+        resize();
+        // Setting canvas.width/height clears the drawing buffer. Draw again right away, in the
+        // same task, so the browser never shows the blank buffer between two frames.
+        if (visible) draw(performance.now());
+      }
     }
     if (input.heroBottom !== undefined) heroBottom = input.heroBottom;
     if (input.dark !== undefined) darkTarget = input.dark ? 1 : 0;
