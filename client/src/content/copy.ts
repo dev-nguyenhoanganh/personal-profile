@@ -61,13 +61,12 @@ const en = {
     label: 'Foreword',
     parts: [
       [
-        'My days begin early in the morning and close once the city lights are on. Outside of my work as a frontend developer, I built this site to keep a few memories, a little longing, and the bits of colour I’ve gathered on my wandering days.',
-        'I love listening to music and reading, taking my camera for a loop around the park, going places and sitting down to chat with people I’ve never met. I want to stay close to nature; I love running, cycling and being outdoors. Sometimes a short trip, a road I’ve never walked or a street corner I stumble upon is all it takes to make life feel a little more interesting.',
+        'Each of my days begins early in the morning and closes when the city lights are already on. Outside of work as a frontend developer, I wanted to build this website to keep a little of my memories, a little of what I miss, a few colours I’ve gathered along my wandering days.',
+        'I love listening to music, reading books, taking my camera for a walk around the park, going places and sitting down to talk with people I don’t know at all ... I always want to be close to nature, and I love running, cycling and outdoor activities. Sometimes just a short trip, a road I’ve never set foot on or a street corner I happen upon is enough to make me feel life holds many more interesting things. My joy sometimes comes from very small things too: a green leaf, a cold breeze, a cluster of golden trumpet flowers, the innocent smile of some little kids I happen to meet on the road ...',
       ],
       [
-        'I believe joy doesn’t have to come from big things. It can be a green leaf, a cold breeze, a cluster of golden trumpet flowers, or the carefree smile of some kids I happen to pass on the road. Sometimes it’s an afternoon when I lace up my shoes for a run, a photo I’m happy with, or a good page in a book. And sometimes it’s the smile of the man selling things at the end of the lane, or the familiar hello from the lady at the noodle stall whenever I get off work late.',
-        'Those seemingly trivial things, gathered day by day, make life warmer and more lovable.',
-        'When all is said and done, I only come into this world once, so whatever happens, I want to try my best to live a really good life.',
+        'I believe joy doesn’t have to come from big things. Sometimes it’s simply an afternoon of lacing up my shoes for a run, a moment of strolling around the park with my camera, a photo I’m happy with or a good page in a book. Joy can even come from the most everyday things: the smile of the man selling things at the end of the lane, the familiar greeting from the lady at the noodle stall whenever I get off work late, or a chance conversation on the road. Those seemingly trivial things, gathered day by day, make life warmer and more lovable.',
+        'When all is said and done, I only come into this world once, so whatever happens, I have to try to live a really good life.',
       ],
     ],
   },
@@ -393,13 +392,12 @@ const vi: Copy = {
     label: 'Lời nói đầu',
     parts: [
       [
-        'Mỗi ngày của mình bắt đầu từ sáng sớm và khép lại khi thành phố đã lên đèn. Ngoài giờ làm một frontend developer, mình dựng trang web này để cất giữ một chút kỷ niệm, một chút nhớ thương và chút sắc màu mình gom nhặt được trong những ngày lang thang.',
-        'Mình thích nghe nhạc, đọc sách, thích cầm máy ảnh đi một vòng công viên, thích đi đây đó và ngồi trò chuyện với những người mình chưa từng quen biết. Mình muốn được gần gũi với thiên nhiên, thích chạy bộ, đạp xe và những hoạt động ngoài trời. Có khi chỉ cần một chuyến đi ngắn, một con đường chưa từng đặt chân tới hay một góc phố tình cờ bắt gặp, vậy là đủ để mình thấy cuộc sống thú vị thêm một chút.',
+        'Mỗi ngày của mình bắt đầu từ sáng sớm và khép lại khi thành phố đã lên đèn. Bên ngoài công việc là một frontend developer, mình muốn dựng lên trang web này để lưu lại một chút kỉ niệm, chút nhớ thương, chút sắc màu mình gom nhặt được trong những ngày lang thang.',
+        'Mình thích nghe nhạc, đọc sách, thích cầm máy ảnh đi một vòng công viên, thích đi đây đó và ngồi trò chuyện với những người mình không hề quen biết ... Mình luôn muốn được gần gũi với thiên nhiên, thích chạy bộ, đạp xe và những hoạt động ngoài trời. Đôi khi, chỉ là một chuyến đi ngắn, một con đường chưa từng đặt chân tới hay một góc phố tình cờ bắt gặp cũng đủ khiến mình thấy cuộc sống có thêm nhiều điều thú vị. Niềm vui của mình đôi khi cũng đến từ những điều rất nhỏ, một chiếc lá xanh, một làn gió lạnh, một chùm hoa hoàng yến, một nụ cười hồn nhiên của mấy bạn nhỏ mình vô tình gặp gỡ trên đường ...',
       ],
       [
-        'Mình tin rằng niềm vui không nhất thiết phải đến từ những điều lớn lao. Nó có thể là một chiếc lá xanh, một làn gió lạnh, một chùm hoa hoàng yến hay nụ cười hồn nhiên của mấy bạn nhỏ mình tình cờ gặp trên đường. Có khi là một buổi chiều xỏ giày chạy bộ, một bức ảnh ưng ý hay một trang sách hay. Cũng có khi là nụ cười của chú bán hàng đầu ngõ, hay lời chào thân quen của cô bán bún mỗi lần mình tan ca về muộn.',
-        'Những điều tưởng chừng vụn vặt ấy, góp nhặt qua từng ngày, lại khiến cuộc sống trở nên ấm áp và đáng yêu hơn.',
-        'Suy cho cùng, mình cũng chỉ đến thế giới này một lần, nên dù thế nào cũng phải cố gắng sống một cuộc đời thật tốt.',
+        'Mình tin rằng niềm vui không nhất thiết phải đến từ những điều lớn lao. Đôi khi, nó chỉ đơn giản là một buổi chiều xỏ giày chạy bộ, một thoáng cầm máy ảnh tản bộ quanh công viên, một bức ảnh ưng ý hay một trang sách hay. Thậm chí, niềm vui còn có thể đến từ những điều rất đỗi đời thường: nụ cười của chú bán hàng đầu ngõ, lời chào hỏi thân quen của cô bán bún mỗi khi tan ca về muộn, hay một cuộc trò chuyện tình cờ trên đường. Những điều tưởng chừng vụn vặt ấy, góp nhặt qua từng ngày, lại khiến cuộc sống trở nên ấm áp và đáng yêu hơn.',
+        'Suy cho cùng, mình cũng chỉ đến thế giới này một lần, dù thế nào cũng phải cố gắng sống một cuộc đời thật tốt.',
       ],
     ],
   },

@@ -6,8 +6,8 @@ export const aboutPhotos: { id: string; after: number }[] = [
   { id: 'ginkgo-avenue-walk', after: 1 },
   { id: 'red-ridge', after: 1 },
   { id: 'tokyo-tower-dusk', after: 0 },
-  { id: 'kurobe-lake-blue', after: 2 },
-  { id: 'hut-golden-hour', after: 3 },
+  { id: 'kurobe-lake-blue', after: 1 },
+  { id: 'hut-golden-hour', after: 2 },
   { id: 'maple-blue', after: 2 },
-  { id: 'facing-fuji', after: 4 },
+  { id: 'facing-fuji', after: 3 },
 ];
