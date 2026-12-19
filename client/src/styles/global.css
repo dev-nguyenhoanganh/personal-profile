@@ -3838,9 +3838,8 @@ a.card:hover,
 }
 .about__inline,
 .about__float {
+  position: relative;
   margin: 0;
-  display: grid;
-  gap: 8px;
 }
 .about__inline img,
 .about__float img {
@@ -3850,12 +3849,35 @@ a.card:hover,
   object-fit: cover;
   border-radius: 18px;
 }
+/* the whole photo is a button that opens the viewer */
+.about__zoom {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  background: none;
+  cursor: zoom-in;
+}
+.about__zoom:focus-visible {
+  outline: 2px solid var(--dusk);
+  outline-offset: 3px;
+}
+/* the caption sits on the photo, bottom left, light text lifted off the picture by a shadow */
 .about__inline figcaption,
 .about__float figcaption {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 12px;
   font-size: 0.8rem;
   font-style: italic;
-  color: var(--ink);
-  opacity: 0.72;
+  line-height: 1.35;
+  color: rgb(255 255 255 / 0.94);
+  text-shadow:
+    0 1px 2px rgb(0 0 0 / 0.55),
+    0 2px 14px rgb(0 0 0 / 0.6);
+  pointer-events: none;
 }
 /* on phones the photo runs edge to edge across the pane, no frame inside a frame */
 .about__inline {
@@ -3865,7 +3887,8 @@ a.card:hover,
   border-radius: 0;
 }
 .about__inline figcaption {
-  padding-inline: var(--about-pad);
+  left: var(--about-pad);
+  right: var(--about-pad);
 }
 .about__photos {
   display: none;
@@ -3910,11 +3933,6 @@ a.card:hover,
   }
   .about__float:nth-child(even) {
     transform: rotate(1.5deg);
-  }
-  .about__float figcaption {
-    opacity: 1;
-    color: rgb(246 239 232 / 0.8);
-    text-shadow: 0 1px 10px rgb(0 0 0 / 0.6);
   }
 }
 
@@ -4411,20 +4429,23 @@ a.card:hover,
     inset 0 -1px 0.5px var(--lg-rim-2);
 }
 .hobby__inner {
+  --hobby-pad-top: 14px;
+  --hobby-pad-x: 18px;
   display: flex;
   flex-direction: column;
   height: 100%;
-  padding: 14px 18px 20px;
+  padding: var(--hobby-pad-top) var(--hobby-pad-x) 20px;
 }
 .hobby__scene {
   position: relative;
   display: grid;
   place-items: center;
   aspect-ratio: 4 / 3;
-  margin: 0 -6px 4px;
-  padding: 12px 4px 4px;
+  /* runs to the card's top and side edges, cancelling .hobby__inner's padding */
+  margin: calc(-1 * var(--hobby-pad-top)) calc(-1 * var(--hobby-pad-x)) 4px;
+  padding: 14px 8px 6px;
   overflow: hidden;
-  border-radius: 14px;
+  border-radius: 19px 19px 0 0;
   background: radial-gradient(90% 80% at 50% 45%, var(--pill-bg), transparent 75%);
 }
 .hobby__isle {
@@ -4500,6 +4521,11 @@ a.card:hover,
     border-radius: 16px;
   }
   .hobby__inner {
-    padding: 10px 14px 16px;
+    --hobby-pad-top: 10px;
+    --hobby-pad-x: 14px;
+    padding-bottom: 16px;
+  }
+  .hobby__scene {
+    border-radius: 15px 15px 0 0;
   }
 }
