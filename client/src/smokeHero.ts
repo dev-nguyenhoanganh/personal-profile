@@ -33,10 +33,14 @@ export function registerSmokeHero(el: HTMLElement) {
   };
 }
 
-/** Share of the viewport, from the top, the hero still covers; null when no hero is mounted. */
-export function heroBottom(): number | null {
+/**
+ * Share of a fixed full-screen layer, from the top, the hero still covers; null when no hero
+ * is mounted. `height` is that layer's CSS height (the smoke canvas), which on phones can be
+ * taller than innerHeight while the browser's toolbars are showing.
+ */
+export function heroBottom(height = window.innerHeight): number | null {
   if (!hero) return null;
-  return Math.max(0, (docBottom - window.scrollY) / window.innerHeight);
+  return Math.max(0, (docBottom - window.scrollY) / height);
 }
 
 export function onSmokeHeroChange(fn: () => void) {

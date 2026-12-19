@@ -32,7 +32,9 @@
   --font-hand: 'Patrick Hand', 'Comic Sans MS', cursive;
 
   --radius: 28px;
-  --gutter: clamp(20px, 5vw, 72px);
+  /* with viewport-fit=cover a phone held sideways lets the page run under the notch,
+     so the gutter never gets thinner than the notch */
+  --gutter: max(clamp(20px, 5vw, 72px), calc(env(safe-area-inset-left) + 12px), calc(env(safe-area-inset-right) + 12px));
   --max: 1200px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -144,10 +146,15 @@ a {
 --------------------------------------------------------------------------- */
 .shader-bg {
   position: fixed;
-  inset: 0;
+  top: 0;
+  left: 0;
   width: 100vw;
+  /* the large viewport: it does not change while the iPhone address bar grows and shrinks */
   height: 100vh;
+  height: 100lvh;
   z-index: -2;
+  /* its own compositing layer, so scrolling never repaints it */
+  transform: translateZ(0);
   background: radial-gradient(60% 90% at 70% 45%, var(--peach), var(--night) 70%);
 }
 
@@ -1192,8 +1199,8 @@ a.peak:focus-visible .peak__arrow {
     display: block;
     position: fixed;
     z-index: 49;
-    top: 68px;
-    left: 12px;
+    top: calc(max(12px, env(safe-area-inset-top)) + 56px);
+    left: max(12px, env(safe-area-inset-left));
     max-width: calc(100vw - 24px);
   }
   .story__jump-toggle {
@@ -2782,11 +2789,11 @@ a.card:hover {
 .topbar,
 .topbar-tools {
   position: fixed;
-  top: 12px;
+  top: max(12px, env(safe-area-inset-top));
   z-index: 50;
 }
 .topbar {
-  left: 12px;
+  left: max(12px, env(safe-area-inset-left));
   display: flex;
   align-items: center;
   gap: 2px;
@@ -2796,7 +2803,7 @@ a.card:hover {
   box-shadow: var(--shadow-md);
 }
 .topbar-tools {
-  right: 12px;
+  right: max(12px, env(safe-area-inset-right));
 }
 .topbar-tools .nav-tools {
   padding: 4px;
@@ -2830,9 +2837,9 @@ a.card:hover {
 }
 .sidebar--drawer {
   z-index: 61;
-  top: 10px;
+  top: max(10px, env(safe-area-inset-top));
   bottom: 10px;
-  left: 10px;
+  left: max(10px, env(safe-area-inset-left));
   width: min(300px, calc(100vw - 56px));
   padding-top: 12px;
   padding-bottom: calc(14px + env(safe-area-inset-bottom));
@@ -3603,7 +3610,10 @@ a.card:hover,
 .intro__pin {
   position: sticky;
   top: 0;
-  height: 100svh;
+  /* the largest viewport: when Safari tucks its toolbar away (a phone held sideways),
+     the photo still reaches the bottom of the screen instead of leaving a strip of page */
+  height: 100vh;
+  height: 100lvh;
   overflow: hidden;
   background: #0c0a09;
 }
@@ -3646,7 +3656,9 @@ a.card:hover,
 }
 .intro__screen {
   position: relative;
+  /* the screen you can actually see, so the quote sits at its bottom edge */
   min-height: 100svh;
+  min-height: 100dvh;
   display: grid;
   /* avatar and hello up in the sky, clear of the person in the photo */
   align-items: start;
@@ -3746,6 +3758,34 @@ a.card:hover,
 @media (max-width: 560px) {
   .intro__caption {
     font-size: 0.88rem;
+  }
+}
+/* short, wide screens (a phone held sideways): there is no room to keep the quote pinned to
+   the bottom, so avatar, hello and quote stack in one centred column that always fits */
+@media (orientation: landscape) and (max-height: 560px) {
+  .intro__screen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(10px, 3.5svh, 22px);
+    padding: max(64px, calc(env(safe-area-inset-top) + 52px)) var(--gutter) max(16px, env(safe-area-inset-bottom));
+  }
+  .intro__lead {
+    gap: clamp(8px, 3svh, 16px);
+  }
+  .intro__avatar {
+    width: clamp(64px, 24svh, 120px);
+    height: clamp(64px, 24svh, 120px);
+  }
+  .intro__title {
+    font-size: clamp(1.3rem, 7svh, 1.9rem);
+  }
+  .intro__caption {
+    position: static;
+    width: min(44rem, 100%);
+    font-size: 0.85rem;
+    line-height: 1.5;
   }
 }
 @media (prefers-reduced-motion: reduce) {

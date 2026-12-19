@@ -11,6 +11,10 @@ import { heroBottom, onSmokeHeroChange } from '@/smokeHero';
 // The smoke is drawn in a worker on an OffscreenCanvas, so it keeps moving while the
 // page scrolls or is touched; browsers without OffscreenCanvas WebGL draw it here instead.
 // The home hero keeps its photo clear: the smoke starts below it.
+// The canvas is sized to the large viewport (100lvh), not innerHeight: on iPhone the address
+// bar grows and shrinks while scrolling and fires resize each time; resizing the buffer then
+// cleared it and stretched the smoke, so the page flickered. Only a real size change (new
+// width, rotation, a taller viewport) resizes the buffer now.
 // It pauses when the tab is hidden and draws still frames (no drift) when
 // the user prefers reduced motion. Everything is drawn here: no images.
 
@@ -26,14 +30,18 @@ export default function ShaderBackground() {
 
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const isDark = () => document.documentElement.dataset.theme === 'dark';
-    const state = (): SmokeInit => ({
-      reduce,
-      width: window.innerWidth,
-      height: window.innerHeight,
-      heroBottom: heroBottom(),
-      dark: isDark(),
-      visible: !document.hidden,
+    // The canvas's own CSS box (100vw x 100lvh); innerWidth/innerHeight until it is laid out.
+    const size = () => ({
+      width: canvas?.clientWidth || window.innerWidth,
+      height: canvas?.clientHeight || window.innerHeight,
     });
+    let width = 0;
+    let height = 0;
+    const hero = () => heroBottom(height || undefined);
+    const state = (): SmokeInit => {
+      ({ width, height } = size());
+      return { reduce, width, height, heroBottom: hero(), dark: isDark(), visible: !document.hidden };
+    };
 
     const freshCanvas = () => {
       canvas?.remove();
@@ -72,14 +80,22 @@ export default function ShaderBackground() {
     }
 
     // Only cheap reads below: no layout is measured while scrolling.
-    let lastHero = heroBottom();
+    let lastHero = hero();
     const onScroll = () => {
-      const next = heroBottom();
+      const next = hero();
       if (next === lastHero) return;
       lastHero = next;
       send({ heroBottom: next });
     };
-    const onResize = () => send({ width: window.innerWidth, height: window.innerHeight, heroBottom: (lastHero = heroBottom()) });
+    // Measuring the canvas here is fine: resize is not a scroll path. When the address bar
+    // is all that moved, the canvas box (100lvh) stays the same and only the hero edge is sent.
+    const onResize = () => {
+      const next = size();
+      const changed = next.width !== width || next.height !== height;
+      ({ width, height } = next);
+      lastHero = hero();
+      send(changed ? { width, height, heroBottom: lastHero } : { heroBottom: lastHero });
+    };
     const onVisibility = () => send({ visible: !document.hidden });
     const theme = new MutationObserver(() => send({ dark: isDark() }));
     theme.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
