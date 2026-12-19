@@ -58,18 +58,16 @@ const en = {
     quoteBy: 'Albert Einstein',
   },
   about: {
-    label: 'About me',
+    label: 'Foreword',
     parts: [
       [
-        'Like everyone else, my days run from early morning until late at night. I go to work, I turn over the little stories of everyday life, and I try to live happily and healthily each day.',
-        'I have goals I’m still reaching for, and plenty of hard things I’m still finding my way through.',
-        'I work, I push, I wrestle with life to rise a little higher. Some days I move forward, some days I’m left behind, but tomorrow still comes, the crowds still rush along, and so do I, slipping back into that stream of people every day.',
-        'Outside of work, I love listening to music, reading stories, taking photos and lingering over the frames, noticing beautiful things, being close to nature, running, cycling and getting outdoors. I love finding the small things that make this life more interesting.',
+        'My days begin early in the morning and close once the city lights are on. Outside of my work as a frontend developer, I built this site to keep a few memories, a little longing, and the bits of colour I’ve gathered on my wandering days.',
+        'I love listening to music and reading, taking my camera for a loop around the park, going places and sitting down to chat with people I’ve never met. I want to stay close to nature; I love running, cycling and being outdoors. Sometimes a short trip, a road I’ve never walked or a street corner I stumble upon is all it takes to make life feel a little more interesting.',
       ],
       [
-        'In the middle of busy days, I keep reminding myself to learn balance: between work and life, between wanting to rise and learning to be content with what I already have, learning to find stillness, inner balance, emotional balance.',
-        'As each day passes, I try to give my life a few more small joys. It might be an afternoon run, a quiet walk in the park with my camera, a photo I’m happy with, a good page in a book, and sometimes the joy comes from a smile from the man selling things at the end of the lane, or a passing hello from the familiar lady at her stall...',
-        'When all is said and done, I only come into this world once, and I’m going to live a really good life!',
+        'I believe joy doesn’t have to come from big things. It can be a green leaf, a cold breeze, a cluster of golden trumpet flowers, or the carefree smile of some kids I happen to pass on the road. Sometimes it’s an afternoon when I lace up my shoes for a run, a photo I’m happy with, or a good page in a book. And sometimes it’s the smile of the man selling things at the end of the lane, or the familiar hello from the lady at the noodle stall whenever I get off work late.',
+        'Those seemingly trivial things, gathered day by day, make life warmer and more lovable.',
+        'When all is said and done, I only come into this world once, so whatever happens, I want to try my best to live a really good life.',
       ],
     ],
   },
@@ -392,18 +390,16 @@ const vi: Copy = {
     quoteBy: 'Albert Einstein',
   },
   about: {
-    label: 'Giới thiệu',
+    label: 'Lời nói đầu',
     parts: [
       [
-        'Cũng như bao người khác, mỗi ngày của mình bắt đầu từ sáng sớm đến tối khuya. Mình cũng đi làm, cũng đắn đo những câu chuyện đời thường, cuộc sống; và cũng cố gắng sống vui khoẻ mỗi ngày.',
-        'Mình có những mục tiêu vẫn đang cố gắng chạm tới và nhiều khó khăn vẫn đang tìm cách vượt qua.',
-        'Mình cũng đi làm, cũng nỗ lực, cũng vật lộn trong cuộc sống để vươn lên. Có những lúc tiến về phía trước, có những khi bị bỏ lại phía sau, nhưng ngày mai vẫn đến, dòng người vẫn tấp nập, và mình cũng vậy, mỗi ngày vẫn hoà vào dòng người ấy.',
-        'Ngoài công việc, mình thích nghe nhạc, đọc truyện, thích chụp ảnh và ngồi ngắm nghía những khung hình, thích cảm nhận những điều đẹp đẽ, thích được gần gũi với thiên nhiên, thích chạy bộ, đạp xe và các hoạt động ngoài trời (outdoor activity). Mình thích khám phá những điều nhỏ bé khiến cuộc sống này trở nên thú vị hơn.',
+        'Mỗi ngày của mình bắt đầu từ sáng sớm và khép lại khi thành phố đã lên đèn. Ngoài giờ làm một frontend developer, mình dựng trang web này để cất giữ một chút kỷ niệm, một chút nhớ thương và chút sắc màu mình gom nhặt được trong những ngày lang thang.',
+        'Mình thích nghe nhạc, đọc sách, thích cầm máy ảnh đi một vòng công viên, thích đi đây đó và ngồi trò chuyện với những người mình chưa từng quen biết. Mình muốn được gần gũi với thiên nhiên, thích chạy bộ, đạp xe và những hoạt động ngoài trời. Có khi chỉ cần một chuyến đi ngắn, một con đường chưa từng đặt chân tới hay một góc phố tình cờ bắt gặp, vậy là đủ để mình thấy cuộc sống thú vị thêm một chút.',
       ],
       [
-        'Giữa những ngày bận rộn, mình vẫn luôn nhắc nhở bản thân phải học cách cân bằng, giữa công việc và cuộc sống giữa mong muốn vươn lên và học cách hài lòng với những điều mình đang có, học cách đạt được sự tĩnh tại, cân bằng nội tâm, cân bằng cảm xúc.',
-        'Mỗi ngày qua đi, mình đều cố gắng để cuộc sống có thêm một vài niềm vui nho nhỏ. Có thể là một buổi chiều chạy bộ, là một thoáng cầm máy ảnh đi tản bộ công viên, là một bức ảnh ưng ý, là một trang sách hay, và đôi lúc niềm vui đến từ một nụ cười của chú bán hàng đầu ngõ, một lời chào hỏi bâng quơ của cô bán hàng quen thuộc ...',
-        'Suy cho cùng, mình cũng chỉ đến thế giới này một lần, mình sẽ sống một cuộc đời thật tốt!',
+        'Mình tin rằng niềm vui không nhất thiết phải đến từ những điều lớn lao. Nó có thể là một chiếc lá xanh, một làn gió lạnh, một chùm hoa hoàng yến hay nụ cười hồn nhiên của mấy bạn nhỏ mình tình cờ gặp trên đường. Có khi là một buổi chiều xỏ giày chạy bộ, một bức ảnh ưng ý hay một trang sách hay. Cũng có khi là nụ cười của chú bán hàng đầu ngõ, hay lời chào thân quen của cô bán bún mỗi lần mình tan ca về muộn.',
+        'Những điều tưởng chừng vụn vặt ấy, góp nhặt qua từng ngày, lại khiến cuộc sống trở nên ấm áp và đáng yêu hơn.',
+        'Suy cho cùng, mình cũng chỉ đến thế giới này một lần, nên dù thế nào cũng phải cố gắng sống một cuộc đời thật tốt.',
       ],
     ],
   },
