@@ -7,9 +7,9 @@ import { album, type AlbumPhoto } from '@/content/album';
 import { aboutPhotos } from '@/content/about-photos';
 import Lightbox from '@/components/Lightbox';
 
-type Pick = { photo: AlbumPhoto; after: number };
+type Pick = { photo: AlbumPhoto; after: number; phone: boolean };
 const picks: Pick[] = aboutPhotos
-  .map(({ id, after }) => ({ photo: album.find((p) => p.id === id), after }))
+  .map(({ id, after, phone }) => ({ photo: album.find((p) => p.id === id), after, phone: !!phone }))
   .filter((p): p is Pick => !!p.photo);
 const srcSetOf = (p: AlbumPhoto) =>
   [...p.thumbs.map(([src, w]) => `${asset(src)} ${w}w`), `${asset(p.large)} ${p.largeW}w`].join(', ');
@@ -109,7 +109,7 @@ export default function About() {
                 <div className="about__item" key={i}>
                   <Line text={text} />
                   {picks
-                    .filter((p) => p.after === at)
+                    .filter((p) => p.phone && p.after === at)
                     .map(({ photo }) => (
                       <Photo
                         key={photo.id}

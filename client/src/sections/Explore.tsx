@@ -2,7 +2,6 @@ import { useLang } from '@/i18n';
 import { href } from '@/router';
 import { asset } from '@/asset';
 import Reveal from '@/components/Reveal';
-import Hobbies from '@/sections/Hobbies';
 import Doodle from '@/components/Doodle';
 
 const tiles = [
@@ -13,14 +12,12 @@ const tiles = [
   { id: 'writing', img: 'images/edo-tokyo-800.webp' },
 ] as const;
 
-// Home page index: my hobbies, then one card per page. Cards bounce
+// Home page index: one card per page. Cards bounce
 // up a little on hover and the photo zooms in.
 export default function Explore() {
   const { t } = useLang();
   return (
     <section id="explore" className="section explore" aria-labelledby="explore-title">
-      <Hobbies />
-
       <Reveal className="explore__head text-pane">
         <p className="eyebrow">{t.explore.eyebrow}</p>
         <h2 id="explore-title" className="doodled">
