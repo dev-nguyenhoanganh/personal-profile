@@ -11,7 +11,10 @@ import Reveal from '@/components/Reveal';
 import Doodle from '@/components/Doodle';
 import { GlassButton } from '@/components/Glass';
 
-const SIZES = '(max-width: 700px) 78vw, 780px';
+// The card's real width, so the browser picks a file at least that wide times the pixel
+// ratio: 78vw on phones; on wider screens a 3:2 card 56vh tall (84vh wide), from 480 to 780px
+// (see .photo-slider--home in styles/global.css).
+const SIZES = '(max-width: 700px) 78vw, clamp(480px, 84vh, 780px)';
 const photos = featured.map((id) => album.find((p) => p.id === id)).filter((p): p is AlbumPhoto => !!p);
 const srcSetOf = (p: AlbumPhoto) =>
   [...p.thumbs, [p.large, p.largeW] as const].map(([f, w]) => `${asset(f)} ${w}w`).join(', ');

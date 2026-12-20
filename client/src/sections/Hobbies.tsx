@@ -2,16 +2,20 @@ import { useLang } from '@/i18n';
 import { href } from '@/router';
 import Reveal from '@/components/Reveal';
 import HobbyScene from '@/components/HobbyScene';
+import Doodle from '@/components/Doodle';
 
-// Home: the things I do away from the screen, one glass card each with the owner's isometric illustration.
+// Home: the things I do away from the screen, one glass card each with the owner's isometric
+// illustration. Only the heading sits on a pane; the cards stand on the background on their own,
+// so there is no glass inside glass.
 export default function Hobbies() {
   const { t } = useLang();
   const h = t.explore.hobbies;
   return (
-    <section className="hobbies text-pane" aria-labelledby="hobbies-title">
-      <Reveal className="hobbies__head">
-        <h2 id="hobbies-title" className="hobbies__title">
+    <section className="section hobbies" aria-labelledby="hobbies-title">
+      <Reveal className="hobbies__head text-pane">
+        <h2 id="hobbies-title" className="hobbies__title doodled">
           {h.title}
+          <Doodle kind="leaf" />
         </h2>
         {h.lead.map((p) => (
           <p key={p} className="hobbies__lead">

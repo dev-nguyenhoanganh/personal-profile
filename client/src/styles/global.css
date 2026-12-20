@@ -4394,15 +4394,13 @@ a.card:hover,
   gap: 12px;
 }
 
-/* Home: hobbies, one small illustrated glass card each, inside the glass pane */
-.hobbies {
-  margin: 0 0 clamp(56px, 9vh, 96px);
-}
-.explore .hobbies__title {
-  font-size: clamp(1.6rem, 3vw, 2.4rem);
-  line-height: 1.2;
-  margin: 0 0 14px;
-  max-width: 24ch;
+/* Home: hobbies. The heading sits on its own pane like the other section heads; the cards
+   stand straight on the background (no glass inside glass). */
+.hobbies__title {
+  font-size: clamp(2.4rem, 5vw, 4.2rem);
+  line-height: 1.1;
+  margin: 0 0 clamp(12px, 2vh, 20px);
+  max-width: 20ch;
 }
 .hobbies__lead {
   max-width: 62ch;
@@ -4413,20 +4411,31 @@ a.card:hover,
 .hobbies__grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 16px;
-  margin: clamp(22px, 3vw, 32px) 0 0;
+  gap: 18px;
+  margin: 20px 0 0;
   padding: 0;
   list-style: none;
 }
+/* the same liquid glass as the page tiles, now that the cards sit on the background */
 .hobby {
   position: relative;
   isolation: isolate;
   border-radius: 20px;
   background: linear-gradient(160deg, var(--lg-card), var(--lg-card-2) 45%, var(--lg-card));
+  -webkit-backdrop-filter: blur(22px) saturate(185%) brightness(1.04);
+  backdrop-filter: blur(22px) saturate(185%) brightness(1.04);
   border: 1px solid var(--lg-edge);
   box-shadow:
     inset 0 1px 0.5px var(--lg-rim),
-    inset 0 -1px 0.5px var(--lg-rim-2);
+    inset 0 -1px 0.5px var(--lg-rim-2),
+    inset 1px 0 0.5px var(--lg-rim-2),
+    0 12px 40px -12px var(--lg-shade),
+    0 2px 6px -2px var(--lg-shade);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .hobby {
+    background: var(--card);
+  }
 }
 .hobby__inner {
   --hobby-pad-top: 14px;
@@ -4487,7 +4496,7 @@ a.card:hover,
     display: none;
   }
 }
-.explore .hobby__title {
+.hobby__title {
   margin: 12px 0 8px;
   font-size: 1.25rem;
   font-weight: 600;
