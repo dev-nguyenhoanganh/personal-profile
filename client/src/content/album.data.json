@@ -164,6 +164,11 @@
     "aspect": 1.5,
     "color": "#3f5262"
   },
+  "sengokuhara-road": {
+    "trip": "hakone",
+    "aspect": 1.5003,
+    "color": "#7d8686"
+  },
   "azusa-river-mist": {
     "trip": "kamikochi",
     "aspect": 0.6667,
@@ -1384,6 +1389,11 @@
     "aspect": 1.5003,
     "color": "#50504a"
   },
+  "shinjuku-gyoen-lawn": {
+    "trip": "ginkgo-season",
+    "aspect": 1.5003,
+    "color": "#46758d"
+  },
   "maple-frame-fuji": {
     "trip": "kawaguchi-maple",
     "aspect": 1.5003,
@@ -1398,5 +1408,20 @@
     "trip": "kawaguchi-maple",
     "aspect": 0.6665,
     "color": "#796b85"
+  },
+  "maple-leaves-close": {
+    "trip": "kawaguchi-maple",
+    "aspect": 1.4997,
+    "color": "#b17353"
+  },
+  "shrine-amulet-booth": {
+    "trip": "kawaguchi-maple",
+    "aspect": 1.5003,
+    "color": "#56565f"
+  },
+  "village-maple-stream": {
+    "trip": "kawaguchi-maple",
+    "aspect": 1.5003,
+    "color": "#887853"
   }
 }

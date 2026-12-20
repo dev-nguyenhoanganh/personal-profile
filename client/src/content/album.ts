@@ -76,10 +76,14 @@ const titles: Record<string, T> = {
   'ginkgo-avenue-gallery': { vi: 'Hàng ginkgo dẫn về Kaigakan', en: 'Ginkgo avenue to the Kaigakan' },
   'ginkgo-avenue-walk': { vi: 'Dạo dưới vòm ginkgo', en: 'Walking under the ginkgo' },
   'ginkgo-red-car': { vi: 'Chiếc xe đỏ giữa mùa lá vàng', en: 'A red car in the yellow season' },
+  'shinjuku-gyoen-lawn': { vi: 'Bãi cỏ Shinjuku Gyoen', en: 'The lawn at Shinjuku Gyoen' },
   // Red maples at Lake Kawaguchi
   'maple-frame-fuji': { vi: 'Phú Sĩ trong khung lá phong', en: 'Fuji framed by maples' },
   'facing-fuji': { vi: 'Đứng nhìn Phú Sĩ', en: 'Facing Fuji' },
   'maple-veil-fuji': { vi: 'Phú Sĩ sau tán lá đỏ', en: 'Fuji behind a veil of red' },
+  'maple-leaves-close': { vi: 'Tán phong chuyển màu', en: 'Maple leaves on the turn' },
+  'village-maple-stream': { vi: 'Phong đỏ bên dòng suối làng', en: 'A red maple by the village stream' },
+  'shrine-amulet-booth': { vi: 'Quầy bùa trong đền', en: 'The amulet booth at the shrine' },
   // Kamikochi
   'lake-town': { vi: 'Buổi sáng ở Kamikochi', en: 'Morning in Kamikochi' },
   'taisho-pond': { vi: 'Ao Taisho', en: 'Taisho Pond' },
@@ -133,6 +137,7 @@ const titles: Record<string, T> = {
   'lake-ashi-hill': { vi: 'Hồ Ashi nhìn từ trên đồi', en: 'Lake Ashi from the hill' },
   'cedar-avenue': { vi: 'Con đường tuyết tùng cổ', en: 'The old cedar avenue' },
   'sengokuhara-hill': { vi: 'Sengokuhara lúc chiều', en: 'Sengokuhara in the afternoon' },
+  'sengokuhara-road': { vi: 'Con đường lau bạc Sengokuhara', en: 'The silver grass road at Sengokuhara' },
   // Kawaguchi (more)
   'lucky-cat-shop': { vi: 'Mèo vẫy tay trước quán', en: 'A lucky cat by the shop' },
   'lake-cruise': { vi: 'Thuyền dạo hồ Kawaguchi', en: 'A cruise on Lake Kawaguchi' },
