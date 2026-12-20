@@ -298,7 +298,7 @@ const en = {
   featured: {
     eyebrow: 'From the album',
     title: 'A few frames I keep coming back to',
-    lede: 'Maples around Fuji, a sea of clouds below the summit, a summer flame tree back home in Hà Nội. Swipe through as long as you like, it comes back round, or tap the middle one to see it big.',
+    lede: 'Maples around Fuji, a sea of clouds below the summit, a road through the silver grass of Sengokuhara. Swipe through as long as you like, it comes back round, or tap the middle one to see it big.',
     cta: 'See all photos',
   },
   photography: {
@@ -629,7 +629,7 @@ const vi: Copy = {
   featured: {
     eyebrow: 'Trích từ album',
     title: 'Vài khung hình mình cứ muốn ngắm lại',
-    lede: 'Lá phong ôm lấy Phú Sĩ, biển mây dưới chân đỉnh núi, chùm phượng mùa hè ở Hà Nội. Bạn cứ vuốt mãi, hết vòng ảnh lại quay về từ đầu, hoặc bấm vào tấm ở giữa để xem ảnh lớn nhé.',
+    lede: 'Lá phong ôm lấy Phú Sĩ, biển mây dưới chân đỉnh núi, con đường lau bạc ở Sengokuhara. Bạn cứ vuốt mãi, hết vòng ảnh lại quay về từ đầu, hoặc bấm vào tấm ở giữa để xem ảnh lớn nhé.',
     cta: 'Xem toàn bộ ảnh',
   },
   photography: {
