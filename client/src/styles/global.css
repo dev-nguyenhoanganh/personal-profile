@@ -2570,6 +2570,115 @@ a.card:hover {
   color: var(--on-accent);
 }
 
+/* the trip bar: once the filter row scrolls away, a single row of trips in liquid
+   glass sticks to the top of the album (and leaves with it). It takes no room in
+   the page: the negative margin lets it float over the grid. */
+.album__stuck {
+  --stuck-h: 50px;
+  position: sticky;
+  top: max(12px, env(safe-area-inset-top));
+  z-index: 40;
+  width: fit-content;
+  max-width: 100%;
+  height: var(--stuck-h);
+  margin-bottom: calc(var(--stuck-h) * -1);
+  border-radius: 999px;
+  opacity: 0;
+  visibility: hidden;
+  translate: 0 -8px;
+  transition:
+    opacity 0.3s var(--ease),
+    translate 0.3s var(--ease),
+    visibility 0s linear 0.3s;
+}
+.album__stuck[data-on] {
+  opacity: 1;
+  visibility: visible;
+  translate: 0 0;
+  transition:
+    opacity 0.3s var(--ease),
+    translate 0.3s var(--ease),
+    visibility 0s;
+}
+/* it floats over photos, bright and dark ones alike: a more opaque pane keeps
+   the trip names readable (the same frosted paper as the Story index) */
+.album__stuck.lglass {
+  --lg-tint: rgb(255 252 247 / 0.74);
+  --lg-tint-2: rgb(255 250 244 / 0.6);
+}
+:root[data-theme='dark'] .album__stuck.lglass {
+  --lg-tint: rgb(30 23 19 / 0.8);
+  --lg-tint-2: rgb(30 23 19 / 0.68);
+}
+/* below 1024px the menu is a fixed bar on top: sit just under it */
+@media (max-width: 1023px) {
+  .album__stuck {
+    top: calc(max(12px, env(safe-area-inset-top)) + 56px);
+  }
+}
+.album__stuck-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 100%;
+  padding: 0 5px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  border-radius: inherit;
+}
+.album__stuck-row::-webkit-scrollbar {
+  display: none;
+}
+.album__stuck button {
+  position: relative;
+  flex: none;
+  border: 1px solid transparent;
+  background: none;
+  color: var(--ink-2);
+  font: 500 0.88rem var(--font-body);
+  white-space: nowrap;
+  padding: 8px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition:
+    border-color 0.25s var(--ease),
+    color 0.25s var(--ease);
+}
+.album__stuck button:hover {
+  color: var(--ink);
+}
+.album__stuck small {
+  color: var(--ink-3);
+  margin-left: 4px;
+}
+/* the trip on screen right now (in "All"): an outline, quieter than the filled pick */
+.album__stuck button[aria-current] {
+  color: var(--ink);
+  font-weight: 600;
+  border-color: var(--dusk);
+}
+.album__stuck .nav__pill {
+  background: var(--dusk);
+  box-shadow: none;
+}
+.album__stuck button[aria-pressed='true'],
+.album__stuck button[aria-pressed='true'] small {
+  color: var(--on-accent);
+}
+.album__stuck button:focus-visible {
+  outline: 2px solid var(--dusk);
+  outline-offset: -3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .album__stuck,
+  .album__stuck[data-on] {
+    translate: none;
+    transition: none;
+  }
+}
+
 /* album: an even 3:2 grid, grouped by trip */
 .album__wall {
   display: block;
