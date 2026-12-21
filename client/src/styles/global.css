@@ -2163,18 +2163,22 @@ a.card:hover {
   position: relative;
   grid-column: 1;
   grid-row: 1;
-  width: clamp(300px, 34vw, 520px);
-  aspect-ratio: 640 / 400;
+  width: clamp(280px, 28vw, 420px);
+  aspect-ratio: 1561 / 1541;
+  margin: clamp(16px, 3vh, 32px) 0 12px;
   pointer-events: none;
 }
-.sakura svg {
+.sakura__scene {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.sakura__fx {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  /* the grass fades out at both ends instead of stopping in a hard edge */
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  overflow: visible;
 }
 @media (max-width: 720px) {
   /* phones: the tree sits on top in the left corner, the words below on the right */
@@ -2185,7 +2189,7 @@ a.card:hover {
     grid-column: 1;
     grid-row: 1;
     justify-self: start;
-    width: min(100%, 420px);
+    width: min(86vw, 360px);
   }
   .footer__quote {
     grid-column: 1;
@@ -2196,45 +2200,131 @@ a.card:hover {
     grid-row: 3;
   }
 }
-.sakura__tree {
-  transform-origin: 30% 88%;
-  animation: sakura-sway 8s ease-in-out infinite alternate;
-}
-.sakura__petal {
-  position: absolute;
-  top: -12px;
-  border-radius: 70% 0 70% 0;
-  background: linear-gradient(135deg, #fde4ec, #f3a9bf);
+/* every part of the scene moves on the same 14s breath of wind: calm first, then a gust */
+.sakura__wind path {
+  stroke: #f3b4c6;
+  stroke-opacity: 0.75;
+  stroke-width: 8;
+  stroke-dasharray: 260 2000;
+  stroke-dashoffset: 2260;
   opacity: 0;
-  animation: sakura-fall linear infinite;
+  animation: sakura-wind 14s ease-in-out infinite;
 }
-@keyframes sakura-sway {
-  from {
-    transform: rotate(-0.8deg);
+.sakura__wind path:nth-child(2) {
+  animation-delay: 0.35s;
+}
+.sakura__wind path:nth-child(3) {
+  animation-delay: 0.7s;
+}
+.sakura__page {
+  fill: #f8f1e4;
+  stroke: #7a5a48;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+  transform-box: fill-box;
+  transform-origin: left center;
+  opacity: 0;
+  animation: sakura-page 14s ease-in-out infinite;
+}
+.sakura__gust,
+.sakura__drift {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+}
+.sakura__gust {
+  animation: sakura-gust 14s cubic-bezier(0.3, 0.1, 0.4, 1) infinite;
+}
+.sakura__drift {
+  animation: sakura-drift linear infinite;
+}
+/* the strokes only run while the footer is on screen */
+.sakura:not(.is-playing) .sakura__fx * {
+  animation-play-state: paused;
+}
+@keyframes sakura-wind {
+  0%,
+  55% {
+    stroke-dashoffset: 2260;
+    opacity: 0;
   }
-  to {
-    transform: rotate(0.8deg);
+  58% {
+    opacity: 1;
+  }
+  72%,
+  100% {
+    stroke-dashoffset: -60;
+    opacity: 0;
   }
 }
-@keyframes sakura-fall {
+/* a slow page while the air is still, then the gust flips the next one fast */
+@keyframes sakura-page {
+  0%,
+  13% {
+    opacity: 0;
+    transform: scaleX(1);
+  }
+  14% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+  23% {
+    opacity: 1;
+    transform: scaleX(-1);
+  }
+  25%,
+  59% {
+    opacity: 0;
+    transform: scaleX(1);
+  }
+  60% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+  63% {
+    opacity: 1;
+    transform: scaleX(-1);
+  }
+  65%,
+  100% {
+    opacity: 0;
+    transform: scaleX(-1);
+  }
+}
+@keyframes sakura-gust {
+  0%,
+  57% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(0deg) scale(var(--s));
+  }
+  60% {
+    opacity: 1;
+  }
+  88% {
+    opacity: 1;
+  }
+  94%,
+  100% {
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy)) rotate(var(--turn)) scale(var(--s));
+  }
+}
+@keyframes sakura-drift {
   0% {
     opacity: 0;
-    transform: translate(0, 0) rotate(0deg);
+    transform: translate(0, 0) rotate(0deg) scale(var(--s));
   }
-  10%,
+  12%,
   80% {
     opacity: 0.9;
   }
   100% {
     opacity: 0;
-    transform: translate(var(--drift), 340px) rotate(420deg);
+    transform: translate(140px, 520px) rotate(300deg) scale(var(--s));
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .sakura__tree {
-    animation: none;
-  }
-  .sakura__petal {
+  .sakura__fx {
     display: none;
   }
 }
