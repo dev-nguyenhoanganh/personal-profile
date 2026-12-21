@@ -1,11 +1,12 @@
-import { useCallback, useMemo, useState } from 'react';
-import { AnimatePresence, motion } from 'motion/react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { album, trips, type AlbumPhoto, type TripId } from '@/content/album';
 import { useLang } from '@/i18n';
 import { asset } from '@/asset';
 import Reveal from '@/components/Reveal';
 import Doodle from '@/components/Doodle';
 import Lightbox from '@/components/Lightbox';
+import { glideTo } from '@/hooks/useSmoothScroll';
 
 // the grid only ever loads the small files: 400w on most screens, 640w on dense ones
 const GRID_SIZES = '(max-width: 560px) 50vw, (max-width: 1023px) 33vw, 300px';
@@ -46,6 +47,17 @@ export default function AlbumSection() {
   const [trip, setTrip] = useState<TripId | 'all'>('all');
   const [open, setOpen] = useState<number | null>(null);
   const [dir, setDir] = useState(0);
+  const reduced = useReducedMotion();
+
+  // the trip bar: it sticks to the top of the album once the filter row has scrolled away
+  const filtersRef = useRef<HTMLDivElement>(null);
+  const barRef = useRef<HTMLDivElement>(null);
+  const rowRef = useRef<HTMLDivElement>(null);
+  const wallRef = useRef<HTMLDivElement>(null);
+  const [stuck, setStuck] = useState(false);
+  // in "All", the trip that fills most of the screen right now
+  const [seen, setSeen] = useState<TripId | null>(null);
+  const pending = useRef(false);
 
   // the trips shown, each with its own photos, in the order of the trip list
   const groups = useMemo(
@@ -71,8 +83,99 @@ export default function AlbumSection() {
   const current = open === null ? null : list[open];
   const close = useCallback(() => setOpen(null), []);
 
+  // where content should land so it sits just under the stuck bar, never behind it
+  const clearance = useCallback(() => {
+    const bar = barRef.current;
+    if (!bar) return 24;
+    return (parseFloat(getComputedStyle(bar).top) || 12) + bar.offsetHeight + 16;
+  }, []);
+  const landOn = useCallback(
+    (el: Element | null) => {
+      if (!el) return;
+      // a trip that has not been on screen yet still sits 16px low, waiting to rise in
+      const rise = new DOMMatrix(getComputedStyle(el).transform).m42;
+      glideTo(el.getBoundingClientRect().top - rise + window.scrollY - clearance());
+    },
+    [clearance],
+  );
+
+  // a scroll check rather than an observer: a long jump (from the top straight past the
+  // album) never crosses the filter row, so an observer would not hear about it
+  useEffect(() => {
+    let raf = 0;
+    const check = () => {
+      raf = 0;
+      const el = filtersRef.current;
+      if (el) setStuck(el.getBoundingClientRect().bottom < clearance());
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(check);
+    };
+    check();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
+  }, [clearance]);
+
+  // follow the trip under a thin line a third of the way down the screen
+  useEffect(() => {
+    if (trip !== 'all') {
+      setSeen(null);
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) if (e.isIntersecting) setSeen((e.target as HTMLElement).dataset.trip as TripId);
+      },
+      { rootMargin: '-33% 0px -66% 0px' },
+    );
+    wallRef.current?.querySelectorAll('.album__trip').forEach((t) => io.observe(t));
+    return () => io.disconnect();
+  }, [trip, groups]);
+
+  // keep the marked pill in sight inside the bar, without moving the page
+  const marked = trip === 'all' ? seen : trip;
+  useEffect(() => {
+    const row = rowRef.current;
+    const btn = marked && row?.querySelector<HTMLElement>(`[data-id="${marked}"]`);
+    if (!stuck || !row || !btn) return;
+    row.scrollTo({
+      left: btn.offsetLeft - (row.clientWidth - btn.offsetWidth) / 2,
+      behavior: reduced ? 'auto' : 'smooth',
+    });
+  }, [marked, stuck, reduced]);
+
+  // a new filter starts from the top of the grid, so the first group is always in view
+  useEffect(() => {
+    if (!pending.current) return;
+    pending.current = false;
+    const wall = wallRef.current;
+    if (wall && wall.getBoundingClientRect().top < clearance()) landOn(wall);
+  }, [trip, clearance, landOn]);
+
+  const choose = (id: TripId | 'all', fromBar = false) => {
+    // in "All" the bar is a table of contents: it glides to the trip and keeps every photo
+    if (fromBar && trip === 'all') {
+      landOn(id === 'all' ? wallRef.current : (wallRef.current?.querySelector(`[data-trip="${id}"]`) ?? null));
+      return;
+    }
+    if (id === trip) return;
+    pending.current = true;
+    setTrip(id);
+  };
+
   const tripOf = (id: TripId) => trips.find((x) => x.id === id)!;
   const month = (d: string) => d.split('-').reverse().join('/');
+  const label = (id: TripId | 'all') => (
+    <span className="nav__label">
+      {id === 'all' ? a.all : tripOf(id).name[lang]}
+      <small> {id === 'all' ? album.length : album.filter((p) => p.trip === id).length}</small>
+    </span>
+  );
 
   return (
     <section id="album" className="album" aria-labelledby="album-title">
@@ -89,25 +192,42 @@ export default function AlbumSection() {
         </Reveal>
       </div>
 
-      <Reveal delay={0.15}>
-        <div className="filters album__filters" role="group" aria-label={a.filter}>
+      {/* first in the album, so it is already stuck to the top by the time the filters scroll away */}
+      <div ref={barRef} className="album__stuck lglass" data-on={stuck || undefined} aria-hidden={!stuck}>
+        <div ref={rowRef} className="album__stuck-row" role="group" aria-label={a.filter}>
           {(['all', ...trips.map((x) => x.id)] as const).map((id) => (
-            <button key={id} type="button" aria-pressed={trip === id} onClick={() => setTrip(id)}>
+            <button
+              key={id}
+              type="button"
+              data-id={id}
+              tabIndex={stuck ? undefined : -1}
+              aria-pressed={trip === id}
+              aria-current={trip === 'all' && seen === id ? 'location' : undefined}
+              onClick={() => choose(id, true)}>
+              {trip === id && <motion.span layoutId="album-pill-stuck" className="nav__pill" />}
+              {label(id)}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <Reveal delay={0.15}>
+        <div ref={filtersRef} className="filters album__filters" role="group" aria-label={a.filter}>
+          {(['all', ...trips.map((x) => x.id)] as const).map((id) => (
+            <button key={id} type="button" aria-pressed={trip === id} onClick={() => choose(id)}>
               {trip === id && <motion.span layoutId="album-pill" className="nav__pill" />}
-              <span className="nav__label">
-                {id === 'all' ? a.all : tripOf(id).name[lang]}
-                <small> {id === 'all' ? album.length : album.filter((p) => p.trip === id).length}</small>
-              </span>
+              {label(id)}
             </button>
           ))}
         </div>
       </Reveal>
 
-      <div className="album__wall">
+      <div ref={wallRef} className="album__wall">
         {groups.map((g) => (
           <motion.section
             key={`${trip}-${g.trip.id}`}
             className="album__trip"
+            data-trip={g.trip.id}
             aria-label={g.trip.name[lang]}
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
