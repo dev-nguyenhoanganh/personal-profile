@@ -20,6 +20,12 @@ export function scrollToElement(el: HTMLElement) {
   else el.scrollIntoView({ block: 'start' });
 }
 
+// Glide to a page position (a straight jump for reduced-motion users, who have no Lenis).
+export function glideTo(y: number) {
+  if (instance) instance.scrollTo(y);
+  else window.scrollTo({ top: y, behavior: 'instant' });
+}
+
 // Hold the page still while an overlay (the mobile menu) is open.
 export function lockScroll(locked: boolean) {
   if (instance) {
