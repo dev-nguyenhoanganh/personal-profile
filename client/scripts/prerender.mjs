@@ -2,6 +2,7 @@
 // canonical link and Open Graph tags, so search engines and link previews see each page
 // properly (the app itself still renders in the browser). Also writes JPEG share images,
 // sitemap.xml, robots.txt and the 404.html fallback for GitHub Pages.
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
@@ -17,6 +18,17 @@ await vite.close();
 const DIST = 'dist';
 const blog = JSON.parse(fs.readFileSync('src/content/blog.json', 'utf8'));
 const template = fs.readFileSync(`${DIST}/index.html`, 'utf8');
+
+// The Content-Security-Policy in firebase.json lets inline scripts run only by hash. Stop the
+// build when index.html has one it does not list; the browser would block it on the live site.
+// (Browsers read CRLF as LF, so a Windows checkout gives the same hash.)
+const csp = JSON.parse(fs.readFileSync('../firebase.json', 'utf8'))
+  .hosting.headers.flatMap((h) => h.headers)
+  .find((h) => h.key === 'Content-Security-Policy').value;
+for (const [, code] of template.matchAll(/<script>([\s\S]*?)<\/script>/g)) {
+  const hash = `'sha256-${createHash('sha256').update(code.replace(/\r\n/g, '\n')).digest('base64')}'`;
+  if (!csp.includes(hash)) throw new Error(`Inline script in index.html is not allowed by the CSP: add ${hash} to script-src in firebase.json`);
+}
 
 // the template's own title / description / og tags are replaced per page
 const strip = (html) =>
