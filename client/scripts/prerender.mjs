@@ -25,7 +25,8 @@ const template = fs.readFileSync(`${DIST}/index.html`, 'utf8');
 const csp = JSON.parse(fs.readFileSync('../firebase.json', 'utf8'))
   .hosting.headers.flatMap((h) => h.headers)
   .find((h) => h.key === 'Content-Security-Policy').value;
-for (const [, code] of template.matchAll(/<script>([\s\S]*?)<\/script>/g)) {
+for (const [, attrs, code] of template.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\b[^>]*>/gi)) {
+  if (/\ssrc=/i.test(attrs)) continue;
   const hash = `'sha256-${createHash('sha256').update(code.replace(/\r\n/g, '\n')).digest('base64')}'`;
   if (!csp.includes(hash)) throw new Error(`Inline script in index.html is not allowed by the CSP: add ${hash} to script-src in firebase.json`);
 }
