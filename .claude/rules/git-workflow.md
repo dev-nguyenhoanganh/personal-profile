@@ -52,7 +52,7 @@ Follow this workflow when working on a GitHub Issue:
 
 9. **Review and Merge (reviewer agent or user)**
    - The reviewer agent reviews open PRs into `develop` on a schedule and merges the ones that pass, with **Squash and merge**, under the conditions in `agent-roles.md`. The user can still review and merge by hand.
-   - Before that, the security reviewer agent checks every open PR and sets the `security-review` commit status. The reviewer agent does not merge a PR whose latest commit lacks a `success` status.
+   - Before that, the security reviewer agent checks every open PR and comments `Security review: PASS <sha>` or `BLOCK <sha>`. The reviewer agent does not merge a PR without a `PASS` for its latest commit.
    - Feature, fix and other issue PRs target `develop` and are merged with **Squash and merge**.
    - A release is a PR from `develop` to `main`. Merge it with **Create a merge commit** (not squash), so `develop` and `main` keep a shared history.
    - Releases are done by the reviewer agent on its own after merging into `develop` (see `agent-roles.md`): it opens or reuses the release PR, merges it only after CodeQL passes, watches the Deploy to Firebase Hosting workflow, and closes the release issue by hand. The user can still release by hand.
