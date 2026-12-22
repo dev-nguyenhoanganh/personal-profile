@@ -36,6 +36,7 @@ Template:
 
 ## Giọng văn
 
+- Trước khi viết hoặc sửa nội dung, đọc `docs/content-guide.md`: câu chuyện trung tâm, đoạn văn mẫu, tiêu chí cho mỗi đoạn và cụm từ cần hạn chế.
 - Ấm áp, tự nhiên, có cảm xúc, không đọc như bản tóm tắt do AI viết.
 - Tiếng Việt xưng "mình", gọi người đọc là "bạn". Không dùng "tôi".
 - Giữ thuật ngữ kỹ thuật bằng tiếng Anh, không dịch gượng. Viết quy mô team tự nhiên, ví dụ "nhóm 7 người".
