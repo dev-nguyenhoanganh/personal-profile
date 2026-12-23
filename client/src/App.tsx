@@ -3,6 +3,7 @@ import { AnimatePresence, MotionConfig, motion } from 'motion/react';
 import ShaderBackground from '@/components/ShaderBackground';
 import SeasonFall from '@/components/SeasonFall';
 import Sidebar from '@/components/Sidebar';
+import { HeaderSlotProvider } from '@/components/HeaderPicker';
 import Home from '@/pages/Home';
 import Footer from '@/sections/Footer';
 import useSmoothScroll from '@/hooks/useSmoothScroll';
@@ -78,10 +79,12 @@ export default function App() {
           <a className="skip" href="#main">
             Skip to content
           </a>
-          <Sidebar />
-          <div className="shell">
-            <Routes />
-          </div>
+          <HeaderSlotProvider>
+            <Sidebar />
+            <div className="shell">
+              <Routes />
+            </div>
+          </HeaderSlotProvider>
         </MotionConfig>
       </RouterProvider>
     </LangProvider>
