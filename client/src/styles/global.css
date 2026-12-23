@@ -1252,88 +1252,6 @@ a.peak:focus-visible .peak__arrow {
   font-size: clamp(2.6rem, 6vw, 5rem);
 }
 
-/* Home: explore tiles */
-.explore h2 {
-  font-size: clamp(2.4rem, 5vw, 4.2rem);
-  margin-bottom: clamp(32px, 5vh, 56px);
-}
-.tiles {
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: 18px;
-}
-.tile-cell--0,
-.tile-cell--1 {
-  grid-column: span 3;
-}
-.tile-cell--2,
-.tile-cell--3,
-.tile-cell--4 {
-  grid-column: span 2;
-}
-.tile {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  border-radius: var(--radius);
-  overflow: hidden;
-  text-decoration: none;
-}
-.tile__img {
-  display: block;
-  aspect-ratio: 16 / 9;
-  overflow: hidden;
-}
-.tile__img img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 1.2s var(--ease), filter 0.8s var(--ease);
-  filter: saturate(0.85) brightness(0.9);
-}
-.tile:hover .tile__img img {
-  transform: scale(1.06);
-  filter: saturate(1) brightness(1);
-}
-.tile-cell--0 .tile__img img {
-  object-position: 60% 62%;
-}
-.tile-cell--3 .tile__img img {
-  object-position: 50% 30%;
-}
-.tile__body {
-  display: grid;
-  gap: 6px;
-  padding: 22px 24px 24px;
-}
-.tile__num {
-  font-family: var(--font-display);
-  font-size: 0.85rem;
-  color: var(--ink-3);
-}
-.tile__title {
-  font-family: var(--font-display);
-  font-size: clamp(1.4rem, 2.2vw, 1.9rem);
-  font-weight: 600;
-  line-height: 1.1;
-}
-.tile__text {
-  color: var(--ink-2);
-}
-.tile__cta {
-  margin-top: 8px;
-  color: var(--dusk);
-  font-weight: 600;
-  font-size: 0.92rem;
-}
-.tile__cta span {
-  display: inline-block;
-  transition: transform 0.4s var(--ease);
-}
-.tile:hover .tile__cta span {
-  transform: translateX(6px);
-}
-
 /* Gallery */
 .masonry {
   columns: 3 320px;
@@ -1383,16 +1301,6 @@ a.peak:focus-visible .peak__arrow {
 }
 
 @media (max-width: 900px) {
-  .tiles {
-    grid-template-columns: 1fr;
-  }
-  .tile-cell--0,
-  .tile-cell--1,
-  .tile-cell--2,
-  .tile-cell--3,
-  .tile-cell--4 {
-    grid-column: auto;
-  }
   .lightbox__bar .lightbox__caption span {
     display: none;
   }
@@ -1407,7 +1315,6 @@ body {
 h1,
 h2,
 h3,
-.tile__title,
 .peak__name,
 .entry__title,
 .summits__name {
@@ -1457,16 +1364,11 @@ h3,
 
 /* bouncy cards */
 .glass-card,
-.tile,
 .post-card {
   transition: transform 0.55s var(--bounce), box-shadow 0.4s var(--ease);
 }
-.glass-card:hover,
-.tile:hover {
+.glass-card:hover {
   transform: translateY(-6px) rotate(-0.4deg);
-}
-.tile-cell:nth-child(even) .tile:hover {
-  transform: translateY(-6px) rotate(0.4deg);
 }
 .glass-btn {
   transition: background 0.3s;
@@ -1619,7 +1521,6 @@ h3,
 h1,
 h2,
 h3,
-.tile__title,
 .peak__name,
 .entry__title,
 .summits__name {
@@ -1702,9 +1603,8 @@ h3,
   gap: 12px;
 }
 
-/* cards and tiles: a small lift on hover, no bounce */
+/* cards: a small lift on hover, no bounce */
 .glass-card,
-.tile,
 .post-card,
 .card {
   transition:
@@ -1713,8 +1613,6 @@ h3,
     border-color 0.18s var(--ease);
 }
 .glass-card:hover,
-.tile:hover,
-.tile-cell:nth-child(even) .tile:hover,
 a.card:hover {
   transform: translateY(-2px);
   box-shadow: var(--shadow-md);
@@ -1723,28 +1621,6 @@ a.card:hover {
   transform: none;
   box-shadow: var(--shadow-sm);
 }
-.tile {
-  border-radius: 16px;
-  background: var(--card);
-  border: 1px solid var(--line);
-}
-.tile__img img {
-  filter: none;
-  transition: transform 0.5s var(--ease);
-}
-.tile:hover .tile__img img {
-  transform: scale(1.02);
-  filter: none;
-}
-.tile__body {
-  padding: 20px 24px 24px;
-  gap: 8px;
-}
-.tile__cta span,
-.tile:hover .tile__cta span {
-  transform: none;
-}
-.tiles,
 .offers,
 .posts {
   gap: 16px;
@@ -3737,7 +3613,6 @@ a.card:hover {
   --lg-card-2: rgb(36 29 25 / 0.38);
 }
 .card,
-.tile,
 .post-card,
 .text-pane {
   position: relative;
@@ -3755,7 +3630,6 @@ a.card:hover {
 }
 /* the same sheen along the top edge as the sidebar */
 .card::before,
-.tile::before,
 .post-card::before,
 .text-pane::before {
   content: '';
@@ -3766,26 +3640,14 @@ a.card:hover {
   z-index: -1;
   background: radial-gradient(120% 60% at 20% 0%, var(--lg-rim-2), transparent 60%);
 }
-/* photo tiles: the rim sits on top of the photo too, so the glass edge reads all the way round */
-.tile::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  box-shadow: inset 0 1px 0.5px var(--lg-rim);
-}
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .card,
-  .tile,
   .post-card,
   .text-pane {
     background: var(--card);
   }
 }
 /* hover keeps the glass rims and only lifts the shadow */
-.tile:hover,
-.tile-cell:nth-child(even) .tile:hover,
 a.card:hover,
 .card:not(a):hover {
   box-shadow:
@@ -3806,10 +3668,6 @@ a.card:hover,
 .text-pane > :last-child,
 .text-pane > div > :last-child {
   margin-bottom: 0;
-}
-/* the Explore heading pane sits on its own above the tiles */
-.explore__head {
-  margin-bottom: 20px;
 }
 @media (max-width: 640px) {
   .text-pane {
@@ -4851,7 +4709,7 @@ a.card:hover,
   padding: 0;
   list-style: none;
 }
-/* the same liquid glass as the page tiles, now that the cards sit on the background */
+/* the same liquid glass as the other cards, now that the cards sit on the background */
 .hobby {
   position: relative;
   isolation: isolate;
