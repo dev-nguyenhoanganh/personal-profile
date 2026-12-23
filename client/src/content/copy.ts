@@ -100,7 +100,7 @@ const en = {
     eyebrow: 'Come on in',
     title: 'Pick a room, any room',
     hobbies: {
-      title: 'The things I love',
+      title: 'Little patches of sky outside of work',
       lead: [
         'Some days I just want to step away from the screen, head outside and spend time on the things I love.',
         'A bit of movement, a long trip, a camera by my side, or simply an afternoon walk with nowhere in particular to go. Those simple things help me find my balance again and enjoy life in my own way.',
@@ -457,7 +457,7 @@ const vi: Copy = {
     eyebrow: 'Mời bạn vào chơi',
     title: 'Bạn muốn ghé góc nào trước?',
     hobbies: {
-      title: 'Những điều mình yêu',
+      title: 'Những khoảng trời riêng bên ngoài công việc',
       lead: [
         'Có những ngày mình muốn rời khỏi màn hình máy tính, bước ra ngoài và dành thời gian cho những điều mình thích.',
         'Một chút vận động, một chuyến đi xa, chiếc máy ảnh mang theo bên mình hay đơn giản là một buổi chiều đi bộ không cần điểm đến. Những điều bình dị ấy giúp mình tìm lại sự cân bằng và tận hưởng cuộc sống theo cách riêng.',
