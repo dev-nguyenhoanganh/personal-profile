@@ -49,8 +49,8 @@ const en = {
   hero: {
     greeting: 'Hi, I’m Hoàng Anh',
     name: 'Nguyen Hoang Anh',
-    role: 'Frontend engineer · Hanoi',
-    tagline: 'I build things for the web, and I love the small, quiet moments in life. Still learning, day by day.',
+    role: 'Hanoi, Vietnam',
+    tagline: 'I like taking my camera for a walk around the park, going for a run when my mood dips, and sitting down to talk with people I don’t know at all.',
     photoAlt: 'Me sitting on the rocky summit of Tateyama at dusk, looking out over the valleys toward the sea',
     avatarAlt: 'Portrait of Nguyen Hoang Anh',
     quote:
@@ -74,7 +74,7 @@ const en = {
     eyebrow: 'Come on in',
     title: 'Pick a room, any room',
     hobbies: {
-      title: 'Little patches of sky outside of work',
+      title: 'The things I love',
       lead: [
         'Some days I just want to step away from the screen, head outside and spend time on the things I love.',
         'A bit of movement, a long trip, a camera by my side, or simply an afternoon walk with nowhere in particular to go. Those simple things help me find my balance again and enjoy life in my own way.',
@@ -380,8 +380,8 @@ const vi: Copy = {
   hero: {
     greeting: 'Xin chào, mình là Hoàng Anh',
     name: 'Nguyễn Hoàng Anh',
-    role: 'Frontend engineer · Hà Nội',
-    tagline: 'Mình làm web, thích những khoảnh khắc nhỏ bình yên. Vẫn đang học, từng ngày một.',
+    role: 'Hà Nội, Việt Nam',
+    tagline: 'Mình thích cầm máy ảnh đi một vòng công viên, xỏ giày chạy bộ khi tâm trạng xuống dốc, và ngồi trò chuyện với những người mình không hề quen biết.',
     photoAlt: 'Mình ngồi trên đỉnh núi đá Tateyama lúc hoàng hôn, nhìn xuống thung lũng và biển phía xa',
     avatarAlt: 'Ảnh chân dung Nguyễn Hoàng Anh',
     quote:
@@ -405,7 +405,7 @@ const vi: Copy = {
     eyebrow: 'Mời bạn vào chơi',
     title: 'Bạn muốn ghé góc nào trước?',
     hobbies: {
-      title: 'Những khoảng trời riêng bên ngoài công việc',
+      title: 'Những điều mình yêu',
       lead: [
         'Có những ngày mình muốn rời khỏi màn hình máy tính, bước ra ngoài và dành thời gian cho những điều mình thích.',
         'Một chút vận động, một chuyến đi xa, chiếc máy ảnh mang theo bên mình hay đơn giản là một buổi chiều đi bộ không cần điểm đến. Những điều bình dị ấy giúp mình tìm lại sự cân bằng và tận hưởng cuộc sống theo cách riêng.',
