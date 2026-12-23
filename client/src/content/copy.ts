@@ -46,6 +46,15 @@ const en = {
     mountains: ['Mountains', 'Peaks'],
     writing: ['Writing', 'Writing'],
   },
+  season: {
+    title: 'Seasons',
+    auto: 'Auto',
+    spring: 'Spring',
+    summer: 'Summer',
+    autumn: 'Autumn',
+    winter: 'Winter',
+    off: 'Off',
+  },
   settings: {
     title: 'Settings',
     language: 'Language',
@@ -393,6 +402,15 @@ const vi: Copy = {
     photography: ['Nhiếp ảnh', 'Ảnh'],
     mountains: ['Leo núi', 'Núi'],
     writing: ['Bài viết', 'Viết'],
+  },
+  season: {
+    title: 'Hiệu ứng mùa',
+    auto: 'Tự động',
+    spring: 'Xuân',
+    summer: 'Hè',
+    autumn: 'Thu',
+    winter: 'Đông',
+    off: 'Tắt',
   },
   settings: {
     title: 'Cài đặt',

@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
 import { useLang } from '@/i18n';
 import { asset } from '@/asset';
+import SeasonFall from '@/components/SeasonFall';
 import About from '@/sections/About';
 import { registerSmokeHero } from '@/smokeHero';
 
@@ -47,6 +48,7 @@ export default function Hero() {
           </picture>
           <div className="intro__veil" />
           <motion.div className="intro__dim" style={{ opacity: dim }} />
+          <SeasonFall on="photo" />
         </div>
       </div>
 
