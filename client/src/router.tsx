@@ -24,13 +24,13 @@ function redirectInPlace() {
 }
 
 // Scroll to `#id` once the lazily loaded page has rendered it (gives up after ~3s).
-function jumpToHashWhenReady(hash: string) {
+function jumpToHashWhenReady(hash: string, delay = 460) {
   let tries = 0;
   const tick = () => {
     if (document.querySelector(hash)) jumpTo(hash);
     else if (++tries < 30) setTimeout(tick, 100);
   };
-  setTimeout(tick, 460);
+  setTimeout(tick, delay);
 }
 
 type Ctx = { path: string; navigate: (to: string) => void };
@@ -48,8 +48,11 @@ export function RouterProvider({ children }: { children: ReactNode }) {
     const [p, hash] = (REDIRECTS[to.split('#')[0]] ?? to).split('#');
     window.history.pushState(null, '', href(p || '/') + (hash ? `#${hash}` : ''));
     setPath(currentPath());
+    // for a page that is already open and has to react to the new address (the album)
+    window.dispatchEvent(new Event('routechange'));
     // wait for the page transition to swap content before jumping
-    setTimeout(() => jumpTo(hash ? `#${hash}` : 0), hash ? 600 : 460);
+    if (hash) jumpToHashWhenReady(`#${hash}`, 600);
+    else setTimeout(() => jumpTo(0), 460);
   }, []);
 
   // a deep link such as /photography#album (or the old /album) opens at that section
@@ -71,7 +74,7 @@ export function RouterProvider({ children }: { children: ReactNode }) {
       const url = new URL(a.href, window.location.href);
       if (url.origin !== window.location.origin || !url.pathname.startsWith(BASE)) return;
       const to = url.pathname.slice(BASE.length) || '/';
-      if (to === window.location.pathname.slice(BASE.length) && url.hash) return; // same-page anchor
+      if (a.getAttribute('href')!.startsWith('#')) return; // same-page anchor, see useSmoothScroll
       e.preventDefault();
       navigate(to + url.hash);
     };

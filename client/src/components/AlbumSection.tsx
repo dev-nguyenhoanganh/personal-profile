@@ -6,6 +6,8 @@ import { asset } from '@/asset';
 import Reveal from '@/components/Reveal';
 import Doodle from '@/components/Doodle';
 import Lightbox from '@/components/Lightbox';
+import HeaderPicker from '@/components/HeaderPicker';
+import { useMedia, WIDE } from '@/hooks/useMedia';
 import { glideTo } from '@/hooks/useSmoothScroll';
 
 // the grid only ever loads the small files: 400w on most screens, 640w on dense ones
@@ -20,6 +22,7 @@ function Tile({ ph, onOpen }: { ph: AlbumPhoto; onOpen: () => void }) {
   return (
     <button
       type="button"
+      id={`photo-${ph.id}`}
       className="album__tile"
       style={{ background: ph.color }}
       onClick={onOpen}
@@ -47,9 +50,12 @@ export default function AlbumSection() {
   const [trip, setTrip] = useState<TripId | 'all'>('all');
   const [open, setOpen] = useState<number | null>(null);
   const [dir, setDir] = useState(0);
+  const [wanted, setWanted] = useState<string | null>(null);
   const reduced = useReducedMotion();
 
-  // the trip bar: it sticks to the top of the album once the filter row has scrolled away
+  // the trip bar: it sticks to the top of the album once the filter row has scrolled away.
+  // Below the sidebar width it lives inside the site's top bar instead (HeaderPicker).
+  const wide = useMedia(WIDE);
   const filtersRef = useRef<HTMLDivElement>(null);
   const barRef = useRef<HTMLDivElement>(null);
   const rowRef = useRef<HTMLDivElement>(null);
@@ -81,11 +87,35 @@ export default function AlbumSection() {
   );
 
   const current = open === null ? null : list[open];
-  const close = useCallback(() => setOpen(null), []);
+  const close = useCallback(() => {
+    setOpen(null);
+    // a photo opened from its own address: closing it leaves the plain page address
+    if (window.location.hash.startsWith('#photo-')) window.history.replaceState(null, '', window.location.pathname);
+  }, []);
+
+  // an address with #trip-… or #photo-… (from the search) needs the whole album on screen;
+  // the router scrolls to the spot, and a photo also opens in the viewer
+  useEffect(() => {
+    const read = () => {
+      const [, kind, id] = window.location.hash.match(/^#(trip|photo)-(.+)$/) ?? [];
+      if (!kind) return;
+      setTrip('all');
+      if (kind === 'photo') setWanted(id);
+    };
+    read();
+    window.addEventListener('routechange', read);
+    return () => window.removeEventListener('routechange', read);
+  }, []);
+  useEffect(() => {
+    if (!wanted || trip !== 'all') return;
+    setWanted(null);
+    const i = index.get(wanted);
+    if (i !== undefined) setOpen(i);
+  }, [wanted, trip, index]);
 
   // where content should land so it sits just under the stuck bar, never behind it
   const clearance = useCallback(() => {
-    const bar = barRef.current;
+    const bar = barRef.current ?? document.querySelector<HTMLElement>('.topbar');
     if (!bar) return 24;
     return (parseFloat(getComputedStyle(bar).top) || 12) + bar.offsetHeight + 16;
   }, []);
@@ -106,7 +136,10 @@ export default function AlbumSection() {
     const check = () => {
       raf = 0;
       const el = filtersRef.current;
-      if (el) setStuck(el.getBoundingClientRect().bottom < clearance());
+      const wall = wallRef.current;
+      if (!el || !wall) return;
+      const line = clearance();
+      setStuck(el.getBoundingClientRect().bottom < line && wall.getBoundingClientRect().bottom > line);
     };
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(check);
@@ -192,24 +225,46 @@ export default function AlbumSection() {
         </Reveal>
       </div>
 
-      {/* first in the album, so it is already stuck to the top by the time the filters scroll away */}
-      <div ref={barRef} className="album__stuck lglass" data-on={stuck || undefined} aria-hidden={!stuck}>
-        <div ref={rowRef} className="album__stuck-row" role="group" aria-label={a.filter}>
-          {(['all', ...trips.map((x) => x.id)] as const).map((id) => (
-            <button
-              key={id}
-              type="button"
-              data-id={id}
-              tabIndex={stuck ? undefined : -1}
-              aria-pressed={trip === id}
-              aria-current={trip === 'all' && seen === id ? 'location' : undefined}
-              onClick={() => choose(id, true)}>
-              {trip === id && <motion.span layoutId="album-pill-stuck" className="nav__pill" />}
-              {label(id)}
-            </button>
-          ))}
+      {/* first in the album, so on wide screens it is already stuck to the top by the time the filters scroll away */}
+      {wide ? (
+        <div ref={barRef} className="album__stuck lglass" data-on={stuck || undefined} aria-hidden={!stuck}>
+          <div ref={rowRef} className="album__stuck-row" role="group" aria-label={a.filter}>
+            {(['all', ...trips.map((x) => x.id)] as const).map((id) => (
+              <button
+                key={id}
+                type="button"
+                data-id={id}
+                tabIndex={stuck ? undefined : -1}
+                aria-pressed={trip === id}
+                aria-current={trip === 'all' && seen === id ? 'location' : undefined}
+                onClick={() => choose(id, true)}>
+                {trip === id && <motion.span layoutId="album-pill-stuck" className="nav__pill" />}
+                {label(id)}
+              </button>
+            ))}
+          </div>
         </div>
-      </div>
+      ) : (
+        <HeaderPicker shown={stuck} hint={a.filter} listLabel={a.filter} label={label(marked ?? 'all')}>
+          {(done) => (
+            <ol>
+              {(['all', ...trips.map((x) => x.id)] as const).map((id) => (
+                <li key={id}>
+                  <button
+                    type="button"
+                    aria-current={id === (marked ?? 'all') ? 'true' : undefined}
+                    onClick={() => {
+                      choose(id, true);
+                      done();
+                    }}>
+                    {label(id)}
+                  </button>
+                </li>
+              ))}
+            </ol>
+          )}
+        </HeaderPicker>
+      )}
 
       <Reveal delay={0.15}>
         <div ref={filtersRef} className="filters album__filters" role="group" aria-label={a.filter}>
@@ -226,6 +281,7 @@ export default function AlbumSection() {
         {groups.map((g) => (
           <motion.section
             key={`${trip}-${g.trip.id}`}
+            id={`trip-${g.trip.id}`}
             className="album__trip"
             data-trip={g.trip.id}
             aria-label={g.trip.name[lang]}

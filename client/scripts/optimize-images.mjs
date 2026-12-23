@@ -13,9 +13,9 @@ const jobs = [
   // name, widths, optional square crop for the avatar
   { name: 'summit', widths: [960, 1600, 2400] },
   { name: 'avatar', widths: [480], square: { top: 0.385, size: 0.48, cx: 0.52 } },
-  { name: 'hakone', widths: [960, 1800] },
-  { name: 'edo-tokyo', widths: [800, 1400] },
-  { name: 'tateyama-friend', widths: [960, 1800] },
+  { name: 'hakone', widths: [400, 960, 1800] },
+  { name: 'edo-tokyo', widths: [400, 800, 1400] },
+  { name: 'tateyama-friend', widths: [400, 960, 1800] },
   { name: 'tateyama-climb', widths: [800, 1400] },
   // gallery
   { name: 'tateyama-sunset', widths: [400, 960, 2000] },

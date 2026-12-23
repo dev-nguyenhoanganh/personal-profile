@@ -46,11 +46,28 @@ const en = {
     mountains: ['Mountains', 'Peaks'],
     writing: ['Writing', 'Writing'],
   },
+  settings: {
+    title: 'Settings',
+    language: 'Language',
+    theme: 'Appearance',
+    light: 'Light',
+    dark: 'Dark',
+  },
+  search: {
+    title: 'Search',
+    placeholder: 'Trips, photos, posts…',
+    close: 'Close search',
+    results: 'results',
+    empty: 'Nothing found. Try another word?',
+    loading: 'Loading…',
+    failed: 'Search couldn’t load. Close it and try again.',
+    kinds: { pages: 'Pages', trips: 'Trips', photos: 'Photos', story: 'My story', writing: 'Writing' },
+  },
   hero: {
     greeting: 'Hi, I’m Hoàng Anh',
     name: 'Nguyen Hoang Anh',
-    role: 'Frontend engineer · Hanoi',
-    tagline: 'I build things for the web, and I love the small, quiet moments in life. Still learning, day by day.',
+    role: 'Hanoi, Vietnam',
+    tagline: 'I like taking my camera for a walk around the park, going for a run when my mood dips, and sitting down to talk with people I don’t know at all.',
     photoAlt: 'Me sitting on the rocky summit of Tateyama at dusk, looking out over the valleys toward the sea',
     avatarAlt: 'Portrait of Nguyen Hoang Anh',
     quote:
@@ -74,7 +91,7 @@ const en = {
     eyebrow: 'Come on in',
     title: 'Pick a room, any room',
     hobbies: {
-      title: 'Little patches of sky outside of work',
+      title: 'The things I love',
       lead: [
         'Some days I just want to step away from the screen, head outside and spend time on the things I love.',
         'A bit of movement, a long trip, a camera by my side, or simply an afternoon walk with nowhere in particular to go. Those simple things help me find my balance again and enjoy life in my own way.',
@@ -377,11 +394,28 @@ const vi: Copy = {
     mountains: ['Leo núi', 'Núi'],
     writing: ['Bài viết', 'Viết'],
   },
+  settings: {
+    title: 'Cài đặt',
+    language: 'Ngôn ngữ',
+    theme: 'Giao diện',
+    light: 'Sáng',
+    dark: 'Tối',
+  },
+  search: {
+    title: 'Tìm kiếm',
+    placeholder: 'Chuyến đi, bức ảnh, bài viết…',
+    close: 'Đóng tìm kiếm',
+    results: 'kết quả',
+    empty: 'Mình không tìm thấy gì. Bạn thử một từ khác nhé?',
+    loading: 'Đang tải…',
+    failed: 'Chưa tải được phần tìm kiếm. Bạn đóng lại rồi thử lần nữa nhé.',
+    kinds: { pages: 'Trang', trips: 'Chuyến đi', photos: 'Ảnh', story: 'Câu chuyện', writing: 'Bài viết' },
+  },
   hero: {
     greeting: 'Xin chào, mình là Hoàng Anh',
     name: 'Nguyễn Hoàng Anh',
-    role: 'Frontend engineer · Hà Nội',
-    tagline: 'Mình làm web, thích những khoảnh khắc nhỏ bình yên. Vẫn đang học, từng ngày một.',
+    role: 'Hà Nội, Việt Nam',
+    tagline: 'Mình thích cầm máy ảnh đi một vòng công viên, xỏ giày chạy bộ khi tâm trạng xuống dốc, và ngồi trò chuyện với những người mình không hề quen biết.',
     photoAlt: 'Mình ngồi trên đỉnh núi đá Tateyama lúc hoàng hôn, nhìn xuống thung lũng và biển phía xa',
     avatarAlt: 'Ảnh chân dung Nguyễn Hoàng Anh',
     quote:
@@ -405,7 +439,7 @@ const vi: Copy = {
     eyebrow: 'Mời bạn vào chơi',
     title: 'Bạn muốn ghé góc nào trước?',
     hobbies: {
-      title: 'Những khoảng trời riêng bên ngoài công việc',
+      title: 'Những điều mình yêu',
       lead: [
         'Có những ngày mình muốn rời khỏi màn hình máy tính, bước ra ngoài và dành thời gian cho những điều mình thích.',
         'Một chút vận động, một chuyến đi xa, chiếc máy ảnh mang theo bên mình hay đơn giản là một buổi chiều đi bộ không cần điểm đến. Những điều bình dị ấy giúp mình tìm lại sự cân bằng và tận hưởng cuộc sống theo cách riêng.',
