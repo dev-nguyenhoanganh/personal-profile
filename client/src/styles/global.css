@@ -2721,16 +2721,29 @@ a.card:hover {
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.sidebar__nav {
+/* menu and settings: settings sit at the bottom, and on a low screen (a phone held sideways)
+   the two scroll together, so neither squeezes the other out */
+.sidebar__body {
   flex: 1;
   min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
   overflow-y: auto;
+  overscroll-behavior: contain;
   scrollbar-width: thin;
+  /* out to the panel's edges, so the pills' shadows are not cut off */
+  margin: 0 -12px;
+  padding: 0 12px;
+}
+.sidebar__nav {
+  flex: 1 0 auto;
   display: grid;
   align-content: start;
   gap: 16px;
-  margin: 0 -4px;
-  padding: 0 4px;
+}
+.sidebar__body .settings {
+  flex: none;
 }
 .sidebar__heading {
   margin: 0 0 6px;

@@ -268,8 +268,10 @@ export default function Sidebar() {
             {t.search.title}
             <kbd aria-hidden="true">{searchKeys}</kbd>
           </button>
-          <Menu />
-          <Settings />
+          <div className="sidebar__body" data-lenis-prevent>
+            <Menu />
+            <Settings />
+          </div>
         </motion.aside>
         {search}
       </>
@@ -341,8 +343,10 @@ export default function Sidebar() {
                   </svg>
                 </button>
               </div>
-              <Menu onNavigate={close} />
-              <Settings />
+              <div className="sidebar__body">
+                <Menu onNavigate={close} />
+                <Settings />
+              </div>
             </motion.aside>
           </>
         )}
