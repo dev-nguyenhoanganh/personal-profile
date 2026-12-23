@@ -159,6 +159,38 @@ a {
 }
 
 /* ---------------------------------------------------------------------------
+   Seasonal fall (components/SeasonFall.tsx)
+--------------------------------------------------------------------------- */
+.fall {
+  pointer-events: none;
+  transition: opacity 0.6s var(--ease);
+}
+.fall canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+/* after the smoke in the page, so it paints right above it and below everything else */
+.fall--page {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  /* the large viewport, like .shader-bg */
+  height: 100vh;
+  height: 100lvh;
+  z-index: -2;
+  transform: translateZ(0);
+}
+.fall--photo {
+  position: absolute;
+  inset: 0;
+}
+.fall--photo[data-off='true'] {
+  opacity: 0;
+}
+
+/* ---------------------------------------------------------------------------
    Liquid glass
 --------------------------------------------------------------------------- */
 .glass {
@@ -2689,16 +2721,29 @@ a.card:hover {
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.sidebar__nav {
+/* menu and settings: settings sit at the bottom, and on a low screen (a phone held sideways)
+   the two scroll together, so neither squeezes the other out */
+.sidebar__body {
   flex: 1;
   min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
   overflow-y: auto;
+  overscroll-behavior: contain;
   scrollbar-width: thin;
+  /* out to the panel's edges, so the pills' shadows are not cut off */
+  margin: 0 -12px;
+  padding: 0 12px;
+}
+.sidebar__nav {
+  flex: 1 0 auto;
   display: grid;
   align-content: start;
   gap: 16px;
-  margin: 0 -4px;
-  padding: 0 4px;
+}
+.sidebar__body .settings {
+  flex: none;
 }
 .sidebar__heading {
   margin: 0 0 6px;
@@ -2882,6 +2927,65 @@ a.card:hover {
 .seg button[aria-pressed='true'] {
   background: var(--dusk);
   color: var(--on-accent);
+}
+
+/* what falls through the site: one row of season buttons (components/SeasonPicker.tsx) */
+.season {
+  display: grid;
+  gap: 6px;
+  margin-top: 4px;
+}
+.season__head {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0;
+  padding: 0 14px;
+  font-size: 0.88rem;
+  color: var(--ink-2);
+}
+.season__now {
+  color: var(--ink-3);
+}
+.season__row {
+  display: flex;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--lg-fill);
+  box-shadow: inset 0 1px 0 var(--lg-rim-2);
+}
+.season__row button {
+  display: grid;
+  place-items: center;
+  flex: 1;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--ink-3);
+  cursor: pointer;
+  transition:
+    color 0.2s var(--ease),
+    background-color 0.2s var(--ease);
+}
+.season__row button:hover {
+  color: var(--ink);
+  background: var(--hover-bg);
+}
+.season__row button[aria-pressed='true'] {
+  color: var(--on-accent);
+  background: var(--dusk);
+}
+.season__row svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sidebar--drawer .season__row button {
+  height: 40px;
 }
 
 /* narrow screens: one bar on top, the menu slides in from the left */

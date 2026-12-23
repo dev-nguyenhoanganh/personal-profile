@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
+import SeasonPicker from '@/components/SeasonPicker';
 import { useLang } from '@/i18n';
 import { href, useRouter } from '@/router';
 import { useTheme } from '@/theme';
@@ -103,6 +104,7 @@ function Settings() {
           ))}
         </div>
       </div>
+      <SeasonPicker />
     </section>
   );
 }
@@ -266,8 +268,10 @@ export default function Sidebar() {
             {t.search.title}
             <kbd aria-hidden="true">{searchKeys}</kbd>
           </button>
-          <Menu />
-          <Settings />
+          <div className="sidebar__body" data-lenis-prevent>
+            <Menu />
+            <Settings />
+          </div>
         </motion.aside>
         {search}
       </>
@@ -339,8 +343,10 @@ export default function Sidebar() {
                   </svg>
                 </button>
               </div>
-              <Menu onNavigate={close} />
-              <Settings />
+              <div className="sidebar__body">
+                <Menu onNavigate={close} />
+                <Settings />
+              </div>
             </motion.aside>
           </>
         )}
