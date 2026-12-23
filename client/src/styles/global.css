@@ -4851,6 +4851,12 @@ a.card:hover,
   padding: 0;
   list-style: none;
 }
+/* six cards: three per row once each one stays wide enough to read */
+@media (min-width: 1100px) {
+  .hobbies__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
 /* the same liquid glass as the page tiles, now that the cards sit on the background */
 .hobby {
   position: relative;
