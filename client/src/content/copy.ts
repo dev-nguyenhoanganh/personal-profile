@@ -46,6 +46,15 @@ const en = {
     mountains: ['Mountains', 'Peaks'],
     writing: ['Writing', 'Writing'],
   },
+  season: {
+    title: 'Seasons',
+    auto: 'Auto',
+    spring: 'Spring',
+    summer: 'Summer',
+    autumn: 'Autumn',
+    winter: 'Winter',
+    off: 'Off',
+  },
   hero: {
     greeting: 'Hi, I’m Hoàng Anh',
     name: 'Nguyen Hoang Anh',
@@ -376,6 +385,15 @@ const vi: Copy = {
     photography: ['Nhiếp ảnh', 'Ảnh'],
     mountains: ['Leo núi', 'Núi'],
     writing: ['Bài viết', 'Viết'],
+  },
+  season: {
+    title: 'Hiệu ứng mùa',
+    auto: 'Tự động',
+    spring: 'Xuân',
+    summer: 'Hè',
+    autumn: 'Thu',
+    winter: 'Đông',
+    off: 'Tắt',
   },
   hero: {
     greeting: 'Xin chào, mình là Hoàng Anh',

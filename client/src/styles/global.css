@@ -159,6 +159,38 @@ a {
 }
 
 /* ---------------------------------------------------------------------------
+   Seasonal fall (components/SeasonFall.tsx)
+--------------------------------------------------------------------------- */
+.fall {
+  pointer-events: none;
+  transition: opacity 0.6s var(--ease);
+}
+.fall canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+/* after the smoke in the page, so it paints right above it and below everything else */
+.fall--page {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  /* the large viewport, like .shader-bg */
+  height: 100vh;
+  height: 100lvh;
+  z-index: -2;
+  transform: translateZ(0);
+}
+.fall--photo {
+  position: absolute;
+  inset: 0;
+}
+.fall--photo[data-off='true'] {
+  opacity: 0;
+}
+
+/* ---------------------------------------------------------------------------
    Liquid glass
 --------------------------------------------------------------------------- */
 .glass {
@@ -2982,6 +3014,68 @@ a.card:hover {
   border: 0;
   box-shadow: none;
   background: var(--raised);
+}
+
+/* what falls through the site: one row of season buttons (components/SeasonPicker.tsx) */
+.season {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.sidebar--drawer .season {
+  margin-bottom: 0;
+}
+.season__head {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0;
+  padding: 0 14px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-3);
+}
+.season__now {
+  color: var(--ink-2);
+}
+.season__row {
+  display: flex;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--raised);
+}
+.season__row button {
+  display: grid;
+  place-items: center;
+  flex: 1;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--ink-3);
+  cursor: pointer;
+  transition:
+    color 0.2s var(--ease),
+    background-color 0.2s var(--ease);
+}
+.season__row button:hover {
+  color: var(--ink);
+  background: var(--hover-bg);
+}
+.season__row button[aria-pressed='true'] {
+  color: var(--on-accent);
+  background: var(--dusk);
+}
+.season__row svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sidebar--drawer .season__row button {
+  height: 40px;
 }
 
 /* narrow screens: a small bar on top, the menu slides in from the left */

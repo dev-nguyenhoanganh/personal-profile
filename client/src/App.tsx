@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect } from 'react';
 import { AnimatePresence, MotionConfig, motion } from 'motion/react';
 import ShaderBackground from '@/components/ShaderBackground';
+import SeasonFall from '@/components/SeasonFall';
 import Sidebar from '@/components/Sidebar';
 import Home from '@/pages/Home';
 import Footer from '@/sections/Footer';
@@ -73,6 +74,7 @@ export default function App() {
       <RouterProvider>
         <MotionConfig reducedMotion="user">
           <ShaderBackground />
+          <SeasonFall on="page" />
           <a className="skip" href="#main">
             Skip to content
           </a>

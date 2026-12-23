@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
+import SeasonPicker from '@/components/SeasonPicker';
 import { useLang } from '@/i18n';
 import { href, useRouter } from '@/router';
 import { useTheme } from '@/theme';
@@ -253,6 +254,7 @@ export default function Sidebar() {
         <Brand />
         <Menu />
         <div className="sidebar__foot">
+          <SeasonPicker />
           <Tools />
         </div>
       </motion.aside>
@@ -326,6 +328,9 @@ export default function Sidebar() {
                 </button>
               </div>
               <Menu onNavigate={close} />
+              <div className="sidebar__foot">
+                <SeasonPicker />
+              </div>
             </motion.aside>
           </>
         )}
