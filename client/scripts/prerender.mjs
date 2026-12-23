@@ -13,6 +13,7 @@ const vite = await createServer({ server: { middlewareMode: true }, appType: 'cu
 const { pageSeo, articleSeo, headTags, pageUrl, SITE_URL } = await vite.ssrLoadModule('/src/seo.ts');
 const { mountainNotes } = await vite.ssrLoadModule('/src/content/mountains.ts');
 const { essays } = await vite.ssrLoadModule('/src/content/essays.ts');
+const { album } = await vite.ssrLoadModule('/src/content/album.ts');
 await vite.close();
 
 const DIST = 'dist';
@@ -30,6 +31,12 @@ for (const [, attrs, code] of template.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/s
   const hash = `'sha256-${createHash('sha256').update(code.replace(/\r\n/g, '\n')).digest('base64')}'`;
   if (!csp.includes(hash)) throw new Error(`Inline script in index.html is not allowed by the CSP: add ${hash} to script-src in firebase.json`);
 }
+
+// Every size the album points to must exist, otherwise that photo is an empty tile on the site.
+const missing = album
+  .flatMap((p) => [p.small, p.large, p.hires, ...p.thumbs.map(([file]) => file)])
+  .filter((file) => file && !fs.existsSync(path.join(DIST, file)));
+if (missing.length) throw new Error(`Album images not found in public/:\n  ${[...new Set(missing)].join('\n  ')}`);
 
 // the template's own title / description / og tags are replaced per page
 const strip = (html) =>
