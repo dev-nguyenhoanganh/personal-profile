@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState, type MouseEvent, type ReactNode, type RefObject } from 'react';
-import { AnimatePresence, motion } from 'motion/react';
+import { motion } from 'motion/react';
 import { useLang } from '@/i18n';
 import Reveal from '@/components/Reveal';
 import { href } from '@/router';
 import Doodle from '@/components/Doodle';
+import HeaderPicker from '@/components/HeaderPicker';
+import { useMedia } from '@/hooks/useMedia';
 import { scrollToElement } from '@/hooks/useSmoothScroll';
 
 const pad = (n: number) => String(n).padStart(2, '0');
@@ -11,10 +13,11 @@ const pill = { type: 'spring', stiffness: 380, damping: 34 } as const;
 
 // "My story" from the previous site, told as chapters. On wide screens a sticky glass index
 // on the left marks the chapter in view and jumps to any chapter. On phones the index turns
-// into a small pill under the top bar ("02 / 05 · University") that opens the same list.
+// into a picker inside the top bar ("02 / 05 · University") that opens the same list.
 export default function Story() {
   const { t } = useLang();
   const chapters = t.story.chapters;
+  const narrow = useMedia('(max-width: 900px)'); // where the CSS hides the index on the left
   const [active, setActive] = useState(0);
   const refs = useRef<(HTMLElement | null)[]>([]);
   const body = useRef<HTMLDivElement>(null);
@@ -93,7 +96,7 @@ export default function Story() {
         <nav className="story__index" aria-label={t.story.indexLabel}>
           {links('story-pill')}
         </nav>
-        <ChapterJump body={body} active={active} links={links} />
+        {narrow && <ChapterJump body={body} active={active} links={links} />}
         <div className="story__chapters">
           {chapters.map((c, i) => (
             <article
@@ -132,17 +135,13 @@ type JumpProps = {
   links: (layoutId: string, onPick?: () => void) => ReactNode;
 };
 
-// Phone/tablet chapter pill (CSS shows it only at ≤900px). It appears once the chapters
-// reach the top of the screen, fills a thin progress line as you read, and steps away
-// again before the footer.
+// Phone/tablet chapter picker, inside the site's top bar. It appears once the chapters reach
+// the top of the screen, fills a thin progress line as you read, and steps away again before
+// the footer.
 function ChapterJump({ body, active, links }: JumpProps) {
   const { t } = useLang();
-  const total = t.story.chapters.length;
   const [shown, setShown] = useState(false);
   const [progress, setProgress] = useState(0);
-  const [open, setOpen] = useState(false);
-  const root = useRef<HTMLDivElement>(null);
-  const toggle = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     let raf = 0;
@@ -168,64 +167,21 @@ function ChapterJump({ body, active, links }: JumpProps) {
     };
   }, [body]);
 
-  // the list closes on Escape (focus back on the pill), on a tap outside, or once the pill hides
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        setOpen(false);
-        toggle.current?.focus();
-      }
-    };
-    const onDown = (e: PointerEvent) => {
-      if (!root.current?.contains(e.target as Node)) setOpen(false);
-    };
-    window.addEventListener('keydown', onKey);
-    window.addEventListener('pointerdown', onDown);
-    return () => {
-      window.removeEventListener('keydown', onKey);
-      window.removeEventListener('pointerdown', onDown);
-    };
-  }, [open]);
-  const visible = shown || open;
-
   return (
-    <AnimatePresence>
-      {visible && (
-        <motion.div
-          ref={root}
-          className="story__jump"
-          initial={{ opacity: 0, y: -8 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -8 }}
-          transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}>
-          <button
-            ref={toggle}
-            type="button"
-            className="story__jump-toggle"
-            aria-expanded={open}
-            aria-controls="story-jump-list"
-            onClick={() => setOpen((o) => !o)}>
-            <span className="sr-only">{t.story.jumpLabel} </span>
-            <span className="story__num">
-              {pad(active + 1)} / {pad(total)}
-            </span>
-            <span aria-hidden="true">·</span>
-            <span className="story__jump-label">{t.story.chapters[active].label}</span>
-            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
-              <path d="M6 9l6 6 6-6" />
-            </svg>
-            <span className="story__progress" aria-hidden="true">
-              <span style={{ transform: `scaleX(${progress})` }} />
-            </span>
-          </button>
-          {open && (
-            <nav id="story-jump-list" className="story__jump-list" aria-label={t.story.indexLabel}>
-              {links('story-jump-pill', () => setOpen(false))}
-            </nav>
-          )}
-        </motion.div>
-      )}
-    </AnimatePresence>
+    <HeaderPicker
+      shown={shown}
+      hint={t.story.jumpLabel}
+      listLabel={t.story.indexLabel}
+      progress={progress}
+      label={
+        <>
+          <span className="story__num">
+            {pad(active + 1)} / {pad(t.story.chapters.length)}
+          </span>{' '}
+          · {t.story.chapters[active].label}
+        </>
+      }>
+      {(done) => links('story-jump-pill', done)}
+    </HeaderPicker>
   );
 }
