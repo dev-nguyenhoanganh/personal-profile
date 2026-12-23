@@ -1,25 +1,15 @@
-import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { useLang } from '@/i18n';
 import { href, useRouter } from '@/router';
 import { useTheme } from '@/theme';
 import { lockScroll } from '@/hooks/useSmoothScroll';
+import { useMedia, WIDE } from '@/hooks/useMedia';
+import { useHeaderSlot } from '@/components/HeaderPicker';
+import Search, { SearchIcon } from '@/components/Search';
 import { isWithin, navigation, navLabel, type NavIcon, type NavItem } from '@/content/navigation';
 
-const WIDE = '(min-width: 1024px)';
 const ease = [0.22, 1, 0.36, 1] as const;
-
-function useMedia(query: string) {
-  return useSyncExternalStore(
-    (cb) => {
-      const m = window.matchMedia(query);
-      m.addEventListener('change', cb);
-      return () => m.removeEventListener('change', cb);
-    },
-    () => window.matchMedia(query).matches,
-    () => true,
-  );
-}
 
 const icons: Record<NavIcon, string> = {
   story: 'M5 4.5h9.5A3.5 3.5 0 0 1 18 8v11.5H8.5A3.5 3.5 0 0 1 5 16zM9 9h5M9 12.5h5',
@@ -82,38 +72,38 @@ function useHeroCovering(path: string, selector: string) {
   return covering;
 }
 
-// Language switch and light/dark toggle
-function Tools() {
-  const { lang, setLang } = useLang();
+// Language and light/dark, at the foot of the menu
+function Settings() {
+  const { t, lang, setLang } = useLang();
   const { theme, toggle } = useTheme();
+  const s = t.settings;
   return (
-    <div className="nav-tools">
-      <div className="lang" role="group" aria-label="Language">
-        {(['vi', 'en'] as const).map((l) => (
-          <button key={l} type="button" aria-pressed={lang === l} onClick={() => setLang(l)}>
-            {l.toUpperCase()}
+    <section className="settings" aria-labelledby="settings-title">
+      <h2 id="settings-title" className="sidebar__heading">
+        {s.title}
+      </h2>
+      <div className="settings__row" role="group" aria-labelledby="settings-lang">
+        <span id="settings-lang">{s.language}</span>
+        <div className="seg">
+          <button type="button" aria-pressed={lang === 'vi'} aria-label="Tiếng Việt" onClick={() => setLang('vi')}>
+            VI
           </button>
-        ))}
+          <button type="button" aria-pressed={lang === 'en'} aria-label="English" onClick={() => setLang('en')}>
+            EN
+          </button>
+        </div>
       </div>
-      <motion.button
-        type="button"
-        className="theme-toggle"
-        onClick={toggle}
-        whileTap={{ scale: 0.85, rotate: -20 }}
-        aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-        aria-pressed={theme === 'dark'}>
-        <motion.svg key={theme} viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" initial={{ rotate: -90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }}>
-          {theme === 'dark' ? (
-            <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" />
-          ) : (
-            <>
-              <circle cx="12" cy="12" r="4.2" />
-              <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6" />
-            </>
-          )}
-        </motion.svg>
-      </motion.button>
-    </div>
+      <div className="settings__row" role="group" aria-labelledby="settings-theme">
+        <span id="settings-theme">{s.theme}</span>
+        <div className="seg">
+          {(['light', 'dark'] as const).map((x) => (
+            <button key={x} type="button" aria-pressed={theme === x} onClick={() => theme !== x && toggle()}>
+              {s[x]}
+            </button>
+          ))}
+        </div>
+      </div>
+    </section>
   );
 }
 
@@ -210,12 +200,18 @@ function Brand({ onNavigate }: { onNavigate?: () => void }) {
   );
 }
 
-// Site menu. Wide screens: a panel fixed to the left edge. Narrow screens: a small bar with a
-// Menu button that slides the same panel in as a drawer.
+const searchKeys = /Mac|iPhone|iPad/.test(navigator.userAgent) ? '⌘K' : 'Ctrl K';
+
+// Site menu. Wide screens: a panel fixed to the left edge. Narrow screens: one bar on top with
+// a Menu button that slides the same panel in as a drawer, room for the page's own picker
+// (see HeaderPicker) and the search icon.
 export default function Sidebar() {
   const wide = useMedia(WIDE);
-  const { lang } = useLang();
+  const { t, lang } = useLang();
+  const { setSlot } = useHeaderSlot();
   const [open, setOpen] = useState(false);
+  const [searching, setSearching] = useState(false);
+  const closeSearch = useCallback(() => setSearching(false), []);
   const button = useRef<HTMLButtonElement>(null);
   const closeBtn = useRef<HTMLButtonElement>(null);
   const drawerOpen = open && !wide;
@@ -242,20 +238,39 @@ export default function Sidebar() {
     };
   }, [drawerOpen]);
 
+  // Ctrl/Cmd + K opens the search from anywhere, unless a dialog or a photo is already open
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key.toLowerCase() !== 'k' || !(e.ctrlKey || e.metaKey) || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      if (!document.querySelector('[aria-modal="true"]')) setSearching(true);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
+
+  const search = <AnimatePresence>{searching && <Search key="search" onClose={closeSearch} />}</AnimatePresence>;
+
   if (wide) {
     return (
-      <motion.aside
-        className="sidebar lglass"
-        data-aside={stepAside ? '' : undefined}
-        initial={{ x: -24, opacity: 0 }}
-        animate={{ x: 0, opacity: 1 }}
-        transition={{ delay: 0.5, duration: 0.8, ease }}>
-        <Brand />
-        <Menu />
-        <div className="sidebar__foot">
-          <Tools />
-        </div>
-      </motion.aside>
+      <>
+        <motion.aside
+          className="sidebar lglass"
+          data-aside={stepAside ? '' : undefined}
+          initial={{ x: -24, opacity: 0 }}
+          animate={{ x: 0, opacity: 1 }}
+          transition={{ delay: 0.5, duration: 0.8, ease }}>
+          <Brand />
+          <button type="button" className="sidebar__search" aria-keyshortcuts="Control+K Meta+K" onClick={() => setSearching(true)}>
+            <SearchIcon />
+            {t.search.title}
+            <kbd aria-hidden="true">{searchKeys}</kbd>
+          </button>
+          <Menu />
+          <Settings />
+        </motion.aside>
+        {search}
+      </>
     );
   }
 
@@ -265,6 +280,7 @@ export default function Sidebar() {
       <motion.div
         className="topbar lglass"
         data-aside={barAside}
+        data-searching={searching || undefined}
         initial={{ y: -24, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ delay: 0.5, duration: 0.8, ease }}>
@@ -275,23 +291,21 @@ export default function Sidebar() {
           ref={button}
           type="button"
           className="topbar__menu"
+          aria-label="Menu"
           aria-expanded={drawerOpen}
           aria-controls="site-menu"
           onClick={() => setOpen(true)}>
           <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
             <path d="M4 8h16M4 16h10" />
           </svg>
-          Menu
+          <span>Menu</span>
+        </button>
+        <div ref={setSlot} className="topbar__slot" />
+        <button type="button" className="topbar__search" aria-label={t.search.title} onClick={() => setSearching(true)}>
+          <SearchIcon />
         </button>
       </motion.div>
-      <motion.div
-        className="topbar-tools"
-        data-aside={barAside}
-        initial={{ y: -24, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ delay: 0.6, duration: 0.8, ease }}>
-        <Tools />
-      </motion.div>
+      {search}
 
       <AnimatePresence>
         {drawerOpen && (
@@ -326,6 +340,7 @@ export default function Sidebar() {
                 </button>
               </div>
               <Menu onNavigate={close} />
+              <Settings />
             </motion.aside>
           </>
         )}
