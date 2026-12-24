@@ -12,7 +12,7 @@ export default function HobbyPhoto({ id, alt }: { id: HobbyId; alt: string }) {
       <img
         src={asset(`images/hobbies/${id}-720.webp`)}
         srcSet={`${asset(`images/hobbies/${id}-720.webp`)} 720w, ${asset(`images/hobbies/${id}-${wide[id]}.webp`)} ${wide[id]}w`}
-        sizes="(max-width: 860px) 92vw, 680px"
+        sizes="(max-width: 700px) 92vw, 680px"
         width={1080}
         height={864}
         alt={alt}

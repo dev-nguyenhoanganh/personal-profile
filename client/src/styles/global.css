@@ -4831,6 +4831,12 @@ a.card:hover,
 
 /* Home: hobbies. The heading pane is two columns, so the title and the lead fill it together;
    under it one hobby at a time slides across a single sheet of glass. */
+/* the bright part of the smoke can pass right behind these words, so in the dark the glass here
+   is denser to keep the text above 4.5:1 */
+:root[data-theme='dark'] .hobbies {
+  --lg-card: rgb(36 29 25 / 0.86);
+  --lg-card-2: rgb(36 29 25 / 0.8);
+}
 .hobbies__head {
   display: grid;
   gap: clamp(12px, 2vh, 20px);
@@ -4851,12 +4857,14 @@ a.card:hover,
 .hobbies__lead p:last-child {
   margin-bottom: 0;
 }
-@media (min-width: 1000px) {
+@media (min-width: 760px) {
   .hobbies__head {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     align-items: center;
     gap: clamp(28px, 4vw, 60px);
   }
+}
+@media (min-width: 1000px) {
   .hobbies__lead p {
     font-size: 1.08rem;
   }
@@ -4926,7 +4934,7 @@ a.card:hover,
 .hobby-slider__sheet {
   position: relative;
   isolation: isolate;
-  border-radius: 24px;
+  border-radius: 20px;
   background: linear-gradient(160deg, var(--lg-card), var(--lg-card-2) 45%, var(--lg-card));
   -webkit-backdrop-filter: blur(22px) saturate(185%) brightness(1.04);
   backdrop-filter: blur(22px) saturate(185%) brightness(1.04);
@@ -4945,7 +4953,7 @@ a.card:hover,
 }
 .hobby-slider__view {
   overflow: hidden;
-  border-radius: 23px;
+  border-radius: 19px;
 }
 .hobby-slider__track {
   display: flex;
@@ -4995,20 +5003,26 @@ a.card:hover,
   line-height: 1.7;
   color: var(--ink-2);
 }
+.hobby__body > :last-child {
+  margin-bottom: 0;
+}
 .hobby__link {
   align-self: flex-start;
   padding: 8px 0;
   font-family: var(--font-hand);
   font-size: 1.3rem;
-  color: var(--dusk);
+  color: var(--dusk-strong);
   text-decoration: none;
 }
 .hobby__link:hover span {
   display: inline-block;
   transform: translateX(3px);
 }
-/* phones and small tablets: photo on top, words under it */
-@media (max-width: 860px) {
+/* phones: photo on top, words under it */
+@media (max-width: 700px) {
+  .hobby-slider__track {
+    align-items: flex-start;
+  }
   .hobby {
     grid-template-columns: minmax(0, 1fr);
     align-content: start;
@@ -5025,12 +5039,6 @@ a.card:hover,
   }
 }
 @media (max-width: 640px) {
-  .hobby-slider__sheet {
-    border-radius: 18px;
-  }
-  .hobby-slider__view {
-    border-radius: 17px;
-  }
   .hobby-slider__names {
     gap: 6px;
   }

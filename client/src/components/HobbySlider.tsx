@@ -15,6 +15,8 @@ const SPRING = { type: 'spring', stiffness: 210, damping: 30, mass: 0.9 } as con
 // a drag past this share of the width, or a quick flick, moves on to the next hobby
 const DRAG_SHARE = 0.18;
 const FLICK = 450;
+// photo above the words, same breakpoint as the stacked .hobby in global.css
+const STACKED = '(max-width: 700px)';
 
 type SlideProps = { item: Hobby; index: number; active: boolean; x: MotionValue<number>; width: number; more: string };
 
@@ -45,18 +47,29 @@ function HobbySlide({ item, index, active, x, width, more }: SlideProps) {
 }
 
 // One hobby at a time on a single sheet of glass: the photo on one side, the words on the other.
-// Drag or swipe the sheet, pick a name, or use the arrows (buttons and keys). Every slide stays
-// in the page, so the sheet keeps the height of the tallest one and never jumps. It does not
+// Drag or swipe the sheet, pick a name, or use the arrows (buttons and keys). Side by
+// side, the sheet keeps the height of the tallest slide; stacked on phones, it follows the slide. It does not
 // play by itself, because the words need time to read.
 export default function HobbySlider({ items, label, labels }: Props) {
   const n = items.length;
   const viewRef = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState(0);
   const [width, setWidth] = useState(0);
+  // height of each slide while they are stacked; empty when photo and words sit side by side
+  const [heights, setHeights] = useState<number[]>([]);
   const indexRef = useRef(index);
   const dragged = useRef(false);
   const x = useMotionValue(0);
   const reduced = useReducedMotion();
+
+  // stacked slides differ a lot in height, so the sheet grows and shrinks along with the swipe
+  // instead of leaving a tall gap under the short ones
+  const height = useTransform(() => {
+    const at = width ? Math.max(0, Math.min(n - 1, -x.get() / width)) : 0;
+    const from = heights[Math.floor(at)];
+    const to = heights[Math.ceil(at)];
+    return from && to ? from + (to - from) * (at % 1) : 'auto';
+  });
 
   const go = useCallback(
     (to: number) => {
@@ -76,14 +89,27 @@ export default function HobbySlider({ items, label, labels }: Props) {
     if (!view) return;
     const measure = () => {
       setWidth(view.clientWidth);
+      const slides = Array.from(view.querySelectorAll<HTMLElement>('.hobby'));
+      setHeights(window.matchMedia(STACKED).matches ? slides.map((el) => el.offsetHeight) : []);
       x.stop();
       x.set(-indexRef.current * view.clientWidth);
     };
     measure();
-    const ro = new ResizeObserver(measure);
+    // the width decides the layout; late fonts can still change the heights
+    let last = view.clientWidth;
+    const ro = new ResizeObserver(() => {
+      if (view.clientWidth === last) return;
+      last = view.clientWidth;
+      measure();
+    });
     ro.observe(view);
-    return () => ro.disconnect();
-  }, [x]);
+    let gone = false;
+    void document.fonts?.ready.then(() => !gone && measure());
+    return () => {
+      gone = true;
+      ro.disconnect();
+    };
+  }, [x, items]);
 
   useEffect(() => () => x.stop(), [x]);
 
@@ -135,7 +161,7 @@ export default function HobbySlider({ items, label, labels }: Props) {
       </div>
 
       <div className="hobby-slider__sheet">
-        <div ref={viewRef} className="hobby-slider__view">
+        <motion.div ref={viewRef} className="hobby-slider__view" style={{ height }}>
           <motion.ul
             className="hobby-slider__track"
             style={{ x }}
@@ -152,7 +178,7 @@ export default function HobbySlider({ items, label, labels }: Props) {
               <HobbySlide key={item.id} item={item} index={i} active={i === index} x={x} width={width} more={labels.more} />
             ))}
           </motion.ul>
-        </div>
+        </motion.div>
       </div>
       <p className="sr-only" aria-live="polite">
         {`${items[index].title}, ${index + 1} / ${n}`}
