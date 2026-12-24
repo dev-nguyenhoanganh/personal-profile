@@ -279,9 +279,6 @@ export default function Sidebar() {
         initial={{ y: -24, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ delay: 0.5, duration: 0.8, ease }}>
-        <a href={href('/')} className="topbar__mark" aria-label="Home">
-          <LogoMark />
-        </a>
         <button
           ref={button}
           type="button"

@@ -1990,7 +1990,6 @@ a.card:hover {
 .sidebar__fold,
 .sidebar__close,
 .topbar,
-.topbar__mark,
 .topbar__menu,
 .topbar__search,
 .sidebar__search,
@@ -2889,7 +2888,7 @@ a.card:hover {
 }
 /* phones: the picker needs the room, so the bar keeps just the menu icon beside it */
 @media (max-width: 560px) {
-  .topbar:has(.picker) :is(.topbar__mark, .topbar__menu span) {
+  .topbar:has(.picker) .topbar__menu span {
     display: none;
   }
   .topbar:has(.picker) .topbar__menu {
@@ -3008,15 +3007,6 @@ a.card:hover {
 .finder mark {
   background: none;
   color: var(--dusk-strong);
-}
-.topbar__mark {
-  display: grid;
-  place-items: center;
-  width: 60px; /* the frame's corners stay clear of the bar's round end */
-  height: 36px;
-}
-.topbar__mark .logo-mark {
-  width: 42px;
 }
 .topbar__menu {
   display: inline-flex;
