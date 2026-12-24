@@ -1,16 +1,42 @@
 import { facts } from '@/content/copy';
 import { useLang } from '@/i18n';
-import { GlassCard } from '@/components/Glass';
 import Reveal from '@/components/Reveal';
-import Timeline from '@/components/Timeline';
+import Slides from '@/components/Slides';
+import { asset } from '@/asset';
+import Journey from '@/components/Journey';
 
-// The projects in detail, on a timeline.
+// The projects in detail, year by year.
 export default function Projects() {
   const { t } = useLang();
   const c = t.career;
 
+  const stops = c.items.map((job) => ({
+              id: `project-${job.when.year}-${job.role.toLowerCase().replace(/[^a-z]+/g, '-')}`,
+              when: job.when,
+              title: job.role,
+              detail: `${job.project} · ${c.teamSize.replace('{n}', String(job.team))}`,
+              body: (
+                <>
+                  <ul className="journey__points">
+                    {job.points.map((p) => (
+                      <li key={p}>{p}</li>
+                    ))}
+                  </ul>
+                  <ul className="chips" aria-label={c.tech}>
+                    {job.tech.map((x) => (
+                      <li key={x}>{x}</li>
+                    ))}
+                  </ul>
+                </>
+              ),
+            }));
+
   return (
     <section id="projects" className="section projects" aria-labelledby="projects-title">
+      {new URLSearchParams(location.search).has('slides') ? (
+        <Slides photo={asset('images/album/coastal-road-1600.webp')} label={c.projectsTitle} prev="Dự án trước" next="Dự án sau"
+          head={<><h2 id="projects-title">{c.projectsTitle}</h2><p className="lede">{c.lede}</p></>} items={stops.map((stop) => ({ stop }))} />
+      ) : (<>
       <div className="section__head text-pane">
         <Reveal>
           <h2 id="projects-title">{c.projectsTitle}</h2>
@@ -20,36 +46,16 @@ export default function Projects() {
         </Reveal>
       </div>
 
-      <Timeline
-        labelledBy="projects-title"
-        stops={c.items.map((job) => ({
-          id: job.period,
-          content: (
-            <GlassCard as="article" className="job">
-              <header className="job__head">
-                <p className="job__period">{job.period}</p>
-                <h3>{job.role}</h3>
-                <p className="job__project">
-                  {job.project}{' '}
-                  <span>
-                    · {c.teamSize.replace('{n}', String(job.team))}
-                  </span>
-                </p>
-              </header>
-              <ul className="job__points">
-                {job.points.map((p) => (
-                  <li key={p}>{p}</li>
-                ))}
-              </ul>
-              <ul className="chips" aria-label={c.tech}>
-                {job.tech.map((x) => (
-                  <li key={x}>{x}</li>
-                ))}
-              </ul>
-            </GlassCard>
-          ),
-        }))}
+      <Journey
+        label={c.projectsTitle}
+        groups={[
+          {
+            id: 'projects',
+            stops: stops,
+          },
+        ]}
       />
+      </>)}
 
       <Reveal className="stack text-pane">
         <h3 className="stack__label">{c.stackLabel}</h3>

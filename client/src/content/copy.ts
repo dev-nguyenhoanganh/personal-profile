@@ -3,6 +3,7 @@
 // Voice: warm and personal. Vietnamese uses "mình" for me and "bạn" for the reader.
 
 import type { HobbyId } from '@/components/HobbyScene';
+import type { When } from '@/components/Journey';
 
 export const facts = {
   messenger: 'https://m.me/ldcapt',
@@ -25,7 +26,7 @@ export const facts = {
 };
 
 export type CareerItem = {
-  period: string;
+  when: When;
   role: string;
   project: string;
   points: string[];
@@ -221,7 +222,7 @@ const en = {
     tech: 'Technologies',
     items: [
       {
-        period: 'Oct 2023 — now',
+        when: { before: 'Oct', year: '2023', after: '— now' },
         role: 'Frontend lead',
         project: 'Healthcare management platform',
         points: [
@@ -234,7 +235,7 @@ const en = {
         team: 15,
       },
       {
-        period: 'Mar 2023 — Sep 2023',
+        when: { before: 'Mar', year: '2023', after: '— Sep 2023' },
         role: 'Frontend team leader',
         project: 'Real-estate content management system',
         points: [
@@ -246,7 +247,7 @@ const en = {
         team: 7,
       },
       {
-        period: 'Jan 2022 — Feb 2023',
+        when: { before: 'Jan', year: '2022', after: '— Feb 2023' },
         role: 'Frontend developer',
         project: 'CMS for a metaverse platform',
         points: [
@@ -259,7 +260,7 @@ const en = {
         team: 7,
       },
       {
-        period: 'Mar 2021 — Dec 2021',
+        when: { before: 'Mar', year: '2021', after: '— Dec 2021' },
         role: 'UI designer & tester',
         project: 'Point-of-sale system (Android)',
         points: [
@@ -272,7 +273,7 @@ const en = {
         team: 21,
       },
       {
-        period: 'Aug 2020 — Feb 2021',
+        when: { before: 'Aug', year: '2020', after: '— Feb 2021' },
         role: 'Mockup designer',
         project: 'Goods & components distribution system',
         points: [
@@ -544,11 +545,11 @@ const vi: Copy = {
     projectsNote: 'Xem chi tiết từng dự án',
     projectsTitle: 'Những dự án mình đã làm',
     stackLabel: 'Tech stack mình hay dùng',
-    teamSize: 'team size {n}',
+    teamSize: 'nhóm {n} người',
     tech: 'Tech stack',
     items: [
       {
-        period: '10/2023 — nay',
+        when: { before: 'Tháng 10', year: '2023', after: '— nay' },
         role: 'Frontend lead',
         project: 'Healthcare management platform',
         points: [
@@ -561,7 +562,7 @@ const vi: Copy = {
         team: 15,
       },
       {
-        period: '03/2023 — 09/2023',
+        when: { before: 'Tháng 3', year: '2023', after: '— 09/2023' },
         role: 'Frontend team leader',
         project: 'CMS cho dự án bất động sản',
         points: [
@@ -573,7 +574,7 @@ const vi: Copy = {
         team: 7,
       },
       {
-        period: '01/2022 — 02/2023',
+        when: { before: 'Tháng 1', year: '2022', after: '— 02/2023' },
         role: 'Frontend developer',
         project: 'CMS cho nền tảng Metaverse',
         points: [
@@ -586,7 +587,7 @@ const vi: Copy = {
         team: 7,
       },
       {
-        period: '03/2021 — 12/2021',
+        when: { before: 'Tháng 3', year: '2021', after: '— 12/2021' },
         role: 'UI designer & tester',
         project: 'POS system (Android)',
         points: [
@@ -599,7 +600,7 @@ const vi: Copy = {
         team: 21,
       },
       {
-        period: '08/2020 — 02/2021',
+        when: { before: 'Tháng 8', year: '2020', after: '— 02/2021' },
         role: 'Mockup designer',
         project: 'Hệ thống phân phối hàng hóa và linh kiện (distribution system)',
         points: [

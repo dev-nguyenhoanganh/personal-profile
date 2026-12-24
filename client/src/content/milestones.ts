@@ -1,6 +1,7 @@
 // Workplaces and schools on the Work page. The Vietnamese is the site owner's own writing, kept
 // word for word: don't edit, shorten or fix it. Only `en` is a translation. A school's title is just
 // its name, since the line below already has the major and the class year.
+import type { When } from '@/components/Journey';
 import type { Lang } from './copy';
 
 type Words = Record<Lang, string>;
@@ -9,7 +10,9 @@ export type Milestone = {
   // picks the round logo in logos.ts
   id: string;
   title: Words;
-  meta: Words;
+  when: When;
+  // the place, or what was studied
+  detail?: Words;
   note?: Words;
   classes?: { name: string; note?: Words }[];
 };
@@ -20,25 +23,29 @@ export const workplaces: Milestone[] = [
   {
     id: 'luvina-software',
     title: same('Frontend Developer at Luvina Software JSC.'),
-    meta: same('July 2021 - Present • Hanoi, Vietnam'),
+    when: { before: 'July', year: '2021', after: '- Present' },
+    detail: same('Hanoi, Vietnam'),
     note: same('Work with Adobe XD, Figma, React.js ...'),
   },
   {
     id: 'luvina-academy',
     title: same('Former Collaborator at Luvina Academy'),
-    meta: same('October 16, 2020 - July 2021 • Hanoi, Vietnam'),
+    when: { before: 'October 16', year: '2020', after: '- July 2021' },
+    detail: same('Hanoi, Vietnam'),
     note: same('Work with: Apache Tomcat, GlassFish, Java, Struts 2 Framework'),
   },
   {
     id: 'sanslab',
     title: same('Former Hardware Design Collaborator at Sanslab - Smart Application And Network System Lab'),
-    meta: same('December 2019 - September 2020 • Hanoi, Vietnam'),
+    when: { before: 'December', year: '2019', after: '- September 2020' },
+    detail: same('Hanoi, Vietnam'),
     note: same('Work with Altium Designer software, C Embedded Language and Electronic components'),
   },
   {
     id: 'minh-ha-group',
     title: same('Former Collaborator at MinhHaGroup'),
-    meta: same('July 17, 2019 - November 8, 2019 • Hanoi, Vietnam'),
+    when: { before: 'July 17', year: '2019', after: '- November 8, 2019' },
+    detail: same('Hanoi, Vietnam'),
     note: same('Work with Altium Designer software, C Embedded Language and Electronic components'),
   },
 ];
@@ -47,9 +54,10 @@ export const schools: Milestone[] = [
   {
     id: 'hust',
     title: { vi: 'Đại học Bách khoa Hà Nội', en: 'Hanoi University of Science and Technology' },
-    meta: {
-      vi: 'Cử nhân công nghệ Điện tử - Viễn thông • Class of 2020',
-      en: 'Bachelor of Electronics and Telecommunications Technology • Class of 2020',
+    when: { before: 'Class of', year: '2020' },
+    detail: {
+      vi: 'Cử nhân công nghệ Điện tử - Viễn thông',
+      en: 'Bachelor of Electronics and Telecommunications Technology',
     },
     note: {
       vi: `Những năm tháng đại học đã để lại trong mình nhiều kỷ niệm: có vui, có buồn, nhiều khi cũng trầm ngâm lặng nhìn cuộc sống ... Dần dà mình nhận ra được điểm mạnh của bản thân là gì, có được một hai người anh em kề vai sát cánh. Đây là quãng thời gian mình bắt đầu hiểu hơn về quy luật vận hành của cuộc đời, rằng:
@@ -71,7 +79,7 @@ And so my student days came to a close, along with my musings, with Covid, and w
   {
     id: 'nguyen-thi-minh-khai',
     title: same('Trường THPT Nguyễn Thị Minh Khai - Hà Nội'),
-    meta: same('Class of 2016'),
+    when: { before: 'Class of', year: '2016' },
     note: {
       vi: `Thanh xuân của mình thực sự đã khép lại ở nơi này.
 Nói thế nào nhỉ :v Đó là quãng đời mình nhớ nhất chăng? Hay phải gọi là không nỡ quên đây? :v
@@ -127,7 +135,7 @@ But I'll still remember the friend who dragged me down a path "full of sin" =))`
   {
     id: 'my-dinh-2',
     title: same('Trường THCS Mỹ Đình 2'),
-    meta: same('Class of 2013'),
+    when: { before: 'Class of', year: '2013' },
     note: {
       vi: `Để dễ nhớ về, mình sẽ đặt tên đây là "cột mốc".
 Vốn là một cậu nhóc thều thều thào, thân hình thì rệu rạo, học hành lại chẳng ra sao . . . Bước sang một môi trường mới, mình nghĩ rằng phần nhân cách này phải thay đổi đi thôi. Và thế là mình bắt đầu tập chống đẩy, gập bụng, lên xà . . . Tuy rằng nó không đem lại cho mình quá nhiều kết quả :v Nhưng cũng giúp mình có thêm chút sinh lực để tiếp tục lăn lộn với dòng đời.
@@ -141,7 +149,7 @@ A new environment and new friends, those 2 years were perhaps not long enough. M
   {
     id: 'me-tri-secondary',
     title: same('THCS Mễ Trì'),
-    meta: same('Class of 2011'),
+    when: { before: 'Class of', year: '2011' },
     note: {
       vi: `Ngoài những người bạn thời cấp 1, mình đã biết thêm một vài cậu bạn mới. Chơi với nhau cũng có thể gọi là thân vì cứ tới lớp thì chỉ mong tới giờ ra chơi để được cùng nhau lần mò tới sân trường. 2 cậu nhóc gầy nhom, lom khom dưới một khoảng trời đầy nắng :v
 Chơi nhiều quá nên đứa nào cũng đen như mực, nhưng mà không sao :v Da hạt dẻ nhìn mới cute mà, phải không? =))
@@ -157,7 +165,7 @@ It was the in-between time from primary to secondary school. My studies were ter
   {
     id: 'me-tri-primary',
     title: same('Trường Tiểu học Mễ Trì'),
-    meta: same('Class of 2009'),
+    when: { before: 'Class of', year: '2009' },
     note: {
       vi: `Cột mốc đầu đời, đánh dấu bước chuyển mình của một cậu nhóc nghịch ngợm, ham chơi, thích la cà :v
 Âu cũng là cái duyên, cái phận nên lận đận mấy thì cũng có cái hay của nó. Khi nhớ về quãng thời gian này, có một người mà mình sẽ không muốn quên đó là cô Liên - chủ nhiệm lớp mình từ Greade 4 đến Greade 5. Hồi đó mình khá chăm học, nên cũng dễ hiểu khi mình khá quý cô mà, phải không ạ? :v
@@ -179,7 +187,7 @@ We'll have so many things to look back on then, won't we :v`,
   {
     id: 'phu-kim',
     title: same('Tiểu học Phú Kim'),
-    meta: same('Class of 2006'),
+    when: { before: 'Class of', year: '2006' },
     note: {
       vi: `Ngôi trường làng thân thuộc, gắn với tuổi thơ của tớ :v
 Những trưa nắng gắt, bỏ bê giấc ngủ mà rủ nhau ra đồng :v Mấy đứa nhóc nghịch ngợm, quậy phá :v Rủ nhau chơi mấy trò ngây dại =)) Như là đốt đống rơm, đốt pháo :v Uýnh nhau rách áo, rách quần . . .
