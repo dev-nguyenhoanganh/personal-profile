@@ -2140,6 +2140,10 @@ a.card:hover {
   :is(.career, .projects) .section__head {
     margin-bottom: 16px;
   }
+  /* no room beside the title, so it would wrap to a line of its own */
+  .career .doodle {
+    display: none;
+  }
   .milestones + .milestones {
     margin-top: 28px;
   }

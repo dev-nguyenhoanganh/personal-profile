@@ -39,7 +39,7 @@ export default function Milestones({ kind, label, items }: { kind: Kind; label: 
                   )}
                 </span>
                 <div>
-                  <h4>{m.title}</h4>
+                  <h4>{m.title[lang]}</h4>
                   <p className="milestone__meta">{m.meta[lang]}</p>
                 </div>
               </header>

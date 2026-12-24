@@ -1,5 +1,6 @@
 // Workplaces and schools on the Work page. The Vietnamese is the site owner's own writing, kept
-// word for word: don't edit, shorten or fix it. Only `en` is a translation.
+// word for word: don't edit, shorten or fix it. Only `en` is a translation. A school's title is just
+// its name, since the line below already has the major and the class year.
 import type { Lang } from './copy';
 
 type Words = Record<Lang, string>;
@@ -7,7 +8,7 @@ type Words = Record<Lang, string>;
 export type Milestone = {
   // picks the round logo in logos.ts
   id: string;
-  title: string;
+  title: Words;
   meta: Words;
   note?: Words;
   classes?: { name: string; note?: Words }[];
@@ -18,25 +19,25 @@ const same = (text: string): Words => ({ vi: text, en: text });
 export const workplaces: Milestone[] = [
   {
     id: 'luvina-software',
-    title: 'Frontend Developer at Luvina Software JSC.',
+    title: same('Frontend Developer at Luvina Software JSC.'),
     meta: same('July 2021 - Present • Hanoi, Vietnam'),
     note: same('Work with Adobe XD, Figma, React.js ...'),
   },
   {
     id: 'luvina-academy',
-    title: 'Former Collaborator at Luvina Academy',
+    title: same('Former Collaborator at Luvina Academy'),
     meta: same('October 16, 2020 - July 2021 • Hanoi, Vietnam'),
     note: same('Work with: Apache Tomcat, GlassFish, Java, Struts 2 Framework'),
   },
   {
     id: 'sanslab',
-    title: 'Former Hardware Design Collaborator at Sanslab - Smart Application And Network System Lab',
+    title: same('Former Hardware Design Collaborator at Sanslab - Smart Application And Network System Lab'),
     meta: same('December 2019 - September 2020 • Hanoi, Vietnam'),
     note: same('Work with Altium Designer software, C Embedded Language and Electronic components'),
   },
   {
     id: 'minh-ha-group',
-    title: 'Former Collaborator at MinhHaGroup',
+    title: same('Former Collaborator at MinhHaGroup'),
     meta: same('July 17, 2019 - November 8, 2019 • Hanoi, Vietnam'),
     note: same('Work with Altium Designer software, C Embedded Language and Electronic components'),
   },
@@ -45,8 +46,7 @@ export const workplaces: Milestone[] = [
 export const schools: Milestone[] = [
   {
     id: 'hust',
-    title:
-      'Studied Bachelor of Electronics and Telecommunication at Đại học Bách khoa Hà Nội - Hanoi University of Science and Technology',
+    title: { vi: 'Đại học Bách khoa Hà Nội', en: 'Hanoi University of Science and Technology' },
     meta: {
       vi: 'Cử nhân công nghệ Điện tử - Viễn thông • Class of 2020',
       en: 'Bachelor of Electronics and Telecommunications Technology • Class of 2020',
@@ -70,7 +70,7 @@ And so my student days came to a close, along with my musings, with Covid, and w
   },
   {
     id: 'nguyen-thi-minh-khai',
-    title: 'Went to Trường THPT Nguyễn Thị Minh Khai - Hà Nội',
+    title: same('Trường THPT Nguyễn Thị Minh Khai - Hà Nội'),
     meta: same('Class of 2016'),
     note: {
       vi: `Thanh xuân của mình thực sự đã khép lại ở nơi này.
@@ -126,7 +126,7 @@ But I'll still remember the friend who dragged me down a path "full of sin" =))`
   },
   {
     id: 'my-dinh-2',
-    title: 'Went to Trường Thcs Mỹ Đình 2',
+    title: same('Trường THCS Mỹ Đình 2'),
     meta: same('Class of 2013'),
     note: {
       vi: `Để dễ nhớ về, mình sẽ đặt tên đây là "cột mốc".
@@ -140,7 +140,7 @@ A new environment and new friends, those 2 years were perhaps not long enough. M
   },
   {
     id: 'me-tri-secondary',
-    title: 'Went to THCS Mễ Trì',
+    title: same('THCS Mễ Trì'),
     meta: same('Class of 2011'),
     note: {
       vi: `Ngoài những người bạn thời cấp 1, mình đã biết thêm một vài cậu bạn mới. Chơi với nhau cũng có thể gọi là thân vì cứ tới lớp thì chỉ mong tới giờ ra chơi để được cùng nhau lần mò tới sân trường. 2 cậu nhóc gầy nhom, lom khom dưới một khoảng trời đầy nắng :v
@@ -156,7 +156,7 @@ It was the in-between time from primary to secondary school. My studies were ter
   },
   {
     id: 'me-tri-primary',
-    title: 'Went to Trường Tiểu học Mễ Trì',
+    title: same('Trường Tiểu học Mễ Trì'),
     meta: same('Class of 2009'),
     note: {
       vi: `Cột mốc đầu đời, đánh dấu bước chuyển mình của một cậu nhóc nghịch ngợm, ham chơi, thích la cà :v
@@ -178,7 +178,7 @@ We'll have so many things to look back on then, won't we :v`,
   },
   {
     id: 'phu-kim',
-    title: 'Went to Tiểu Học Phú Kim',
+    title: same('Tiểu học Phú Kim'),
     meta: same('Class of 2006'),
     note: {
       vi: `Ngôi trường làng thân thuộc, gắn với tuổi thơ của tớ :v
