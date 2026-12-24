@@ -1,12 +1,10 @@
 import { useLang } from '@/i18n';
-import { href } from '@/router';
 import Reveal from '@/components/Reveal';
-import HobbyPhoto from '@/components/HobbyPhoto';
+import HobbySlider from '@/components/HobbySlider';
 import Doodle from '@/components/Doodle';
 
-// Home: the things I do away from the screen, one glass card each with one of the owner's
-// photos. Only the heading sits on a pane; the cards stand on the background on their own,
-// so there is no glass inside glass.
+// Home: the things I do away from the screen. The heading pane puts the title and the lead side
+// by side so the words fill it; the hobbies themselves take turns on the slider below.
 export default function Hobbies() {
   const { t } = useLang();
   const h = t.explore.hobbies;
@@ -17,32 +15,15 @@ export default function Hobbies() {
           {h.title}
           <Doodle kind="leaf" />
         </h2>
-        {h.lead.map((p) => (
-          <p key={p} className="hobbies__lead">
-            {p}
-          </p>
-        ))}
+        <div className="hobbies__lead">
+          {h.lead.map((p) => (
+            <p key={p}>{p}</p>
+          ))}
+        </div>
       </Reveal>
-      <ul className="hobbies__grid">
-        {h.items.map((item, i) => (
-          <li key={item.id} className="hobby">
-            <Reveal delay={i * 0.08} className="hobby__inner">
-              <HobbyPhoto id={item.id} alt={item.alt} />
-              <h3 className="hobby__title">{item.title}</h3>
-              {item.body.map((p) => (
-                <p key={p} className="hobby__text">
-                  {p}
-                </p>
-              ))}
-              {item.link && (
-                <a className="hobby__link" href={href(item.link)}>
-                  {h.more} <span aria-hidden="true">→</span>
-                </a>
-              )}
-            </Reveal>
-          </li>
-        ))}
-      </ul>
+      <Reveal delay={0.1}>
+        <HobbySlider items={h.items} label={h.title} labels={{ prev: h.prev, next: h.next, more: h.more }} />
+      </Reveal>
     </section>
   );
 }

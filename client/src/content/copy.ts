@@ -2,7 +2,7 @@
 // Shared, untranslated facts (links, tech names) live in `facts`.
 // Voice: warm and personal. Vietnamese uses "mình" for me and "bạn" for the reader.
 
-import type { HobbyId } from '@/components/HobbyPhoto';
+import type { Hobby } from '@/components/HobbySlider';
 
 export const facts = {
   github: 'https://github.com/dev-nguyenhoanganh',
@@ -97,15 +97,15 @@ const en = {
     ],
   },
   explore: {
-    eyebrow: 'Come on in',
-    title: 'Pick a room, any room',
     hobbies: {
-      title: 'The things I love',
+      title: 'Little patches of sky outside of work',
       lead: [
         'Some days I just want to step away from the screen, head outside and spend time on the things I love.',
         'A bit of movement, a long trip, a camera by my side, or simply an afternoon walk with nowhere in particular to go. Those simple things help me find my balance again and enjoy life in my own way.',
       ],
       more: 'See more',
+      prev: 'Previous hobby',
+      next: 'Next hobby',
       items: [
         {
           id: 'running',
@@ -148,16 +148,33 @@ const en = {
           ],
           link: '',
         },
-      ] as { id: HobbyId; title: string; alt: string; body: string[]; link: string }[],
+        {
+          id: 'music',
+          title: 'Music',
+          alt: 'Two red spider lilies in the sun',
+          body: [
+            'Music has helped me live a little slower, without being swept up in the whirl of time and the clutter of life.',
+            'I only need to stop for a song and, just like that, my heart is at peace again. Strange, when you think about it ...',
+          ],
+          link: '/writing/100daystil-day-13-ve-gu-am-nhac-cua-minh',
+        },
+        // no words here on purpose: the blog behind the link does the talking
+        {
+          id: 'writing',
+          title: 'Writing',
+          alt: 'Writing by hand at a classroom desk, head bent over the page',
+          body: [],
+          link: '/writing',
+        },
+      ] as Hobby[],
     },
+    // one line per page, used in the meta description (seo.ts)
     tiles: {
       story: 'How a quiet kid who loved circuit boards ended up writing code for a living.',
       work: 'What I’ve built over six years, and how we might build something together.',
-      photography: 'Tokyo at dusk, the Alps at sunset, and small moments I didn’t want to forget.',
       mountains: 'Notes from the trail: Fuji, Tateyama, Yên Tử, Tà Chì Nhù, Bạch Mộc, Lùng Cúng, Hàm Lợn.',
       writing: 'Silence Times, the little blog where I used to think out loud.',
     },
-    open: 'Step inside',
   },
   gallery: {
     count: 'photos',
@@ -458,15 +475,15 @@ const vi: Copy = {
     ],
   },
   explore: {
-    eyebrow: 'Mời bạn vào chơi',
-    title: 'Bạn muốn ghé góc nào trước?',
     hobbies: {
-      title: 'Những điều mình yêu',
+      title: 'Những khoảng trời riêng bên ngoài công việc',
       lead: [
         'Có những ngày mình muốn rời khỏi màn hình máy tính, bước ra ngoài và dành thời gian cho những điều mình thích.',
         'Một chút vận động, một chuyến đi xa, chiếc máy ảnh mang theo bên mình hay đơn giản là một buổi chiều đi bộ không cần điểm đến. Những điều bình dị ấy giúp mình tìm lại sự cân bằng và tận hưởng cuộc sống theo cách riêng.',
       ],
       more: 'Xem thêm',
+      prev: 'Sở thích trước',
+      next: 'Sở thích tiếp theo',
       items: [
         {
           id: 'running',
@@ -509,16 +526,32 @@ const vi: Copy = {
           ],
           link: '',
         },
+        {
+          id: 'music',
+          title: 'Nghe nhạc',
+          alt: 'Hai bông bỉ ngạn đỏ trong nắng',
+          body: [
+            'Âm nhạc đã giúp mình sống chậm hơn, không bị cuốn vào vòng xoáy của thời gian, và những bộn bề cuộc sống.',
+            'Chỉ cần nghỉ chân nghe một bản nhạc, tự dưng tâm hồn lại được bình an trở lại, kể ra thì cũng lạ kỳ thật nhỉ ...',
+          ],
+          link: '/writing/100daystil-day-13-ve-gu-am-nhac-cua-minh',
+        },
+        // no words here on purpose: the blog behind the link does the talking
+        {
+          id: 'writing',
+          title: 'Viết lách',
+          alt: 'Cúi đầu viết tay trên bàn trong lớp học',
+          body: [],
+          link: '/writing',
+        },
       ],
     },
     tiles: {
       story: 'Một cậu bé ít nói, mê mạch điện, rồi lại thành người viết code như thế nào.',
       work: 'Sáu năm qua mình đã làm những gì, và biết đâu mình có thể cùng bạn làm gì đó.',
-      photography: 'Tokyo lúc chạng vạng, dãy Alps lúc hoàng hôn, và những khoảnh khắc nhỏ mình không muốn quên.',
       mountains: 'Ghi chép trên đường mòn: Phú Sĩ, Tateyama, Yên Tử, Tà Chì Nhù, Bạch Mộc, Lùng Cúng, Hàm Lợn.',
       writing: 'Silence Times, cái blog nhỏ ngày xưa mình hay ngồi viết cho chính mình.',
     },
-    open: 'Vào xem',
   },
   gallery: {
     count: 'bức ảnh',

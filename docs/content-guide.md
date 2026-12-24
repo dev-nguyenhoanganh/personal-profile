@@ -94,7 +94,7 @@ Cũng nên tránh một đoạn ôm quá nhiều chủ đề. Mỗi đoạn ch�
 
 | Phần | Kể điều gì | Đường dẫn |
 |---|---|---|
-| **Home** | Mình là ai ở thời điểm này: lời chào, cách nhìn cuộc sống, điều mình yêu, vài tấm ảnh, lời mời khám phá | `/` |
+| **Home** | Mình là ai ở thời điểm này: lời chào, cách nhìn cuộc sống, điều mình yêu, vài tấm ảnh | `/` |
 | **Hành trình** | "Những năm tháng đã qua", kể theo giai đoạn trưởng thành. Mỗi chương là một câu chuyện hoặc một thay đổi trong suy nghĩ, không kể kiểu CV theo năm | `/story` |
 | **Những điều mình yêu: Nhiếp ảnh** | Vì sao mình cầm máy, điều gì khiến mình dừng lại bấm máy | `/photography` |
 | **Những điều mình yêu: Ngoài kia** | Chạy bộ, leo núi và những cuộc gặp gỡ trên đường | `/mountains` |
