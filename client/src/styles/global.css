@@ -812,7 +812,7 @@ a {
 
 /* Career extras */
 .career__extra {
-  margin-top: 56px;
+  margin-top: 40px;
   color: var(--ink-2);
 }
 .side h3 {
@@ -2243,49 +2243,47 @@ a.card:hover {
   aspect-ratio: 1;
 }
 
-/* workplaces above the projects and schools below them, each a timeline with a round logo per stop */
-.journey {
-  margin-bottom: clamp(32px, 5vh, 48px);
+/* workplaces, then schools: cards on the same timeline as the projects */
+.career .section__head {
+  grid-template-columns: 1fr;
+  margin-bottom: 22px;
 }
-.study {
-  margin-top: 56px;
+.career__more {
+  margin-top: 12px;
 }
-.journey__note {
-  margin-top: 28px;
-  padding-top: 20px;
-  border-top: 1px solid var(--line);
-  color: var(--ink-3);
-  font-size: 0.95rem;
+.milestones + .milestones {
+  margin-top: 40px;
 }
-.milestones > .eyebrow {
-  margin-bottom: 20px;
+/* a heading for its group: bigger than the card titles, smaller than the section title */
+.career .milestones__label {
+  width: fit-content;
+  margin: 0 0 16px;
+  padding: 12px 24px;
+  font-size: 1.5rem;
+  line-height: 1.3;
 }
-.milestones__list {
-  margin: 0;
-  padding: 0;
-  list-style: none;
+/* the dot sits level with the first line of the title */
+.milestones .timeline__dot {
+  top: 32px;
 }
 .milestone {
-  position: relative;
+  padding: 24px;
+}
+/* long reading: these cards let less of the ribbon through, so the text keeps 4.5:1 over it */
+:is(.career, .projects) :is(.milestone, .job, .text-pane) {
+  --lg-card: rgb(255 255 255 / 0.66);
+  --lg-card-2: rgb(255 255 255 / 0.56);
+}
+:root[data-theme='dark'] :is(.career, .projects) :is(.milestone, .job, .text-pane) {
+  --lg-card: rgb(30 25 22 / 0.84);
+  --lg-card-2: rgb(30 25 22 / 0.78);
+}
+/* the logo is centred beside the title and date; the writing gets the full width below them */
+.milestone__head {
   display: grid;
   grid-template-columns: 48px minmax(0, 1fr);
   gap: 16px;
-  padding-bottom: 28px;
-}
-.milestone:last-child {
-  padding-bottom: 0;
-}
-/* the rail runs from one logo to the next and stops at the last one */
-.milestone:not(:last-child)::before {
-  content: '';
-  position: absolute;
-  left: 23px;
-  top: 54px;
-  bottom: 6px;
-  width: 2px;
-  border-radius: 2px;
-  background: linear-gradient(var(--dusk), var(--haze));
-  opacity: 0.5;
+  align-items: center;
 }
 .milestone__logo {
   display: grid;
@@ -2313,17 +2311,18 @@ a.card:hover {
 .milestone h4 {
   margin: 0;
   font-size: 1.15rem;
-  line-height: 1.4;
+  line-height: 1.35;
 }
 .milestone__meta {
-  margin: 4px 0 0;
-  color: var(--ink-3);
+  margin: 2px 0 0;
+  color: var(--ink-2);
   font-size: 0.95rem;
+  line-height: 1.45;
 }
 /* the line breaks are part of the writing */
 .milestone__note {
-  max-width: 68ch;
-  margin: 10px 0 0;
+  max-width: 72ch;
+  margin: 14px 0 0;
   color: var(--ink-2);
   white-space: pre-line;
 }
@@ -2338,85 +2337,74 @@ a.card:hover {
   margin-top: 2px;
 }
 .milestone .chips {
-  margin-top: 10px;
+  margin-top: 14px;
 }
 
-/* phones: the logo sits beside the title only and the writing runs the full width under it, with
-   a short piece of rail between stops; panes line up with the header bar */
+/* phones: less padding around everything, so the writing gets the width; panes line up with
+   the header bar */
 @media (max-width: 700px) {
-  .section:is(.work, .career) {
+  .section:is(.work, .career, .projects) {
     padding-inline: 12px;
   }
-  .section.career {
-    padding-block: 48px 64px;
+  .section:is(.career, .projects) {
+    padding-block: 40px;
   }
-  .career .text-pane {
+  :is(.career, .projects) .text-pane:not(.milestones__label) {
     padding: 18px 16px;
   }
-  .career .section__head {
-    margin-bottom: 20px;
+  :is(.career, .projects) .section__head {
+    margin-bottom: 16px;
   }
-  .journey {
-    margin-bottom: 20px;
+  .milestones + .milestones {
+    margin-top: 28px;
   }
-  .journey__note {
-    margin-top: 18px;
-    padding-top: 14px;
-  }
-  .study,
-  .career__extra {
-    margin-top: 20px;
-  }
-  .milestones > .eyebrow {
-    margin-bottom: 14px;
+  .career .milestones__label {
+    margin-bottom: 12px;
+    padding: 10px 16px;
+    font-size: 1.3rem;
   }
   .milestone {
-    grid-template-columns: 40px minmax(0, 1fr);
-    gap: 0 12px;
-    align-items: start;
-    padding-bottom: 34px;
+    padding: 16px 14px;
   }
-  .milestone:not(:last-child)::before {
-    left: 19px;
-    top: auto;
-    bottom: 6px;
-    height: 20px;
+  .milestone__head {
+    grid-template-columns: 40px minmax(0, 1fr);
+    gap: 12px;
   }
   .milestone__logo {
-    grid-row: 1 / span 2;
     width: 40px;
     height: 40px;
-  }
-  .milestone__body {
-    display: contents;
   }
   .milestone h4 {
     font-size: 1.05rem;
     line-height: 1.3;
   }
   .milestone__meta {
-    margin-top: 2px;
     font-size: 0.88rem;
-    line-height: 1.4;
   }
-  .milestone__body > :is(.milestone__note, .milestone__classes, .chips) {
-    grid-column: 1 / -1;
+  .milestone__note {
+    margin-top: 10px;
   }
-  .career .timeline {
-    gap: 14px;
-    padding-left: 20px;
+  :is(.career, .projects) .timeline {
+    gap: 12px;
+    padding-left: 18px;
   }
-  .career .timeline__rail {
-    left: 5px;
+  :is(.career, .projects) .timeline__rail {
+    left: 4px;
   }
-  .career .timeline__dot {
-    left: -20px;
-    top: 24px;
+  .timeline .timeline__dot {
+    left: -19px;
+    top: 30px;
     width: 12px;
     height: 12px;
   }
-  .career .job {
-    padding: 18px 16px;
+  .career .milestones .timeline__dot {
+    top: 21px;
+  }
+  .projects .timeline .timeline__dot {
+    top: 22px;
+  }
+  .projects .job {
+    padding: 16px 14px;
   }
 }
 

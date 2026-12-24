@@ -245,12 +245,13 @@ const en = {
     email: 'Email me',
   },
   career: {
-    eyebrow: '2019 — now',
+    eyebrow: '2006 — now',
     title: 'The road so far',
     lede: 'I started by drawing mockups and slowly took on more: building, testing, then looking after a team. Each step taught me one more piece of how good products get made.',
     workLabel: 'Places I’ve worked',
     studyLabel: 'Schools I went to',
-    projectsNote: 'Each project in detail is right below.',
+    projectsNote: 'See each project in detail',
+    projectsTitle: 'Projects I’ve worked on',
     teamSize: 'team of {n}',
     tech: 'Technologies',
     items: [
@@ -602,12 +603,13 @@ const vi: Copy = {
     email: 'Gửi email cho mình',
   },
   career: {
-    eyebrow: '2019 — nay',
+    eyebrow: '2006 — nay',
     title: 'Chặng đường đã qua',
     lede: 'Mình bắt đầu từ việc làm mockup, rồi dần nhận thêm: code, test, rồi lead cả một team. Mỗi chặng dạy mình thêm một mảnh ghép để làm ra một sản phẩm tốt.',
     workLabel: 'Những nơi mình đã làm việc',
     studyLabel: 'Những ngôi trường mình đã học',
-    projectsNote: 'Chi tiết từng dự án nằm ngay bên dưới.',
+    projectsNote: 'Xem chi tiết từng dự án',
+    projectsTitle: 'Những dự án mình đã làm',
     teamSize: 'team size {n}',
     tech: 'Tech stack',
     items: [

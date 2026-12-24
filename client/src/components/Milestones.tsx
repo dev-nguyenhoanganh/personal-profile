@@ -1,5 +1,7 @@
 import type { Milestone } from '@/content/milestones';
 import { logos } from '@/content/logos';
+import { GlassCard } from '@/components/Glass';
+import Timeline from '@/components/Timeline';
 import { useLang } from '@/i18n';
 import { asset } from '@/asset';
 
@@ -11,30 +13,36 @@ const placeholder: Record<Kind, string> = {
   study: 'M2.5 9.5 12 5l9.5 4.5L12 14zM6.5 11.5V16c1.6 1.4 3.5 2 5.5 2s3.9-.6 5.5-2v-4.5M21.5 9.5V15',
 };
 
-// A small timeline with a round logo at each stop.
+// Workplaces or schools on a timeline, each card headed by a round logo beside its title.
 export default function Milestones({ kind, label, items }: { kind: Kind; label: string; items: Milestone[] }) {
   const { lang } = useLang();
   const labelId = `milestones-${kind}`;
   return (
     <div className="milestones">
-      <h3 id={labelId} className="eyebrow">
+      <h3 id={labelId} className="milestones__label text-pane">
         {label}
       </h3>
-      <ol className="milestones__list" aria-labelledby={labelId}>
-        {items.map((m) => (
-          <li key={m.id} className="milestone">
-            <span className="milestone__logo" aria-hidden="true">
-              {logos[m.id] ? (
-                <img src={asset(logos[m.id])} alt="" width={48} height={48} loading="lazy" />
-              ) : (
-                <svg viewBox="0 0 24 24" width="22" height="22">
-                  <path d={placeholder[kind]} />
-                </svg>
-              )}
-            </span>
-            <div className="milestone__body">
-              <h4>{m.title}</h4>
-              <p className="milestone__meta">{m.meta[lang]}</p>
+      <Timeline
+        labelledBy={labelId}
+        stops={items.map((m) => ({
+          id: m.id,
+          content: (
+            <GlassCard as="article" className="milestone">
+              <header className="milestone__head">
+                <span className="milestone__logo" aria-hidden="true">
+                  {logos[m.id] ? (
+                    <img src={asset(logos[m.id])} alt="" width={48} height={48} loading="lazy" />
+                  ) : (
+                    <svg viewBox="0 0 24 24" width="22" height="22">
+                      <path d={placeholder[kind]} />
+                    </svg>
+                  )}
+                </span>
+                <div>
+                  <h4>{m.title}</h4>
+                  <p className="milestone__meta">{m.meta[lang]}</p>
+                </div>
+              </header>
               {m.note && <p className="milestone__note">{m.note[lang]}</p>}
               {m.classes && (
                 <ul className={m.classes.some((c) => c.note) ? 'milestone__classes' : 'chips'}>
@@ -52,10 +60,10 @@ export default function Milestones({ kind, label, items }: { kind: Kind; label: 
                   ))}
                 </ul>
               )}
-            </div>
-          </li>
-        ))}
-      </ol>
+            </GlassCard>
+          ),
+        }))}
+      />
     </div>
   );
 }

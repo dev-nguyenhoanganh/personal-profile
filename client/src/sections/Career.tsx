@@ -1,20 +1,13 @@
-import { useRef } from 'react';
-import { motion, useScroll, useSpring } from 'motion/react';
 import { useLang } from '@/i18n';
 import { schools, workplaces } from '@/content/milestones';
-import { GlassCard } from '@/components/Glass';
 import Reveal from '@/components/Reveal';
 import Milestones from '@/components/Milestones';
 import Doodle from '@/components/Doodle';
 
-// Workplaces at a glance, then the projects on a timeline whose rail fills as you scroll
-// through it, then schools and languages.
+// Workplaces, then schools, on one road back in time. The projects have their own section below.
 export default function Career() {
   const { t } = useLang();
   const c = t.career;
-  const ref = useRef<HTMLOListElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 70%', 'end 60%'] });
-  const fill = useSpring(scrollYProgress, { stiffness: 120, damping: 30 });
 
   return (
     <section id="career" className="section career" aria-labelledby="career-title">
@@ -24,55 +17,14 @@ export default function Career() {
           <h2 id="career-title" className="doodled">{c.title}
             <Doodle kind="squiggle" />
           </h2>
-        </Reveal>
-        <Reveal delay={0.1}>
-          <p className="lede">{c.lede}</p>
+          <p className="career__more">
+            <a href="#projects">{c.projectsNote}</a>
+          </p>
         </Reveal>
       </div>
 
-      <Reveal className="journey text-pane">
-        <Milestones kind="work" label={c.workLabel} items={workplaces} />
-        <p className="journey__note">{c.projectsNote}</p>
-      </Reveal>
-
-      <ol className="timeline" ref={ref}>
-        <div className="timeline__rail" aria-hidden="true">
-          <motion.div className="timeline__fill" style={{ scaleY: fill }} />
-        </div>
-        {c.items.map((job) => (
-          <li key={job.period} className="timeline__item">
-            <span className="timeline__dot" aria-hidden="true" />
-            <Reveal>
-              <GlassCard as="article" className="job">
-                <header className="job__head">
-                  <p className="job__period">{job.period}</p>
-                  <h3>{job.role}</h3>
-                  <p className="job__project">
-                    {job.project}{' '}
-                    <span>
-                      · {c.teamSize.replace('{n}', String(job.team))}
-                    </span>
-                  </p>
-                </header>
-                <ul className="job__points">
-                  {job.points.map((p) => (
-                    <li key={p}>{p}</li>
-                  ))}
-                </ul>
-                <ul className="chips" aria-label={c.tech}>
-                  {job.tech.map((x) => (
-                    <li key={x}>{x}</li>
-                  ))}
-                </ul>
-              </GlassCard>
-            </Reveal>
-          </li>
-        ))}
-      </ol>
-
-      <Reveal className="study text-pane">
-        <Milestones kind="study" label={c.studyLabel} items={schools} />
-      </Reveal>
+      <Milestones kind="work" label={c.workLabel} items={workplaces} />
+      <Milestones kind="study" label={c.studyLabel} items={schools} />
 
       <div className="career__extra text-pane">
         <Reveal>
