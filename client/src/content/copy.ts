@@ -2,7 +2,7 @@
 // Shared, untranslated facts (links, tech names) live in `facts`.
 // Voice: warm and personal. Vietnamese uses "mình" for me and "bạn" for the reader.
 
-import type { HobbyId } from '@/components/HobbyPhoto';
+import type { Hobby } from '@/components/HobbySlider';
 
 export const facts = {
   github: 'https://github.com/dev-nguyenhoanganh',
@@ -104,6 +104,8 @@ const en = {
         'A bit of movement, a long trip, a camera by my side, or simply an afternoon walk with nowhere in particular to go. Those simple things help me find my balance again and enjoy life in my own way.',
       ],
       more: 'See more',
+      prev: 'Previous hobby',
+      next: 'Next hobby',
       items: [
         {
           id: 'running',
@@ -146,7 +148,7 @@ const en = {
           ],
           link: '',
         },
-      ] as { id: HobbyId; title: string; alt: string; body: string[]; link: string }[],
+      ] as Hobby[],
     },
     // one line per page, used in the meta description (seo.ts)
     tiles: {
@@ -462,6 +464,8 @@ const vi: Copy = {
         'Một chút vận động, một chuyến đi xa, chiếc máy ảnh mang theo bên mình hay đơn giản là một buổi chiều đi bộ không cần điểm đến. Những điều bình dị ấy giúp mình tìm lại sự cân bằng và tận hưởng cuộc sống theo cách riêng.',
       ],
       more: 'Xem thêm',
+      prev: 'Sở thích trước',
+      next: 'Sở thích tiếp theo',
       items: [
         {
           id: 'running',
