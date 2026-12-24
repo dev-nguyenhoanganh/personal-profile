@@ -32,7 +32,7 @@ export default function Milestones({ kind, label, items }: { kind: Kind; label: 
                 </svg>
               )}
             </span>
-            <div>
+            <div className="milestone__body">
               <h4>{m.title}</h4>
               <p className="milestone__meta">{m.meta[lang]}</p>
               {m.note && <p className="milestone__note">{m.note[lang]}</p>}
