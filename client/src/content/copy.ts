@@ -97,8 +97,6 @@ const en = {
     ],
   },
   explore: {
-    eyebrow: 'Come on in',
-    title: 'Pick a room, any room',
     hobbies: {
       title: 'The things I love',
       lead: [
@@ -146,14 +144,13 @@ const en = {
         },
       ] as { id: HobbyId; title: string; body: string[]; link: string }[],
     },
+    // one line per page, used in the meta description (seo.ts)
     tiles: {
       story: 'How a quiet kid who loved circuit boards ended up writing code for a living.',
       work: 'What I’ve built over six years, and how we might build something together.',
-      photography: 'Tokyo at dusk, the Alps at sunset, and small moments I didn’t want to forget.',
       mountains: 'Notes from the trail: Fuji, Tateyama, Yên Tử, Tà Chì Nhù, Bạch Mộc, Lùng Cúng, Hàm Lợn.',
       writing: 'Silence Times, the little blog where I used to think out loud.',
     },
-    open: 'Step inside',
   },
   gallery: {
     count: 'photos',
@@ -454,8 +451,6 @@ const vi: Copy = {
     ],
   },
   explore: {
-    eyebrow: 'Mời bạn vào chơi',
-    title: 'Bạn muốn ghé góc nào trước?',
     hobbies: {
       title: 'Những điều mình yêu',
       lead: [
@@ -506,11 +501,9 @@ const vi: Copy = {
     tiles: {
       story: 'Một cậu bé ít nói, mê mạch điện, rồi lại thành người viết code như thế nào.',
       work: 'Sáu năm qua mình đã làm những gì, và biết đâu mình có thể cùng bạn làm gì đó.',
-      photography: 'Tokyo lúc chạng vạng, dãy Alps lúc hoàng hôn, và những khoảnh khắc nhỏ mình không muốn quên.',
       mountains: 'Ghi chép trên đường mòn: Phú Sĩ, Tateyama, Yên Tử, Tà Chì Nhù, Bạch Mộc, Lùng Cúng, Hàm Lợn.',
       writing: 'Silence Times, cái blog nhỏ ngày xưa mình hay ngồi viết cho chính mình.',
     },
-    open: 'Vào xem',
   },
   gallery: {
     count: 'bức ảnh',
