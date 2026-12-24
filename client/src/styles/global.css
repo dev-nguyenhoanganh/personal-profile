@@ -1909,45 +1909,7 @@ a.card:hover {
   aspect-ratio: 1;
 }
 
-/* Work page: a list of years, then one stop after another with its title over a very large year
-   and the writing beside it (Journey) */
-.career .section__head {
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  margin-bottom: 24px;
-}
-/* a round button that hangs over the edge of the heading */
-.career__more {
-  display: grid;
-  place-content: center;
-  justify-items: center;
-  gap: 4px;
-  width: 144px;
-  height: 144px;
-  margin-block: -16px;
-  padding: 16px;
-  border-radius: 50%;
-  background: var(--dusk);
-  color: var(--on-accent);
-  font-weight: 700;
-  line-height: 1.3;
-  text-align: center;
-  text-decoration: none;
-  transition: transform 0.3s var(--ease);
-}
-.career__more:hover {
-  transform: scale(1.04);
-}
-.career__more svg {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.career .section__head {
-  z-index: 1;
-}
+/* Work page: a photo beside a row of year cards (Slides) */
 /* long reading: these panes let less of the ribbon through, so the text keeps 4.5:1 over it */
 :is(.career, .projects) .text-pane {
   --lg-card: rgb(255 255 255 / 0.66);
@@ -1957,449 +1919,75 @@ a.card:hover {
   --lg-card: rgb(30 25 22 / 0.84);
   --lg-card-2: rgb(30 25 22 / 0.78);
 }
-.journey {
-  display: grid;
-  grid-template-columns: 56px minmax(0, 1fr);
-  gap: 48px;
-  padding: 40px;
-}
-.journey__index {
-  position: sticky;
-  top: 40px;
-  align-self: start;
-  display: grid;
-  gap: 24px;
-}
-.journey__index ul {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.journey__index a {
-  display: block;
-  padding-block: 6px;
-  color: var(--ink-2);
-  font-size: 1rem;
-  line-height: 1.5;
-  text-decoration: none;
-  font-variant-numeric: tabular-nums;
-}
-.journey__index a:hover {
-  color: var(--dusk);
-}
-.journey__index [aria-current] {
-  color: var(--ink);
-  font-weight: 800;
-}
-.journey__groups {
-  display: grid;
-  gap: 96px;
-}
-.journey__label {
-  margin: 0 0 40px;
-  color: var(--dusk);
-  font-size: 1.25rem;
-  line-height: 1.5;
-}
-.journey__stops {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  display: grid;
-  gap: 72px;
-}
-.journey__stop {
-  scroll-margin-top: 40px;
-}
-.journey__row {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
-  gap: 56px;
-}
-/* the title and year stay in view while a long entry goes by */
-.journey__head {
-  position: sticky;
-  top: 40px;
-  align-self: start;
-}
-.journey__head h4 {
-  margin: 0;
-  font-size: 1.75rem;
-  font-weight: 600;
-  line-height: 1.25;
-  text-wrap: balance;
-}
-.journey__detail {
-  margin: 8px 0 0;
-  color: var(--ink-2);
-  line-height: 1.5;
-}
-.journey__when {
-  margin: 24px 0 0;
-  color: var(--ink-2);
-  line-height: 1.5;
-}
-.journey__when span {
-  display: block;
-}
-.journey__when strong {
-  display: block;
-  margin-left: -0.04em;
-  color: var(--ink);
-  font-size: 6.5rem;
-  font-weight: 500;
-  line-height: 1;
-  letter-spacing: -0.05em;
-}
-/* the writing sits where a picture would, with the logo over its corner */
-.journey__body {
-  grid-area: 1 / 2;
-  display: grid;
-  align-content: center;
-  padding: 32px;
-  border-radius: 16px;
-  background: color-mix(in srgb, var(--dusk) 8%, transparent);
-}
-.journey__logo {
-  grid-area: 1 / 2;
-  margin: 32px 0 0 -40px;
-  display: grid;
-  place-items: center;
-  width: 80px;
-  height: 80px;
-  overflow: hidden;
-  border-radius: 50%;
-  background: var(--night-2);
-  color: var(--dusk);
-}
-.journey__body:not(:last-child) {
-  padding-left: 64px;
-}
-.journey__logo img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.journey__logo svg {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.25;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.journey__body > * {
-  margin-block: 0;
-}
-.journey__body > * + .chips,
-.journey__body > * + .journey__classes {
-  margin-top: 24px;
-}
-.journey__points {
-  padding-left: 18px;
-  color: var(--ink-2);
-}
-.journey__points li::marker {
-  color: var(--dusk);
-}
-/* the line breaks are part of the writing */
-.journey__note {
-  margin-block: 0;
-  color: var(--ink-2);
-  white-space: pre-line;
-}
-.journey__classes {
-  padding: 0;
-  list-style: none;
-  display: grid;
-  gap: 16px;
-}
-.journey__classes strong {
-  color: var(--ink);
-}
-/* here the menu is a fixed bar on top: hold everything clear of it */
-@media (max-width: 1023px) {
-  .journey__index,
-  .journey__head {
-    top: 88px;
-  }
-  .journey__stop {
-    scroll-margin-top: 88px;
-  }
-}
-
-/* narrower: the years run along the top, and each stop is a single column with the logo
-   beside its year and the writing across the full width */
-@media (max-width: 900px) {
-  .career .section__head {
-    grid-template-columns: minmax(0, 1fr) auto;
-  }
-  .journey {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 24px;
-    padding: 24px;
-  }
-  .journey__index {
-    z-index: 2;
-    top: 64px;
-    display: flex;
-    gap: 0;
-    margin: 0 -8px;
-    overflow-x: auto;
-    scrollbar-width: none;
-    border-radius: 999px;
-    background: var(--night);
-  }
-  .journey__index ul {
-    display: flex;
-  }
-  .journey__index ul + ul {
-    margin-left: 8px;
-    padding-left: 8px;
-    border-left: 1px solid var(--line);
-  }
-  .journey__index a {
-    padding: 10px;
-  }
-  .journey__stop {
-    scroll-margin-top: 128px;
-  }
-  .journey__row {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 16px;
-  }
-  .journey__head {
-    grid-area: 1 / 1;
-    position: static;
-  }
-  .journey__row .journey__body {
-    grid-area: 2 / 1;
-    padding: 0;
-    background: none;
-  }
-  .journey__logo {
-    grid-area: 1 / 1;
-    place-self: end;
-    margin: 0;
-  }
-}
-
-/* phones: less padding around everything, so the writing gets the width; panes line up with
-   the header bar */
-@media (max-width: 700px) {
-  .section:is(.career, .projects) {
-    padding: 40px 12px;
-  }
-  /* first on the page: clear of the fixed header bar */
-  .section.career {
-    padding-top: 84px;
-  }
-  :is(.career, .projects) .text-pane {
-    padding: 20px 16px;
-  }
-  :is(.career, .projects) .section__head {
-    gap: 16px;
-    margin-bottom: 16px;
-  }
-  .career .section__head h2 {
-    text-wrap: balance;
-  }
-  /* no room beside the title, so it would wrap to a line of its own */
-  .career .doodle {
-    display: none;
-  }
-  .career .section__head h2 {
-    font-size: 2rem;
-  }
-  .career__more {
-    width: 116px;
-    height: 116px;
-    padding: 8px;
-    font-size: 0.875rem;
-  }
-  .journey__groups {
-    gap: 64px;
-  }
-  .journey__label {
-    margin-bottom: 24px;
-  }
-  .journey__stops {
-    gap: 56px;
-  }
-  .journey__head h4 {
-    font-size: 1.5rem;
-  }
-  .journey__when {
-    margin-top: 16px;
-  }
-  .journey__when strong {
-    font-size: 5rem;
-  }
-}
-
-/* wall: a masonry of cards, each with a picture tile, its year and a button for the full story */
-.wall {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-  align-items: start;
-}
-.wall__col {
-  display: grid;
-  gap: 16px;
-}
-.wall__card.text-pane {
-  padding: 0;
-  overflow: hidden;
-  text-align: center;
-}
-.wall__pic {
-  display: grid;
-  place-items: center;
-  height: 168px;
-  background: linear-gradient(140deg, #f6d3bd, #fbe9da);
-  color: #a3441f;
-}
-.wall__card--tall .wall__pic {
-  height: 248px;
-}
-.wall__card--sky .wall__pic {
-  background: linear-gradient(140deg, #cfe2f5, #eaf2fa);
-  color: #2f5f8f;
-}
-.wall__card--sand .wall__pic {
-  background: linear-gradient(140deg, #f3dfae, #fbf3dc);
-  color: #7d5a10;
-}
-.wall__pic img {
-  width: 104px;
-  height: 104px;
-  border-radius: 50%;
-}
-.wall__pic svg {
-  width: 72px;
-  height: 72px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.wall__text {
-  padding: 24px 20px 16px;
-  display: grid;
-  justify-items: center;
-}
-.wall__when {
-  margin: 0;
-  color: var(--ink-2);
-  line-height: 1.4;
-}
-.wall__when :is(span, strong) {
-  display: block;
-}
-.wall__when strong {
-  color: var(--ink);
-  font-size: 3rem;
-  font-weight: 800;
-  line-height: 1.1;
-  letter-spacing: -0.03em;
-}
-.wall__card h4 {
-  margin: 12px 0 0;
-  font-size: 1.15rem;
-  line-height: 1.4;
-  text-wrap: balance;
-}
-.wall__card p.wall__detail {
-  margin: 4px 0 0;
-  color: var(--ink-2);
-}
-.wall__tag {
-  margin: 12px 0 0;
-  color: var(--dusk);
-  font-weight: 700;
-}
-.wall__more {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  margin-top: 12px;
-  border: 0;
-  border-radius: 50%;
-  background: var(--dusk);
-  color: var(--on-accent);
-  cursor: pointer;
-}
-.wall__more svg {
-  fill: currentColor;
-}
-.wall__dialog {
-  width: min(680px, calc(100vw - 24px));
-  max-height: calc(100dvh - 48px);
-  padding: 32px;
-  border: 0;
-  border-radius: 20px;
-  background: var(--night);
-  color: var(--ink);
-  text-align: left;
-}
-.wall__dialog::backdrop {
-  background: var(--scrim);
-}
-@media (max-width: 900px) {
-  .wall {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-@media (max-width: 700px) {
-  .wall {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  :is(.career, .projects) .wall__card.text-pane {
-    padding: 0;
-  }
-  .wall__card .wall__pic {
-    height: 152px;
-  }
-  .wall__dialog {
-    padding: 24px 20px;
-  }
-}
-
-/* slides: a photo beside a row of year cards */
 .slides.text-pane {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
   padding: 0;
-  overflow: hidden;
+  /* clip, not hidden: the photo has to stay sticky */
+  overflow: clip;
 }
+/* stays in view while a long story goes by */
 .slides__photo {
-  position: relative;
-  min-height: 720px;
-  padding: 32px;
-  background: center / cover;
+  position: sticky;
+  top: 16px;
+  align-self: start;
+  display: grid;
+  align-items: end;
+  height: min(688px, calc(100dvh - 32px));
+  margin: 16px 0 16px 16px;
+  padding: 16px;
+}
+.slides__photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 12px;
 }
 .slides__now {
-  position: sticky;
-  top: calc(50vh - 110px);
-  margin-top: 240px;
+  position: relative;
   display: grid;
-  gap: 8px;
-  padding: 24px;
-  border-radius: 16px;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: 4px 16px;
+  padding: 16px;
+  border-radius: 12px;
   background: var(--night);
   animation: slides-in 0.4s var(--ease);
 }
-.slides__now .journey__logo {
-  grid-area: auto;
-  width: 64px;
-  height: 64px;
-  margin: 0 0 8px;
+.slides__now:has(.slides__logo) {
+  grid-template-columns: auto minmax(0, 1fr);
 }
-.slides__now h4 {
+.slides__logo {
+  grid-row: span 2;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--night-2);
+  color: var(--dusk);
+}
+.slides__logo:has(~ h3:last-child) {
+  grid-row: auto;
+}
+.slides__logo img {
+  position: static;
+  border-radius: 0;
+}
+.slides__logo svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.slides__now h3 {
   margin: 0;
-  font-size: 1.25rem;
+  font-size: 1.1rem;
   line-height: 1.35;
 }
 .slides__now p {
@@ -2455,15 +2043,21 @@ a.card:hover {
 .slides__row {
   display: flex;
   gap: 16px;
-  margin: 32px 0 0 -40px;
-  padding: 0 40px;
+  position: relative;
+  margin: 28px 0 0 -40px;
+  padding: 4px 40px;
+  list-style: none;
   overflow-x: auto;
   scrollbar-width: none;
   scroll-snap-type: x proximity;
   scroll-padding-inline: 40px;
 }
-.slides__card {
+.slides__row li {
   flex: none;
+  display: grid;
+  scroll-snap-align: start;
+}
+.slides__card {
   display: flex;
   flex-direction: column;
   width: 232px;
@@ -2477,7 +2071,6 @@ a.card:hover {
   line-height: 1.5;
   text-align: left;
   cursor: pointer;
-  scroll-snap-align: start;
   transition:
     background 0.3s var(--ease),
     color 0.3s var(--ease);
@@ -2493,6 +2086,9 @@ a.card:hover {
   font-weight: 600;
   line-height: 1.1;
   letter-spacing: -0.03em;
+}
+.slides__card:hover {
+  border-color: var(--dusk);
 }
 .slides__card[aria-pressed='true'] {
   border-color: transparent;
@@ -2514,62 +2110,114 @@ a.card:hover {
 .slides__text > * + * {
   margin-top: 24px;
 }
+/* the line breaks are part of the writing */
+.slides__note {
+  margin: 0;
+  color: var(--ink-2);
+  white-space: pre-line;
+}
+.slides__classes {
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 16px;
+}
+.slides__points {
+  padding-left: 18px;
+  color: var(--ink-2);
+}
+.slides__points li::marker {
+  color: var(--dusk);
+}
 @keyframes slides-in {
   from {
     opacity: 0;
     transform: translateY(8px);
   }
 }
+/* here the menu is a fixed bar on top */
+@media (min-width: 901px) and (max-width: 1023px) {
+  .slides__photo {
+    top: 80px;
+    height: min(688px, calc(100dvh - 96px));
+  }
+}
 @media (max-width: 900px) {
   .slides.text-pane {
     grid-template-columns: minmax(0, 1fr);
   }
-  :is(.career, .projects) .slides.text-pane {
-    padding: 0;
+  .slides__photo {
+    position: relative;
+    top: auto;
+    height: 480px;
+    margin: 0;
+  }
+  .slides__photo > img {
+    border-radius: 0;
+  }
+  .slides__main {
+    padding: 32px 0 32px 24px;
+  }
+  .slides__head,
+  .slides__text {
+    padding-right: 24px;
+  }
+  .slides__row {
+    margin-left: -24px;
+    padding-inline: 24px;
+    scroll-padding-inline: 24px;
+  }
+}
+
+/* phones: less padding around everything, so the writing gets the width; panes line up with
+   the header bar */
+@media (max-width: 700px) {
+  .section:is(.career, .projects) {
+    padding: 40px 12px;
+  }
+  /* first on the page: clear of the fixed header bar */
+  .section.career {
+    padding-top: 84px;
+  }
+  :is(.career, .projects) .text-pane:not(.slides) {
+    padding: 20px 16px;
   }
   .slides__photo {
-    min-height: 0;
-    padding: 136px 16px 16px;
+    height: 344px;
+    padding: 12px;
   }
   .slides__now {
-    position: static;
     gap: 4px 12px;
-    margin: 0;
-    padding: 16px;
+    padding: 12px;
   }
-  .slides__now:has(.journey__logo) {
-    grid-template-columns: auto minmax(0, 1fr);
-  }
-  .slides__now .journey__logo {
-    grid-row: span 2;
+  .slides__logo {
     width: 48px;
     height: 48px;
-    margin: 0;
-    align-self: center;
   }
-  .slides__now h4 {
-    font-size: 1.1rem;
+  .slides__now h3 {
+    font-size: 1.05rem;
   }
   .slides__main {
     padding: 24px 0 24px 16px;
+  }
+  .slides__head {
+    display: block;
   }
   .slides__head,
   .slides__text {
     padding-right: 16px;
   }
-  .slides__head {
-    display: block;
-  }
   .slides__head h2 {
     font-size: 2rem;
   }
+  /* the cards slide under the thumb */
   .slides__nav {
     display: none;
   }
   .slides__row {
-    margin: 24px 0 0 -16px;
-    padding: 0 16px;
     gap: 12px;
+    margin: 20px 0 0 -16px;
+    padding-inline: 16px;
     scroll-padding-inline: 16px;
   }
   .slides__card {

@@ -1,7 +1,7 @@
 // Workplaces and schools on the Work page. The Vietnamese is the site owner's own writing, kept
 // word for word: don't edit, shorten or fix it. Only `en` is a translation. A school's title is just
 // its name, since the line below already has the major and the class year.
-import type { When } from '@/components/Journey';
+import type { When } from '@/components/Slides';
 import type { Lang } from './copy';
 
 type Words = Record<Lang, string>;

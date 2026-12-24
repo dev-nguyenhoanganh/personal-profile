@@ -2,10 +2,7 @@ import { useLang } from '@/i18n';
 import { schools, workplaces, type Milestone } from '@/content/milestones';
 import { logos } from '@/content/logos';
 import Reveal from '@/components/Reveal';
-import Journey from '@/components/Journey';
-import Slides from '@/components/Slides';
-import Wall from '@/components/Wall';
-import Doodle from '@/components/Doodle';
+import Slides, { type Stop } from '@/components/Slides';
 import { asset } from '@/asset';
 
 type Kind = 'work' | 'study';
@@ -26,29 +23,30 @@ function Logo({ id, kind }: { id: string; kind: Kind }) {
   );
 }
 
-// Workplaces, then schools, on one road back in time. The projects have their own section below.
+// Workplaces and schools on one road, newest first. The projects have their own section below.
 export default function Career() {
   const { t, lang } = useLang();
   const c = t.career;
 
-  const stops = (kind: Kind, items: Milestone[]) =>
+  const stops = (kind: Kind, items: Milestone[]): Stop[] =>
     items.map((m) => ({
       id: m.id,
       when: m.when,
       title: m.title[lang],
       detail: m.detail?.[lang],
+      tag: kind === 'work' ? c.workTag : c.studyTag,
       logo: <Logo id={m.id} kind={kind} />,
       body: (
         <>
-          {m.note && <p className="journey__note">{m.note[lang]}</p>}
+          {m.note && <p className="slides__note">{m.note[lang]}</p>}
           {m.classes && (
-            <ul className={m.classes.some((x) => x.note) ? 'journey__classes' : 'chips'}>
+            <ul className={m.classes.some((x) => x.note) ? 'slides__classes' : 'chips'}>
               {m.classes.map((x) => (
                 <li key={x.name}>
                   {x.note ? (
                     <>
                       <strong>{x.name}</strong>
-                      <p className="journey__note">{x.note[lang]}</p>
+                      <p className="slides__note">{x.note[lang]}</p>
                     </>
                   ) : (
                     x.name
@@ -60,51 +58,23 @@ export default function Career() {
         </>
       ),
     }));
+  const road = [...stops('work', workplaces), ...stops('study', schools)].sort(
+    (a, b) => Number(b.when.year) - Number(a.when.year),
+  );
 
   return (
     <section id="career" className="section career" aria-labelledby="career-title">
-      {new URLSearchParams(location.search).has('slides') ? (
-        <Slides
-          photo={asset('images/album/cosmos-sky-1600.webp')}
-          label={c.title}
-          prev="Chặng trước"
-          next="Chặng sau"
-          head={
-            <>
-              <p className="eyebrow">{c.eyebrow}</p>
-              <h2 id="career-title">{c.title}</h2>
-            </>
-          }
-          items={[...stops('work', workplaces).map((stop) => ({ stop, tag: 'Công việc' })), ...stops('study', schools).map((stop) => ({ stop, tag: 'Học tập' }))].sort((a, b) => +b.stop.when.year - +a.stop.when.year)}
-        />
-      ) : (<>
-      <div className="section__head text-pane">
-        <Reveal>
-          <p className="eyebrow">{c.eyebrow}</p>
-          <h2 id="career-title" className="doodled">{c.title}
-            <Doodle kind="squiggle" />
-          </h2>
-        </Reveal>
-        <a className="career__more" href="#projects">
-          {c.projectsNote}
-          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
-            <path d="M12 5v14M6 13l6 6 6-6" />
-          </svg>
-        </a>
-      </div>
-
-      {new URLSearchParams(location.search).has('wall') ? (
-        <Wall more="Đọc thêm" items={[...stops('work', workplaces).map((stop) => ({ stop, tag: 'Công việc' })), ...stops('study', schools).map((stop) => ({ stop, tag: 'Học tập' }))].sort((a, b) => +b.stop.when.year - +a.stop.when.year)} />
-      ) : (
-      <Journey
-        label={c.title}
-        groups={[
-          { id: 'work', label: c.workLabel, stops: stops('work', workplaces) },
-          { id: 'study', label: c.studyLabel, stops: stops('study', schools) },
-        ]}
+      <Slides
+        photo={{ src: 'images/work-fuji-894.webp', alt: c.photoAlt, width: 894, height: 844 }}
+        labelledBy="career-title"
+        stops={road}
+        head={
+          <>
+            <p className="eyebrow">{c.eyebrow}</p>
+            <h2 id="career-title">{c.title}</h2>
+          </>
+        }
       />
-      )}
-      </>)}
 
       <div className="career__extra text-pane">
         <Reveal>

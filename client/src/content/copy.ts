@@ -3,7 +3,7 @@
 // Voice: warm and personal. Vietnamese uses "mình" for me and "bạn" for the reader.
 
 import type { HobbyId } from '@/components/HobbyScene';
-import type { When } from '@/components/Journey';
+import type { When } from '@/components/Slides';
 
 export const facts = {
   messenger: 'https://m.me/ldcapt',
@@ -213,9 +213,12 @@ const en = {
     eyebrow: '2006 — now',
     title: 'The road so far',
     lede: 'I started by drawing mockups and slowly took on more: building, testing, then looking after a team. Each step taught me one more piece of how good products get made.',
-    workLabel: 'Places I’ve worked',
-    studyLabel: 'Schools I went to',
-    projectsNote: 'See each project in detail',
+    photoAlt: 'Me resting by the trail on Mt. Fuji, with the valley far below',
+    workTag: 'Work',
+    studyTag: 'Study',
+    prev: 'Previous stop',
+    next: 'Next stop',
+    projectsAlt: 'An empty road running between green hills',
     projectsTitle: 'Projects I’ve worked on',
     stackLabel: 'Tools I use',
     teamSize: 'team of {n}',
@@ -540,9 +543,12 @@ const vi: Copy = {
     eyebrow: '2006 — nay',
     title: 'Chặng đường đã qua',
     lede: 'Mình bắt đầu từ việc làm mockup, rồi dần nhận thêm: code, test, rồi lead cả một team. Mỗi chặng dạy mình thêm một mảnh ghép để làm ra một sản phẩm tốt.',
-    workLabel: 'Những nơi mình đã làm việc',
-    studyLabel: 'Những ngôi trường mình đã học',
-    projectsNote: 'Xem chi tiết từng dự án',
+    photoAlt: 'Mình ngồi nghỉ bên đường mòn trên núi Phú Sĩ, thung lũng ở phía xa bên dưới',
+    workTag: 'Công việc',
+    studyTag: 'Học tập',
+    prev: 'Chặng trước',
+    next: 'Chặng sau',
+    projectsAlt: 'Con đường vắng chạy giữa những ngọn đồi xanh',
     projectsTitle: 'Những dự án mình đã làm',
     stackLabel: 'Tech stack mình hay dùng',
     teamSize: 'nhóm {n} người',
