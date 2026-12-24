@@ -8,7 +8,7 @@ import Doodle from '@/components/Doodle';
 import { GlassButton } from '@/components/Glass';
 
 const SHOWN = 3;
-const SIZES = '(max-width: 800px) 80vw, 240px';
+const SIZES = '(max-width: 800px) 84vw, 260px';
 
 const entries = lately.slice(0, SHOWN).map((e) => ({ ...e, photo: album.find((p) => p.id === e.photo) }));
 
@@ -35,10 +35,10 @@ export default function Lately() {
         <ol className="lately__list">
           {entries.map((e, i) => (
             <li key={i} className={e.photo ? 'lately__item lately__item--photo' : 'lately__item'}>
+              <time className="lately__date" dateTime={e.date}>
+                {month(e.date)}
+              </time>
               <div>
-                <time className="lately__date" dateTime={e.date}>
-                  {month(e.date)}
-                </time>
                 {e.title && <h3 className="lately__name">{e.title[lang]}</h3>}
                 {e.text[lang].map((p) => (
                   <p key={p} className="lately__text">
