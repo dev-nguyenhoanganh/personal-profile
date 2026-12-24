@@ -64,7 +64,10 @@ export function RouterProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     const onPop = () => {
       setPath(redirectInPlace());
-      setTimeout(() => jumpTo(0), 460);
+      // a same-page anchor also lands here when smooth scrolling is off (reduced motion)
+      const { hash } = window.location;
+      if (/^#[\w-]+$/.test(hash)) jumpToHashWhenReady(hash);
+      else setTimeout(() => jumpTo(0), 460);
     };
     // intercept same-origin links inside the app
     const onClick = (e: MouseEvent) => {
