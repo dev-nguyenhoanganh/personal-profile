@@ -12,6 +12,7 @@ export type Stop = {
   when: When;
   title: string;
   detail?: string;
+  tag?: string;
   logo?: ReactNode;
   body: ReactNode;
 };
@@ -85,13 +86,14 @@ export default function Slides({ photo, head, stops, labelledBy }: Props) {
           </div>
         </div>
         <ul className="slides__row" ref={row} aria-labelledby={labelledBy}>
-          {stops.map(({ id, title, when }, i) => (
+          {stops.map(({ id, title, when, tag }, i) => (
             <li key={id}>
               <button type="button" className="slides__card" aria-pressed={i === at} onClick={() => choose(i)}>
+                <span className="slides__title">{title}</span>
                 <span className="slides__date">
                   {when.before} <strong>{when.year}</strong> {when.after}
                 </span>
-                <span className="slides__title">{title}</span>
+                {tag && <span className="slides__tag">{tag}</span>}
               </button>
             </li>
           ))}

@@ -23,7 +23,7 @@ export function useFold() {
       const above = clip.getBoundingClientRect().top - column.getBoundingClientRect().top;
       const below = parseFloat(getComputedStyle(column).paddingBottom);
       const frame = parseFloat(getComputedStyle(column).getPropertyValue('--frame'));
-      const usual = Math.min(640, window.innerHeight);
+      const usual = Math.min(680, window.innerHeight);
       const fold = Math.round(beside ? Math.max(usual - above - BUTTON - below, LINES) : STACKED);
       const next = {
         fold,

@@ -34,6 +34,7 @@ export default function Career() {
       when: m.when,
       title: m.title[lang],
       detail: m.detail?.[lang],
+      tag: kind === 'work' ? c.workTag : c.studyTag,
       logo: <Logo id={m.id} kind={kind} />,
       body: (
         <>

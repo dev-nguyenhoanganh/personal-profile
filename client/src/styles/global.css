@@ -1798,7 +1798,7 @@ a.card:hover {
   align-self: start;
   display: grid;
   align-items: end;
-  height: min(608px, calc(100dvh - 32px));
+  height: min(648px, calc(100dvh - 32px));
   margin: 16px 0 16px 16px;
   padding: 16px;
 }
@@ -1927,9 +1927,8 @@ a.card:hover {
 .slides__card {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  width: 304px;
-  padding: 16px 20px 20px;
+  width: 232px;
+  padding: 20px;
   border: 1px solid var(--line);
   border-radius: 16px;
   background: color-mix(in srgb, var(--night) 72%, transparent);
@@ -1942,22 +1941,27 @@ a.card:hover {
     background 0.3s var(--ease),
     color 0.3s var(--ease);
 }
-.slides__date {
-  font-size: 0.9rem;
-}
 /* two lines at most here: the full name is on the photo once chosen */
 .slides__title {
   display: -webkit-box;
+  margin-bottom: auto;
   overflow: hidden;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
   font-weight: 600;
 }
+.slides__date {
+  margin-top: 16px;
+}
 .slides__date strong {
-  font-size: 1.75rem;
+  display: block;
+  font-size: 2.75rem;
   font-weight: 600;
-  line-height: 1.2;
+  line-height: 1.1;
   letter-spacing: -0.03em;
+}
+.slides__tag {
+  margin-top: 4px;
 }
 .slides__card:hover {
   border-color: var(--dusk);
@@ -2045,7 +2049,7 @@ a.card:hover {
   }
   .slides__photo {
     top: 80px;
-    height: min(608px, calc(100dvh - 96px));
+    height: min(648px, calc(100dvh - 96px));
   }
 }
 @media (max-width: 900px) {
@@ -2131,11 +2135,8 @@ a.card:hover {
     scroll-padding-inline: 16px;
   }
   .slides__card {
-    width: 288px;
-    padding: 12px 16px 16px;
-  }
-  .slides__date {
-    font-size: 0.85rem;
+    width: 200px;
+    padding: 16px;
   }
   .slides__fold {
     margin-top: 24px;
