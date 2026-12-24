@@ -45,7 +45,7 @@ export function pageSeo(path: string, lang: Lang): Seo {
       return { title: `${t.nav.story[0]} · ${name}`, description: clip(`${tiles.story} ${t.story.lede}`), image, type: 'profile' };
     case '/work':
     case '/career':
-      return { title: `${t.nav.work[0]} · ${name}`, description: clip(`${tiles.work} ${t.career.lede}`), image: pageImage['/work'], type: 'profile' };
+      return { title: `${t.nav.work[0]} · ${name}`, description: clip(t.career.pageLede), image: pageImage['/work'], type: 'profile' };
     case '/photography':
       return { title: `${t.nav.photography[0]} · ${name}`, description: clip(t.photography.lede), image };
     case '/mountains':
@@ -53,7 +53,7 @@ export function pageSeo(path: string, lang: Lang): Seo {
     case '/writing':
       return { title: `${t.nav.writing[0]} · ${name}`, description: clip(`${tiles.writing} ${t.writing.lede}`), image };
     case '/':
-      return { title: `${name} — Frontend engineer`, description: clip(t.hero.tagline), image: DEFAULT_IMAGE, type: 'profile' };
+      return { title: name, description: clip(t.hero.tagline), image: DEFAULT_IMAGE, type: 'profile' };
     default:
       return { title: `${t.notFound.seo} · ${name}`, description: clip(t.notFound.body), image: DEFAULT_IMAGE, noindex: true };
   }
