@@ -2137,7 +2137,11 @@ a.card:hover {
   margin-bottom: 22px;
 }
 .career__more {
-  margin-top: 12px;
+  margin-top: 4px;
+}
+.career__more a {
+  display: inline-block;
+  padding-block: 10px;
 }
 .milestones + .milestones {
   margin-top: 40px;
@@ -2166,7 +2170,20 @@ a.card:hover {
   --lg-card: rgb(30 25 22 / 0.84);
   --lg-card-2: rgb(30 25 22 / 0.78);
 }
-/* the logo is centred beside the title and date; the writing gets the full width below them */
+/* wide screens: title on the left and writing on the right, like the project cards, so a
+   comfortable line length still fills the card */
+@media (min-width: 901px) {
+  .milestone {
+    display: grid;
+    grid-template-columns: minmax(220px, 1fr) 1.4fr;
+    gap: 12px 40px;
+    align-items: start;
+  }
+  .milestone__text > :first-child {
+    margin-top: 0;
+  }
+}
+/* the logo is centred beside the title and date */
 .milestone__head {
   display: grid;
   grid-template-columns: 48px minmax(0, 1fr);

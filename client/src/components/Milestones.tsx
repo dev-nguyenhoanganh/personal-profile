@@ -43,23 +43,25 @@ export default function Milestones({ kind, label, items }: { kind: Kind; label: 
                   <p className="milestone__meta">{m.meta[lang]}</p>
                 </div>
               </header>
-              {m.note && <p className="milestone__note">{m.note[lang]}</p>}
-              {m.classes && (
-                <ul className={m.classes.some((c) => c.note) ? 'milestone__classes' : 'chips'}>
-                  {m.classes.map((c) => (
-                    <li key={c.name}>
-                      {c.note ? (
-                        <>
-                          <strong>{c.name}</strong>
-                          <p className="milestone__note">{c.note[lang]}</p>
-                        </>
-                      ) : (
-                        c.name
-                      )}
-                    </li>
-                  ))}
-                </ul>
-              )}
+              <div className="milestone__text">
+                {m.note && <p className="milestone__note">{m.note[lang]}</p>}
+                {m.classes && (
+                  <ul className={m.classes.some((c) => c.note) ? 'milestone__classes' : 'chips'}>
+                    {m.classes.map((c) => (
+                      <li key={c.name}>
+                        {c.note ? (
+                          <>
+                            <strong>{c.name}</strong>
+                            <p className="milestone__note">{c.note[lang]}</p>
+                          </>
+                        ) : (
+                          c.name
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
             </GlassCard>
           ),
         }))}
