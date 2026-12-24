@@ -9,11 +9,13 @@ import { useMedia } from '@/hooks/useMedia';
 import { scrollToElement } from '@/hooks/useSmoothScroll';
 
 const pad = (n: number) => String(n).padStart(2, '0');
+// ". . ." and ":v" never start a line on their own
+const keepTogether = (text: string) => text.replace(/ (?=[.:=])/g, '\u00a0');
 const pill = { type: 'spring', stiffness: 380, damping: 34 } as const;
 
 // "My story" from the previous site, told as chapters. On wide screens a sticky glass index
 // on the left marks the chapter in view and jumps to any chapter. On phones the index turns
-// into a picker inside the top bar ("02 / 05 · University") that opens the same list.
+// into a picker inside the top bar that opens the same list.
 export default function Story() {
   const { t } = useLang();
   const chapters = t.story.chapters;
@@ -112,11 +114,11 @@ export default function Story() {
                   {pad(i + 1)} · {c.label}
                 </p>
                 <h3>{c.title}</h3>
-                {c.body.map((p) => (
-                  <p key={p}>{p}</p>
-                ))}
+                {c.body.map((p) =>
+                  p.startsWith('> ') ? <blockquote key={p}>{keepTogether(p.slice(2))}</blockquote> : <p key={p}>{p}</p>,
+                )}
                 {'link' in c && c.link && (
-                  <a className="chapter__link" href={href(`/writing/${c.link.slug}`)}>
+                  <a className="chapter__link" href={href(c.link.to)}>
                     {c.link.label} →
                   </a>
                 )}
@@ -178,7 +180,7 @@ function ChapterJump({ body, active, links }: JumpProps) {
           <span className="story__num">
             {pad(active + 1)} / {pad(t.story.chapters.length)}
           </span>{' '}
-          · {t.story.chapters[active].label}
+          · {t.story.chapters[active].short}
         </>
       }>
       {(done) => links('story-jump-pill', done)}
