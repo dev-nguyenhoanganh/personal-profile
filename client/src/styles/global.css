@@ -3732,7 +3732,7 @@ a.card:hover,
 .photo-slider__hint {
   display: none;
   font-size: 0.75rem;
-  color: var(--ink-2);
+  color: var(--ink);
 }
 @media (max-width: 700px) {
   /* phones: one fixed card size, so every photo has the same height and width; wide
