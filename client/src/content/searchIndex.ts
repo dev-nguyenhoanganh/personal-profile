@@ -99,7 +99,7 @@ async function buildDocs(): Promise<Doc[]> {
     to: `/story#chapter-${i + 1}`,
     title: both((t) => t.story.chapters[i].title),
     meta: both((t) => t.story.chapters[i].label),
-    body: both((t) => t.story.chapters[i].body.join(' ')),
+    body: both((t) => t.story.chapters[i].body.map((p) => p.replace(/^> /, '')).join(' ')),
   }));
 
   const writing: Doc[] = (await loadJournal()).map((e) => {
