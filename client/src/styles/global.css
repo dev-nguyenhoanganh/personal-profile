@@ -4736,6 +4736,12 @@ a.card:hover,
   display: inline-block;
   transform: translateX(3px);
 }
+/* tablets: six names still fit on one row next to the arrows */
+@media (max-width: 900px) {
+  .hobby-slider__name {
+    padding: 0 14px;
+  }
+}
 /* phones: photo on top, words under it */
 @media (max-width: 700px) {
   .hobby-slider__track {
