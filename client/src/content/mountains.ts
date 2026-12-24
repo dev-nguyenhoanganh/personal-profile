@@ -8,6 +8,9 @@ export type MountainNote = {
   region: string;
   elevation: string;
   paragraphs: string[];
+  excerptEn: string; // the first paragraph in English, for the home page and lists
+  photo?: string; // an album photo id, shown next to the excerpt on the home page
+  offHome?: true; // keep this one out of "Dạo này" on the home page
 };
 
 export const mountainNotes: MountainNote[] = [
@@ -18,6 +21,9 @@ export const mountainNotes: MountainNote[] = [
     date: '2026-01-01',
     region: 'Quảng Ninh',
     elevation: '1,068 m',
+    photo: 'stone-trail',
+    excerptEn:
+      'Lately I’ve realised that I belong with mountains and forests more than with the sea. The air up there is usually pleasant and easy to breathe, the people I meet are gentle and friendly, and I can chat with them whenever our paths cross on the climb. I really do love this feeling.',
     paragraphs: [
       'Dạo gần đây, mình nhận ra rằng bản thân hợp với núi rừng nhiều hơn là biển cả. Không khí trên núi thường dễ chịu và thoải mái, những con người mình gặp ở trên núi rất nhẹ nhàng, thân thiện, và mình có thể trò chuyện với họ bất cứ khi nào gặp nhau trên chặng đường leo núi. Thật sự mình thấy rất thích cảm giác này.',
       'Có lẽ là do núi rừng hùng vĩ quá, đi hoài, đi mãi mà không thấy điểm dừng chân, nên khi vô tình gặp gỡ nhau trên núi, mọi người thường hay chào hoặc động viên nhau một, hai câu. Điều đó gần như tự nhiên đến mức không cần quen biết, chỉ bởi vì chúng ta là những người cùng đi chung một con đường.',
@@ -31,6 +37,8 @@ export const mountainNotes: MountainNote[] = [
     date: '2025-06-01',
     region: 'Tây Bắc',
     elevation: '2,979 m',
+    excerptEn:
+      'The flutter of my first climbs has faded little by little, and now I go up simply to step out of the busy city’s spin and into a countryside I don’t know. To practise a bit of courage, enough to go out and talk to people. To learn to open up my soul and feel, and to see that anyone at all, however simple, plain, short on talent or easily forgotten, still has a soul bright with colour.',
     paragraphs: [
       'Thưa dần những cảm xúc bồi hồi của lần đầu leo núi, bây giờ mình lên núi chỉ vì muốn bước ra khỏi guồng quay của phố thị phồn hoa, đến với một miền quê xa lạ. Luyện cho mình một chút dũng cảm, để bước ra ngoài trò chuyện với mọi người. Học cách mở tâm hồn mình ra và cảm nhận, để thấy rằng, bất cứ một ai, dù giản đơn, mộc mạc, ít tài năng, dễ bị lãng quên đến đâu đi chăng nữa, họ vẫn có một tâm hồn rực rỡ sắc màu.',
       'Lần này lên núi, mình vô tình bắt gặp 1 bạn nữ đã cùng mình trò chuyện trên đường lên Bạch Mộc. Cảm giác đến một nơi xa lạ vô tình gặp lại người quen đúng là khó tả thật, dù chỉ thoáng qua vài phút giây, nhưng niềm hạnh phúc cứ căng tràn trong lồng ngực. Mình đã nghĩ rằng, nếu như phía trước vẫn còn nhiều niềm vui bất chợt như vậy, thì cuộc sống này sẽ đẹp biết bao 🥰',
@@ -45,6 +53,8 @@ export const mountainNotes: MountainNote[] = [
     date: '2025-01-01',
     region: 'Tây Bắc',
     elevation: '3,046 m',
+    excerptEn:
+      'In memory of a journey through every kind of emotion, with flooded roads full of mud and a cold that cut through skin and flesh, deep in the mountains and forests of the Northwest.',
     paragraphs: [
       'Kỷ niệm một hành trình nhiều cung bậc cảm xúc, với những con đường lầy lội ngập tràn bùn đất và cái lạnh cắt da cắt thịt ở giữa lòng núi rừng Tây Bắc.',
       'Hành trình đến với Bạch Mộc của mình được bắt đầu vào một ngày mưa tầm mưa tã, cũng vì vậy mà việc di chuyển trở nên khó khăn hơn thường lệ. Những con dốc trơn trượt, sình lầy đã khiến mình mài mông không biết bao nhiêu lần... nhiều lúc mình cũng băn khoăn: "không biết mình đang leo lúi hay đang trải nghiệm cảm giác lăn lộn với bùn đất nữa."',
@@ -60,6 +70,8 @@ export const mountainNotes: MountainNote[] = [
     date: '2024-01-01',
     region: 'Mù Cang Chải',
     elevation: '2,913 m',
+    excerptEn:
+      'In memory of a day of lovely sunshine and the gentle weather of the Northwest mountains. I set foot on Lùng Cúng, one of the high and rugged mountains of Mù Cang Chải district. Remote and rugged as it is, it is also home to many ethnic minority people: the Mông, the Thái…',
     paragraphs: [
       'Kỷ niệm một ngày nắng đẹp, tiết trời dịu nhẹ của núi rừng Tây Bắc. Mình đã đặt chân tới Lùng Cúng, một trong những ngọn núi cao và hiểm trở thuộc huyện Mù Cang Chải. Xa xôi hiểm trở là như vậy, nhưng đó lại là ngôi nhà, nơi sinh sống của nhiều đồng bào dân tộc thiểu số: người Mông, người Thái…',
       'Bước đến Yên Bái, mình phần nào cảm nhận được cuộc sống thường nhật của những con người nơi đây. Nhất là khi được băng qua những con đường lầy lội ngập tràn đá tảng và bùn đất, …. Có thể bởi vì mình đã quen với những con đường bằng phẳng, láng mịn của thành phố, nên khi phải băng qua những cung đường gồ ghề sỏi đá ấy lại khiến mình thấy thương, thấy mến, thấy cảm phục những con người đã và đang sinh sống ở vùng núi non hiểm trở này. Những nghĩ suy và cảm xúc ấy đã đồng hành với mình trên những cung đường leo núi, có thể là bây giờ và mãi mãi về sau nữa. Chuyến leo núi lần này giúp mình cảm nhận được rõ ràng hơn về con người và cuộc sống của núi rừng Tây Bắc, mình dần hiểu được từng cung bậc cảm xúc trong những ca khúc của Đen (Nấu ăn cho em, Đi theo bóng mặt trời, …)',
