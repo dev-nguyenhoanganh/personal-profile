@@ -158,12 +158,14 @@ const en = {
           ],
           link: '/writing/100daystil-day-13-ve-gu-am-nhac-cua-minh',
         },
-        // no words here on purpose: the blog behind the link does the talking
         {
           id: 'writing',
           title: 'Writing',
           alt: 'Writing by hand at a classroom desk, head bent over the page',
-          body: [],
+          body: [
+            'Some things seem perfectly ordinary now, but who knows, looking back many years later, they may turn out to be memories worth keeping.',
+            'I don’t write here to tell some grand story. I simply want to hold on to a little of what I felt at each moment.',
+          ],
           link: '/writing',
         },
       ] as Hobby[],
@@ -536,12 +538,14 @@ const vi: Copy = {
           ],
           link: '/writing/100daystil-day-13-ve-gu-am-nhac-cua-minh',
         },
-        // no words here on purpose: the blog behind the link does the talking
         {
           id: 'writing',
           title: 'Viết lách',
           alt: 'Cúi đầu viết tay trên bàn trong lớp học',
-          body: [],
+          body: [
+            'Có những điều tưởng chừng rất bình thường ở hiện tại, nhưng biết đâu nhiều năm sau nhìn lại, chúng lại trở thành những ký ức đáng nhớ.',
+            'Mình viết ở đây không phải để kể một câu chuyện thật lớn lao, mà đơn giản là muốn giữ lại một chút cảm xúc của mình ở từng thời điểm.',
+          ],
           link: '/writing',
         },
       ],
