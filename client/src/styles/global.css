@@ -1760,13 +1760,27 @@ a.card:hover {
   aspect-ratio: 1;
 }
 
+/* Work page: the intro sits close to the first section it introduces */
+.work-intro {
+  padding-bottom: 0;
+}
+.work-intro .section__head {
+  margin-bottom: 0;
+}
+.work-intro h1 {
+  text-wrap: balance;
+}
+.work-intro + .section {
+  padding-top: 40px;
+}
+
 /* Work page: a photo beside a row of year cards (Slides) */
 /* long reading: these panes let less of the ribbon through, so the text keeps 4.5:1 over it */
-:is(.career, .projects) .text-pane {
+:is(.work-intro, .career, .projects) .text-pane {
   --lg-card: rgb(255 255 255 / 0.66);
   --lg-card-2: rgb(255 255 255 / 0.56);
 }
-:root[data-theme='dark'] :is(.career, .projects) .text-pane {
+:root[data-theme='dark'] :is(.work-intro, .career, .projects) .text-pane {
   --lg-card: rgb(30 25 22 / 0.84);
   --lg-card-2: rgb(30 25 22 / 0.78);
 }
@@ -1784,7 +1798,7 @@ a.card:hover {
   align-self: start;
   display: grid;
   align-items: end;
-  height: min(688px, calc(100dvh - 32px));
+  height: min(608px, calc(100dvh - 32px));
   margin: 16px 0 16px 16px;
   padding: 16px;
 }
@@ -1846,6 +1860,7 @@ a.card:hover {
   color: var(--ink-2);
 }
 .slides__main {
+  --frame: 16px; /* around the photo */
   min-width: 0;
   padding: 40px 0 40px 40px;
 }
@@ -1912,9 +1927,9 @@ a.card:hover {
 .slides__card {
   display: flex;
   flex-direction: column;
-  width: 232px;
-  min-height: 304px;
-  padding: 24px;
+  gap: 8px;
+  width: 304px;
+  padding: 16px 20px 20px;
   border: 1px solid var(--line);
   border-radius: 16px;
   background: color-mix(in srgb, var(--night) 72%, transparent);
@@ -1927,16 +1942,21 @@ a.card:hover {
     background 0.3s var(--ease),
     color 0.3s var(--ease);
 }
+.slides__date {
+  font-size: 0.9rem;
+}
+/* two lines at most here: the full name is on the photo once chosen */
 .slides__title {
-  margin-bottom: auto;
-  padding-bottom: 24px;
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
   font-weight: 600;
 }
 .slides__date strong {
-  display: block;
-  font-size: 2.75rem;
+  font-size: 1.75rem;
   font-weight: 600;
-  line-height: 1.1;
+  line-height: 1.2;
   letter-spacing: -0.03em;
 }
 .slides__card:hover {
@@ -1947,12 +1967,43 @@ a.card:hover {
   background: var(--dusk);
   color: var(--on-accent);
 }
-.slides__tag {
-  margin-top: 8px;
+/* opens and closes; while closed the last lines fade out */
+@property --slides-fade {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+.slides__fold {
+  margin-top: 32px;
+  overflow: clip;
+  mask-image: linear-gradient(#000 calc(100% - var(--slides-fade)), transparent);
+  transition:
+    height 0.5s var(--ease),
+    --slides-fade 0.5s var(--ease);
+}
+.slides__fold[data-folded] {
+  --slides-fade: 72px;
+}
+.slides__more {
+  gap: 8px;
+  height: 44px;
+  margin-top: 20px;
+  font-family: inherit;
+  cursor: pointer;
+}
+.slides__more svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: rotate 0.5s var(--ease);
+}
+.slides__more[aria-expanded='true'] svg {
+  rotate: 180deg;
 }
 .slides__text {
   max-width: 68ch;
-  margin-top: 32px;
   padding-right: 40px;
   animation: slides-in 0.4s var(--ease);
 }
@@ -1989,13 +2040,17 @@ a.card:hover {
 }
 /* here the menu is a fixed bar on top */
 @media (min-width: 901px) and (max-width: 1023px) {
+  .slides {
+    scroll-margin-top: 56px;
+  }
   .slides__photo {
     top: 80px;
-    height: min(688px, calc(100dvh - 96px));
+    height: min(608px, calc(100dvh - 96px));
   }
 }
 @media (max-width: 900px) {
   .slides.text-pane {
+    scroll-margin-top: 56px;
     grid-template-columns: minmax(0, 1fr);
   }
   .slides__photo {
@@ -2028,10 +2083,13 @@ a.card:hover {
     padding: 40px 12px;
   }
   /* first on the page: clear of the fixed header bar */
-  .section.career {
-    padding-top: 84px;
+  .section.work-intro {
+    padding: 84px 12px 0;
   }
-  :is(.career, .projects) .text-pane:not(.slides) {
+  .work-intro + .section.career {
+    padding-top: 16px;
+  }
+  :is(.work-intro, .career, .projects) .text-pane:not(.slides) {
     padding: 20px 16px;
   }
   .slides__photo {
@@ -2073,11 +2131,13 @@ a.card:hover {
     scroll-padding-inline: 16px;
   }
   .slides__card {
-    width: 200px;
-    min-height: 256px;
-    padding: 20px;
+    width: 288px;
+    padding: 12px 16px 16px;
   }
-  .slides__text {
+  .slides__date {
+    font-size: 0.85rem;
+  }
+  .slides__fold {
     margin-top: 24px;
   }
 }

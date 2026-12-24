@@ -34,7 +34,6 @@ export default function Career() {
       when: m.when,
       title: m.title[lang],
       detail: m.detail?.[lang],
-      tag: kind === 'work' ? c.workTag : c.studyTag,
       logo: <Logo id={m.id} kind={kind} />,
       body: (
         <>
@@ -72,7 +71,6 @@ export default function Career() {
           <>
             <p className="eyebrow">{c.eyebrow}</p>
             <h2 id="career-title">{c.title}</h2>
-            <p className="lede">{c.roadLede}</p>
           </>
         }
       />

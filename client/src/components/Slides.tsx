@@ -1,6 +1,8 @@
-import { useRef, useState, type ReactNode } from 'react';
+import { useId, useRef, useState, type ReactNode } from 'react';
 import { asset } from '@/asset';
 import { useLang } from '@/i18n';
+import { useFold } from '@/hooks/useFold';
+import { scrollToElement } from '@/hooks/useSmoothScroll';
 
 // The year stands out and the rest of the date sits around it, in reading order.
 export type When = { before?: string; year: string; after?: string };
@@ -10,7 +12,6 @@ export type Stop = {
   when: When;
   title: string;
   detail?: string;
-  tag?: string;
   logo?: ReactNode;
   body: ReactNode;
 };
@@ -25,21 +26,31 @@ type Props = {
 const arrows = { prev: 'M19 12H5M11 6l-6 6 6 6', next: 'M5 12h14M13 6l6 6-6 6' };
 
 // A photo with the chosen stop on it, a row of year cards that slides sideways, and under the
-// cards everything written about the chosen one.
+// cards what was written about the chosen one, folded to the height of the photo.
 export default function Slides({ photo, head, stops, labelledBy }: Props) {
   const { t } = useLang();
   const [at, setAt] = useState(0);
   const row = useRef<HTMLUListElement>(null);
+  const block = useRef<HTMLDivElement>(null);
+  const textId = useId();
+  const { main, text, open, setOpen, folds, height, photoHeight } = useFold();
   const now = stops[at];
 
   const choose = (i: number) => {
     setAt(i);
+    setOpen(false);
     const el = row.current;
     const card = el?.children[i] as HTMLElement | undefined;
     if (!el || !card) return;
     const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const edge = parseFloat(getComputedStyle(el).paddingLeft);
     el.scrollTo({ left: card.offsetLeft - edge, behavior: calm ? 'instant' : 'smooth' });
+  };
+
+  const toggle = () => {
+    setOpen(!open);
+    // closing a long text from its end: bring the top of the block back into view
+    if (open && block.current && block.current.getBoundingClientRect().top < 0) scrollToElement(block.current);
   };
 
   const arrow = (dir: keyof typeof arrows, to: number) => (
@@ -51,8 +62,8 @@ export default function Slides({ photo, head, stops, labelledBy }: Props) {
   );
 
   return (
-    <div className="slides text-pane">
-      <div className="slides__photo">
+    <div className="slides text-pane" ref={block}>
+      <div className="slides__photo" style={{ height: photoHeight }}>
         <img src={asset(photo.src)} alt={photo.alt} width={photo.width} height={photo.height} loading="lazy" />
         <div className="slides__now" key={now.id}>
           {now.logo && (
@@ -65,7 +76,7 @@ export default function Slides({ photo, head, stops, labelledBy }: Props) {
         </div>
       </div>
 
-      <div className="slides__main">
+      <div className="slides__main" ref={main}>
         <div className="slides__head">
           <div>{head}</div>
           <div className="slides__nav">
@@ -74,21 +85,32 @@ export default function Slides({ photo, head, stops, labelledBy }: Props) {
           </div>
         </div>
         <ul className="slides__row" ref={row} aria-labelledby={labelledBy}>
-          {stops.map(({ id, title, when, tag }, i) => (
+          {stops.map(({ id, title, when }, i) => (
             <li key={id}>
               <button type="button" className="slides__card" aria-pressed={i === at} onClick={() => choose(i)}>
-                <span className="slides__title">{title}</span>
                 <span className="slides__date">
                   {when.before} <strong>{when.year}</strong> {when.after}
                 </span>
-                {tag && <span className="slides__tag">{tag}</span>}
+                <span className="slides__title">{title}</span>
               </button>
             </li>
           ))}
         </ul>
-        <div className="slides__text" key={now.id}>
-          {now.body}
+        <div id={textId} className="slides__fold" ref={text} data-folded={(folds && !open) || undefined} style={{ height }}>
+          <div>
+            <div className="slides__text" key={now.id}>
+              {now.body}
+            </div>
+          </div>
         </div>
+        {folds && (
+          <button type="button" className="btn btn--ghost slides__more" aria-expanded={open} aria-controls={textId} onClick={toggle}>
+            {open ? t.career.less : t.career.more}
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+              <path d="M6 9l6 6 6-6" />
+            </svg>
+          </button>
+        )}
       </div>
     </div>
   );
