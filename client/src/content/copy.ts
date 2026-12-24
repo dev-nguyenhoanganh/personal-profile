@@ -38,14 +38,6 @@ export type CareerItem = {
   team: number;
 };
 
-// one employer in the overview above the project timeline
-export type Workplace = {
-  period: string;
-  role: string;
-  company: string;
-  tech: string[];
-};
-
 const en = {
   nav: {
     story: ['My story', 'Story'],
@@ -256,34 +248,9 @@ const en = {
     eyebrow: '2019 — now',
     title: 'The road so far',
     lede: 'I started by drawing mockups and slowly took on more: building, testing, then looking after a team. Each step taught me one more piece of how good products get made.',
-    placesLabel: 'Places I’ve worked',
-    placesNote: 'Project details are in the timeline below.',
-    places: [
-      {
-        period: 'Jul 2021 — now',
-        role: 'Frontend developer',
-        company: 'Luvina Software JSC',
-        tech: ['Adobe XD', 'Figma', 'React'],
-      },
-      {
-        period: 'Oct 2020 — Jul 2021',
-        role: 'Collaborator',
-        company: 'Luvina Academy',
-        tech: ['Java', 'Struts 2', 'Apache Tomcat', 'GlassFish'],
-      },
-      {
-        period: 'Dec 2019 — Sep 2020',
-        role: 'Hardware design collaborator',
-        company: 'Sanslab – Smart Application and Network System Lab',
-        tech: ['Altium Designer', 'Embedded C', 'Electronic components'],
-      },
-      {
-        period: 'Jul 2019 — Nov 2019',
-        role: 'Collaborator',
-        company: 'MinhHaGroup',
-        tech: ['Altium Designer', 'Embedded C', 'Electronic components'],
-      },
-    ] as Workplace[],
+    workLabel: 'Places I’ve worked',
+    studyLabel: 'Schools I went to',
+    projectsNote: 'Each project in detail is right below.',
     teamSize: 'team of {n}',
     tech: 'Technologies',
     items: [
@@ -351,9 +318,6 @@ const en = {
         team: 10,
       },
     ] as CareerItem[],
-    educationLabel: 'Education',
-    school: 'Hanoi University of Science and Technology',
-    degree: 'Electronics & Telecommunications · 2020',
     languagesLabel: 'Languages',
     languages: 'Vietnamese (native) · English (working) · Japanese (basic)',
   },
@@ -641,34 +605,9 @@ const vi: Copy = {
     eyebrow: '2019 — nay',
     title: 'Chặng đường đã qua',
     lede: 'Mình bắt đầu từ việc làm mockup, rồi dần nhận thêm: code, test, rồi lead cả một team. Mỗi chặng dạy mình thêm một mảnh ghép để làm ra một sản phẩm tốt.',
-    placesLabel: 'Những nơi mình đã làm việc',
-    placesNote: 'Chi tiết từng dự án nằm ở timeline bên dưới.',
-    places: [
-      {
-        period: '07/2021 — nay',
-        role: 'Frontend developer',
-        company: 'Luvina Software JSC',
-        tech: ['Adobe XD', 'Figma', 'React'],
-      },
-      {
-        period: '10/2020 — 07/2021',
-        role: 'Cộng tác viên',
-        company: 'Luvina Academy',
-        tech: ['Java', 'Struts 2', 'Apache Tomcat', 'GlassFish'],
-      },
-      {
-        period: '12/2019 — 09/2020',
-        role: 'Cộng tác viên thiết kế phần cứng',
-        company: 'Sanslab – Smart Application and Network System Lab',
-        tech: ['Altium Designer', 'Embedded C', 'Linh kiện điện tử'],
-      },
-      {
-        period: '07/2019 — 11/2019',
-        role: 'Cộng tác viên',
-        company: 'MinhHaGroup',
-        tech: ['Altium Designer', 'Embedded C', 'Linh kiện điện tử'],
-      },
-    ],
+    workLabel: 'Những nơi mình đã làm việc',
+    studyLabel: 'Những ngôi trường mình đã học',
+    projectsNote: 'Chi tiết từng dự án nằm ngay bên dưới.',
     teamSize: 'team size {n}',
     tech: 'Tech stack',
     items: [
@@ -736,9 +675,6 @@ const vi: Copy = {
         team: 10,
       },
     ],
-    educationLabel: 'Học vấn',
-    school: 'Đại học Bách Khoa Hà Nội',
-    degree: 'Điện tử – Viễn thông · 2020',
     languagesLabel: 'Ngôn ngữ',
     languages: 'Tiếng Việt (bản ngữ) · Tiếng Anh (làm việc) · Tiếng Nhật (cơ bản)',
   },

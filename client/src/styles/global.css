@@ -490,20 +490,6 @@ a {
   font-size: 0.82rem;
   color: var(--ink-2);
 }
-.education {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 32px;
-  margin-top: 56px;
-  padding-top: 32px;
-  border-top: 1px solid var(--line);
-  color: var(--ink-2);
-}
-.education__school {
-  font-family: var(--font-display);
-  font-size: 1.4rem;
-  color: var(--ink);
-}
 
 /* Photography */
 .gallery {
@@ -826,16 +812,8 @@ a {
 
 /* Career extras */
 .career__extra {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 32px;
   margin-top: 56px;
-  align-items: start;
-}
-.career__extra .education {
-  margin-top: 0;
-  grid-template-columns: 1fr;
-  gap: 24px;
+  color: var(--ink-2);
 }
 .side h3 {
   font-size: 1.6rem;
@@ -1180,7 +1158,6 @@ a.peak:focus-visible .peak__arrow {
   .posts,
   .offers,
   .job,
-  .education,
   .run,
   .climb {
     grid-template-columns: 1fr;
@@ -2266,62 +2243,102 @@ a.card:hover {
   aspect-ratio: 1;
 }
 
-.career__extra {
-  grid-template-columns: 1fr;
-}
-.career__extra .education {
-  grid-template-columns: 1fr 1fr;
-}
-@media (max-width: 900px) {
-  .career__extra .education {
-    grid-template-columns: 1fr;
-  }
-}
-
-/* career overview: one row per workplace, dates in a column of their own on wide screens */
-.places {
+/* workplaces above the projects and schools below them, each a timeline with a round logo per stop */
+.journey {
   margin-bottom: clamp(32px, 5vh, 48px);
 }
-.places__list {
+.study {
+  margin-top: 56px;
+}
+.journey__note {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  color: var(--ink-3);
+  font-size: 0.95rem;
+}
+.milestones > .eyebrow {
+  margin-bottom: 20px;
+}
+.milestones__list {
   margin: 0;
   padding: 0;
   list-style: none;
 }
-.place {
+.milestone {
+  position: relative;
   display: grid;
-  grid-template-columns: 11rem minmax(0, 1fr);
-  gap: 4px 24px;
-  padding: 20px 0;
-  border-bottom: 1px solid var(--line);
+  grid-template-columns: 48px minmax(0, 1fr);
+  gap: 16px;
+  padding-bottom: 28px;
 }
-.place__period {
+.milestone:last-child {
+  padding-bottom: 0;
+}
+/* the rail runs from one logo to the next and stops at the last one */
+.milestone:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  left: 23px;
+  top: 54px;
+  bottom: 6px;
+  width: 2px;
+  border-radius: 2px;
+  background: linear-gradient(var(--dusk), var(--haze));
+  opacity: 0.5;
+}
+.milestone__logo {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--pill-bg);
+  color: var(--dusk);
+}
+.milestone__logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.milestone__logo svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.milestone h4 {
   margin: 0;
+  font-size: 1.15rem;
+  line-height: 1.4;
+}
+.milestone__meta {
+  margin: 4px 0 0;
   color: var(--ink-3);
   font-size: 0.95rem;
-  line-height: 1.7rem;
-  font-variant-numeric: tabular-nums;
 }
-.place h3 {
-  margin: 0;
-  font-size: 1.2rem;
-  line-height: 1.7rem;
-}
-.place__company {
-  margin: 0;
+/* the line breaks are part of the writing */
+.milestone__note {
+  max-width: 68ch;
+  margin: 10px 0 0;
   color: var(--ink-2);
+  white-space: pre-line;
 }
-.place .chips {
-  margin-top: 12px;
+.milestone__classes {
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 14px;
 }
-.places__note {
-  margin-top: 16px;
-  color: var(--ink-3);
-  font-size: 0.95rem;
+.milestone__classes .milestone__note {
+  margin-top: 2px;
 }
-@media (max-width: 640px) {
-  .place {
-    grid-template-columns: minmax(0, 1fr);
-  }
+.milestone .chips {
+  margin-top: 10px;
 }
 
 /* album: the full photo wall, a section under the prints on the Photography page */

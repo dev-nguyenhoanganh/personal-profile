@@ -4,6 +4,7 @@ import { asset } from '@/asset';
 import { album, trips } from './album';
 import { copy, type Copy, type Lang } from './copy';
 import { loadJournal } from './journal';
+import { schools, workplaces } from './milestones';
 import { navigation, navLabel, type NavItem, type Text } from './navigation';
 
 export type Kind = 'pages' | 'trips' | 'photos' | 'story' | 'writing';
@@ -41,16 +42,19 @@ function plainText(html: string) {
 }
 
 // the words on a page that are worth finding it by
-const pageBody: Record<string, (t: Copy) => string> = {
+const pageBody: Record<string, (t: Copy, lang: Lang) => string> = {
   '/story': (t) => t.story.lede,
-  '/work': (t) =>
+  '/work': (t, lang) =>
     [
       t.work.intro,
       ...t.work.offers.flatMap((o) => [o.title, o.body]),
-      ...t.career.places.map((p) => `${p.role}, ${p.company}. ${p.tech.join(', ')}.`),
+      ...[...workplaces, ...schools].flatMap((m) => [
+        `${m.title}.`,
+        m.meta[lang],
+        m.note?.[lang] ?? '',
+        ...(m.classes ?? []).map((c) => `${c.name} ${c.note?.[lang] ?? ''}`),
+      ]),
       ...t.career.items.flatMap((j) => [`${j.role}, ${j.project}.`, ...j.points, `${j.tech.join(', ')}.`]),
-      t.career.school,
-      t.career.degree,
     ].join(' '),
   '/photography': (t) => `${t.photography.lede} ${t.album.lede}`,
   '/mountains': (t) => [t.outdoors.runLead, t.outdoors.runBody, t.outdoors.climbBody].join(' '),

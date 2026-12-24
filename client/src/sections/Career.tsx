@@ -1,12 +1,14 @@
 import { useRef } from 'react';
 import { motion, useScroll, useSpring } from 'motion/react';
 import { useLang } from '@/i18n';
+import { schools, workplaces } from '@/content/milestones';
 import { GlassCard } from '@/components/Glass';
 import Reveal from '@/components/Reveal';
+import Milestones from '@/components/Milestones';
 import Doodle from '@/components/Doodle';
 
-// The places I've worked at a glance, then the projects on a timeline whose rail fills as you
-// scroll through it, then education.
+// Workplaces at a glance, then the projects on a timeline whose rail fills as you scroll
+// through it, then schools and languages.
 export default function Career() {
   const { t } = useLang();
   const c = t.career;
@@ -28,27 +30,9 @@ export default function Career() {
         </Reveal>
       </div>
 
-      <Reveal className="places text-pane">
-        <p id="places-label" className="eyebrow">
-          {c.placesLabel}
-        </p>
-        <ol className="places__list" aria-labelledby="places-label">
-          {c.places.map((p) => (
-            <li key={p.period} className="place">
-              <p className="place__period">{p.period}</p>
-              <div>
-                <h3>{p.role}</h3>
-                <p className="place__company">{p.company}</p>
-                <ul className="chips" aria-label={c.tech}>
-                  {p.tech.map((x) => (
-                    <li key={x}>{x}</li>
-                  ))}
-                </ul>
-              </div>
-            </li>
-          ))}
-        </ol>
-        <p className="places__note">{c.placesNote}</p>
+      <Reveal className="journey text-pane">
+        <Milestones kind="work" label={c.workLabel} items={workplaces} />
+        <p className="journey__note">{c.projectsNote}</p>
       </Reveal>
 
       <ol className="timeline" ref={ref}>
@@ -86,19 +70,14 @@ export default function Career() {
         ))}
       </ol>
 
+      <Reveal className="study text-pane">
+        <Milestones kind="study" label={c.studyLabel} items={schools} />
+      </Reveal>
+
       <div className="career__extra text-pane">
         <Reveal>
-          <div className="education">
-            <div>
-              <p className="eyebrow">{c.educationLabel}</p>
-              <p className="education__school">{c.school}</p>
-              <p>{c.degree}</p>
-            </div>
-            <div>
-              <p className="eyebrow">{c.languagesLabel}</p>
-              <p>{c.languages}</p>
-            </div>
-          </div>
+          <p className="eyebrow">{c.languagesLabel}</p>
+          <p>{c.languages}</p>
         </Reveal>
       </div>
     </section>
