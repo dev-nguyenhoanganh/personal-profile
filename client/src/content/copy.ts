@@ -224,12 +224,13 @@ const en = {
       {
         label: 'Turns in the road',
         short: 'Turns',
-        title: 'A book I treasured',
+        title: 'A turn the pandemic made',
         body: [
           'At Bách Khoa I studied Electronics and Telecommunications, then went to work in hardware: drawing circuits in Altium Designer and writing C for tiny embedded chips.',
-          'As a student I came across a Vietnamese book on embedded programming, “Lập trình nhúng: Chuyện chưa kể” (The untold stories), in a Facebook group. I treasured it, and shared it with every close friend I had. In April 2020, when I got to the part on coding style, I wrote on my blog:',
+          'Then Covid hit. China closed its border crossings, and electronics companies here in Vietnam went into a difficult stretch. That is why I turned off the road and into web development.',
+          'As late as April 2020, I was still writing this on my blog:',
           '> I’m not someone who works deeply in programming, but I have looked into a few of the basics, like Coding Style.',
-          'And yet that same year I turned to software. Now I’m a frontend developer, and one thing I learned from that book is still with me: write code that other people can understand.',
+          'And yet web development is now what I do every day.',
         ],
         link: { to: '/work', label: 'More about my work' },
       },
@@ -627,12 +628,13 @@ const vi: Copy = {
       {
         label: 'Những ngã rẽ',
         short: 'Ngã rẽ',
-        title: 'Cuốn sách quý như báu vật',
+        title: 'Ngã rẽ từ mùa dịch',
         body: [
           'Ở Bách Khoa mình học Điện tử – Viễn thông, rồi đi làm hardware: thiết kế circuit bằng Altium Designer, viết C cho những con chip embedded nhỏ xíu.',
-          'Hồi sinh viên, mình tìm được cuốn “Lập trình nhúng: Chuyện chưa kể” trong một group Facebook. Mình quý nó như báu vật, bạn bè thân thiết gì là chia sẻ hết cả. Tháng 4 năm 2020, đọc tới phần coding style, mình viết trên blog:',
+          'Rồi dịch Covid ập đến. Trung Quốc đóng cửa khẩu, các doanh nghiệp điện tử ở trong nước bước vào giai đoạn khó khăn. Vì thế mình mới rẽ ngang sang làm lập trình web.',
+          'Mới tháng 4 năm 2020 thôi, mình còn viết trên blog:',
           '> Bản thân mình không phải là một người hoạt động chuyên sâu về lĩnh vực lập trình, nhưng mình cũng có tìm hiểu về một vài điều căn bản như là Coding Style.',
-          'Vậy mà cũng trong năm đó, mình rẽ sang phần mềm. Bây giờ mình là frontend developer, và một điều học được từ cuốn sách ngày ấy vẫn theo mình: phải viết code để người khác có thể hiểu được.',
+          'Vậy mà bây giờ, lập trình web lại là công việc mình làm mỗi ngày.',
         ],
         link: { to: '/work', label: 'Xem thêm về công việc của mình' },
       },
