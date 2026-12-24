@@ -29,6 +29,7 @@ Follow this workflow when working on a GitHub Issue:
    - Review the Git diff before pushing.
    - Run relevant tests, linting, and build checks.
    - Verify that all acceptance criteria are satisfied.
+   - If the change affects the UI, go through the self-review checklist in `visual-design.md` and fix what fails before showing it to the user.
    - Verify that commit messages follow the required format.
    - Ensure no unrelated or prohibited files are included.
 

@@ -148,6 +148,26 @@ const en = {
           ],
           link: '',
         },
+        {
+          id: 'music',
+          title: 'Music',
+          alt: 'Two red spider lilies in the sun',
+          body: [
+            'Music has helped me live a little slower, without being swept up in the whirl of time and the clutter of life.',
+            'I only need to stop for a song and, just like that, my heart is at peace again. Strange, when you think about it ...',
+          ],
+          link: '/writing/100daystil-day-13-ve-gu-am-nhac-cua-minh',
+        },
+        {
+          id: 'writing',
+          title: 'Writing',
+          alt: 'Writing by hand at a classroom desk, head bent over the page',
+          body: [
+            'Some things seem perfectly ordinary now, but who knows, looking back many years later, they may turn out to be memories worth keeping.',
+            'I don’t write here to tell some grand story. I simply want to hold on to a little of what I felt at each moment.',
+          ],
+          link: '/writing',
+        },
       ] as Hobby[],
     },
     // one line per page, used in the meta description (seo.ts)
@@ -512,6 +532,26 @@ const vi: Copy = {
             'Nhiều khi là đi một mình, rồi gặp một vài bạn ở đó cũng đang loay hoay với những góc máy của riêng họ. Mình lại thấy tò mò, lại muốn bước đến gần trò chuyện ... Có lẽ, ngoài những khung hình đẹp, mình cũng thích cả những cuộc gặp gỡ tình cờ như thế.',
           ],
           link: '',
+        },
+        {
+          id: 'music',
+          title: 'Nghe nhạc',
+          alt: 'Hai bông bỉ ngạn đỏ trong nắng',
+          body: [
+            'Âm nhạc đã giúp mình sống chậm hơn, không bị cuốn vào vòng xoáy của thời gian, và những bộn bề cuộc sống.',
+            'Chỉ cần nghỉ chân nghe một bản nhạc, tự dưng tâm hồn lại được bình an trở lại, kể ra thì cũng lạ kỳ thật nhỉ ...',
+          ],
+          link: '/writing/100daystil-day-13-ve-gu-am-nhac-cua-minh',
+        },
+        {
+          id: 'writing',
+          title: 'Viết lách',
+          alt: 'Cúi đầu viết tay trên bàn trong lớp học',
+          body: [
+            'Có những điều tưởng chừng rất bình thường ở hiện tại, nhưng biết đâu nhiều năm sau nhìn lại, chúng lại trở thành những ký ức đáng nhớ.',
+            'Mình viết ở đây không phải để kể một câu chuyện thật lớn lao, mà đơn giản là muốn giữ lại một chút cảm xúc của mình ở từng thời điểm.',
+          ],
+          link: '/writing',
         },
       ],
     },
