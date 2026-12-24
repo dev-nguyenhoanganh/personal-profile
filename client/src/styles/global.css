@@ -4973,3 +4973,96 @@ a.card:hover,
     border-radius: 15px 15px 0 0;
   }
 }
+
+/* Home: lately. A short timeline on one pane: heading and link on the left, entries on the
+   right; on phones the link moves below the entries. */
+.lately__pane {
+  display: grid;
+  grid-template-columns: minmax(200px, 1fr) 2.4fr;
+  grid-template-rows: 1fr auto;
+  gap: 24px clamp(24px, 4vw, 64px);
+  padding: clamp(20px, 3.4vw, 48px);
+}
+.lately__title {
+  margin: 0;
+  font-size: clamp(2.4rem, 4vw, 3rem);
+  white-space: nowrap;
+}
+.lately__list {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  display: grid;
+  gap: 36px;
+  margin: 0;
+  padding: 0 0 0 28px;
+  border-left: 1px solid var(--line);
+  list-style: none;
+}
+.lately__cta {
+  grid-column: 1;
+  align-self: end;
+  justify-self: start;
+}
+.lately__item {
+  position: relative;
+  display: grid;
+  gap: 24px;
+  align-items: start;
+}
+.lately__item--photo {
+  grid-template-columns: 1fr 240px;
+}
+/* the dot sits on the line */
+.lately__item::before {
+  content: '';
+  position: absolute;
+  top: 10px;
+  left: -33px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--dusk);
+}
+.lately__date {
+  font-family: var(--font-hand);
+  font-size: 1.15rem;
+  color: var(--dusk);
+}
+.lately__name {
+  margin: 4px 0 8px;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+.lately__text {
+  max-width: 38rem;
+  margin: 0 0 8px;
+  line-height: 1.65;
+  color: var(--ink-2);
+}
+.lately__text:last-child {
+  margin-bottom: 0;
+}
+.lately__photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: 14px;
+}
+@media (max-width: 800px) {
+  .lately__pane {
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+    gap: 28px;
+  }
+  .lately__list,
+  .lately__cta {
+    grid-column: 1;
+    grid-row: auto;
+  }
+  .lately__item--photo {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+}

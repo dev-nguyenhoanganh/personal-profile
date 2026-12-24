@@ -327,6 +327,10 @@ const en = {
     lede: 'Maples around Fuji, a sea of clouds below the summit, a road through the silver grass of Sengokuhara. Swipe through as long as you like, it comes back round, or tap the middle one to see it big.',
     cta: 'See all photos',
   },
+  lately: {
+    title: 'Lately',
+    cta: 'Read my story',
+  },
   photography: {
     eyebrow: 'Shot on a Fujifilm X-M5',
     title: 'Photography',
@@ -683,6 +687,10 @@ const vi: Copy = {
     title: 'Vài khung hình mình cứ muốn ngắm lại',
     lede: 'Lá phong ôm lấy Phú Sĩ, biển mây dưới chân đỉnh núi, con đường lau bạc ở Sengokuhara. Bạn cứ vuốt mãi, hết vòng ảnh lại quay về từ đầu, hoặc bấm vào tấm ở giữa để xem ảnh lớn nhé.',
     cta: 'Xem toàn bộ ảnh',
+  },
+  lately: {
+    title: 'Dạo này',
+    cta: 'Đọc câu chuyện của mình',
   },
   photography: {
     eyebrow: 'Chụp bằng Fujifilm X-M5',
