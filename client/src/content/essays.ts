@@ -8,9 +8,40 @@ export type Essay = {
   dateLabel: string;
   title: { vi: string; en: string };
   paragraphs: { vi: string[]; en: string[] };
+  photo?: string; // an album photo id, shown next to the excerpt on the home page
+  offHome?: true; // keep this one out of "Dạo này" on the home page
 };
 
 export const essays: Essay[] = [
+  {
+    slug: 'kamikochi-2026',
+    date: '2026-09-10',
+    dateLabel: '2026',
+    title: { vi: 'Kamikochi, 2026', en: 'Kamikochi, 2026' },
+    photo: 'turquoise-river',
+    paragraphs: {
+      vi: [
+        'Một chuyến đi đầy bất ngờ, những người bạn tình cờ quen biết qua công việc, vậy mà lại hợp nhau đến lạ kỳ. Thích nghe nhạc, thích hát karaoke, thích chụp ảnh, thích những hoạt động ngoài trời và thích được gần gũi với thiên nhiên.',
+        'Có lẽ chính những điểm chung ấy đã đưa chúng ta đến gần nhau hơn. Gần đến mức... phải hẹn nhau gặp mặt ở tận Kamikochi. 🚞🌄',
+        'Cảm nhận của mình là cảnh sắc nơi này rất đẹp, rất yên bình, rất healing, rất chữa lành. Ở đây mình đã gặp nhiều cụ ông, cụ bà dù chân đi không vững, họ vẫn chống gậy đi thưởng ngoạn, ngắm non xanh, nước biếc. Nhìn họ chậm rãi bước giữa núi rừng, mình lại thấy hoá ra, cuộc sống cũng chẳng cần phải vội vàng đến vậy.',
+        'Hôm mình đến Kamikochi, ở Tokyo mưa miên man cả ngày không ngớt. Thật may là chuyến đi của mình vẫn ổn, trời quang mưa tạnh, chỉ là hơi nhiều mây thôi. Nếu trời có thêm chút nắng, thêm chút trong xanh thì chắc những khung hình sẽ đẹp hơn, chuyến đi cũng có cảm giác trọn vẹn hơn. Nhưng không sao, cảnh sắc nào cũng có nét độc đáo riêng ấy mà... 🌫️',
+        'Có lẽ sau này khi ngồi nhìn lại những tấm hình, mình sẽ lại nhớ những ngọn núi, những con đường, những dòng sông chảy màu xanh biếc, và nhớ cả những người bạn Nhật Bản nhiệt tình. Cảm ơn mọi người vì chuyến đi này nhé. Cảm ơn vì đã rủ mình đi, đã lái xe, đã cùng nhau đi một quãng đường xa như vậy. (~500km)',
+        'Đến đây, mình lại nhớ đến quẻ mình đã bốc được ở chùa, trong những ngày đầu năm mới:',
+        '> “Chờ khi trăng đã tròn rồi đó,\nRa khỏi đường quan gặp cố nhân.”',
+        'Đúng là từ khi sang Nhật, mình đã có khá nhiều lần “gặp lại”, có những người mới quen, có những người bạn cũ đã lâu không còn trò chuyện. Dù chỉ là một chuyến công tác ngắn ngày, nhưng vẫn kịp hẹn nhau một lần gặp gỡ, để biết các bạn mình vẫn đang sống ổn ở nơi đất khách quê người.',
+      ],
+      en: [
+        'A trip full of surprises, with friends I happened to meet through work and somehow got along with uncannily well. We all like music, karaoke, taking photos, being outdoors and staying close to nature.',
+        'Maybe it was those things in common that brought us closer. So close that... we had to arrange to meet all the way out in Kamikochi. 🚞🌄',
+        'To me the scenery here is so beautiful, so peaceful, so healing. I met many elderly men and women who, though unsteady on their feet, still came with their walking sticks to enjoy the green mountains and blue water. Watching them stroll slowly through the mountains and forest, I realised that life doesn’t need to be in such a hurry after all.',
+        'The day I got to Kamikochi, it rained in Tokyo all day without a break. Luckily our trip was fine: the rain had stopped and the sky had cleared, just a little cloudy. With a bit more sun and a bit more blue, the photos would probably have been prettier and the trip would have felt more complete. But that’s all right, every kind of scenery has a charm of its own... 🌫️',
+        'Maybe one day, when I sit and look back at these photos, I’ll miss the mountains, the roads, the rivers running emerald blue, and my warm-hearted Japanese friends too. Thank you all for this trip. Thank you for inviting me, for driving, for going such a long way together. (~500km)',
+        'Which brings me back to the fortune I drew at a pagoda in the first days of the new year:',
+        '> “Wait until the moon has come round and full,\nstep off the mandarin road and meet an old friend.”',
+        'It’s true that since coming to Japan I’ve had quite a few “reunions”: some with people I had just met, some with old friends I hadn’t talked to in a long time. It was only a short business trip, but we still found the time to meet up once, and to know that my friends are doing all right in a land far from home.',
+      ],
+    },
+  },
   {
     slug: 'bach-khoa',
     date: '2020-08-01',

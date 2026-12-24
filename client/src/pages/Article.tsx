@@ -79,7 +79,7 @@ export default function Article({ slug }: { slug: string }) {
         {entry.paragraphs ? (
           <div className="prose" lang={entry.viOnly ? 'vi' : lang}>
             {entry.paragraphs[lang].map((p) =>
-              p.startsWith('> ') ? <blockquote key={p}>{p.slice(2)}</blockquote> : <p key={p}>{p}</p>,
+              p.startsWith('> ') ? <blockquote key={p} className="verse">{p.slice(2)}</blockquote> : <p key={p}>{p}</p>,
             )}
           </div>
         ) : (

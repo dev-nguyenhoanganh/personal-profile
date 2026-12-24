@@ -2,7 +2,7 @@
 // Shared, untranslated facts (links, tech names) live in `facts`.
 // Voice: warm and personal. Vietnamese uses "mình" for me and "bạn" for the reader.
 
-import type { HobbyId } from '@/components/HobbyPhoto';
+import type { Hobby } from '@/components/HobbySlider';
 import type { When } from '@/components/Slides';
 
 export const facts = {
@@ -100,6 +100,8 @@ const en = {
         'A bit of movement, a long trip, a camera by my side, or simply an afternoon walk with nowhere in particular to go. Those simple things help me find my balance again and enjoy life in my own way.',
       ],
       more: 'See more',
+      prev: 'Previous hobby',
+      next: 'Next hobby',
       items: [
         {
           id: 'running',
@@ -142,7 +144,27 @@ const en = {
           ],
           link: '',
         },
-      ] as { id: HobbyId; title: string; alt: string; body: string[]; link: string }[],
+        {
+          id: 'music',
+          title: 'Music',
+          alt: 'Two red spider lilies in the sun',
+          body: [
+            'Music has helped me live a little slower, without being swept up in the whirl of time and the clutter of life.',
+            'I only need to stop for a song and, just like that, my heart is at peace again. Strange, when you think about it ...',
+          ],
+          link: '/writing/100daystil-day-13-ve-gu-am-nhac-cua-minh',
+        },
+        {
+          id: 'writing',
+          title: 'Writing',
+          alt: 'Writing by hand at a classroom desk, head bent over the page',
+          body: [
+            'Some things seem perfectly ordinary now, but who knows, looking back many years later, they may turn out to be memories worth keeping.',
+            'I don’t write here to tell some grand story. I simply want to hold on to a little of what I felt at each moment.',
+          ],
+          link: '/writing',
+        },
+      ] as Hobby[],
     },
     // one line per page, used in the meta description (seo.ts)
     tiles: {
@@ -305,6 +327,11 @@ const en = {
     lede: 'Maples around Fuji, a sea of clouds below the summit, a road through the silver grass of Sengokuhara. Swipe through as long as you like, it comes back round, or tap the middle one to see it big.',
     cta: 'See all photos',
   },
+  lately: {
+    title: 'Lately',
+    read: 'Read on',
+    cta: 'Read my story',
+  },
   photography: {
     eyebrow: 'Shot on a Fujifilm X-M5',
     title: 'Photography',
@@ -439,6 +466,8 @@ const vi: Copy = {
         'Một chút vận động, một chuyến đi xa, chiếc máy ảnh mang theo bên mình hay đơn giản là một buổi chiều đi bộ không cần điểm đến. Những điều bình dị ấy giúp mình tìm lại sự cân bằng và tận hưởng cuộc sống theo cách riêng.',
       ],
       more: 'Xem thêm',
+      prev: 'Sở thích trước',
+      next: 'Sở thích tiếp theo',
       items: [
         {
           id: 'running',
@@ -480,6 +509,26 @@ const vi: Copy = {
             'Nhiều khi là đi một mình, rồi gặp một vài bạn ở đó cũng đang loay hoay với những góc máy của riêng họ. Mình lại thấy tò mò, lại muốn bước đến gần trò chuyện ... Có lẽ, ngoài những khung hình đẹp, mình cũng thích cả những cuộc gặp gỡ tình cờ như thế.',
           ],
           link: '',
+        },
+        {
+          id: 'music',
+          title: 'Nghe nhạc',
+          alt: 'Hai bông bỉ ngạn đỏ trong nắng',
+          body: [
+            'Âm nhạc đã giúp mình sống chậm hơn, không bị cuốn vào vòng xoáy của thời gian, và những bộn bề cuộc sống.',
+            'Chỉ cần nghỉ chân nghe một bản nhạc, tự dưng tâm hồn lại được bình an trở lại, kể ra thì cũng lạ kỳ thật nhỉ ...',
+          ],
+          link: '/writing/100daystil-day-13-ve-gu-am-nhac-cua-minh',
+        },
+        {
+          id: 'writing',
+          title: 'Viết lách',
+          alt: 'Cúi đầu viết tay trên bàn trong lớp học',
+          body: [
+            'Có những điều tưởng chừng rất bình thường ở hiện tại, nhưng biết đâu nhiều năm sau nhìn lại, chúng lại trở thành những ký ức đáng nhớ.',
+            'Mình viết ở đây không phải để kể một câu chuyện thật lớn lao, mà đơn giản là muốn giữ lại một chút cảm xúc của mình ở từng thời điểm.',
+          ],
+          link: '/writing',
         },
       ],
     },
@@ -642,6 +691,11 @@ const vi: Copy = {
     title: 'Vài khung hình mình cứ muốn ngắm lại',
     lede: 'Lá phong ôm lấy Phú Sĩ, biển mây dưới chân đỉnh núi, con đường lau bạc ở Sengokuhara. Bạn cứ vuốt mãi, hết vòng ảnh lại quay về từ đầu, hoặc bấm vào tấm ở giữa để xem ảnh lớn nhé.',
     cta: 'Xem toàn bộ ảnh',
+  },
+  lately: {
+    title: 'Dạo này',
+    read: 'Đọc tiếp',
+    cta: 'Đọc câu chuyện của mình',
   },
   photography: {
     eyebrow: 'Chụp bằng Fujifilm X-M5',

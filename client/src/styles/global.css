@@ -4685,30 +4685,109 @@ a.card:hover,
   gap: 12px;
 }
 
-/* Home: hobbies. The heading sits on its own pane like the other section heads; the cards
-   stand straight on the background (no glass inside glass). */
-.hobbies__title {
-  font-size: clamp(2.4rem, 5vw, 4.2rem);
-  line-height: 1.1;
-  margin: 0 0 clamp(12px, 2vh, 20px);
-  max-width: 20ch;
+/* Home: hobbies. The heading pane is two columns, so the title and the lead fill it together;
+   under it one hobby at a time slides across a single sheet of glass. */
+/* the bright part of the smoke can pass right behind these words, so in the dark the glass here
+   is denser to keep the text above 4.5:1 */
+:root[data-theme='dark'] .hobbies {
+  --lg-card: rgb(36 29 25 / 0.86);
+  --lg-card-2: rgb(36 29 25 / 0.8);
 }
-.hobbies__lead {
-  max-width: 62ch;
+.hobbies__head {
+  display: grid;
+  gap: clamp(12px, 2vh, 20px);
+  margin-bottom: 20px;
+}
+.hobbies__title {
+  margin: 0;
+  font-size: clamp(2.2rem, 4vw, 3.4rem);
+  line-height: 1.12;
+  text-wrap: balance;
+}
+.hobbies__lead p {
+  max-width: none;
   margin: 0 0 10px;
   color: var(--ink-2);
   line-height: 1.65;
 }
-.hobbies__grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 18px;
-  margin: 20px 0 0;
-  padding: 0;
-  list-style: none;
+.hobbies__lead p:last-child {
+  margin-bottom: 0;
 }
-/* the same liquid glass as the other cards, now that the cards sit on the background */
-.hobby {
+@media (min-width: 760px) {
+  .hobbies__head {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(28px, 4vw, 60px);
+  }
+}
+@media (min-width: 1000px) {
+  .hobbies__lead p {
+    font-size: 1.08rem;
+  }
+}
+
+.hobby-slider__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+.hobby-slider__names {
+  isolation: isolate;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.hobby-slider__name {
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 999px;
+  color: var(--ink-2);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.3s var(--ease);
+}
+.hobby-slider__name > span:last-child {
+  position: relative;
+}
+.hobby-slider__name:hover {
+  color: var(--ink);
+}
+.hobby-slider__name[aria-current] {
+  /* under its neighbours, so the gliding pill never covers their names */
+  z-index: -1;
+  color: var(--on-accent);
+}
+/* the filled pill that glides from one name to the next */
+.hobby-slider__mark {
+  position: absolute;
+  inset: -1px;
+  border-radius: 999px;
+  background: var(--dusk);
+}
+.hobby-slider__arrows {
+  display: flex;
+  flex: none;
+  gap: 8px;
+}
+.hobby-slider__arrow {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 999px;
+  color: var(--ink);
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: transform 0.2s var(--ease);
+}
+.hobby-slider__arrow:active {
+  transform: scale(0.94);
+}
+/* the same liquid glass as the page tiles; it stays still while the slides move inside it */
+.hobby-slider__sheet {
   position: relative;
   isolation: isolate;
   border-radius: 20px;
@@ -4724,25 +4803,35 @@ a.card:hover,
     0 2px 6px -2px var(--lg-shade);
 }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .hobby {
+  .hobby-slider__sheet {
     background: var(--card);
   }
 }
-.hobby__inner {
-  --hobby-pad-top: 14px;
-  --hobby-pad-x: 18px;
+.hobby-slider__view {
+  overflow: hidden;
+  border-radius: 19px;
+}
+.hobby-slider__track {
   display: flex;
-  flex-direction: column;
-  height: 100%;
-  padding: var(--hobby-pad-top) var(--hobby-pad-x) 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  cursor: grab;
+}
+.hobby-slider__track:active {
+  cursor: grabbing;
+}
+.hobby {
+  display: grid;
+  grid-template-columns: minmax(0, 13fr) minmax(0, 12fr);
+  flex: 0 0 100%;
+  min-width: 0;
 }
 .hobby__photo {
   display: block;
+  width: 100%;
+  min-height: 100%; /* when the words are taller than 5:4, the photo grows with them */
   aspect-ratio: 5 / 4;
-  /* runs to the card's top and side edges, cancelling .hobby__inner's padding */
-  margin: calc(-1 * var(--hobby-pad-top)) calc(-1 * var(--hobby-pad-x)) 4px;
-  overflow: hidden;
-  border-radius: 19px 19px 0 0;
 }
 .hobby__photo img {
   display: block;
@@ -4750,45 +4839,204 @@ a.card:hover,
   height: 100%;
   object-fit: cover;
 }
+.hobby__body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(24px, 3.4vw, 52px);
+}
 .hobby__title {
-  margin: 12px 0 8px;
-  font-size: 1.25rem;
+  margin: 0 0 16px;
+  font-size: clamp(1.7rem, 2.8vw, 2.5rem);
   font-weight: 600;
+  line-height: 1.15;
   color: var(--ink);
 }
 .hobby__text {
-  margin: 0 0 8px;
-  font-size: 0.95rem;
-  line-height: 1.6;
+  max-width: none;
+  margin: 0 0 12px;
+  font-size: clamp(1rem, 1.25vw, 1.15rem);
+  line-height: 1.7;
   color: var(--ink-2);
+}
+.hobby__body > :last-child {
+  margin-bottom: 0;
 }
 .hobby__link {
   align-self: flex-start;
-  margin-top: auto;
-  padding-top: 6px;
+  padding: 8px 0;
   font-family: var(--font-hand);
-  font-size: 1.1rem;
-  color: var(--dusk);
+  font-size: 1.3rem;
+  color: var(--dusk-strong);
   text-decoration: none;
 }
 .hobby__link:hover span {
   display: inline-block;
   transform: translateX(3px);
 }
-@media (max-width: 640px) {
-  .hobbies__grid {
-    grid-template-columns: 1fr;
-    gap: 12px;
+/* tablets: six names still fit on one row next to the arrows */
+@media (max-width: 900px) {
+  .hobby-slider__name {
+    padding: 0 14px;
+  }
+}
+/* phones: photo on top, words under it */
+@media (max-width: 700px) {
+  .hobby-slider__track {
+    align-items: flex-start;
   }
   .hobby {
-    border-radius: 16px;
-  }
-  .hobby__inner {
-    --hobby-pad-top: 10px;
-    --hobby-pad-x: 14px;
-    padding-bottom: 16px;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
   }
   .hobby__photo {
-    border-radius: 15px 15px 0 0;
+    min-height: 0;
   }
+  .hobby__body {
+    justify-content: flex-start;
+    padding: 18px 18px 20px;
+  }
+  .hobby__title {
+    margin-bottom: 10px;
+  }
+}
+@media (max-width: 640px) {
+  .hobby-slider__names {
+    gap: 6px;
+  }
+  .hobby-slider__name {
+    padding: 0 11px;
+    font-size: 0.92rem;
+  }
+  /* a swipe or a tap on a name does the job here */
+  .hobby-slider__arrows {
+    display: none;
+  }
+}
+
+/* Home: lately. A timeline on one pane: year, line, words, photo. On phones the year sits
+   above the words and the line runs down the left edge. */
+.lately__pane {
+  --line-x: 88px; /* where the line stands, from the list's left edge */
+  /* denser glass than the other panes: the year and the small text stay above 4.5:1 when
+     the smoke passes behind them */
+  --lg-card: rgb(255 252 247 / 0.86);
+  --lg-card-2: rgb(255 252 247 / 0.86);
+  padding: clamp(20px, 3.4vw, 48px);
+}
+:root[data-theme='dark'] .lately__pane {
+  --lg-card: rgb(30 23 19 / 0.86);
+  --lg-card-2: rgb(30 23 19 / 0.86);
+}
+.lately__title {
+  margin: 0 0 clamp(24px, 4vh, 36px);
+  font-size: clamp(2.4rem, 5vw, 3.5rem);
+}
+.lately__list {
+  position: relative;
+  display: grid;
+  gap: 40px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.lately__list::before {
+  content: '';
+  position: absolute;
+  top: 14px;
+  bottom: 0;
+  left: var(--line-x);
+  width: 1px;
+  background: var(--line);
+}
+.lately__item {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--line-x) minmax(0, 1fr);
+  column-gap: 32px;
+  align-items: start;
+}
+.lately__item--photo {
+  grid-template-columns: var(--line-x) minmax(0, 1fr) 260px;
+}
+/* the dot sits on the line, level with the year */
+.lately__item::before {
+  content: '';
+  position: absolute;
+  top: 10px;
+  left: calc(var(--line-x) - 4px);
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--dusk);
+}
+.lately__date {
+  justify-self: start;
+  font-family: var(--font-hand);
+  font-size: 1.15rem;
+  line-height: 28px;
+  color: var(--dusk-strong);
+}
+.lately__name {
+  margin: 0 0 8px;
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 28px;
+  color: var(--ink);
+}
+.lately__text {
+  display: -webkit-box;
+  overflow: hidden;
+  max-width: 75ch;
+  margin: 0;
+  line-height: 1.65;
+  color: var(--ink-2);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 12; /* only a very long opening paragraph gets cut */
+}
+.lately__more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  min-height: 44px;
+  font-family: var(--font-hand);
+  font-size: 1.1rem;
+  color: var(--dusk-strong);
+  text-decoration: none;
+}
+.lately__more:hover {
+  text-decoration: underline;
+}
+.lately__photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: 14px;
+}
+.lately__cta {
+  display: flex;
+  margin-top: clamp(28px, 4vh, 40px);
+}
+@media (max-width: 800px) {
+  .lately__pane {
+    --line-x: 4px;
+    padding-inline: 16px;
+  }
+  .lately__list {
+    gap: 32px;
+  }
+  .lately__item,
+  .lately__item--photo {
+    grid-template-columns: minmax(0, 1fr);
+    padding-left: 22px;
+  }
+  .lately__photo {
+    margin-top: 14px;
+  }
+}
+
+/* quotes in essays keep their line breaks */
+.prose .verse {
+  white-space: pre-line;
 }

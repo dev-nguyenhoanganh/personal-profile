@@ -38,6 +38,10 @@ const missing = album
   .filter((file) => file && !fs.existsSync(path.join(DIST, file)));
 if (missing.length) throw new Error(`Album images not found in public/:\n  ${[...new Set(missing)].join('\n  ')}`);
 
+// Same for the photos the home page shows next to a note: a typo would just leave the photo out.
+const unknown = [...mountainNotes, ...essays].map((e) => e.photo).filter((id) => id && !album.some((p) => p.id === id));
+if (unknown.length) throw new Error(`No album photo with id ${unknown.join(', ')} (mountains.ts or essays.ts)`);
+
 // the template's own title / description / og tags are replaced per page
 const strip = (html) =>
   html
