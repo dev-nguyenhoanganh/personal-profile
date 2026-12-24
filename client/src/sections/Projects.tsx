@@ -11,7 +11,7 @@ export default function Projects() {
   return (
     <section id="projects" className="section projects" aria-labelledby="projects-title">
       <Slides
-        photo={{ src: 'images/album/coastal-road-1600.webp', alt: c.projectsAlt, width: 1600, height: 1067 }}
+        photo={{ src: 'images/work-flag.webp', alt: c.projectsAlt, width: 1200, height: 1583 }}
         labelledBy="projects-title"
         head={
           <>

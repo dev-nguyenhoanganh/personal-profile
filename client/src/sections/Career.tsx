@@ -65,7 +65,7 @@ export default function Career() {
   return (
     <section id="career" className="section career" aria-labelledby="career-title">
       <Slides
-        photo={{ src: 'images/work-fuji-894.webp', alt: c.photoAlt, width: 894, height: 844 }}
+        photo={{ src: 'images/work-paraglider.webp', alt: c.photoAlt, width: 1193, height: 1123 }}
         labelledBy="career-title"
         stops={road}
         head={
