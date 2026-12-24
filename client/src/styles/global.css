@@ -1972,7 +1972,7 @@ a.card:hover {
   position: relative;
   isolation: isolate;
   max-width: none;
-  min-height: clamp(420px, 60vh, 620px);
+  min-height: clamp(260px, 34vh, 340px);
   margin: clamp(48px, 8vh, 96px) 0 0;
   padding: 0 var(--gutter) 0 var(--footer-left);
   overflow: hidden;
@@ -1999,7 +1999,7 @@ a.card:hover {
   z-index: -1;
   background:
     linear-gradient(to bottom, rgb(24 20 12 / 0.4), transparent 45%),
-    linear-gradient(to top, rgb(24 18 8 / 0.86), rgb(24 18 8 / 0.62) 72px, transparent 190px);
+    linear-gradient(to top, rgb(24 18 8 / 0.86), rgb(24 18 8 / 0.6) 60px, transparent 130px);
 }
 @media (min-width: 1024px) {
   /* reach back under the fixed sidebar, then keep the words clear of it */
@@ -2025,7 +2025,7 @@ a.card:hover {
 .footer__quote {
   align-self: flex-end;
   margin: 0;
-  padding: clamp(32px, 6vh, 56px) 0 28px;
+  padding: 28px 0 20px;
   max-width: 46ch;
   text-align: right;
   text-shadow: 0 1px 12px rgb(0 0 0 / 0.45);
@@ -2049,9 +2049,6 @@ a.card:hover {
   /* the narrow crop: keep the tallest blade out from behind the quote */
   .footer__photo {
     object-position: 75% 30%;
-  }
-  .footer__quote {
-    padding-top: 28px;
   }
 }
 
