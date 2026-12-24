@@ -47,13 +47,14 @@
 - Không chỉ thu nhỏ bản desktop. Ở 390px, đoạn văn chiếm ít nhất 80% bề ngang màn hình.
 - Không để một cột icon hoặc đường kẻ chạy dọc chiếm chỗ của đoạn văn dài. Icon nằm cạnh tiêu đề, chữ chạy hết bề ngang bên dưới.
 - Giảm lề và khoảng cách so với desktop.
+- Khối đầu tiên của trang không nằm dưới thanh header cố định. Kiểm tra ở vị trí cuộn 0.
 - Không cuộn ngang ở 320px. Vùng chạm tối thiểu 24×24px, nút chính nên từ 44×44px.
 
 ## Tự review trước khi đưa cho chủ repo
 
 Bắt buộc với mọi bản UI, kể cả mockup và bản sửa nhỏ:
 
-1. Chụp desktop 1440×900 và mobile 390×844, light và dark, ở **mọi** đoạn của trang bị ảnh hưởng, không chỉ đoạn đầu.
+1. Chụp desktop 1440×900 và mobile 390×844, light và dark, ở **mọi** đoạn của trang bị ảnh hưởng, gồm cả đầu trang (cuộn 0) và cuối trang.
 2. Mở từng ảnh ra xem và trả lời các câu sau. Có câu nào "không" thì sửa rồi chụp lại:
    - Nheo mắt nhìn, thứ quan trọng nhất có nổi nhất không?
    - Các cạnh, icon và chữ có thẳng hàng không?
