@@ -1,3 +1,4 @@
+import { facts } from '@/content/copy';
 import { useLang } from '@/i18n';
 import { GlassCard } from '@/components/Glass';
 import Reveal from '@/components/Reveal';
@@ -49,6 +50,15 @@ export default function Projects() {
           ),
         }))}
       />
+
+      <Reveal className="stack text-pane">
+        <h3 className="stack__label">{c.stackLabel}</h3>
+        <ul className="stack__list">
+          {facts.stack.map((s) => (
+            <li key={s}>{s}</li>
+          ))}
+        </ul>
+      </Reveal>
     </section>
   );
 }

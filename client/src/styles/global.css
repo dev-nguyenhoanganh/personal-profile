@@ -314,97 +314,6 @@ a {
   color: var(--ink-2);
   max-width: 46ch;
 }
-.status-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #7ee2a8;
-  box-shadow: 0 0 0 0 rgb(126 226 168 / 0.6);
-  animation: pulse 2.4s infinite;
-}
-@keyframes pulse {
-  70% {
-    box-shadow: 0 0 0 10px rgb(126 226 168 / 0);
-  }
-  100% {
-    box-shadow: 0 0 0 0 rgb(126 226 168 / 0);
-  }
-}
-
-/* Work */
-.offers {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 18px;
-}
-.offer {
-  height: 100%;
-}
-.offer__num {
-  font-family: var(--font-display);
-  font-size: 0.9rem;
-  color: var(--ink-2);
-}
-.offer h3 {
-  margin: 14px 0 10px;
-  font-size: clamp(1.35rem, 2vw, 1.7rem);
-}
-.offer p {
-  color: var(--ink-2);
-}
-.stack {
-  margin: 56px calc(var(--gutter) * -1) 0;
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
-}
-.stack__track {
-  display: flex;
-  gap: 44px;
-  width: max-content;
-  animation: marquee 38s linear infinite;
-}
-.stack:hover .stack__track {
-  animation-play-state: paused;
-}
-.stack__track span {
-  font-family: var(--font-display);
-  font-size: clamp(1.4rem, 2.6vw, 2.2rem);
-  font-weight: 500;
-  color: var(--ink-3);
-  transition: color 0.3s;
-}
-.stack__track span:hover {
-  color: var(--dusk);
-}
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
-  }
-}
-.work__cta {
-  margin-top: 56px;
-}
-.cta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-}
-.cta h3 {
-  font-size: clamp(1.5rem, 2.6vw, 2.2rem);
-  margin-bottom: 8px;
-}
-.cta p {
-  color: var(--ink-2);
-  max-width: 48ch;
-}
-.cta__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-}
 
 /* Career */
 .timeline {
@@ -1156,7 +1065,6 @@ a.peak:focus-visible .peak__arrow {
   .story__body,
   .career__extra,
   .posts,
-  .offers,
   .job,
   .run,
   .climb {
@@ -1675,9 +1583,6 @@ h3,
 .btn--ghost:hover {
   background: var(--raised);
 }
-.cta__actions {
-  gap: 12px;
-}
 
 /* cards and tiles: a small lift on hover, no bounce */
 .glass-card,
@@ -1722,30 +1627,16 @@ a.card:hover {
   transform: none;
 }
 .tiles,
-.offers,
 .posts {
   gap: 16px;
 }
 
-/* work: tools as a quiet list, status dot without pulse */
-.status-dot {
-  animation: none;
-  box-shadow: none;
-  background: #16a34a;
-  margin-right: 8px;
-}
-:root[data-theme='dark'] .status-dot {
-  background: #4cc38a;
-}
+/* work: tools as a quiet list */
 .stack {
-  margin: 48px 0 0;
-  overflow: visible;
-  -webkit-mask-image: none;
-  mask-image: none;
+  margin-top: 40px;
 }
 .stack__label {
-  font-size: 0.875rem;
-  color: var(--ink-3);
+  font-size: 1.2rem;
   margin-bottom: 12px;
 }
 .stack__list {
@@ -2195,9 +2086,6 @@ a.card:hover {
 .timeline {
   gap: 24px;
 }
-.offer h3 {
-  margin: 0 0 8px;
-}
 
 /* the contour mark sits right after the heading text */
 .doodled {
@@ -2343,11 +2231,15 @@ a.card:hover {
 /* phones: less padding around everything, so the writing gets the width; panes line up with
    the header bar */
 @media (max-width: 700px) {
-  .section:is(.work, .career, .projects) {
+  .section:is(.career, .projects) {
     padding-inline: 12px;
   }
   .section:is(.career, .projects) {
     padding-block: 40px;
+  }
+  /* first on the page: clear of the fixed header bar */
+  .section.career {
+    padding-top: 84px;
   }
   :is(.career, .projects) .text-pane:not(.milestones__label) {
     padding: 18px 16px;

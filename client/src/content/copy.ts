@@ -5,11 +5,6 @@
 import type { HobbyId } from '@/components/HobbyScene';
 
 export const facts = {
-  github: 'https://github.com/dev-nguyenhoanganh',
-  email: 'work.nguyenhoanganh@gmail.com',
-  // optional, e.g. 'https://www.linkedin.com/in/your-handle'
-  linkedin: '',
-  facebook: 'https://www.facebook.com/ldcapt',
   messenger: 'https://m.me/ldcapt',
   nameNative: 'グエン・ホアン・アン',
   stack: [
@@ -148,7 +143,7 @@ const en = {
     },
     tiles: {
       story: 'How a quiet kid who loved circuit boards ended up writing code for a living.',
-      work: 'What I’ve built over six years, and how we might build something together.',
+      work: 'What I’ve built over six years.',
       photography: 'Tokyo at dusk, the Alps at sunset, and small moments I didn’t want to forget.',
       mountains: 'Notes from the trail: Fuji, Tateyama, Yên Tử, Tà Chì Nhù, Bạch Mộc, Lùng Cúng, Hàm Lợn.',
       writing: 'Silence Times, the little blog where I used to think out loud.',
@@ -216,34 +211,6 @@ const en = {
       },
     ],
   },
-  work: {
-    status: 'Open to frontend and team-lead roles',
-    title: 'Let’s build something together',
-    intro:
-      'For six years at Luvina Software I’ve built products for Japanese clients, from the first Adobe XD sketch to React apps with proper tests, running on AWS, Azure and Firebase. Here’s what I can bring to your team.',
-    offers: [
-      {
-        title: 'React & TypeScript apps',
-        body: 'Single-page apps and admin dashboards that are fast to use and easy to read, so the next developer can pick them up without a headache.',
-      },
-      {
-        title: 'From design to the real thing',
-        body: 'I enjoy the in-between: turning Figma or XD screens into working prototypes, and writing the design notes that keep everyone on the same page.',
-      },
-      {
-        title: 'Code you can trust',
-        body: 'Unit tests with Jest and React Testing Library, end-to-end tests with Playwright, and comments that explain the “why”.',
-      },
-      {
-        title: 'Looking after a small team',
-        body: 'I’ve led teams of four, talked through requirements directly with clients, and helped new members find their feet.',
-      },
-    ],
-    stackLabel: 'Tools I use',
-    ctaTitle: 'Have a project or a role in mind?',
-    ctaBody: 'Drop me a line and tell me a bit about the product and the people. I’m happy to chat in English, Vietnamese or simple Japanese.',
-    email: 'Email me',
-  },
   career: {
     eyebrow: '2006 — now',
     title: 'The road so far',
@@ -252,6 +219,7 @@ const en = {
     studyLabel: 'Schools I went to',
     projectsNote: 'See each project in detail',
     projectsTitle: 'Projects I’ve worked on',
+    stackLabel: 'Tools I use',
     teamSize: 'team of {n}',
     tech: 'Technologies',
     items: [
@@ -506,7 +474,7 @@ const vi: Copy = {
     },
     tiles: {
       story: 'Một cậu bé ít nói, mê mạch điện, rồi lại thành người viết code như thế nào.',
-      work: 'Sáu năm qua mình đã làm những gì, và biết đâu mình có thể cùng bạn làm gì đó.',
+      work: 'Sáu năm qua mình đã làm những gì.',
       photography: 'Tokyo lúc chạng vạng, dãy Alps lúc hoàng hôn, và những khoảnh khắc nhỏ mình không muốn quên.',
       mountains: 'Ghi chép trên đường mòn: Phú Sĩ, Tateyama, Yên Tử, Tà Chì Nhù, Bạch Mộc, Lùng Cúng, Hàm Lợn.',
       writing: 'Silence Times, cái blog nhỏ ngày xưa mình hay ngồi viết cho chính mình.',
@@ -574,34 +542,6 @@ const vi: Copy = {
       },
     ],
   },
-  work: {
-    status: 'Đang tìm vị trí Frontend developer hoặc Team lead',
-    title: 'Mình cùng làm gì đó nhé',
-    intro:
-      'Sáu năm ở Luvina Software, mình làm sản phẩm cho khách hàng Nhật: từ những bản mockup Adobe XD đầu tiên đến React app có test đầy đủ, chạy trên AWS, Azure và Firebase. Đây là những điều mình có thể mang đến cho đội của bạn.',
-    offers: [
-      {
-        title: 'React & TypeScript app',
-        body: 'SPA và admin dashboard dùng mượt, code dễ đọc, để người đến sau tiếp nhận mà không phải đau đầu.',
-      },
-      {
-        title: 'Từ design đến sản phẩm thật',
-        body: 'Mình thích phần ở giữa: biến màn hình Figma hay XD thành prototype chạy được, và viết design document để cả team cùng hiểu một ý.',
-      },
-      {
-        title: 'Code có test đầy đủ',
-        body: 'Unit test với Jest và React Testing Library, E2E test với Playwright, và comment giải thích “vì sao” chứ không chỉ “làm gì”.',
-      },
-      {
-        title: 'Lead một team nhỏ',
-        body: 'Mình từng lead team 4 người, trực tiếp trao đổi requirement với khách hàng, và onboard các bạn mới vào dự án.',
-      },
-    ],
-    stackLabel: 'Tech stack mình hay dùng',
-    ctaTitle: 'Bạn đang có dự án hay vị trí phù hợp?',
-    ctaBody: 'Nhắn cho mình vài dòng về sản phẩm và team của bạn nhé. Mình nói chuyện được bằng tiếng Việt, tiếng Anh, hoặc tiếng Nhật cơ bản.',
-    email: 'Gửi email cho mình',
-  },
   career: {
     eyebrow: '2006 — nay',
     title: 'Chặng đường đã qua',
@@ -610,6 +550,7 @@ const vi: Copy = {
     studyLabel: 'Những ngôi trường mình đã học',
     projectsNote: 'Xem chi tiết từng dự án',
     projectsTitle: 'Những dự án mình đã làm',
+    stackLabel: 'Tech stack mình hay dùng',
     teamSize: 'team size {n}',
     tech: 'Tech stack',
     items: [

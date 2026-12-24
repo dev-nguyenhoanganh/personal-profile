@@ -53,7 +53,7 @@ export function pageSeo(path: string, lang: Lang): Seo {
     case '/writing':
       return { title: `${t.nav.writing[0]} · ${name}`, description: clip(`${tiles.writing} ${t.writing.lede}`), image };
     case '/':
-      return { title: `${name} — Frontend engineer`, description: clip(t.hero.tagline), image: DEFAULT_IMAGE, type: 'profile' };
+      return { title: name, description: clip(t.hero.tagline), image: DEFAULT_IMAGE, type: 'profile' };
     default:
       return { title: `${t.notFound.seo} · ${name}`, description: clip(t.notFound.body), image: DEFAULT_IMAGE, noindex: true };
   }

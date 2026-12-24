@@ -46,8 +46,6 @@ const pageBody: Record<string, (t: Copy, lang: Lang) => string> = {
   '/story': (t) => t.story.lede,
   '/work': (t, lang) =>
     [
-      t.work.intro,
-      ...t.work.offers.flatMap((o) => [o.title, o.body]),
       ...[...workplaces, ...schools].flatMap((m) => [
         `${m.title}.`,
         m.meta[lang],
