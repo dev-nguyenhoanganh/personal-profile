@@ -3,13 +3,9 @@
 // Voice: warm and personal. Vietnamese uses "mình" for me and "bạn" for the reader.
 
 import type { Hobby } from '@/components/HobbySlider';
+import type { When } from '@/components/Slides';
 
 export const facts = {
-  github: 'https://github.com/dev-nguyenhoanganh',
-  email: 'work.nguyenhoanganh@gmail.com',
-  // optional, e.g. 'https://www.linkedin.com/in/your-handle'
-  linkedin: '',
-  facebook: 'https://www.facebook.com/ldcapt',
   messenger: 'https://m.me/ldcapt',
   nameNative: 'グエン・ホアン・アン',
   stack: [
@@ -30,7 +26,7 @@ export const facts = {
 };
 
 export type CareerItem = {
-  period: string;
+  when: When;
   role: string;
   project: string;
   points: string[];
@@ -173,7 +169,6 @@ const en = {
     // one line per page, used in the meta description (seo.ts)
     tiles: {
       story: 'A kid who skipped naps for the fields, and a quiet person learning to strike up a chat.',
-      work: 'What I’ve built over six years, and how we might build something together.',
       mountains: 'Notes from the trail: Fuji, Tateyama, Yên Tử, Tà Chì Nhù, Bạch Mộc, Lùng Cúng, Hàm Lợn.',
       writing: 'Silence Times, the little blog where I used to think out loud.',
     },
@@ -259,43 +254,28 @@ const en = {
       },
     ],
   },
-  work: {
-    status: 'Open to frontend and team-lead roles',
-    title: 'Let’s build something together',
-    intro:
-      'For six years at Luvina Software I’ve built products for Japanese clients, from the first Adobe XD sketch to React apps with proper tests, running on AWS, Azure and Firebase. Here’s what I can bring to your team.',
-    offers: [
-      {
-        title: 'React & TypeScript apps',
-        body: 'Single-page apps and admin dashboards that are fast to use and easy to read, so the next developer can pick them up without a headache.',
-      },
-      {
-        title: 'From design to the real thing',
-        body: 'I enjoy the in-between: turning Figma or XD screens into working prototypes, and writing the design notes that keep everyone on the same page.',
-      },
-      {
-        title: 'Code you can trust',
-        body: 'Unit tests with Jest and React Testing Library, end-to-end tests with Playwright, and comments that explain the “why”.',
-      },
-      {
-        title: 'Looking after a small team',
-        body: 'I’ve led teams of four, talked through requirements directly with clients, and helped new members find their feet.',
-      },
-    ],
-    stackLabel: 'Tools I use',
-    ctaTitle: 'Have a project or a role in mind?',
-    ctaBody: 'Drop me a line and tell me a bit about the product and the people. I’m happy to chat in English, Vietnamese or simple Japanese.',
-    email: 'Email me',
-  },
   career: {
-    eyebrow: 'Luvina Software · 2020 — now',
+    pageEyebrow: 'Work',
+    pageTitle: 'Study and work',
+    pageLede: 'I’ve passed through quite a few places on the way from the village school in Phú Kim to the frontend work I do today. This page keeps each of those stops, and the projects I’ve worked on with others.',
+    eyebrow: '2006 — now',
     title: 'The road so far',
     lede: 'I started by drawing mockups and slowly took on more: building, testing, then looking after a team. Each step taught me one more piece of how good products get made.',
+    photoAlt: 'An orange paraglider above green hills by the sea',
+    workTag: 'Work',
+    studyTag: 'Study',
+    prev: 'Previous stop',
+    next: 'Next stop',
+    more: 'Read more',
+    less: 'Show less',
+    projectsAlt: 'A small Vietnamese flag on a city street at night',
+    projectsTitle: 'Projects I’ve worked on',
+    stackLabel: 'Tools I use',
     teamSize: 'team of {n}',
     tech: 'Technologies',
     items: [
       {
-        period: 'Oct 2023 — now',
+        when: { before: 'Oct', year: '2023', after: '— now' },
         role: 'Frontend lead',
         project: 'Healthcare management platform',
         points: [
@@ -308,7 +288,7 @@ const en = {
         team: 15,
       },
       {
-        period: 'Mar 2023 — Sep 2023',
+        when: { before: 'Mar', year: '2023', after: '— Sep 2023' },
         role: 'Frontend team leader',
         project: 'Real-estate content management system',
         points: [
@@ -320,7 +300,7 @@ const en = {
         team: 7,
       },
       {
-        period: 'Jan 2022 — Feb 2023',
+        when: { before: 'Jan', year: '2022', after: '— Feb 2023' },
         role: 'Frontend developer',
         project: 'CMS for a metaverse platform',
         points: [
@@ -333,7 +313,7 @@ const en = {
         team: 7,
       },
       {
-        period: 'Mar 2021 — Dec 2021',
+        when: { before: 'Mar', year: '2021', after: '— Dec 2021' },
         role: 'UI designer & tester',
         project: 'Point-of-sale system (Android)',
         points: [
@@ -346,7 +326,7 @@ const en = {
         team: 21,
       },
       {
-        period: 'Aug 2020 — Feb 2021',
+        when: { before: 'Aug', year: '2020', after: '— Feb 2021' },
         role: 'Mockup designer',
         project: 'Goods & components distribution system',
         points: [
@@ -358,9 +338,6 @@ const en = {
         team: 10,
       },
     ] as CareerItem[],
-    educationLabel: 'Education',
-    school: 'Hanoi University of Science and Technology',
-    degree: 'Electronics & Telecommunications · 2020',
     languagesLabel: 'Languages',
     languages: 'Vietnamese (native) · English (working) · Japanese (basic)',
   },
@@ -577,7 +554,6 @@ const vi: Copy = {
     },
     tiles: {
       story: 'Một cậu nhóc trốn ngủ trưa ra đồng, rồi một người kiệm lời đi bắt chuyện.',
-      work: 'Sáu năm qua mình đã làm những gì, và biết đâu mình có thể cùng bạn làm gì đó.',
       mountains: 'Ghi chép trên đường mòn: Phú Sĩ, Tateyama, Yên Tử, Tà Chì Nhù, Bạch Mộc, Lùng Cúng, Hàm Lợn.',
       writing: 'Silence Times, cái blog nhỏ ngày xưa mình hay ngồi viết cho chính mình.',
     },
@@ -663,43 +639,28 @@ const vi: Copy = {
       },
     ],
   },
-  work: {
-    status: 'Đang tìm vị trí Frontend developer hoặc Team lead',
-    title: 'Mình cùng làm gì đó nhé',
-    intro:
-      'Sáu năm ở Luvina Software, mình làm sản phẩm cho khách hàng Nhật: từ những bản mockup Adobe XD đầu tiên đến React app có test đầy đủ, chạy trên AWS, Azure và Firebase. Đây là những điều mình có thể mang đến cho đội của bạn.',
-    offers: [
-      {
-        title: 'React & TypeScript app',
-        body: 'SPA và admin dashboard dùng mượt, code dễ đọc, để người đến sau tiếp nhận mà không phải đau đầu.',
-      },
-      {
-        title: 'Từ design đến sản phẩm thật',
-        body: 'Mình thích phần ở giữa: biến màn hình Figma hay XD thành prototype chạy được, và viết design document để cả team cùng hiểu một ý.',
-      },
-      {
-        title: 'Code có test đầy đủ',
-        body: 'Unit test với Jest và React Testing Library, E2E test với Playwright, và comment giải thích “vì sao” chứ không chỉ “làm gì”.',
-      },
-      {
-        title: 'Lead một team nhỏ',
-        body: 'Mình từng lead team 4 người, trực tiếp trao đổi requirement với khách hàng, và onboard các bạn mới vào dự án.',
-      },
-    ],
-    stackLabel: 'Tech stack mình hay dùng',
-    ctaTitle: 'Bạn đang có dự án hay vị trí phù hợp?',
-    ctaBody: 'Nhắn cho mình vài dòng về sản phẩm và team của bạn nhé. Mình nói chuyện được bằng tiếng Việt, tiếng Anh, hoặc tiếng Nhật cơ bản.',
-    email: 'Gửi email cho mình',
-  },
   career: {
-    eyebrow: 'Luvina Software · 2020 — nay',
+    pageEyebrow: 'Công việc',
+    pageTitle: 'Học tập và làm việc',
+    pageLede: 'Từ ngôi trường làng Phú Kim đến công việc frontend bây giờ, mình đã đi qua khá nhiều nơi. Trang này ghi lại từng chặng đó, và cả những dự án mình đã làm cùng mọi người.',
+    eyebrow: '2006 — nay',
     title: 'Chặng đường đã qua',
     lede: 'Mình bắt đầu từ việc làm mockup, rồi dần nhận thêm: code, test, rồi lead cả một team. Mỗi chặng dạy mình thêm một mảnh ghép để làm ra một sản phẩm tốt.',
-    teamSize: 'team size {n}',
+    photoAlt: 'Chiếc dù lượn màu cam trên những ngọn đồi xanh ven biển',
+    workTag: 'Công việc',
+    studyTag: 'Học tập',
+    prev: 'Chặng trước',
+    next: 'Chặng sau',
+    more: 'Xem thêm',
+    less: 'Thu gọn',
+    projectsAlt: 'Lá cờ Việt Nam nhỏ trên phố đêm',
+    projectsTitle: 'Những dự án mình đã làm',
+    stackLabel: 'Tech stack mình hay dùng',
+    teamSize: 'nhóm {n} người',
     tech: 'Tech stack',
     items: [
       {
-        period: '10/2023 — nay',
+        when: { before: 'Tháng 10', year: '2023', after: '— nay' },
         role: 'Frontend lead',
         project: 'Healthcare management platform',
         points: [
@@ -712,7 +673,7 @@ const vi: Copy = {
         team: 15,
       },
       {
-        period: '03/2023 — 09/2023',
+        when: { before: 'Tháng 3', year: '2023', after: '— 09/2023' },
         role: 'Frontend team leader',
         project: 'CMS cho dự án bất động sản',
         points: [
@@ -724,7 +685,7 @@ const vi: Copy = {
         team: 7,
       },
       {
-        period: '01/2022 — 02/2023',
+        when: { before: 'Tháng 1', year: '2022', after: '— 02/2023' },
         role: 'Frontend developer',
         project: 'CMS cho nền tảng Metaverse',
         points: [
@@ -737,7 +698,7 @@ const vi: Copy = {
         team: 7,
       },
       {
-        period: '03/2021 — 12/2021',
+        when: { before: 'Tháng 3', year: '2021', after: '— 12/2021' },
         role: 'UI designer & tester',
         project: 'POS system (Android)',
         points: [
@@ -750,7 +711,7 @@ const vi: Copy = {
         team: 21,
       },
       {
-        period: '08/2020 — 02/2021',
+        when: { before: 'Tháng 8', year: '2020', after: '— 02/2021' },
         role: 'Mockup designer',
         project: 'Hệ thống phân phối hàng hóa và linh kiện (distribution system)',
         points: [
@@ -762,9 +723,6 @@ const vi: Copy = {
         team: 10,
       },
     ],
-    educationLabel: 'Học vấn',
-    school: 'Đại học Bách Khoa Hà Nội',
-    degree: 'Điện tử – Viễn thông · 2020',
     languagesLabel: 'Ngôn ngữ',
     languages: 'Tiếng Việt (bản ngữ) · Tiếng Anh (làm việc) · Tiếng Nhật (cơ bản)',
   },

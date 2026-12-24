@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
+import { LogoMark, LogoName } from '@/components/Logo';
 import SeasonPicker from '@/components/SeasonPicker';
 import { useLang } from '@/i18n';
 import { href, useRouter } from '@/router';
@@ -27,14 +28,6 @@ function Icon({ name }: { name: NavIcon }) {
   return (
     <svg className="sidebar__icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
       <path d={icons[name]} />
-    </svg>
-  );
-}
-
-function Mark() {
-  return (
-    <svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true">
-      <path d="M2 26 12 10l5 8 4-5 9 13z" fill="currentColor" />
     </svg>
   );
 }
@@ -191,11 +184,9 @@ function Brand({ onNavigate }: { onNavigate?: () => void }) {
   const { path } = useRouter();
   return (
     <a href={href('/')} className="sidebar__brand" aria-current={path === '/' ? 'page' : undefined} onClick={onNavigate}>
-      <span className="sidebar__mark">
-        <Mark />
-      </span>
+      <LogoMark className="sidebar__mark" />
       <span className="sidebar__who">
-        <span className="sidebar__name">{t.hero.name}</span>
+        <LogoName className="sidebar__name" label={t.hero.name} />
         <span className="sidebar__role">{t.hero.role}</span>
       </span>
     </a>
@@ -288,9 +279,6 @@ export default function Sidebar() {
         initial={{ y: -24, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ delay: 0.5, duration: 0.8, ease }}>
-        <a href={href('/')} className="topbar__mark" aria-label="Home">
-          <Mark />
-        </a>
         <button
           ref={button}
           type="button"
