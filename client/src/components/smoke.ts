@@ -111,48 +111,48 @@ void main(){
   float along = q.y;
 
   // two ribbons share one S but run in opposite phase, so they cross every half bend and braid
-  // around each other: the orange one, and a thinner pale-blue one beside it.
-  vec3 orange = ribbon(q, cx, amp, 1.0, 0.0, t);
+  // around each other: the moss one, and a thinner slate one beside it.
+  vec3 moss = ribbon(q, cx, amp, 1.0, 0.0, t);
   vec3 blue = ribbon(q, cx, -amp * 0.9, 0.8, 2.1, t);
 
   // weave: at each crossing the ribbon on top takes turns, so they read as braided, not stacked.
   // The spines cross where spine()'s main sine is 0; its cosine there alternates between +1 and -1.
   float blueOnTop = smoothstep(-0.35, 0.35, cos(along * 5.2 + 0.3 * sin(t * 0.7)));
-  float hideOrange = 1.0 - 0.85 * blueOnTop * clamp(blue.y * 1.4, 0.0, 1.0);
-  float hideBlue = 1.0 - 0.85 * (1.0 - blueOnTop) * clamp(orange.y * 1.4, 0.0, 1.0);
-  orange.xy *= hideOrange;
+  float hideMoss = 1.0 - 0.85 * blueOnTop * clamp(blue.y * 1.4, 0.0, 1.0);
+  float hideBlue = 1.0 - 0.85 * (1.0 - blueOnTop) * clamp(moss.y * 1.4, 0.0, 1.0);
+  moss.xy *= hideMoss;
   blue.xy *= hideBlue;
 
   // no smoke behind the home hero (it has its own photo): it rises out from under the hero's edge
   float show = smoothstep(uHide, uHide + 0.22, 1.0 - uv.y);
-  orange *= show;
+  moss *= show;
   blue *= show;
-  float strands = orange.x, body = orange.y, glow = orange.z;
+  float strands = moss.x, body = moss.y, glow = moss.z;
   float bStrands = blue.x, bBody = blue.y, bGlow = blue.z * 0.8;
 
   vec3 col;
-  // night: warm near-black with an ember glow and a white-hot core
+  // night: warm near-black with a moss glow and pale lichen folds
   vec3 bgN = mix(vec3(0.047, 0.039, 0.035), vec3(0.075, 0.059, 0.051), uv.y);
-  vec3 emberN = vec3(0.40, 0.11, 0.02);
-  vec3 orangeN = vec3(1.0, 0.42, 0.12);
-  vec3 hotN = vec3(1.0, 0.80, 0.58);
-  vec3 night = bgN + emberN * glow * 0.4 + orangeN * body * 0.75 + hotN * strands * 0.7;
-  // ice blue: a cool glow, a sky-blue body and near-white folds
-  vec3 deepN = vec3(0.03, 0.12, 0.30);
-  vec3 blueN = vec3(0.28, 0.62, 1.0);
-  vec3 iceN = vec3(0.78, 0.92, 1.0);
+  vec3 fernN = vec3(0.13, 0.155, 0.095);
+  vec3 mossN = vec3(0.49, 0.545, 0.39);
+  vec3 hotN = vec3(0.82, 0.85, 0.71);
+  vec3 night = bgN + fernN * glow * 0.4 + mossN * body * 0.75 + hotN * strands * 0.7;
+  // slate: a cool glow, a blue-grey body and pale folds
+  vec3 deepN = vec3(0.06, 0.12, 0.17);
+  vec3 blueN = vec3(0.33, 0.50, 0.60);
+  vec3 iceN = vec3(0.80, 0.90, 0.95);
   night += deepN * bGlow * 0.4 + blueN * bBody * 0.75 + iceN * bStrands * 0.5;
   night = 1.0 - exp(-night * 1.25); // soft tone map so highlights bloom instead of clipping
 
-  // day: cream paper with apricot silk and terracotta folds
+  // day: cream paper with pale moss silk and deep moss folds
   vec3 bgD = mix(vec3(0.957, 0.941, 0.910), vec3(0.973, 0.961, 0.937), uv.y);
-  vec3 day = mix(bgD, vec3(0.973, 0.855, 0.757), glow * 0.5);
-  day = mix(day, vec3(0.940, 0.600, 0.380), body * 0.6);
-  day = mix(day, vec3(0.780, 0.380, 0.200), clamp(strands, 0.0, 1.0) * 0.5);
-  // pale-blue silk with slate-blue folds
-  day = mix(day, vec3(0.850, 0.910, 0.965), bGlow * 0.45);
-  day = mix(day, vec3(0.620, 0.780, 0.930), bBody * 0.6);
-  day = mix(day, vec3(0.300, 0.500, 0.720), clamp(bStrands, 0.0, 1.0) * 0.45);
+  vec3 day = mix(bgD, vec3(0.888, 0.893, 0.850), glow * 0.5);
+  day = mix(day, vec3(0.655, 0.682, 0.570), body * 0.6);
+  day = mix(day, vec3(0.415, 0.450, 0.330), clamp(strands, 0.0, 1.0) * 0.5);
+  // pale slate silk with deeper slate folds
+  day = mix(day, vec3(0.860, 0.900, 0.915), bGlow * 0.45);
+  day = mix(day, vec3(0.610, 0.705, 0.745), bBody * 0.6);
+  day = mix(day, vec3(0.330, 0.430, 0.480), clamp(bStrands, 0.0, 1.0) * 0.45);
 
   col = mix(day, night, uDark);
 

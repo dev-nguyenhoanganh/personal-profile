@@ -3,9 +3,9 @@ import { startSmoke, type SmokeInit, type SmokeInput } from './smoke';
 import { heroBottom, onSmokeHeroChange } from '@/smokeHero';
 
 // A lightweight full-screen WebGL background (no three.js): two glowing ribbons of
-// smoke, orange and pale blue, braided around each other as they rise up the left of
-// the page in an endless S. By night the orange burns on warm near-black beside an ice
-// blue; by day they are apricot and pale-blue silk on cream paper. The ribbon sits
+// smoke in the logo's colours, moss and slate, braided around each other as they rise up the left of
+// the page in an endless S. By night they glow on warm near-black;
+// by day they are moss and slate silk on cream paper. The ribbon sits
 // still behind the content, untouched by page scroll, and keeps rising on its own,
 // slowly and continuously, like water flowing upward.
 // The smoke is drawn in a worker on an OffscreenCanvas, so it keeps moving while the

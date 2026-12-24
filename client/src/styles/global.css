@@ -1,14 +1,14 @@
 /* ---------------------------------------------------------------------------
-   Tokens — taken from the summit photo at dusk
+   Tokens — taken from the logo: moss, slate and a touch of clay on cream
 --------------------------------------------------------------------------- */
-/* Day theme (default): cream paper, terracotta, apricot and peach */
+/* Day theme (default): cream paper with the logo's moss green as the accent */
 :root {
   --night: #fbf3ea; /* page background */
   --night-2: #f4e6d6;
-  --haze: #e9a15f; /* apricot */
-  --dusk: #c65f37; /* terracotta, the main accent */
-  --dusk-strong: #b14e28;
-  --peach: #f3c2a6;
+  --haze: #8d9474; /* light moss */
+  --dusk: #56603f; /* moss, the main accent */
+  --dusk-strong: #434c30;
+  --peach: #d3d8c4; /* pale moss */
   --ink: #3b2a21;
   --ink-2: #6a5245;
   --ink-3: #9a8173;
@@ -21,8 +21,8 @@
   --glass-rim: rgb(255 255 255 / 0.9);
   --glass-shadow: rgb(120 70 40 / 0.18);
   --glass-hi: rgb(255 255 255 / 0.6);
-  --hover-bg: rgb(198 95 55 / 0.08);
-  --pill-bg: rgb(198 95 55 / 0.12);
+  --hover-bg: rgb(86 96 63 / 0.08);
+  --pill-bg: rgb(86 96 63 / 0.12);
   --scrim: rgb(40 26 18 / 0.78);
   --nav-bg: rgb(255 248 240 / 0.55);
   --frame: #fffaf3;
@@ -46,10 +46,10 @@
 :root[data-theme='dark'] {
   --night: #1e1611;
   --night-2: #2a1f18;
-  --haze: #f0a868;
-  --dusk: #f08a5d;
-  --dusk-strong: #ff9e72;
-  --peach: #f6c3a6;
+  --haze: #8f9b76;
+  --dusk: #b3be98;
+  --dusk-strong: #c8d1b1;
+  --peach: #4a5239;
   --ink: #f7ebdf;
   --ink-2: #d9c3b2;
   --ink-3: #a68f7f;
@@ -619,7 +619,7 @@ a {
 .route-line {
   stroke: var(--dusk);
   stroke-width: 4;
-  filter: drop-shadow(0 0 8px rgb(233 161 95 / 0.5));
+  filter: drop-shadow(0 0 8px rgb(141 148 116 / 0.5));
 }
 .climb {
   display: grid;
@@ -1034,7 +1034,7 @@ a.peak:focus-visible .peak__arrow {
   color: var(--ink);
 }
 .filters small {
-  color: var(--ink-3);
+  color: var(--ink-2);
   margin-left: 4px;
 }
 .search {
@@ -1474,7 +1474,7 @@ h3,
 
 /* ===========================================================================
    Polish pass, following unslop by Damir Sokolovsky (@heydamir), CC BY 4.0
-   Quiet warm paper chrome, one ember accent, 4px rhythm, short honest motion.
+   Quiet warm paper chrome, one moss accent, 4px rhythm, short honest motion.
 =========================================================================== */
 :root {
   --night: #f7f4ee;
@@ -1483,11 +1483,17 @@ h3,
   --raised: #efe9df;
   --ink: #1f1b16;
   --ink-2: #5e554a;
-  --ink-3: #7b7266;
+  --ink-3: #655d52;
   --line: rgb(31 27 22 / 0.09);
-  --dusk: #b4532d; /* ember: 4.6:1 with white text */
-  --dusk-strong: #9c4524;
-  --haze: #c9885e;
+  --dusk: #56603f; /* moss: 6.6:1 with white text */
+  --dusk-strong: #434c30;
+  --haze: #8d9474;
+  /* the logo's own colours (components/Logo.tsx) */
+  --logo-ink: #48463b;
+  --logo-frame: #645a4e;
+  --logo-sage: #7b8069;
+  --logo-slate: #54646a;
+  --logo-clay: #c3805f;
   --on-accent: #ffffff;
   --frame: #fdfbf7;
   --shadow-sm: 0 1px 2px rgb(31 27 22 / 0.05);
@@ -1503,13 +1509,18 @@ h3,
   --card: #1c1a18;
   --raised: #262421;
   --ink: #efe9de;
-  --ink-2: #aaa398;
-  --ink-3: #8a847a;
+  --ink-2: #c2bbb0;
+  --ink-3: #b0a99e;
   --line: rgb(239 233 222 / 0.08);
-  --dusk: #e2885a;
-  --dusk-strong: #ec9a70;
-  --haze: #c98a62;
-  --on-accent: #1f1209;
+  --dusk: #b3be98;
+  --dusk-strong: #c8d1b1;
+  --haze: #8f9b76;
+  --on-accent: #171a10;
+  --logo-ink: #efe9de;
+  --logo-frame: #b5aa9b;
+  --logo-sage: #a5ad8d;
+  --logo-slate: #8aa2ab;
+  --logo-clay: #d9946f;
   --frame: #1c1a18;
   --shadow-sm: none;
   --shadow-md: 0 8px 24px rgb(0 0 0 / 0.35);
@@ -1987,7 +1998,6 @@ a.card:hover {
   border-radius: 999px;
 }
 .lightbox__btn,
-.topbar__mark,
 .topbar__search,
 .sidebar__close {
   aspect-ratio: 1;
@@ -2245,7 +2255,7 @@ a.card:hover {
   color: var(--ink);
 }
 .album__stuck small {
-  color: var(--ink-3);
+  color: var(--ink-2);
   margin-left: 4px;
 }
 /* the trip on screen right now (in "All"): an outline, quieter than the filled pick */
@@ -2421,25 +2431,43 @@ a.card:hover {
   text-decoration: none;
   color: var(--ink);
 }
-.sidebar__mark {
-  display: grid;
-  place-items: center;
+.logo-mark {
+  display: block;
   flex: none;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background: var(--pill-bg);
-  color: var(--dusk);
+}
+.logo-mark__frame {
+  fill: none;
+  stroke: var(--logo-frame);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.logo-mark__sage {
+  fill: var(--logo-sage);
+}
+.logo-mark__slate {
+  fill: var(--logo-slate);
+}
+.logo-mark__clay {
+  fill: var(--logo-clay);
+}
+.logo-name {
+  display: block;
+  fill: var(--logo-ink);
+}
+.sidebar__mark {
+  width: 60px;
 }
 .sidebar__who {
   display: grid;
-  gap: 2px;
+  flex: 1;
+  gap: 4px;
   min-width: 0;
+  padding-left: 12px;
+  border-left: 1px solid var(--line);
 }
 .sidebar__name {
-  font-weight: 600;
-  font-size: 0.95rem;
-  letter-spacing: -0.01em;
+  width: 100%;
+  max-width: 150px;
 }
 .sidebar__role {
   font-size: 0.78rem;
@@ -2984,9 +3012,11 @@ a.card:hover {
 .topbar__mark {
   display: grid;
   place-items: center;
-  width: 36px;
+  width: 60px; /* the frame's corners stay clear of the bar's round end */
   height: 36px;
-  color: var(--dusk);
+}
+.topbar__mark .logo-mark {
+  width: 42px;
 }
 .topbar__menu {
   display: inline-flex;
@@ -3308,7 +3338,7 @@ a.card:hover {
     inset 0 1px 0 var(--lg-rim),
     0 1px 3px var(--lg-shade);
 }
-/* Aurora glass: the pane gathers the smoke's warm light. A thin luminous rim runs
+/* Aurora glass: the pane gathers the smoke's light. A thin luminous rim runs
    round the edge and slowly drifts in hue, a soft halo of the same light spills
    outside, and a faint glow breathes inside the frosted pane. */
 @property --lg-spin {
@@ -3322,24 +3352,24 @@ a.card:hover {
   initial-value: 0%;
 }
 :root {
-  --lg-aura-1: rgb(233 161 95 / 0.95); /* apricot */
-  --lg-aura-2: rgb(198 95 55 / 0.85); /* terracotta */
-  --lg-aura-3: rgb(243 194 166 / 0.9); /* peach */
+  --lg-aura-1: rgb(141 152 112 / 0.95); /* moss */
+  --lg-aura-2: rgb(96 124 136 / 0.85); /* slate */
+  --lg-aura-3: rgb(214 164 136 / 0.8); /* clay */
   --lg-aura-4: rgb(255 255 255 / 0.9);
-  --lg-halo: rgb(233 140 80 / 0.32);
-  --lg-glow: rgb(240 150 90 / 0.22);
-  --lg-edge-glow: rgb(233 150 90 / 0.28);
+  --lg-halo: rgb(123 134 98 / 0.3);
+  --lg-glow: rgb(150 162 122 / 0.2);
+  --lg-edge-glow: rgb(123 138 104 / 0.26);
 }
 :root[data-theme='dark'] {
   --lg-tint: rgb(24 17 13 / 0.5);
-  --lg-tint-2: rgb(255 200 160 / 0.05);
-  --lg-aura-1: rgb(255 168 104 / 0.9);
-  --lg-aura-2: rgb(240 110 70 / 0.8);
-  --lg-aura-3: rgb(255 210 170 / 0.75);
-  --lg-aura-4: rgb(255 140 90 / 0.25);
-  --lg-halo: rgb(240 130 70 / 0.3);
-  --lg-glow: rgb(240 138 93 / 0.2);
-  --lg-edge-glow: rgb(255 150 90 / 0.24);
+  --lg-tint-2: rgb(222 232 196 / 0.05);
+  --lg-aura-1: rgb(179 192 142 / 0.85);
+  --lg-aura-2: rgb(118 154 170 / 0.8);
+  --lg-aura-3: rgb(222 160 126 / 0.65);
+  --lg-aura-4: rgb(160 178 130 / 0.25);
+  --lg-halo: rgb(140 156 106 / 0.26);
+  --lg-glow: rgb(150 166 118 / 0.18);
+  --lg-edge-glow: rgb(160 176 126 / 0.22);
 }
 .lglass {
   -webkit-backdrop-filter: blur(28px) saturate(200%) brightness(1.05);
@@ -3465,12 +3495,12 @@ a.card:hover {
    the menu, so the pane is a touch more opaque to keep it easy to read over the smoke.
 --------------------------------------------------------------------------- */
 :root {
-  --lg-card: rgb(255 255 255 / 0.46);
-  --lg-card-2: rgb(255 255 255 / 0.24);
+  --lg-card: rgb(255 255 255 / 0.6);
+  --lg-card-2: rgb(255 255 255 / 0.42);
 }
 :root[data-theme='dark'] {
-  --lg-card: rgb(36 29 25 / 0.55);
-  --lg-card-2: rgb(36 29 25 / 0.38);
+  --lg-card: rgb(28 26 22 / 0.8);
+  --lg-card-2: rgb(28 26 22 / 0.72);
 }
 .card,
 .post-card,
@@ -3520,7 +3550,7 @@ a.card:hover,
 
 /* Text panes: every block of reading text (section heads, story chapters, article body,
    archive entries, album trip heads...) sits on the same glass as the cards, so the
-   orange smoke never runs straight behind the letters. */
+   smoke never runs straight behind the letters. */
 .text-pane {
   border-radius: 20px;
   padding: clamp(18px, 2.4vw, 32px);
@@ -3702,7 +3732,7 @@ a.card:hover,
 .photo-slider__hint {
   display: none;
   font-size: 0.75rem;
-  color: var(--ink-3);
+  color: var(--ink-2);
 }
 @media (max-width: 700px) {
   /* phones: one fixed card size, so every photo has the same height and width; wide
@@ -4207,7 +4237,7 @@ a.card:hover,
   color: #3b2a21;
   background:
     radial-gradient(70% 90% at var(--cover-glow-x, 30%) 0%, rgb(255 248 240 / 0.7), transparent 70%),
-    linear-gradient(var(--cover-angle, 135deg), #f6d2bb, #efb98e var(--cover-stop, 50%), #e9a15f);
+    linear-gradient(var(--cover-angle, 135deg), #f1d9ca, #e2b79f var(--cover-stop, 50%), #d39c7e);
   box-shadow: inset 0 1px 0.5px rgb(255 255 255 / 0.6);
   line-height: 1;
   user-select: none;
@@ -4215,12 +4245,12 @@ a.card:hover,
 .entry__cover--mountains {
   background:
     radial-gradient(70% 90% at var(--cover-glow-x, 30%) 0%, rgb(255 248 240 / 0.65), transparent 70%),
-    linear-gradient(var(--cover-angle, 160deg), #f3c9ad, #e9ab78 var(--cover-stop, 50%), #dc9a6a);
+    linear-gradient(var(--cover-angle, 160deg), #dde1cf, #bcc4a5 var(--cover-stop, 50%), #a0a987);
 }
 .entry__cover--reflections {
   background:
     radial-gradient(70% 90% at var(--cover-glow-x, 30%) 0%, rgb(255 250 244 / 0.75), transparent 70%),
-    linear-gradient(var(--cover-angle, 135deg), #f8e0cf, #f3c2a6 var(--cover-stop, 50%), #ecb08a);
+    linear-gradient(var(--cover-angle, 135deg), #dce4e7, #b7c6cc var(--cover-stop, 50%), #9bafb7);
 }
 .entry__cover small {
   font-family: var(--font-mono);
