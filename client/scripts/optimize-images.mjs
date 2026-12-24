@@ -28,14 +28,14 @@ const jobs = [
   { name: 'tokyo-tower-city', widths: [400, 720, 1440] },
   { name: 'tokyo-tower-bokeh', widths: [400, 960, 2000] },
   { name: 'shinjuku', widths: [400, 800, 1600] },
-  // footer illustration: a cut-out PNG, so it keeps its transparency
-  { name: 'sakura-reader', widths: [480, 880, 1320], ext: 'png', alpha: true },
+  // footer background
+  { name: 'golden-grass', widths: [960, 1600, 2560] },
 ];
 
 await mkdir('public/images', { recursive: true });
 
 for (const job of jobs) {
-  const src = `raw-photos/${job.name}.${job.ext ?? 'jpg'}`;
+  const src = `raw-photos/${job.name}.jpg`;
   let base = sharp(src).rotate();
   if (job.square) {
     const { width, height } = await sharp(src).metadata();
@@ -48,7 +48,7 @@ for (const job of jobs) {
   for (const w of job.widths) {
     const out = `public/images/${job.name}-${w}.webp`;
     if (await exists(out)) continue; // keep what's already there; delete a file to re-encode it
-    await sharp(buf).resize({ width: w, withoutEnlargement: true }).webp(job.alpha ? { quality: 82, alphaQuality: 90 } : { quality: 78 }).toFile(out);
+    await sharp(buf).resize({ width: w, withoutEnlargement: true }).webp({ quality: 78 }).toFile(out);
     console.log('wrote', out);
   }
 }
