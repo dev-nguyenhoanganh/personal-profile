@@ -28,18 +28,21 @@
 - Dùng thang 4/8px: 4, 8, 12, 16, 24, 32, 40, 48, 64. Code mới không thêm số lẻ ngoài thang nếu không có lý do.
 - Cùng loại phần tử thì cùng khoảng cách trên mọi trang.
 - Khoảng trống phải có mục đích. Lề không được lấy mất chỗ của chữ.
+- Không để chữ xuống dòng sớm rồi bỏ trống nửa khung. Khi giới hạn độ dài dòng thì đổi bố cục để lấp phần trống, ví dụ tiêu đề bên trái, đoạn văn bên phải.
+- Chiều cao khối tương xứng với nội dung, không cao chỉ để khoe ảnh hay nền.
 
-### 5. Đường kẻ và trang trí
+### 5. Đường kẻ, trang trí và tính nhất quán
 
-- Thanh timeline, đường nối, đường kẻ nằm ngoài khối chữ, trong cột riêng. Chữ không cắt ngang và không đè lên chúng.
+- Thanh timeline, đường nối, đường kẻ nằm ngoài khối chữ, trong cột riêng. Chữ và ảnh không bị chúng cắt ngang hay đè lên.
 - Thanh tiến trình là một đường liền, không vỡ thành từng đoạn.
 - Cùng một kiểu nội dung thì dùng cùng một kiểu trình bày (mọi timeline trên site giống nhau, dùng chung component).
+- Dùng lại màu, bo góc, cỡ chữ, khoảng cách và component đã có. Không lặp nội dung giữa các khối.
 - Không lồng khung trong khung. Trang trí không được giành sự chú ý với nội dung.
 
 ### 6. Chữ dễ đọc
 
 - Đoạn văn trên desktop rộng khoảng 45–75 ký tự, không quá 80. `line-height` của đoạn văn từ 1.5.
-- Tương phản của chữ với nền thật phía sau (kể cả chỗ smoke sáng nhất, light và dark) từ 4.5:1; chữ lớn từ 3:1. Icon và viền cần thiết để hiểu giao diện từ 3:1.
+- Tương phản của chữ với nền thật phía sau (kể cả chỗ smoke sáng nhất và chữ nằm trên ảnh, light và dark) từ 4.5:1; chữ lớn từ 3:1. Icon và viền cần thiết để hiểu giao diện từ 3:1.
 - Chữ trên glass mà không đạt thì làm nền glass đục hơn hoặc chữ đậm màu hơn.
 
 ### 7. Mobile là một bố cục riêng
@@ -48,7 +51,7 @@
 - Không để một cột icon hoặc đường kẻ chạy dọc chiếm chỗ của đoạn văn dài. Icon nằm cạnh tiêu đề, chữ chạy hết bề ngang bên dưới.
 - Giảm lề và khoảng cách so với desktop.
 - Khối đầu tiên của trang không nằm dưới thanh header cố định. Kiểm tra ở vị trí cuộn 0.
-- Không cuộn ngang ở 320px. Vùng chạm tối thiểu 24×24px, nút chính nên từ 44×44px.
+- Không cuộn ngang ở 320px. Vùng chạm của nút và link đứng riêng tối thiểu 44×44px (WCAG 2.2 AA yêu cầu 24×24px).
 
 ## Tự review trước khi đưa cho chủ repo
 
@@ -60,7 +63,7 @@ Bắt buộc với mọi bản UI, kể cả mockup và bản sửa nhỏ:
    - Các cạnh, icon và chữ có thẳng hàng không?
    - Thứ liên quan có gần nhau, thứ khác loại có tách ra không?
    - Có đường kẻ hay trang trí nào bị chữ cắt ngang, hoặc bị vỡ đoạn không? (phải là không có)
-   - Trên mobile chữ có đủ chỗ không, có khoảng trống nào thừa không?
+   - Trên mobile chữ có đủ chỗ không? Trên desktop có khung nào bỏ trống một nửa không?
    - Các phần cùng loại trên trang có trông giống nhau không?
 3. Đo, không đoán: tương phản, bề ngang đoạn văn và cuộn ngang.
 4. Khi chủ repo góp ý một lỗi, tìm và sửa mọi chỗ khác mắc cùng lỗi trong phạm vi issue. Nếu lỗi đó chưa có trong file này thì đề xuất bổ sung.
