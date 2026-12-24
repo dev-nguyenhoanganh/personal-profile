@@ -2,7 +2,7 @@
 // Shared, untranslated facts (links, tech names) live in `facts`.
 // Voice: warm and personal. Vietnamese uses "mình" for me and "bạn" for the reader.
 
-import type { HobbyId } from '@/components/HobbyScene';
+import type { HobbyId } from '@/components/HobbyPhoto';
 
 export const facts = {
   github: 'https://github.com/dev-nguyenhoanganh',
@@ -97,10 +97,8 @@ const en = {
     ],
   },
   explore: {
-    eyebrow: 'Come on in',
-    title: 'Pick a room, any room',
     hobbies: {
-      title: 'The things I love',
+      title: 'Little patches of sky outside of work',
       lead: [
         'Some days I just want to step away from the screen, head outside and spend time on the things I love.',
         'A bit of movement, a long trip, a camera by my side, or simply an afternoon walk with nowhere in particular to go. Those simple things help me find my balance again and enjoy life in my own way.',
@@ -110,6 +108,7 @@ const en = {
         {
           id: 'running',
           title: 'Running',
+          alt: 'Running a relay on a track in a blue bib, baton in hand',
           body: [
             'Whenever my mood takes a dip, I go for a run.',
             'Just lacing up my shoes and stepping onto the road is enough to make my mind a little lighter. People do say running is a kind of meditation in motion.',
@@ -119,6 +118,7 @@ const en = {
         {
           id: 'mountains',
           title: 'Mountain climbing',
+          alt: 'Sitting with my back to the camera in a forest, next to a backpack and trekking poles',
           body: [
             'I stumbled into this one after a coworker talked me into a climb.',
             'It took a trip or two before I started to love it, to miss it, and to notice how lovely the people out there are.',
@@ -129,6 +129,7 @@ const en = {
         {
           id: 'photography',
           title: 'Photography',
+          alt: 'A blurred hand reaching up in front of out-of-focus night lights',
           body: [
             'Photography found me on a work trip to Japan, a country I’ve come to adore.',
             'Without that trip I probably would never have thought of buying a camera. Then after a shoot or two I was hooked, and the world around me suddenly looked so vivid.',
@@ -138,22 +139,22 @@ const en = {
         {
           id: 'walking',
           title: 'Slow walks',
+          alt: 'People strolling between tall concrete walls, with the words “It’s time to explore”',
           body: [
             'On weekends I love taking my camera for a slow loop or two around the park.',
             'Often I go alone, then run into a few people fiddling with their own angles. I get curious and want to walk over and chat… Maybe, besides the nice frames, I love those chance encounters too.',
           ],
           link: '',
         },
-      ] as { id: HobbyId; title: string; body: string[]; link: string }[],
+      ] as { id: HobbyId; title: string; alt: string; body: string[]; link: string }[],
     },
+    // one line per page, used in the meta description (seo.ts)
     tiles: {
       story: 'How a quiet kid who loved circuit boards ended up writing code for a living.',
       work: 'What I’ve built over six years, and how we might build something together.',
-      photography: 'Tokyo at dusk, the Alps at sunset, and small moments I didn’t want to forget.',
       mountains: 'Notes from the trail: Fuji, Tateyama, Yên Tử, Tà Chì Nhù, Bạch Mộc, Lùng Cúng, Hàm Lợn.',
       writing: 'Silence Times, the little blog where I used to think out loud.',
     },
-    open: 'Step inside',
   },
   gallery: {
     count: 'photos',
@@ -454,10 +455,8 @@ const vi: Copy = {
     ],
   },
   explore: {
-    eyebrow: 'Mời bạn vào chơi',
-    title: 'Bạn muốn ghé góc nào trước?',
     hobbies: {
-      title: 'Những điều mình yêu',
+      title: 'Những khoảng trời riêng bên ngoài công việc',
       lead: [
         'Có những ngày mình muốn rời khỏi màn hình máy tính, bước ra ngoài và dành thời gian cho những điều mình thích.',
         'Một chút vận động, một chuyến đi xa, chiếc máy ảnh mang theo bên mình hay đơn giản là một buổi chiều đi bộ không cần điểm đến. Những điều bình dị ấy giúp mình tìm lại sự cân bằng và tận hưởng cuộc sống theo cách riêng.',
@@ -467,6 +466,7 @@ const vi: Copy = {
         {
           id: 'running',
           title: 'Chạy bộ',
+          alt: 'Chạy tiếp sức trên sân vận động, mặc áo xanh, tay cầm gậy',
           body: [
             'Mỗi khi tâm trạng xuống dốc, mình lại tìm đến chạy bộ.',
             'Chỉ cần xỏ giày bước xuống đường, cũng đủ để tâm trí mình nhẹ nhàng thêm một chút. Người ta vẫn bảo, chạy bộ là hình thức thiền bằng vận động mà.',
@@ -476,6 +476,7 @@ const vi: Copy = {
         {
           id: 'mountains',
           title: 'Leo núi',
+          alt: 'Ngồi quay lưng giữa rừng, bên cạnh là balo và gậy leo núi',
           body: [
             'Mình vô tình tìm đến bộ môn này qua lời rủ rê của một bạn đồng nghiệp.',
             'Trải nghiệm một hai lần mình mới thấy thích, thấy nhớ, thấy mọi người ở đó dễ thương ghê.',
@@ -486,6 +487,7 @@ const vi: Copy = {
         {
           id: 'photography',
           title: 'Nhiếp ảnh',
+          alt: 'Bàn tay mờ giơ lên trước những đốm đèn đêm',
           body: [
             'Mình bén duyên với nhiếp ảnh từ một chuyến công tác đến đất nước Nhật Bản xinh tươi.',
             'Nếu không có chuyến đi này, có lẽ chẳng bao giờ mình nghĩ đến việc sẽ mua một chiếc máy ảnh. Rồi chụp một hai lần lại thấy ghiền, thấy thế giới xung quanh mình rực rỡ biết bao.',
@@ -495,6 +497,7 @@ const vi: Copy = {
         {
           id: 'walking',
           title: 'Tản bộ',
+          alt: 'Mọi người thong thả đi giữa những bức tường bê tông cao, cùng dòng chữ “It’s time to explore”',
           body: [
             'Mỗi cuối tuần, mình lại thích cảm giác cầm máy ảnh đi tản bộ vài vòng công viên.',
             'Nhiều khi là đi một mình, rồi gặp một vài bạn ở đó cũng đang loay hoay với những góc máy của riêng họ. Mình lại thấy tò mò, lại muốn bước đến gần trò chuyện ... Có lẽ, ngoài những khung hình đẹp, mình cũng thích cả những cuộc gặp gỡ tình cờ như thế.',
@@ -506,11 +509,9 @@ const vi: Copy = {
     tiles: {
       story: 'Một cậu bé ít nói, mê mạch điện, rồi lại thành người viết code như thế nào.',
       work: 'Sáu năm qua mình đã làm những gì, và biết đâu mình có thể cùng bạn làm gì đó.',
-      photography: 'Tokyo lúc chạng vạng, dãy Alps lúc hoàng hôn, và những khoảnh khắc nhỏ mình không muốn quên.',
       mountains: 'Ghi chép trên đường mòn: Phú Sĩ, Tateyama, Yên Tử, Tà Chì Nhù, Bạch Mộc, Lùng Cúng, Hàm Lợn.',
       writing: 'Silence Times, cái blog nhỏ ngày xưa mình hay ngồi viết cho chính mình.',
     },
-    open: 'Vào xem',
   },
   gallery: {
     count: 'bức ảnh',
