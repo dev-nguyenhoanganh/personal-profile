@@ -27,6 +27,7 @@ Mọi thay đổi bắt đầu từ một GitHub Issue. Quy tắc chi tiết n�
 - `agent-roles.md`: bốn vai trò agent (security reviewer, reviewer/merger, UI planner, implementer), điều kiện merge (gồm kết luận `Security review`) và quy ước label `proposal` / `approved`.
 - `git-branch.md`: tên nhánh `<type>/<issue-id>-<short-description>`, ví dụ `feat/38-add-album-lightbox`.
 - `git-commit.md`: commit message `(#<issue-id>) <type>: <message>`, tiếng Anh, viết thường, dạng mệnh lệnh.
+- `visual-design.md`: nguyên tắc visual design và checklist tự review cho mọi thay đổi giao diện.
 - `pull-request.md`: tiêu đề PR cùng format với commit; mô tả PR viết bằng tiếng Việt theo template. PR thay đổi giao diện phải có ảnh trước/sau (desktop và mobile) đính kèm trên GitHub, không commit ảnh vào repo.
 
 Template:
@@ -44,6 +45,7 @@ Template:
 
 ## UI
 
+- Trước khi làm hoặc sửa giao diện, đọc `.claude/rules/visual-design.md`. Tự review ảnh theo checklist trong đó và sửa hết lỗi trước khi đưa cho chủ repo xem.
 - Giữ nền gradient chuyển động, nút liquid-glass, nút bo tròn hoàn toàn (pill), chuyển động nhẹ nhàng và tôn trọng `prefers-reduced-motion`.
 - Ngoài những điểm trên, theo hướng "polish" của heydamir/unslop.
 

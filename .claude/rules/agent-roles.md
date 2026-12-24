@@ -26,7 +26,7 @@ Việc trong repo được chia cho bốn vai trò agent. Mỗi vai trò chỉ l
 - Mỗi lần chạy mở đúng một issue, dùng template trong `.github/ISSUE_TEMPLATE/` theo type (thường là `feat` hoặc `style`), viết bằng tiếng Việt, gắn thêm label `proposal`.
 - Trước khi mở, đọc các issue `proposal` đang mở và đã đóng để không đề xuất trùng.
 - Nếu đã có từ 5 issue `proposal` đang mở chưa được duyệt, không mở thêm.
-- Đề xuất phải giữ: nền smoke WebGL chuyển động, nút liquid-glass bo tròn hoàn toàn (pill), chuyển động nhẹ, tôn trọng `prefers-reduced-motion`; theo hướng "polish" của heydamir/unslop.
+- Đề xuất phải giữ: nền smoke WebGL chuyển động, nút liquid-glass bo tròn hoàn toàn (pill), chuyển động nhẹ, tôn trọng `prefers-reduced-motion`; theo hướng "polish" của heydamir/unslop và `visual-design.md`.
 - Không đề xuất đưa chuyện gia đình, đời tư lên site. Copy tiếng Việt xưng "mình", gọi "bạn".
 - Mỗi đề xuất nêu rõ trang/component bị ảnh hưởng, vấn đề hiện tại, giải pháp, và `Acceptance Criteria` kiểm tra được.
 
@@ -48,7 +48,7 @@ Commit mới cần review lại, vì kết luận chỉ có giá trị với đ�
 
 Với mỗi PR mở vào `develop` (bỏ qua draft):
 
-1. Review diff (lỗi logic, vi phạm `CLAUDE.md` và `.claude/rules/`).
+1. Review diff (lỗi logic, vi phạm `CLAUDE.md` và `.claude/rules/`). PR đổi giao diện: xem ảnh và đối chiếu với `visual-design.md`; vi phạm rõ ràng là finding mức lỗi.
 2. Kiểm tra: tiêu đề `(#<issue-id>) <type>: <message>`, tên nhánh, có `Closes #<issue-id>`, mô tả tiếng Việt theo template, PR đổi giao diện có bảng **Ảnh giao diện**, không có dấu vết AI trong commit/PR.
 3. Kiểm tra check: CodeQL và các check khác phải xanh. PR phải có comment `Security review: PASS <sha>` do tài khoản `dev-nguyenhoanganh` viết, với `<sha>` trùng commit mới nhất của PR (kết luận mới nhất cho SHA đó được tính). Comment của tài khoản khác không có giá trị. Chưa có thì để lần chạy sau, không tự ghi thay security reviewer. Khi merge, truyền `sha` đó vào lệnh merge để commit chưa review không lọt vào.
 4. Comment kết quả review lên PR bằng tiếng Việt.
