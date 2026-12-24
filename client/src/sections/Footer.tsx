@@ -1,16 +1,30 @@
+import { useEffect, useRef } from 'react';
 import { facts } from '@/content/copy';
 import { useLang } from '@/i18n';
 import { asset } from '@/asset';
 import { openMessenger } from '@/messenger';
 import Reveal from '@/components/Reveal';
-import SakuraTree from '@/components/SakuraTree';
+
+const GRASS = [960, 1600, 2560].map((w) => `${asset(`images/golden-grass-${w}.webp`)} ${w}w`).join(', ');
 
 export default function Footer() {
   const { t } = useLang();
   const f = t.footer;
+  const ref = useRef<HTMLElement>(null);
+  // the fixed sidebar floats over this photo: flag it, so its glass turns more solid there
+  // and the menu stays readable (see [data-over-photo] in global.css)
+  useEffect(() => {
+    const root = document.documentElement;
+    const io = new IntersectionObserver(([e]) => root.toggleAttribute('data-over-photo', e.isIntersecting));
+    io.observe(ref.current!);
+    return () => {
+      io.disconnect();
+      root.removeAttribute('data-over-photo');
+    };
+  }, []);
   return (
     <>
-      {/* the invitation belongs to the page itself; the footer below is only the tree and the small print */}
+      {/* the invitation belongs to the page itself; the footer below is only a photo, a quote and the small print */}
       <section className="invite" aria-label={f.big}>
         <Reveal className="invite__inner">
           {/* the invitation reads like a message already waiting for a reply; the whole bubble opens Messenger (the app on phones) */}
@@ -39,8 +53,19 @@ export default function Footer() {
           </a>
         </Reveal>
       </section>
-      <footer className="footer">
-        <SakuraTree />
+      <footer className="footer" ref={ref}>
+        {/* phones crop the sides away, so the file has to be wider than the screen */}
+        <img
+          className="footer__photo"
+          src={asset('images/golden-grass-1600.webp')}
+          srcSet={GRASS}
+          sizes="(max-width: 720px) 200vw, 100vw"
+          alt=""
+          width={2560}
+          height={1706}
+          loading="lazy"
+          decoding="async"
+        />
         <figure className="footer__quote">
           <blockquote>{f.quote}</blockquote>
           <figcaption>— {f.quoteBy}</figcaption>

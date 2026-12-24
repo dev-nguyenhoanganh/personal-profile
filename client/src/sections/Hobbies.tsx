@@ -1,11 +1,11 @@
 import { useLang } from '@/i18n';
 import { href } from '@/router';
 import Reveal from '@/components/Reveal';
-import HobbyScene from '@/components/HobbyScene';
+import HobbyPhoto from '@/components/HobbyPhoto';
 import Doodle from '@/components/Doodle';
 
-// Home: the things I do away from the screen, one glass card each with the owner's isometric
-// illustration. Only the heading sits on a pane; the cards stand on the background on their own,
+// Home: the things I do away from the screen, one glass card each with one of the owner's
+// photos. Only the heading sits on a pane; the cards stand on the background on their own,
 // so there is no glass inside glass.
 export default function Hobbies() {
   const { t } = useLang();
@@ -27,7 +27,7 @@ export default function Hobbies() {
         {h.items.map((item, i) => (
           <li key={item.id} className="hobby">
             <Reveal delay={i * 0.08} className="hobby__inner">
-              <HobbyScene id={item.id} index={i} />
+              <HobbyPhoto id={item.id} alt={item.alt} />
               <h3 className="hobby__title">{item.title}</h3>
               {item.body.map((p) => (
                 <p key={p} className="hobby__text">
