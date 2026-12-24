@@ -216,6 +216,7 @@ const en = {
   career: {
     eyebrow: '2006 — now',
     title: 'The road so far',
+    roadLede: 'From the village school in Phú Kim to the frontend work I do today. These are the places I’ve been through, each with a few lines to remember it by.',
     lede: 'I started by drawing mockups and slowly took on more: building, testing, then looking after a team. Each step taught me one more piece of how good products get made.',
     photoAlt: 'An orange paraglider above green hills by the sea',
     workTag: 'Work',
@@ -550,6 +551,7 @@ const vi: Copy = {
   career: {
     eyebrow: '2006 — nay',
     title: 'Chặng đường đã qua',
+    roadLede: 'Từ ngôi trường làng Phú Kim đến công việc frontend bây giờ. Đây là những nơi mình đã đi qua, mỗi nơi mình ghi lại vài dòng để sau này còn nhớ.',
     lede: 'Mình bắt đầu từ việc làm mockup, rồi dần nhận thêm: code, test, rồi lead cả một team. Mỗi chặng dạy mình thêm một mảnh ghép để làm ra một sản phẩm tốt.',
     photoAlt: 'Chiếc dù lượn màu cam trên những ngọn đồi xanh ven biển',
     workTag: 'Công việc',

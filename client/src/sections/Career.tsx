@@ -72,6 +72,7 @@ export default function Career() {
           <>
             <p className="eyebrow">{c.eyebrow}</p>
             <h2 id="career-title">{c.title}</h2>
+            <p className="lede">{c.roadLede}</p>
           </>
         }
       />

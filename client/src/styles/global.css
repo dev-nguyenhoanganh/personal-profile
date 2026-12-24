@@ -1863,6 +1863,7 @@ a.card:hover {
 }
 .slides__head .lede {
   margin: 16px 0 0;
+  text-wrap: pretty;
 }
 .slides__nav {
   display: flex;
