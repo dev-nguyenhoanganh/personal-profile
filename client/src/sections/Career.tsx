@@ -5,7 +5,8 @@ import { GlassCard } from '@/components/Glass';
 import Reveal from '@/components/Reveal';
 import Doodle from '@/components/Doodle';
 
-// Timeline whose rail fills as you scroll through it, then education.
+// The places I've worked at a glance, then the projects on a timeline whose rail fills as you
+// scroll through it, then education.
 export default function Career() {
   const { t } = useLang();
   const c = t.career;
@@ -26,6 +27,29 @@ export default function Career() {
           <p className="lede">{c.lede}</p>
         </Reveal>
       </div>
+
+      <Reveal className="places text-pane">
+        <p id="places-label" className="eyebrow">
+          {c.placesLabel}
+        </p>
+        <ol className="places__list" aria-labelledby="places-label">
+          {c.places.map((p) => (
+            <li key={p.period} className="place">
+              <p className="place__period">{p.period}</p>
+              <div>
+                <h3>{p.role}</h3>
+                <p className="place__company">{p.company}</p>
+                <ul className="chips" aria-label={c.tech}>
+                  {p.tech.map((x) => (
+                    <li key={x}>{x}</li>
+                  ))}
+                </ul>
+              </div>
+            </li>
+          ))}
+        </ol>
+        <p className="places__note">{c.placesNote}</p>
+      </Reveal>
 
       <ol className="timeline" ref={ref}>
         <div className="timeline__rail" aria-hidden="true">

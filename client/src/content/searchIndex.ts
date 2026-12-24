@@ -47,6 +47,7 @@ const pageBody: Record<string, (t: Copy) => string> = {
     [
       t.work.intro,
       ...t.work.offers.flatMap((o) => [o.title, o.body]),
+      ...t.career.places.map((p) => `${p.role}, ${p.company}. ${p.tech.join(', ')}.`),
       ...t.career.items.flatMap((j) => [`${j.role}, ${j.project}.`, ...j.points, `${j.tech.join(', ')}.`]),
       t.career.school,
       t.career.degree,

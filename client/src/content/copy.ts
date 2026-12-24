@@ -38,6 +38,14 @@ export type CareerItem = {
   team: number;
 };
 
+// one employer in the overview above the project timeline
+export type Workplace = {
+  period: string;
+  role: string;
+  company: string;
+  tech: string[];
+};
+
 const en = {
   nav: {
     story: ['My story', 'Story'],
@@ -245,9 +253,37 @@ const en = {
     email: 'Email me',
   },
   career: {
-    eyebrow: 'Luvina Software · 2020 — now',
+    eyebrow: '2019 — now',
     title: 'The road so far',
     lede: 'I started by drawing mockups and slowly took on more: building, testing, then looking after a team. Each step taught me one more piece of how good products get made.',
+    placesLabel: 'Places I’ve worked',
+    placesNote: 'Project details are in the timeline below.',
+    places: [
+      {
+        period: 'Jul 2021 — now',
+        role: 'Frontend developer',
+        company: 'Luvina Software JSC',
+        tech: ['Adobe XD', 'Figma', 'React'],
+      },
+      {
+        period: 'Oct 2020 — Jul 2021',
+        role: 'Collaborator',
+        company: 'Luvina Academy',
+        tech: ['Java', 'Struts 2', 'Apache Tomcat', 'GlassFish'],
+      },
+      {
+        period: 'Dec 2019 — Sep 2020',
+        role: 'Hardware design collaborator',
+        company: 'Sanslab – Smart Application and Network System Lab',
+        tech: ['Altium Designer', 'Embedded C', 'Electronic components'],
+      },
+      {
+        period: 'Jul 2019 — Nov 2019',
+        role: 'Collaborator',
+        company: 'MinhHaGroup',
+        tech: ['Altium Designer', 'Embedded C', 'Electronic components'],
+      },
+    ] as Workplace[],
     teamSize: 'team of {n}',
     tech: 'Technologies',
     items: [
@@ -602,9 +638,37 @@ const vi: Copy = {
     email: 'Gửi email cho mình',
   },
   career: {
-    eyebrow: 'Luvina Software · 2020 — nay',
+    eyebrow: '2019 — nay',
     title: 'Chặng đường đã qua',
     lede: 'Mình bắt đầu từ việc làm mockup, rồi dần nhận thêm: code, test, rồi lead cả một team. Mỗi chặng dạy mình thêm một mảnh ghép để làm ra một sản phẩm tốt.',
+    placesLabel: 'Những nơi mình đã làm việc',
+    placesNote: 'Chi tiết từng dự án nằm ở timeline bên dưới.',
+    places: [
+      {
+        period: '07/2021 — nay',
+        role: 'Frontend developer',
+        company: 'Luvina Software JSC',
+        tech: ['Adobe XD', 'Figma', 'React'],
+      },
+      {
+        period: '10/2020 — 07/2021',
+        role: 'Cộng tác viên',
+        company: 'Luvina Academy',
+        tech: ['Java', 'Struts 2', 'Apache Tomcat', 'GlassFish'],
+      },
+      {
+        period: '12/2019 — 09/2020',
+        role: 'Cộng tác viên thiết kế phần cứng',
+        company: 'Sanslab – Smart Application and Network System Lab',
+        tech: ['Altium Designer', 'Embedded C', 'Linh kiện điện tử'],
+      },
+      {
+        period: '07/2019 — 11/2019',
+        role: 'Cộng tác viên',
+        company: 'MinhHaGroup',
+        tech: ['Altium Designer', 'Embedded C', 'Linh kiện điện tử'],
+      },
+    ],
     teamSize: 'team size {n}',
     tech: 'Tech stack',
     items: [

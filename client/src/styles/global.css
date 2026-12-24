@@ -2278,6 +2278,52 @@ a.card:hover {
   }
 }
 
+/* career overview: one row per workplace, dates in a column of their own on wide screens */
+.places {
+  margin-bottom: clamp(32px, 5vh, 48px);
+}
+.places__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.place {
+  display: grid;
+  grid-template-columns: 11rem minmax(0, 1fr);
+  gap: 4px 24px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+}
+.place__period {
+  margin: 0;
+  color: var(--ink-3);
+  font-size: 0.95rem;
+  line-height: 1.7rem;
+  font-variant-numeric: tabular-nums;
+}
+.place h3 {
+  margin: 0;
+  font-size: 1.2rem;
+  line-height: 1.7rem;
+}
+.place__company {
+  margin: 0;
+  color: var(--ink-2);
+}
+.place .chips {
+  margin-top: 12px;
+}
+.places__note {
+  margin-top: 16px;
+  color: var(--ink-3);
+  font-size: 0.95rem;
+}
+@media (max-width: 640px) {
+  .place {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 /* album: the full photo wall, a section under the prints on the Photography page */
 .gallery-page__cta {
   margin-top: 20px;
