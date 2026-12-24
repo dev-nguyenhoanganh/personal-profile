@@ -330,6 +330,7 @@ const en = {
   },
   lately: {
     title: 'Lately',
+    read: 'Read on',
     cta: 'Read my story',
   },
   photography: {
@@ -691,6 +692,7 @@ const vi: Copy = {
   },
   lately: {
     title: 'Dạo này',
+    read: 'Đọc tiếp',
     cta: 'Đọc câu chuyện của mình',
   },
   photography: {

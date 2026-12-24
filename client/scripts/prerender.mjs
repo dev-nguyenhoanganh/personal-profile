@@ -14,7 +14,6 @@ const { pageSeo, articleSeo, headTags, pageUrl, SITE_URL } = await vite.ssrLoadM
 const { mountainNotes } = await vite.ssrLoadModule('/src/content/mountains.ts');
 const { essays } = await vite.ssrLoadModule('/src/content/essays.ts');
 const { album } = await vite.ssrLoadModule('/src/content/album.ts');
-const { lately } = await vite.ssrLoadModule('/src/content/lately.ts');
 await vite.close();
 
 const DIST = 'dist';
@@ -39,9 +38,9 @@ const missing = album
   .filter((file) => file && !fs.existsSync(path.join(DIST, file)));
 if (missing.length) throw new Error(`Album images not found in public/:\n  ${[...new Set(missing)].join('\n  ')}`);
 
-// Same for the home "Dạo này" entries: a photo id with a typo would just leave the photo out.
-const unknown = lately.map((e) => e.photo).filter((id) => id && !album.some((p) => p.id === id));
-if (unknown.length) throw new Error(`src/content/lately.ts: no album photo with id ${unknown.join(', ')}`);
+// Same for the photos the home page shows next to a note: a typo would just leave the photo out.
+const unknown = [...mountainNotes, ...essays].map((e) => e.photo).filter((id) => id && !album.some((p) => p.id === id));
+if (unknown.length) throw new Error(`No album photo with id ${unknown.join(', ')} (mountains.ts or essays.ts)`);
 
 // the template's own title / description / og tags are replaced per page
 const strip = (html) =>

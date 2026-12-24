@@ -15,6 +15,8 @@ export type Entry = {
   html?: Record<Lang, string>;
   paragraphs?: Record<Lang, string[]>; // essays and mountain notes (notes are Vietnamese only)
   viOnly?: boolean;
+  photo?: string;
+  offHome?: boolean;
   meta?: string;
 };
 
@@ -35,9 +37,11 @@ const notes: Entry[] = mountainNotes.map((m) => ({
   category: 'mountains',
   thumb: null,
   title: { vi: `${m.title}, ${m.year}`, en: `${m.title}, ${m.year}` },
-  excerpt: { vi: m.paragraphs[0], en: m.paragraphs[0] },
+  excerpt: { vi: m.paragraphs[0], en: m.excerptEn },
   paragraphs: { vi: m.paragraphs, en: m.paragraphs },
   viOnly: true,
+  photo: m.photo,
+  offHome: m.offHome,
   meta: `${m.region} · ${m.elevation}`,
 }));
 
@@ -50,9 +54,18 @@ const essayEntries: Entry[] = essays.map((e) => ({
   title: e.title,
   excerpt: { vi: e.paragraphs.vi[0], en: e.paragraphs.en[0] },
   paragraphs: e.paragraphs,
+  photo: e.photo,
+  offHome: e.offHome,
 }));
+
+const newestFirst = (a: Entry, b: Entry) => b.date.localeCompare(a.date);
+
+// What the home page quotes under "Dạo này": the newest notes and essays, so adding one to
+// mountains.ts or essays.ts updates it. The old Silence Times posts are not in the running
+// (nor loaded), and `offHome` keeps a piece out.
+export const latest = [...notes, ...essayEntries].filter((e) => !e.offHome).sort(newestFirst).slice(0, 3);
 
 export async function loadJournal(): Promise<Entry[]> {
   const posts = await loadPosts();
-  return [...notes, ...essayEntries, ...posts.map(fromPost)].sort((a, b) => b.date.localeCompare(a.date));
+  return [...notes, ...essayEntries, ...posts.map(fromPost)].sort(newestFirst);
 }

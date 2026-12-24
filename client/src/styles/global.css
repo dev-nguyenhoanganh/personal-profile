@@ -4655,11 +4655,11 @@ a.card:hover,
   }
 }
 
-/* Home: lately. A timeline on one pane: month, line, words, photo. On phones the month sits
+/* Home: lately. A timeline on one pane: year, line, words, photo. On phones the year sits
    above the words and the line runs down the left edge. */
 .lately__pane {
-  --line-x: 148px; /* where the line stands, from the list's left edge */
-  /* denser glass than the other panes: the month and the small text stay above 4.5:1 when
+  --line-x: 88px; /* where the line stands, from the list's left edge */
+  /* denser glass than the other panes: the year and the small text stay above 4.5:1 when
      the smoke passes behind them */
   --lg-card: rgb(255 252 247 / 0.86);
   --lg-card-2: rgb(255 252 247 / 0.86);
@@ -4700,7 +4700,7 @@ a.card:hover,
 .lately__item--photo {
   grid-template-columns: var(--line-x) minmax(0, 1fr) 260px;
 }
-/* the dot sits on the line, level with the month */
+/* the dot sits on the line, level with the year */
 .lately__item::before {
   content: '';
   position: absolute;
@@ -4726,13 +4726,27 @@ a.card:hover,
   color: var(--ink);
 }
 .lately__text {
-  max-width: 70ch;
-  margin: 0 0 8px;
+  display: -webkit-box;
+  overflow: hidden;
+  max-width: 75ch;
+  margin: 0;
   line-height: 1.65;
   color: var(--ink-2);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 12; /* only a very long opening paragraph gets cut */
 }
-.lately__text:last-child {
-  margin-bottom: 0;
+.lately__more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  min-height: 44px;
+  font-family: var(--font-hand);
+  font-size: 1.1rem;
+  color: var(--dusk-strong);
+  text-decoration: none;
+}
+.lately__more:hover {
+  text-decoration: underline;
 }
 .lately__photo {
   display: block;
@@ -4761,4 +4775,9 @@ a.card:hover,
   .lately__photo {
     margin-top: 14px;
   }
+}
+
+/* quotes in essays keep their line breaks */
+.prose .verse {
+  white-space: pre-line;
 }
