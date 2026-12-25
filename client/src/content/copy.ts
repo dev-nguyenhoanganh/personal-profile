@@ -344,7 +344,7 @@ const en = {
   featured: {
     eyebrow: 'From the album',
     title: 'A few frames I keep coming back to',
-    lede: 'Maples around Fuji, a sea of clouds below the summit, a road through the silver grass of Sengokuhara. Swipe through as long as you like, it comes back round, or tap the middle one to see it big.',
+    lede: 'Maple leaves wrapped around Fuji, a red car passing a row of golden ginkgo, a road through the silver grass of Sengokuhara. Each photo holds on to a day I’ve walked through. Tap the middle one to see it big.',
     cta: 'See all photos',
   },
   lately: {
@@ -353,20 +353,23 @@ const en = {
     cta: 'Read my story',
   },
   photography: {
-    eyebrow: 'Shot on a Fujifilm X-M5',
+    eyebrow: 'A few colours I’ve gathered',
     title: 'Photography',
-    lede: 'I like heading out alone, with no plan, and catching moments as they happen: a quiet street in the morning, the corner of a café, late sun on a rooftop. I lean toward soft, slightly faded colours that feel like an old memory.',
+    lede: [
+      'Without a work trip to Japan, I probably would never have thought of buying a camera. Then after a shoot or two I was hooked, and now weekends find me taking it for a loop or two around the park.',
+      'Walking slowly, I come across very small things: a green leaf, a cluster of golden trumpet flowers, a street corner I just happen upon. Sometimes I also run into a few people fiddling with their own angles. I get curious and want to walk over and chat, even though I’ve always been a person of few words.',
+    ],
     open: 'Open photo',
     swipe: 'Swipe to see more',
   },
   album: {
-    eyebrow: 'Japan & Vietnam, 2025–2026',
+    eyebrow: 'Japan & Vietnam, 2026 · Fujifilm X-M5',
     title: 'Album',
-    lede: 'Everything I kept from a year of weekend trips: lakes and ridges, old houses, small flowers, nights in a tent. Pick a trip, or just keep scrolling.',
+    lede: 'I kept a few photos from every trip. Some days didn’t go quite as I’d hoped: Kamikochi was cloudy, and a little more sun might have made for prettier frames. But that’s all right, every scene has a beauty of its own. Pick a trip, or just take your time scrolling down.',
     all: 'All',
     filter: 'Trips',
     loading: 'more on the way as you scroll',
-    cta: 'Browse by trip',
+    cta: 'See the album',
   },
   outdoors: {
     eyebrow: 'On weekends',
@@ -729,7 +732,7 @@ const vi: Copy = {
   featured: {
     eyebrow: 'Trích từ album',
     title: 'Vài khung hình mình cứ muốn ngắm lại',
-    lede: 'Lá phong ôm lấy Phú Sĩ, biển mây dưới chân đỉnh núi, con đường lau bạc ở Sengokuhara. Bạn cứ vuốt mãi, hết vòng ảnh lại quay về từ đầu, hoặc bấm vào tấm ở giữa để xem ảnh lớn nhé.',
+    lede: 'Lá phong ôm lấy Phú Sĩ, chiếc xe đỏ chạy qua hàng ginkgo vàng, con đường lau bạc ở Sengokuhara. Mỗi tấm giữ lại một ngày mình đã đi qua. Bạn bấm vào tấm ở giữa để xem ảnh lớn nhé.',
     cta: 'Xem toàn bộ ảnh',
   },
   lately: {
@@ -738,20 +741,23 @@ const vi: Copy = {
     cta: 'Đọc câu chuyện của mình',
   },
   photography: {
-    eyebrow: 'Chụp bằng Fujifilm X-M5',
+    eyebrow: 'Chút sắc màu gom nhặt được',
     title: 'Nhiếp ảnh',
-    lede: 'Mình thích đi một mình, không cần kế hoạch, cứ gặp gì đẹp thì bấm máy: một con phố buổi sớm, một góc quán cà phê, chút nắng chiều rơi trên mái nhà. Mình hay chỉnh màu nhẹ, hơi trầm, để ảnh trông như một kỷ niệm cũ.',
+    lede: [
+      'Nếu không có một chuyến công tác đến Nhật Bản, có lẽ chẳng bao giờ mình nghĩ đến việc sẽ mua một chiếc máy ảnh. Vậy mà chụp một hai lần lại thấy ghiền, rồi cứ cuối tuần mình lại cầm máy đi vài vòng công viên.',
+      'Đi chậm thì hay gặp những điều rất nhỏ: một chiếc lá xanh, một chùm hoa hoàng yến, một góc phố tình cờ bắt gặp. Có khi lại gặp một vài bạn cũng đang loay hoay với những góc máy của riêng họ. Mình thấy tò mò, muốn bước đến gần trò chuyện, dù vốn là một người kiệm lời.',
+    ],
     open: 'Mở ảnh',
     swipe: 'Vuốt để xem tiếp',
   },
   album: {
-    eyebrow: 'Nhật Bản & Việt Nam, 2025–2026',
+    eyebrow: 'Nhật Bản & Việt Nam, 2026 · Fujifilm X-M5',
     title: 'Album',
-    lede: 'Đây là những tấm mình giữ lại sau một năm đi chơi cuối tuần: hồ nước, sườn núi, mấy ngôi nhà cổ, vài bông hoa nhỏ, và cả những đêm ngủ lều. Bạn chọn một chuyến đi, hoặc cứ thong thả cuộn xuống nhé.',
+    lede: 'Chuyến đi nào mình cũng giữ lại một ít ảnh. Có hôm chưa được như ý, như ở Kamikochi trời nhiều mây, thêm chút nắng thì chắc khung hình sẽ đẹp hơn. Nhưng không sao, cảnh sắc nào cũng có nét độc đáo riêng. Bạn chọn một chuyến đi, hoặc cứ thong thả cuộn xuống nhé.',
     all: 'Tất cả',
     filter: 'Chuyến đi',
     loading: 'cuộn tiếp để xem thêm',
-    cta: 'Xem theo từng chuyến đi',
+    cta: 'Xem album',
   },
   outdoors: {
     eyebrow: 'Những ngày cuối tuần',

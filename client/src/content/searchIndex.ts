@@ -55,7 +55,7 @@ const pageBody: Record<string, (t: Copy, lang: Lang) => string> = {
       ]),
       ...t.career.items.flatMap((j) => [`${j.role}, ${j.project}.`, ...j.points, `${j.tech.join(', ')}.`]),
     ].join(' '),
-  '/photography': (t) => `${t.photography.lede} ${t.album.lede}`,
+  '/photography': (t) => `${t.photography.lede.join(' ')} ${t.album.lede}`,
   '/mountains': (t) => [t.outdoors.runLead, t.outdoors.runBody, t.outdoors.climbBody].join(' '),
   '/writing': (t) => `Silence Times. ${t.writing.archiveLede}`,
 };

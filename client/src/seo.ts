@@ -47,7 +47,7 @@ export function pageSeo(path: string, lang: Lang): Seo {
     case '/career':
       return { title: `${t.nav.work[0]} · ${name}`, description: clip(t.career.pageLede), image: pageImage['/work'], type: 'profile' };
     case '/photography':
-      return { title: `${t.nav.photography[0]} · ${name}`, description: clip(t.photography.lede), image };
+      return { title: `${t.nav.photography[0]} · ${name}`, description: clip(t.photography.lede.join(' ')), image };
     case '/mountains':
       return { title: `${t.nav.mountains[0]} · ${name}`, description: clip(tiles.mountains), image };
     case '/writing':
