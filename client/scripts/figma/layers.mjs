@@ -313,6 +313,17 @@ function readLayers() {
       }
       flush();
     }
+    // what is written in a field is not in the page's text either
+    const written = /^(INPUT|TEXTAREA)$/.test(el.tagName) && (el.value || el.placeholder);
+    if (written) {
+      const style = { ...textStyle(el), ...(el.value ? {} : { color: color(getComputedStyle(el, '::placeholder').color) }) };
+      const lineHeight = parseFloat(s.lineHeight) || style.size * 1.4;
+      children.push({
+        type: 'text', name: 'Field text', single: true, align: 'LEFT', lineHeight: round(lineHeight),
+        x: box.x + parseFloat(s.paddingLeft), y: box.y + (box.height - lineHeight) / 2, w: box.width / 2, h: lineHeight,
+        runs: [{ text: written, ...style }],
+      });
+    }
     // the bullet or number of a list item is not in the page's text
     if (s.display === 'list-item' && s.listStyleType !== 'none') {
       const style = textStyle(el);
