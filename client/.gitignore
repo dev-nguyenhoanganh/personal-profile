@@ -137,3 +137,5 @@ coverage*
 obj*
 # Original full-size photos (processed copies live in public/images)
 raw-photos/
+# Pages exported for Figma (npm run figma)
+figma-snapshots/

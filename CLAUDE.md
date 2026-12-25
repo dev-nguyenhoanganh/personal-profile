@@ -7,7 +7,7 @@ Hướng dẫn cho AI coding agent khi làm việc trong repo này.
 Trang cá nhân song ngữ (VI/EN) của Nguyễn Hoàng Anh: câu chuyện, kinh nghiệm làm việc, album ảnh, ghi chép leo núi và các bài viết Silence Times.
 
 - Code nằm trong `client/`. Stack: Vite + React 19 + TypeScript, Motion, Lenis, WebGL shader cho nền gradient. Site tĩnh, không có server.
-- Lệnh (chạy trong `client/`): `npm run dev` (port 9000), `npm run lint`, `npm run build` (có prerender), `npm run images`, `npm run album`.
+- Lệnh (chạy trong `client/`): `npm run dev` (port 9000), `npm run lint`, `npm run build` (có prerender), `npm run images`, `npm run album`, `npm run figma` (xuất trang cho Figma, xem `figma-plugin/README.md`).
 - Nội dung: `client/src/content/copy.ts` (copy VI/EN), `mountains.ts`, `blog.json`.
 - Trước khi mở PR: `npm run lint` và `npm run build` phải pass.
 
@@ -45,6 +45,7 @@ Template:
 
 ## UI
 
+- Design trước, code sau: thay đổi bố cục hoặc hình thức của trang được dựng và chốt trên Figma rồi mới code, theo `.claude/skills/figma-design/SKILL.md`. Sửa lỗi nhỏ (vài px, một màu, một câu chữ) thì code luôn.
 - Trước khi làm hoặc sửa giao diện, đọc `.claude/rules/visual-design.md`. Tự review ảnh theo checklist trong đó và sửa hết lỗi trước khi đưa cho chủ repo xem.
 - Giữ nền gradient chuyển động, nút liquid-glass, nút bo tròn hoàn toàn (pill), chuyển động nhẹ nhàng và tôn trọng `prefers-reduced-motion`.
 - Ngoài những điểm trên, theo hướng "polish" của heydamir/unslop.
