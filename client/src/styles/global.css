@@ -2167,6 +2167,13 @@ a.card:hover {
 }
 
 /* album: the full photo wall, a section under the prints on the Photography page */
+/* the words run longer than the title: start both on the same line */
+.gallery-page .section__head {
+  align-items: start;
+}
+.gallery-page .lede + .lede {
+  margin-top: 12px;
+}
 .gallery-page__cta {
   margin-top: 20px;
 }
