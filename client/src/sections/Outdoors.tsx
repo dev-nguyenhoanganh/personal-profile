@@ -8,8 +8,9 @@ import Doodle from '@/components/Doodle';
 import { asset } from '@/asset';
 import { href } from '@/router';
 
-// Running and climbing. A route line draws itself as you scroll past, then a ridge
-// profile leads into the list of mountains, each with its written note.
+// "Out there": opens with words from an old mountain note, then running, then the people met
+// on the climbs. A route line and a ridge profile draw themselves as you scroll past, and the
+// list of mountains, each with its written note, comes last.
 export default function Outdoors() {
   const { t, lang } = useLang();
   const o = t.outdoors;
@@ -27,6 +28,12 @@ export default function Outdoors() {
           <h2 id="outdoors-title" className="doodled">{o.title}
             <Doodle kind="peak" />
           </h2>
+        </Reveal>
+        <Reveal delay={0.1} className="outdoors__quote">
+          <blockquote>{o.quote}</blockquote>
+          <a className="chapter__link" href={href(o.quoteLink.to)}>
+            {o.quoteLink.label} →
+          </a>
         </Reveal>
       </div>
 
@@ -62,7 +69,9 @@ export default function Outdoors() {
         <div className="climb__text">
           <Reveal className="text-pane">
             <h3>{o.climbTitle}</h3>
-            <p>{o.climbBody}</p>
+            {o.climbBody.map((p) => (
+              <p key={p}>{p}</p>
+            ))}
           </Reveal>
           <svg className="ridge" viewBox="0 0 600 140" aria-hidden="true">
             <motion.path
@@ -74,6 +83,7 @@ export default function Outdoors() {
       </div>
 
       <div className="peaks text-pane">
+        <h3>{o.peaksTitle}</h3>
         <p className="peaks__group">{o.vietnam}</p>
         <PeakList rows={vietnamRows} readLabel={o.read} viOnly={lang === 'en' ? o.viOnly : undefined} />
         <p className="peaks__group">{o.japan}</p>

@@ -39,7 +39,7 @@ const en = {
     story: ['My story', 'Story'],
     work: ['Work & career', 'Work'],
     photography: ['Photography', 'Photos'],
-    mountains: ['Mountains', 'Peaks'],
+    mountains: ['Out there', 'Out there'],
     writing: ['Writing', 'Writing'],
   },
   season: {
@@ -169,7 +169,7 @@ const en = {
     // one line per page, used in the meta description (seo.ts)
     tiles: {
       story: 'A kid who skipped naps for the fields, and a quiet person learning to strike up a chat.',
-      mountains: 'Notes from the trail: Fuji, Tateyama, Yên Tử, Tà Chì Nhù, Bạch Mộc, Lùng Cúng, Hàm Lợn.',
+      mountains: 'Running when my mood takes a dip, and mountains where strangers still say hello: Yên Tử, Tà Chì Nhù, Bạch Mộc, Lùng Cúng, Tateyama, Fuji.',
       writing: 'Silence Times, the little blog where I used to think out loud.',
     },
   },
@@ -369,14 +369,21 @@ const en = {
     cta: 'Browse by trip',
   },
   outdoors: {
-    eyebrow: 'On weekends',
-    title: 'Mountains & running',
+    eyebrow: 'A step away from ordinary days',
+    title: 'Out there',
+    // from the Lùng Cúng note (mountains.ts), word for word in Vietnamese
+    quote:
+      'If I’m honest, I don’t have much of a passion for heights, for crossing passes and climbing over mountains, for nature at its grandest … Because deep in my heart, the most beautiful scenery is always tied to the soul, to good memories, to human warmth.',
+    quoteLink: { to: '/writing/lung-cung-2024', label: 'Lùng Cúng, 2024' },
     runTitle: 'Running',
-    runLead: 'My job is mostly sitting and thinking, so when I’m free I want to move.',
-    runBody: 'An easy run outside clears my head better than anything else. It’s also what keeps my legs ready for the next mountain.',
-    climbTitle: 'Notes from the mountains',
-    climbBody:
-      'I don’t climb for the height. I climb to step out of the city for a while, and for the people on the trail, strangers who still say hello and cheer each other on, simply because we’re walking the same path.',
+    runLead: 'Whenever my mood takes a dip, I go for a run.',
+    runBody: 'Just lacing up my shoes and stepping onto the road is enough to make my mind a little lighter. One step after another, I find my own rhythm again.',
+    climbTitle: 'The people I meet in the mountains',
+    climbBody: [
+      'On the way up a mountain, people who don’t know each other at all still say hello and offer a word or two of encouragement, simply because we’re walking the same path.',
+      'I’ve always been a person of few words, shy around people. And yet up there, I want to strike up a conversation with everyone I meet. Maybe I’m learning to open up, starting with hellos like those.',
+    ],
+    peaksTitle: 'Notes from the mountains',
     climbPhotoAlt: 'Me smiling on a ridge of Tateyama at dawn, wearing a checked scarf, with mountain ranges behind',
     read: 'Read the note',
     viOnly: 'Written in Vietnamese',
@@ -425,7 +432,7 @@ const vi: Copy = {
     story: ['Câu chuyện', 'Chuyện'],
     work: ['Công việc', 'Việc'],
     photography: ['Nhiếp ảnh', 'Ảnh'],
-    mountains: ['Leo núi', 'Núi'],
+    mountains: ['Ngoài kia', 'Ngoài kia'],
     writing: ['Bài viết', 'Viết'],
   },
   season: {
@@ -554,7 +561,7 @@ const vi: Copy = {
     },
     tiles: {
       story: 'Một cậu nhóc trốn ngủ trưa ra đồng, rồi một người kiệm lời đi bắt chuyện.',
-      mountains: 'Ghi chép trên đường mòn: Phú Sĩ, Tateyama, Yên Tử, Tà Chì Nhù, Bạch Mộc, Lùng Cúng, Hàm Lợn.',
+      mountains: 'Chạy bộ khi tâm trạng xuống dốc, và những ngọn núi nơi người lạ vẫn chào nhau: Yên Tử, Tà Chì Nhù, Bạch Mộc, Lùng Cúng, Tateyama, Phú Sĩ.',
       writing: 'Silence Times, cái blog nhỏ ngày xưa mình hay ngồi viết cho chính mình.',
     },
   },
@@ -754,14 +761,20 @@ const vi: Copy = {
     cta: 'Xem theo từng chuyến đi',
   },
   outdoors: {
-    eyebrow: 'Những ngày cuối tuần',
-    title: 'Leo núi & chạy bộ',
+    eyebrow: 'Bước ra khỏi những ngày thường',
+    title: 'Ngoài kia',
+    quote:
+      'Thật thà mà nói, mình không có quá nhiều đam mê với độ cao, với việc băng đèo, vượt núi, với thiên nhiên hùng vĩ … Vì trong tâm khảm của mình, những cảnh sắc đẹp nhất luôn gắn với tâm hồn, với những hồi ức đẹp, với tình người.',
+    quoteLink: { to: '/writing/lung-cung-2024', label: 'Lùng Cúng, 2024' },
     runTitle: 'Chạy bộ',
-    runLead: 'Công việc của mình phần lớn là ngồi một chỗ và nghĩ, nên lúc rảnh mình chỉ muốn được vận động.',
-    runBody: 'Một vòng chạy nhẹ ngoài trời giúp đầu óc mình thoáng hơn bất cứ thứ gì. Nó cũng là thứ giữ cho đôi chân luôn sẵn sàng cho ngọn núi tiếp theo.',
-    climbTitle: 'Ghi chép trên núi',
-    climbBody:
-      'Mình không leo núi vì độ cao. Mình leo để tạm rời khỏi phố thị một chút, và vì những người gặp trên đường, dù chẳng quen biết vẫn chào nhau, động viên nhau, chỉ bởi vì mình đang đi chung một con đường.',
+    runLead: 'Mỗi khi tâm trạng xuống dốc, mình lại tìm đến chạy bộ.',
+    runBody: 'Chỉ cần xỏ giày bước xuống đường, cũng đủ để tâm trí mình nhẹ nhàng thêm một chút. Cứ thế, từng bước một, mình tìm lại nhịp của mình.',
+    climbTitle: 'Những người gặp trên núi',
+    climbBody: [
+      'Trên đường leo núi, những người chẳng hề quen biết vẫn chào nhau, động viên nhau một, hai câu, chỉ bởi vì đang cùng đi chung một con đường.',
+      'Mình vốn kiệm lời, ngại giao tiếp. Vậy mà lên núi, gặp ai mình cũng muốn mở lời trò chuyện. Có lẽ mình đang học cách mở lòng, bắt đầu từ những câu chào như thế.',
+    ],
+    peaksTitle: 'Ghi chép trên núi',
     climbPhotoAlt: 'Mình cười trên sườn núi Tateyama lúc bình minh, quàng khăn kẻ ô, phía sau là các dãy núi',
     read: 'Đọc ghi chép',
     viOnly: 'Viết bằng tiếng Việt',
