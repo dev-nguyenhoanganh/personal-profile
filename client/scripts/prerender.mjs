@@ -17,7 +17,6 @@ const { album } = await vite.ssrLoadModule('/src/content/album.ts');
 await vite.close();
 
 const DIST = 'dist';
-const blog = JSON.parse(fs.readFileSync('src/content/blog.json', 'utf8'));
 const template = fs.readFileSync(`${DIST}/index.html`, 'utf8');
 
 // The Content-Security-Policy in firebase.json lets inline scripts run only by hash. Stop the
@@ -80,9 +79,8 @@ async function write(route, seo, lang) {
 const pages = ['/', '/story', '/work', '/photography', '/mountains', '/writing'];
 for (const p of pages) await write(p, pageSeo(p, 'en'), 'en');
 
-// writing: posts, mountain notes and essays, in their original Vietnamese
+// writing: mountain notes and essays, in their original Vietnamese
 const articles = [
-  ...blog.map((b) => ({ slug: b.slug, title: b.vi.title, excerpt: b.vi.excerpt, date: b.date, thumb: b.thumb })),
   ...mountainNotes.map((m) => ({ slug: m.slug, title: `${m.title}, ${m.year}`, excerpt: m.paragraphs[0], date: m.date })),
   ...essays.map((e) => ({ slug: e.slug, title: e.title.vi, excerpt: e.paragraphs.vi[0], date: e.date })),
 ];

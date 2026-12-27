@@ -51,12 +51,3 @@ export function useLang() {
   if (!ctx) throw new Error('useLang must be used inside LangProvider');
   return ctx;
 }
-
-// eslint-disable-next-line react-refresh/only-export-components
-export function formatDate(iso: string, lang: Lang) {
-  return new Date(iso + 'T00:00:00').toLocaleDateString(lang === 'vi' ? 'vi-VN' : 'en-US', {
-    year: 'numeric',
-    month: 'short',
-    day: 'numeric',
-  });
-}

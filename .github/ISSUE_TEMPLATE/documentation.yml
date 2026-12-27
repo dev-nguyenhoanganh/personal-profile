@@ -14,7 +14,7 @@ body:
     attributes:
       value: |
         Dùng template này cho thay đổi tài liệu: README, CLAUDE.md, nội dung
-        trong `client/src/content/` (`copy.ts`, `mountains.ts`, `blog.json`)...
+        trong `client/src/content/` (`copy.ts`, `mountains.ts`, `essays.ts`)...
 
   # Nội dung
   - type: dropdown
