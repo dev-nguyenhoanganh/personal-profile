@@ -16,7 +16,7 @@ const StoryPage = lazy(() => import('@/pages/StoryPage'));
 const WorkPage = lazy(() => import('@/pages/WorkPage'));
 const Gallery = lazy(() => import('@/pages/Gallery'));
 const MountainsPage = lazy(() => import('@/pages/MountainsPage'));
-const WritingIndex = lazy(() => import('@/pages/WritingIndex'));
+const SilenceTimes = lazy(() => import('@/pages/SilenceTimes'));
 const Article = lazy(() => import('@/pages/Article'));
 const NotFound = lazy(() => import('@/pages/NotFound'));
 
@@ -34,7 +34,7 @@ function Page({ path }: { path: string }) {
     case '/mountains':
       return <MountainsPage />;
     case '/writing':
-      return <WritingIndex />;
+      return <SilenceTimes />;
   }
   const m = path.match(/^\/writing\/(.+)$/);
   if (m) return <Article slug={decodeURIComponent(m[1])} />;
