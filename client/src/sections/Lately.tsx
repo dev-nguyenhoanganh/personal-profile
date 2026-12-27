@@ -27,7 +27,7 @@ export default function Lately() {
         </h2>
         <ol className="lately__list">
           {entries.map((e) => {
-            const when = e.dateLabel ?? e.date.slice(0, 4);
+            const when = e.dateLabel;
             // note titles end in their year, which already stands beside them here
             const title = e.title[lang].replace(`, ${when}`, '');
             return (

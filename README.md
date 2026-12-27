@@ -1,6 +1,6 @@
 # Personal Profile
 
-Nguyễn Hoàng Anh's personal site, in Vietnamese and English. It holds my story, work and career history, photography, a photo album, mountain notes and the Silence Times writing archive. Over time it will also host smaller sub-projects of its own.
+Nguyễn Hoàng Anh's personal site, in Vietnamese and English. It holds my story, work and career history, photography, a photo album, mountain notes and a small corner that leads to my old blog, [Silence Times](https://silencetimes.blogspot.com/). Over time it will also host smaller sub-projects of its own.
 
 - Live: https://work-nguyenhoanganh.web.app
 - Preview (latest `develop`): https://dev-nguyenhoanganh.github.io/personal-profile/
@@ -40,7 +40,7 @@ npm run dev        # http://localhost:9000
 ```
 .
 ├── client/                  # the site
-│   ├── public/              # static files: images/, blog/ (Silence Times assets)
+│   ├── public/              # static files: images/, favicon
 │   ├── scripts/             # optimize-images, build-album, prerender
 │   └── src/
 │       ├── App.tsx          # providers, page switch, page transitions
@@ -67,7 +67,7 @@ Text and data live in `client/src/content/`, separate from components:
 - `mountains.ts`: mountain notes.
 - `gallery.ts`: the Photography page.
 - `album.ts` + `album.data.json`: the Album page (the JSON is generated, don't edit it by hand).
-- `blog.json`: Silence Times posts, with images in `client/public/blog/`.
+- `essays.ts`: longer pieces, opened from the Story and home pages. The old Silence Times posts stay on [their own blog](https://silencetimes.blogspot.com/).
 
 Vietnamese copy uses "mình" and "bạn", and keeps technical terms in English.
 
