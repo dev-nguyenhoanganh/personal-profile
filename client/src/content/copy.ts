@@ -406,7 +406,6 @@ const en = {
     seo: 'Page not found',
   },
   footer: {
-    thanks: 'Thank you for stopping by. I’m a person of few words, yet I love sitting down to talk with people I don’t know yet.',
     big: 'If you’d like one more friend, don’t hesitate to send me a message',
     reply: 'Tap to reply on Messenger',
     quote: '“The darkest day, if you live till tomorrow, will have passed away.”',
@@ -788,7 +787,6 @@ const vi: Copy = {
     seo: 'Không tìm thấy trang',
   },
   footer: {
-    thanks: 'Cảm ơn bạn đã ghé qua. Mình vốn kiệm lời, nhưng lại thích ngồi trò chuyện với những người chưa quen.',
     big: 'Nếu bạn muốn có thêm một người bạn, đừng ngần ngại và nhắn cho mình một câu nhé',
     reply: 'Chạm để trả lời trên Messenger',
     quote: '“Những ngày đen tối nhất rồi cũng sẽ qua đi, nếu bạn sống đến ngày mai”',

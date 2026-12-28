@@ -37,7 +37,6 @@ export default function Footer() {
           >
             <img className="invite__avatar" src={asset('images/avatar-480.webp')} alt="" width={48} height={48} loading="lazy" />
             <span className="invite__bubble">
-              <span className="invite__text">{f.thanks}</span>
               <span className="invite__text">
                 {f.big}
                 <span className="invite__wink" aria-hidden="true">
