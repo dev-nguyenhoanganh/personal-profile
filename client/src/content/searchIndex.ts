@@ -3,7 +3,7 @@
 import { asset } from '@/asset';
 import { album, trips } from './album';
 import { copy, type Copy, type Lang } from './copy';
-import { loadJournal } from './journal';
+import { journal } from './journal';
 import { schools, workplaces } from './milestones';
 import { navigation, navLabel, type NavItem, type Text } from './navigation';
 
@@ -36,11 +36,6 @@ export function fold(text: string) {
 
 export const tokensOf = (query: string) => fold(query.normalize('NFC')).split(' ').filter(Boolean);
 
-function plainText(html: string) {
-  const doc = new DOMParser().parseFromString(html.replace(/</g, ' <'), 'text/html');
-  return (doc.body.textContent ?? '').replace(/\s+/g, ' ').trim();
-}
-
 // the words on a page that are worth finding it by
 const pageBody: Record<string, (t: Copy, lang: Lang) => string> = {
   '/story': (t) => t.story.lede,
@@ -57,12 +52,12 @@ const pageBody: Record<string, (t: Copy, lang: Lang) => string> = {
     ].join(' '),
   '/photography': (t) => `${t.photography.lede} ${t.album.lede}`,
   '/mountains': (t) => [t.outdoors.quote, t.outdoors.runLead, t.outdoors.runBody, ...t.outdoors.climbBody].join(' '),
-  '/writing': (t) => `Silence Times. ${t.writing.archiveLede}`,
+  '/writing': (t) => [t.writing.tagline, ...t.writing.intro].join(' '),
 };
 
 const flat = (items: NavItem[]): NavItem[] => items.flatMap((i) => [i, ...flat(i.children ?? [])]);
 
-async function buildDocs(): Promise<Doc[]> {
+function buildDocs(): Doc[] {
   const month = (d: string) => d.split('-').reverse().join('/');
   const count = (id: string) => album.filter((p) => p.trip === id).length;
   const tripName = new Map(trips.map((x) => [x.id, x.name]));
@@ -102,17 +97,13 @@ async function buildDocs(): Promise<Doc[]> {
     body: both((t) => t.story.chapters[i].body.map((p) => p.replace(/^> /, '')).join(' ')),
   }));
 
-  const writing: Doc[] = (await loadJournal()).map((e) => {
-    const text = (lang: Lang) => e.paragraphs?.[lang].join(' ') ?? plainText(e.html?.[lang] ?? '');
-    return {
-      kind: 'writing',
-      to: `/writing/${e.slug}`,
-      title: e.title,
-      meta: both((t) => `${t.writing.categories[e.category]} · ${e.dateLabel ?? e.date.slice(0, 4)}`),
-      thumb: e.thumb ?? undefined,
-      body: { vi: text('vi'), en: text('en') },
-    };
-  });
+  const writing: Doc[] = journal.map((e) => ({
+    kind: 'writing',
+    to: `/writing/${e.slug}`,
+    title: e.title,
+    meta: both((t) => `${t.writing.categories[e.category]} · ${e.dateLabel}`),
+    body: { vi: e.paragraphs.vi.join(' '), en: e.paragraphs.en.join(' ') },
+  }));
 
   return [...pages, ...tripDocs, ...photos, ...story, ...writing];
 }
@@ -133,7 +124,7 @@ function snippetAround(body: string, words: string[]) {
 
 async function buildSearch() {
   const nfc = (t?: Text): Text | undefined => t && { vi: t.vi.normalize('NFC'), en: t.en.normalize('NFC') };
-  const docs = (await buildDocs()).map((d) => {
+  const docs = buildDocs().map((d) => {
     const doc = { ...d, title: nfc(d.title)!, meta: nfc(d.meta), body: nfc(d.body) };
     const folded = (lang: Lang) => ({
       title: pad(doc.title[lang]),

@@ -34,7 +34,7 @@ export function GlassButton({ href, children, variant = 'ghost', external, onCli
       className={`btn btn--${variant}`}
       whileTap={{ scale: 0.98 }}
       transition={{ duration: 0.12 }}
-      {...(external ? { target: '_blank', rel: 'noreferrer' } : {})}>
+      {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
       {children}
     </motion.a>
   );

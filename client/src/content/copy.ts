@@ -7,6 +7,7 @@ import type { When } from '@/components/Slides';
 
 export const facts = {
   messenger: 'https://m.me/ldcapt',
+  silenceTimes: 'https://silencetimes.blogspot.com/', // the old blog, where the old posts stay
   nameNative: 'グエン・ホアン・アン',
   stack: [
     'React',
@@ -40,7 +41,7 @@ const en = {
     work: ['Work & career', 'Work'],
     photography: ['Photography', 'Photos'],
     mountains: ['Out there', 'Out there'],
-    writing: ['Writing', 'Writing'],
+    writing: ['Silence Times', 'Silence Times'],
   },
   season: {
     title: 'Seasons',
@@ -152,7 +153,7 @@ const en = {
             'Music has helped me live a little slower, without being swept up in the whirl of time and the clutter of life.',
             'I only need to stop for a song and, just like that, my heart is at peace again. Strange, when you think about it ...',
           ],
-          link: '/writing/100daystil-day-13-ve-gu-am-nhac-cua-minh',
+          link: `${facts.silenceTimes}2020/05/100daystil-day-13-ve-gu-am-nhac-cua-minh.html`,
         },
         {
           id: 'writing',
@@ -170,7 +171,6 @@ const en = {
     tiles: {
       story: 'A kid who skipped naps for the fields, and a quiet person learning to strike up a chat.',
       mountains: 'Running when my mood takes a dip, and mountains where strangers still say hello: Yên Tử, Tà Chì Nhù, Bạch Mộc, Lùng Cúng, Tateyama, Fuji.',
-      writing: 'Silence Times, the little blog where I used to think out loud.',
     },
   },
   gallery: {
@@ -391,20 +391,17 @@ const en = {
     vietnam: 'Vietnam',
   },
   writing: {
-    eyebrow: 'Silence Times',
-    title: 'Writing',
-    lede: 'I never wrote to teach anyone anything. I wrote to slow my thoughts down: old memories, small things about life, and a hundred days of noting what I learned.',
-    all: 'Browse all posts',
-    read: 'Read',
-    categories: { all: 'All', reflections: 'Reflections', til: '100daysTIL', mountains: 'Mountains' } as Record<string, string>,
-    archiveTitle: 'The Silence Times archive',
-    archiveLede: 'Memories, little observations and notes that have followed me through different seasons of life.',
-    search: 'Search by title or excerpt…',
-    empty: 'No posts match this filter.',
-    back: 'Back to home',
-    backArchive: 'All posts',
+    eyebrow: 'A LITTLE CORNER OF MEMORIES',
+    title: 'Silence Times',
+    tagline: 'Words that have stayed behind with the years.',
+    intro: [
+      'This is a small corner where I keep a few lines of memory, stories that have already passed and, now and then, a sudden thought about life.',
+      'Some things seem perfectly ordinary now, but who knows, looking back many years later, they may turn out to be memories worth keeping. I don’t write here to tell some grand story. I simply want to hold on to a little of what I felt at each moment.',
+      'Those words may be old by now, sometimes naive, sometimes no longer much like the person I am today. But they are all part of the road I’ve travelled.',
+    ],
+    visit: 'Visit Silence Times',
+    categories: { reflections: 'Reflections', mountains: 'Mountains' },
     notFound: 'Hmm, I couldn’t find that post.',
-    loading: 'Loading…',
     next: 'Next',
     prev: 'Previous',
   },
@@ -433,7 +430,7 @@ const vi: Copy = {
     work: ['Công việc', 'Việc'],
     photography: ['Nhiếp ảnh', 'Ảnh'],
     mountains: ['Ngoài kia', 'Ngoài kia'],
-    writing: ['Bài viết', 'Viết'],
+    writing: ['Silence Times', 'Silence Times'],
   },
   season: {
     title: 'Hiệu ứng mùa',
@@ -545,7 +542,7 @@ const vi: Copy = {
             'Âm nhạc đã giúp mình sống chậm hơn, không bị cuốn vào vòng xoáy của thời gian, và những bộn bề cuộc sống.',
             'Chỉ cần nghỉ chân nghe một bản nhạc, tự dưng tâm hồn lại được bình an trở lại, kể ra thì cũng lạ kỳ thật nhỉ ...',
           ],
-          link: '/writing/100daystil-day-13-ve-gu-am-nhac-cua-minh',
+          link: `${facts.silenceTimes}2020/05/100daystil-day-13-ve-gu-am-nhac-cua-minh.html`,
         },
         {
           id: 'writing',
@@ -562,7 +559,6 @@ const vi: Copy = {
     tiles: {
       story: 'Một cậu nhóc trốn ngủ trưa ra đồng, rồi một người kiệm lời đi bắt chuyện.',
       mountains: 'Chạy bộ khi tâm trạng xuống dốc, và những ngọn núi nơi người lạ vẫn chào nhau: Yên Tử, Tà Chì Nhù, Bạch Mộc, Lùng Cúng, Tateyama, Phú Sĩ.',
-      writing: 'Silence Times, cái blog nhỏ ngày xưa mình hay ngồi viết cho chính mình.',
     },
   },
   gallery: {
@@ -782,20 +778,17 @@ const vi: Copy = {
     vietnam: 'Việt Nam',
   },
   writing: {
-    eyebrow: 'Silence Times',
-    title: 'Bài viết',
-    lede: 'Mình chưa bao giờ viết để dạy ai điều gì. Mình viết để suy nghĩ chậm lại: những kỷ niệm cũ, mấy chuyện nhỏ về cuộc sống, và một trăm ngày ghi lại điều mình vừa học được.',
-    all: 'Xem toàn bộ bài viết',
-    read: 'Đọc',
-    categories: { all: 'Tất cả', reflections: 'Tâm tình', til: '100daysTIL', mountains: 'Leo núi' },
-    archiveTitle: 'Góc lưu trữ Silence Times',
-    archiveLede: 'Nơi mình cất những kỷ niệm, những điều nhỏ nhặt quan sát được, và những ghi chép theo mình qua từng mùa của cuộc sống.',
-    search: 'Tìm theo tiêu đề hoặc đoạn trích…',
-    empty: 'Chưa có bài nào khớp với bộ lọc này.',
-    back: 'Về trang chủ',
-    backArchive: 'Tất cả bài viết',
+    eyebrow: 'A LITTLE CORNER OF MEMORIES',
+    title: 'Silence Times',
+    tagline: 'Những dòng chữ ở lại cùng năm tháng.',
+    intro: [
+      'Đây là một góc nhỏ nơi mình lưu trữ vài dòng hồi ức, những câu chuyện đã qua và đôi khi là những suy nghĩ bất chợt về cuộc sống.',
+      'Có những điều tưởng chừng rất bình thường ở hiện tại, nhưng biết đâu nhiều năm sau nhìn lại, chúng lại trở thành những ký ức đáng nhớ. Mình viết ở đây không phải để kể một câu chuyện thật lớn lao, mà đơn giản là muốn giữ lại một chút cảm xúc của mình ở từng thời điểm.',
+      'Những dòng chữ ấy có thể đã cũ, đôi khi ngây ngô, đôi khi chẳng còn giống với con người mình hôm nay. Nhưng chúng đều là một phần của hành trình đã qua.',
+    ],
+    visit: 'Ghé thăm Silence Times',
+    categories: { reflections: 'Tâm tình', mountains: 'Leo núi' },
     notFound: 'Hmm, mình không tìm thấy bài này.',
-    loading: 'Đang tải…',
     next: 'Bài sau',
     prev: 'Bài trước',
   },

@@ -72,7 +72,8 @@ export function navLabel(label: NavItem['label'], t: Copy, lang: Lang) {
   return typeof label === 'string' ? t.nav[label][0] : label[lang];
 }
 
-// true when `path` is this entry's page or one of the pages under it
+// true when `path` is this entry's page or one of its sub-pages. Notes at /writing/<slug> belong to
+// other pages (Out there, Story), so an address that merely starts the same does not count.
 export function isWithin(item: NavItem, path: string): boolean {
-  return path === item.path || path.startsWith(`${item.path}/`) || !!item.children?.some((c) => isWithin(c, path));
+  return path === item.path || !!item.children?.some((c) => isWithin(c, path));
 }

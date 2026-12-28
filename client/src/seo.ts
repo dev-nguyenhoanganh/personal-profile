@@ -51,7 +51,7 @@ export function pageSeo(path: string, lang: Lang): Seo {
     case '/mountains':
       return { title: `${t.nav.mountains[0]} · ${name}`, description: clip(tiles.mountains), image };
     case '/writing':
-      return { title: `${t.nav.writing[0]} · ${name}`, description: clip(`${tiles.writing} ${t.writing.lede}`), image };
+      return { title: `${t.nav.writing[0]} · ${name}`, description: clip(`${t.writing.tagline} ${t.writing.intro[0]}`), image };
     case '/':
       return { title: name, description: clip(t.hero.tagline), image: DEFAULT_IMAGE, type: 'profile' };
     default:
@@ -60,13 +60,11 @@ export function pageSeo(path: string, lang: Lang): Seo {
 }
 
 // Meta for one piece of writing.
-export function articleSeo(a: { title: string; excerpt: string; date: string; thumb?: string | null }): Seo {
+export function articleSeo(a: { title: string; excerpt: string; date: string }): Seo {
   return {
     title: `${a.title} · Silence Times`,
     description: clip(a.excerpt),
-    image: a.thumb && !/^https?:/.test(a.thumb)
-        ? a.thumb.replace('%BASE%', '').replace(/^\/?(personal-profile\/)?/, '')
-        : 'images/edo-tokyo-1400.webp',
+    image: 'images/edo-tokyo-1400.webp',
     type: 'article',
     published: a.date,
   };
