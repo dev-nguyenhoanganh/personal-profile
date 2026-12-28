@@ -260,7 +260,7 @@ const en = {
     pageLede: 'I’ve passed through quite a few places on the way from the village school in Phú Kim to the frontend work I do today. This page keeps each of those stops, and the projects I’ve worked on with others.',
     eyebrow: '2006 — now',
     title: 'The road so far',
-    lede: 'I started by drawing mockups and slowly took on more: building, testing, then looking after a team. Each step taught me one more piece of how good products get made.',
+    lede: 'I started out drawing mockups, then learned to code and test, and later built frontends together with a small team. If you’re curious what I do in front of a screen all day, the answer is here.',
     photoAlt: 'An orange paraglider above green hills by the sea',
     workTag: 'Work',
     studyTag: 'Study',
@@ -406,6 +406,7 @@ const en = {
     seo: 'Page not found',
   },
   footer: {
+    thanks: 'Thank you for stopping by. I’m a person of few words, yet I love sitting down to talk with people I don’t know yet.',
     big: 'If you’d like one more friend, don’t hesitate to send me a message',
     reply: 'Tap to reply on Messenger',
     quote: '“The darkest day, if you live till tomorrow, will have passed away.”',
@@ -641,7 +642,7 @@ const vi: Copy = {
     pageLede: 'Từ ngôi trường làng Phú Kim đến công việc frontend bây giờ, mình đã đi qua khá nhiều nơi. Trang này ghi lại từng chặng đó, và cả những dự án mình đã làm cùng mọi người.',
     eyebrow: '2006 — nay',
     title: 'Chặng đường đã qua',
-    lede: 'Mình bắt đầu từ việc làm mockup, rồi dần nhận thêm: code, test, rồi lead cả một team. Mỗi chặng dạy mình thêm một mảnh ghép để làm ra một sản phẩm tốt.',
+    lede: 'Mình bắt đầu từ những bản mockup, rồi học thêm code, test, và sau này cùng một nhóm nhỏ làm frontend. Nếu bạn tò mò mỗi ngày mình ngồi trước màn hình để làm gì, thì câu trả lời nằm ở đây.',
     photoAlt: 'Chiếc dù lượn màu cam trên những ngọn đồi xanh ven biển',
     workTag: 'Công việc',
     studyTag: 'Học tập',
@@ -787,6 +788,7 @@ const vi: Copy = {
     seo: 'Không tìm thấy trang',
   },
   footer: {
+    thanks: 'Cảm ơn bạn đã ghé qua. Mình vốn kiệm lời, nhưng lại thích ngồi trò chuyện với những người chưa quen.',
     big: 'Nếu bạn muốn có thêm một người bạn, đừng ngần ngại và nhắn cho mình một câu nhé',
     reply: 'Chạm để trả lời trên Messenger',
     quote: '“Những ngày đen tối nhất rồi cũng sẽ qua đi, nếu bạn sống đến ngày mai”',
