@@ -413,6 +413,29 @@ a {
 }
 
 /* Outdoors */
+.outdoors__quote blockquote {
+  margin: 0;
+  max-width: 65ch;
+  font-family: var(--font-hand);
+  font-size: clamp(1.25rem, 1.6vw, 1.4rem);
+  line-height: 1.5;
+  color: var(--dusk);
+  text-wrap: pretty;
+}
+/* 44px tall to tap, with the text still sitting 16px under the quote */
+.outdoors__quote .chapter__link {
+  margin: 8px 0 -8px;
+  padding: 8px 0;
+}
+.outdoors h3 {
+  text-wrap: balance;
+}
+.outdoors :is(.run__card, .climb__text) p {
+  text-wrap: pretty;
+}
+.climb__text p + p {
+  margin-top: 16px;
+}
 .run {
   display: grid;
   grid-template-columns: 1fr 1.1fr;
@@ -420,7 +443,8 @@ a {
   align-items: center;
 }
 .run__card h3,
-.climb h3 {
+.climb h3,
+.peaks h3 {
   font-size: clamp(1.8rem, 3vw, 2.6rem);
   margin-bottom: 14px;
 }
