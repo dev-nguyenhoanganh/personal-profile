@@ -22,7 +22,11 @@ export default function Gallery() {
           </h1>
         </Reveal>
         <Reveal delay={0.1}>
-          <p className="lede">{p.lede}</p>
+          {p.lede.map((para) => (
+            <p key={para} className="lede">
+              {para}
+            </p>
+          ))}
           <div className="gallery-page__cta">
             <GlassButton href="#album" variant="primary">
               {t.album.cta} · {album.length} {t.gallery.count} ↓

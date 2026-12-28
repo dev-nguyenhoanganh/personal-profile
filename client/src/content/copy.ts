@@ -40,7 +40,7 @@ const en = {
     story: ['My story', 'Story'],
     work: ['Work & career', 'Work'],
     photography: ['Photography', 'Photos'],
-    mountains: ['Mountains', 'Peaks'],
+    mountains: ['Outdoor activities', 'Outdoors'],
     writing: ['Silence Times', 'Silence Times'],
   },
   season: {
@@ -170,7 +170,7 @@ const en = {
     // one line per page, used in the meta description (seo.ts)
     tiles: {
       story: 'A kid who skipped naps for the fields, and a quiet person learning to strike up a chat.',
-      mountains: 'Notes from the trail: Fuji, Tateyama, Yên Tử, Tà Chì Nhù, Bạch Mộc, Lùng Cúng, Hàm Lợn.',
+      mountains: 'Running when my mood takes a dip, and mountains where strangers still say hello: Yên Tử, Tà Chì Nhù, Bạch Mộc, Lùng Cúng, Tateyama, Fuji.',
     },
   },
   gallery: {
@@ -260,7 +260,7 @@ const en = {
     pageLede: 'I’ve passed through quite a few places on the way from the village school in Phú Kim to the frontend work I do today. This page keeps each of those stops, and the projects I’ve worked on with others.',
     eyebrow: '2006 — now',
     title: 'The road so far',
-    lede: 'I started by drawing mockups and slowly took on more: building, testing, then looking after a team. Each step taught me one more piece of how good products get made.',
+    lede: 'I started out drawing mockups, then learned to code and test, and later built frontends together with a small team. If you’re curious what I do in front of a screen all day, the answer is here.',
     photoAlt: 'An orange paraglider above green hills by the sea',
     workTag: 'Work',
     studyTag: 'Study',
@@ -344,7 +344,7 @@ const en = {
   featured: {
     eyebrow: 'From the album',
     title: 'A few frames I keep coming back to',
-    lede: 'Maples around Fuji, a sea of clouds below the summit, a road through the silver grass of Sengokuhara. Swipe through as long as you like, it comes back round, or tap the middle one to see it big.',
+    lede: 'Maple leaves wrapped around Fuji, a red car passing a row of golden ginkgo, a road through the silver grass of Sengokuhara. Each photo holds on to a day I’ve walked through. Tap the middle one to see it big.',
     cta: 'See all photos',
   },
   lately: {
@@ -353,30 +353,40 @@ const en = {
     cta: 'Read my story',
   },
   photography: {
-    eyebrow: 'Shot on a Fujifilm X-M5',
+    eyebrow: 'A few colours I’ve gathered',
     title: 'Photography',
-    lede: 'I like heading out alone, with no plan, and catching moments as they happen: a quiet street in the morning, the corner of a café, late sun on a rooftop. I lean toward soft, slightly faded colours that feel like an old memory.',
+    lede: [
+      'Without a work trip to Japan, I probably would never have thought of buying a camera. Then after a shoot or two I was hooked, and now weekends find me taking it for a loop or two around the park.',
+      'Walking slowly, I come across very small things: a green leaf, a cluster of golden trumpet flowers, a street corner I just happen upon. Sometimes I also run into a few people fiddling with their own angles. I get curious and want to walk over and chat, even though I’ve always been a person of few words.',
+    ],
     open: 'Open photo',
     swipe: 'Swipe to see more',
   },
   album: {
-    eyebrow: 'Japan & Vietnam, 2025–2026',
+    eyebrow: 'Japan & Vietnam, 2026 · Fujifilm X-M5',
     title: 'Album',
-    lede: 'Everything I kept from a year of weekend trips: lakes and ridges, old houses, small flowers, nights in a tent. Pick a trip, or just keep scrolling.',
+    lede: 'I kept a few photos from every trip. Some days didn’t go quite as I’d hoped: Kamikochi was cloudy, and a little more sun might have made for prettier frames. But that’s all right, every scene has a beauty of its own. Pick a trip, or just take your time scrolling down.',
     all: 'All',
     filter: 'Trips',
     loading: 'more on the way as you scroll',
-    cta: 'Browse by trip',
+    cta: 'See the album',
   },
   outdoors: {
-    eyebrow: 'On weekends',
-    title: 'Mountains & running',
+    eyebrow: 'A step away from ordinary days',
+    title: 'Out there',
+    // from the Lùng Cúng note (mountains.ts), word for word in Vietnamese
+    quote:
+      'If I’m honest, I don’t have much of a passion for heights, for crossing passes and climbing over mountains, for nature at its grandest … Because deep in my heart, the most beautiful scenery is always tied to the soul, to good memories, to human warmth.',
+    quoteLink: { to: '/writing/lung-cung-2024', label: 'Lùng Cúng, 2024' },
     runTitle: 'Running',
-    runLead: 'My job is mostly sitting and thinking, so when I’m free I want to move.',
-    runBody: 'An easy run outside clears my head better than anything else. It’s also what keeps my legs ready for the next mountain.',
-    climbTitle: 'Notes from the mountains',
-    climbBody:
-      'I don’t climb for the height. I climb to step out of the city for a while, and for the people on the trail, strangers who still say hello and cheer each other on, simply because we’re walking the same path.',
+    runLead: 'Whenever my mood takes a dip, I go for a run.',
+    runBody: 'Just lacing up my shoes and stepping onto the road is enough to make my mind a little lighter. One step after another, I find my own rhythm again.',
+    climbTitle: 'The people I meet in the mountains',
+    climbBody: [
+      'On the way up a mountain, people who don’t know each other at all still say hello and offer a word or two of encouragement, simply because we’re walking the same path.',
+      'I’ve always been a person of few words, shy around people. And yet up there, I want to strike up a conversation with everyone I meet. Maybe I’m learning to open up, starting with hellos like those.',
+    ],
+    peaksTitle: 'Notes from the mountains',
     climbPhotoAlt: 'Me smiling on a ridge of Tateyama at dawn, wearing a checked scarf, with mountain ranges behind',
     read: 'Read the note',
     viOnly: 'Written in Vietnamese',
@@ -422,7 +432,7 @@ const vi: Copy = {
     story: ['Câu chuyện', 'Chuyện'],
     work: ['Công việc', 'Việc'],
     photography: ['Nhiếp ảnh', 'Ảnh'],
-    mountains: ['Leo núi', 'Núi'],
+    mountains: ['Hoạt động ngoài trời', 'Ngoài trời'],
     writing: ['Silence Times', 'Silence Times'],
   },
   season: {
@@ -551,7 +561,7 @@ const vi: Copy = {
     },
     tiles: {
       story: 'Một cậu nhóc trốn ngủ trưa ra đồng, rồi một người kiệm lời đi bắt chuyện.',
-      mountains: 'Ghi chép trên đường mòn: Phú Sĩ, Tateyama, Yên Tử, Tà Chì Nhù, Bạch Mộc, Lùng Cúng, Hàm Lợn.',
+      mountains: 'Chạy bộ khi tâm trạng xuống dốc, và những ngọn núi nơi người lạ vẫn chào nhau: Yên Tử, Tà Chì Nhù, Bạch Mộc, Lùng Cúng, Tateyama, Phú Sĩ.',
     },
   },
   gallery: {
@@ -641,7 +651,7 @@ const vi: Copy = {
     pageLede: 'Từ ngôi trường làng Phú Kim đến công việc frontend bây giờ, mình đã đi qua khá nhiều nơi. Trang này ghi lại từng chặng đó, và cả những dự án mình đã làm cùng mọi người.',
     eyebrow: '2006 — nay',
     title: 'Chặng đường đã qua',
-    lede: 'Mình bắt đầu từ việc làm mockup, rồi dần nhận thêm: code, test, rồi lead cả một team. Mỗi chặng dạy mình thêm một mảnh ghép để làm ra một sản phẩm tốt.',
+    lede: 'Mình bắt đầu từ những bản mockup, rồi học thêm code, test, và sau này cùng một nhóm nhỏ làm frontend. Nếu bạn tò mò mỗi ngày mình ngồi trước màn hình để làm gì, thì câu trả lời nằm ở đây.',
     photoAlt: 'Chiếc dù lượn màu cam trên những ngọn đồi xanh ven biển',
     workTag: 'Công việc',
     studyTag: 'Học tập',
@@ -725,7 +735,7 @@ const vi: Copy = {
   featured: {
     eyebrow: 'Trích từ album',
     title: 'Vài khung hình mình cứ muốn ngắm lại',
-    lede: 'Lá phong ôm lấy Phú Sĩ, biển mây dưới chân đỉnh núi, con đường lau bạc ở Sengokuhara. Bạn cứ vuốt mãi, hết vòng ảnh lại quay về từ đầu, hoặc bấm vào tấm ở giữa để xem ảnh lớn nhé.',
+    lede: 'Lá phong ôm lấy Phú Sĩ, chiếc xe đỏ chạy qua hàng ginkgo vàng, con đường lau bạc ở Sengokuhara. Mỗi tấm giữ lại một ngày mình đã đi qua. Bạn bấm vào tấm ở giữa để xem ảnh lớn nhé.',
     cta: 'Xem toàn bộ ảnh',
   },
   lately: {
@@ -734,30 +744,39 @@ const vi: Copy = {
     cta: 'Đọc câu chuyện của mình',
   },
   photography: {
-    eyebrow: 'Chụp bằng Fujifilm X-M5',
+    eyebrow: 'Chút sắc màu gom nhặt được',
     title: 'Nhiếp ảnh',
-    lede: 'Mình thích đi một mình, không cần kế hoạch, cứ gặp gì đẹp thì bấm máy: một con phố buổi sớm, một góc quán cà phê, chút nắng chiều rơi trên mái nhà. Mình hay chỉnh màu nhẹ, hơi trầm, để ảnh trông như một kỷ niệm cũ.',
+    lede: [
+      'Nếu không có một chuyến công tác đến Nhật Bản, có lẽ chẳng bao giờ mình nghĩ đến việc sẽ mua một chiếc máy ảnh. Vậy mà chụp một hai lần lại thấy ghiền, rồi cứ cuối tuần mình lại cầm máy đi vài vòng công viên.',
+      'Đi chậm thì hay gặp những điều rất nhỏ: một chiếc lá xanh, một chùm hoa hoàng yến, một góc phố tình cờ bắt gặp. Có khi lại gặp một vài bạn cũng đang loay hoay với những góc máy của riêng họ. Mình thấy tò mò, muốn bước đến gần trò chuyện, dù vốn là một người kiệm lời.',
+    ],
     open: 'Mở ảnh',
     swipe: 'Vuốt để xem tiếp',
   },
   album: {
-    eyebrow: 'Nhật Bản & Việt Nam, 2025–2026',
+    eyebrow: 'Nhật Bản & Việt Nam, 2026 · Fujifilm X-M5',
     title: 'Album',
-    lede: 'Đây là những tấm mình giữ lại sau một năm đi chơi cuối tuần: hồ nước, sườn núi, mấy ngôi nhà cổ, vài bông hoa nhỏ, và cả những đêm ngủ lều. Bạn chọn một chuyến đi, hoặc cứ thong thả cuộn xuống nhé.',
+    lede: 'Chuyến đi nào mình cũng giữ lại một ít ảnh. Có hôm chưa được như ý, như ở Kamikochi trời nhiều mây, thêm chút nắng thì chắc khung hình sẽ đẹp hơn. Nhưng không sao, cảnh sắc nào cũng có nét độc đáo riêng. Bạn chọn một chuyến đi, hoặc cứ thong thả cuộn xuống nhé.',
     all: 'Tất cả',
     filter: 'Chuyến đi',
     loading: 'cuộn tiếp để xem thêm',
-    cta: 'Xem theo từng chuyến đi',
+    cta: 'Xem album',
   },
   outdoors: {
-    eyebrow: 'Những ngày cuối tuần',
-    title: 'Leo núi & chạy bộ',
+    eyebrow: 'Bước ra khỏi những ngày thường',
+    title: 'Ngoài kia',
+    quote:
+      'Thật thà mà nói, mình không có quá nhiều đam mê với độ cao, với việc băng đèo, vượt núi, với thiên nhiên hùng vĩ … Vì trong tâm khảm của mình, những cảnh sắc đẹp nhất luôn gắn với tâm hồn, với những hồi ức đẹp, với tình người.',
+    quoteLink: { to: '/writing/lung-cung-2024', label: 'Lùng Cúng, 2024' },
     runTitle: 'Chạy bộ',
-    runLead: 'Công việc của mình phần lớn là ngồi một chỗ và nghĩ, nên lúc rảnh mình chỉ muốn được vận động.',
-    runBody: 'Một vòng chạy nhẹ ngoài trời giúp đầu óc mình thoáng hơn bất cứ thứ gì. Nó cũng là thứ giữ cho đôi chân luôn sẵn sàng cho ngọn núi tiếp theo.',
-    climbTitle: 'Ghi chép trên núi',
-    climbBody:
-      'Mình không leo núi vì độ cao. Mình leo để tạm rời khỏi phố thị một chút, và vì những người gặp trên đường, dù chẳng quen biết vẫn chào nhau, động viên nhau, chỉ bởi vì mình đang đi chung một con đường.',
+    runLead: 'Mỗi khi tâm trạng xuống dốc, mình lại tìm đến chạy bộ.',
+    runBody: 'Chỉ cần xỏ giày bước xuống đường, cũng đủ để tâm trí mình nhẹ nhàng thêm một chút. Cứ thế, từng bước một, mình tìm lại nhịp của mình.',
+    climbTitle: 'Những người gặp trên núi',
+    climbBody: [
+      'Trên đường leo núi, những người chẳng hề quen biết vẫn chào nhau, động viên nhau một, hai câu, chỉ bởi vì đang cùng đi chung một con đường.',
+      'Mình vốn kiệm lời, ngại giao tiếp. Vậy mà lên núi, gặp ai mình cũng muốn mở lời trò chuyện. Có lẽ mình đang học cách mở lòng, bắt đầu từ những câu chào như thế.',
+    ],
+    peaksTitle: 'Ghi chép trên núi',
     climbPhotoAlt: 'Mình cười trên sườn núi Tateyama lúc bình minh, quàng khăn kẻ ô, phía sau là các dãy núi',
     read: 'Đọc ghi chép',
     viOnly: 'Viết bằng tiếng Việt',
