@@ -4,11 +4,11 @@ Hướng dẫn cho AI coding agent khi làm việc trong repo này.
 
 ## Dự án
 
-Trang cá nhân song ngữ (VI/EN) của Nguyễn Hoàng Anh: câu chuyện, kinh nghiệm làm việc, album ảnh, ghi chép leo núi và các bài viết Silence Times.
+Trang cá nhân song ngữ (VI/EN) của Nguyễn Hoàng Anh: câu chuyện, kinh nghiệm làm việc, album ảnh, ghi chép leo núi và một góc nhỏ dẫn sang blog cũ Silence Times.
 
 - Code nằm trong `client/`. Stack: Vite + React 19 + TypeScript, Motion, Lenis, WebGL shader cho nền gradient. Site tĩnh, không có server.
 - Lệnh (chạy trong `client/`): `npm run dev` (port 9000), `npm run lint`, `npm run build` (có prerender), `npm run images`, `npm run album`, `npm run figma` (xuất trang cho Figma, xem `figma-plugin/README.md`).
-- Nội dung: `client/src/content/copy.ts` (copy VI/EN), `mountains.ts`, `blog.json`.
+- Nội dung: `client/src/content/copy.ts` (copy VI/EN), `mountains.ts`, `essays.ts`.
 - Trước khi mở PR: `npm run lint` và `npm run build` phải pass.
 
 ## Branch và deploy

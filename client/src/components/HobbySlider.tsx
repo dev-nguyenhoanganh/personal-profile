@@ -18,6 +18,10 @@ const FLICK = 450;
 // photo above the words, same breakpoint as the stacked .hobby in global.css
 const STACKED = '(max-width: 700px)';
 
+// one of our own pages, or somewhere else on the web (opens in a new tab)
+const linkTo = (link: string) =>
+  /^https?:/.test(link) ? { href: link, target: '_blank', rel: 'noopener noreferrer' } : { href: href(link) };
+
 type SlideProps = { item: Hobby; index: number; active: boolean; x: MotionValue<number>; width: number; more: string };
 
 function HobbySlide({ item, index, active, x, width, more }: SlideProps) {
@@ -37,7 +41,7 @@ function HobbySlide({ item, index, active, x, width, more }: SlideProps) {
           </p>
         ))}
         {item.link && (
-          <a className="hobby__link" href={href(item.link)} draggable={false}>
+          <a className="hobby__link" {...linkTo(item.link)} draggable={false}>
             {more} <span aria-hidden="true">→</span>
           </a>
         )}
