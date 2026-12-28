@@ -40,7 +40,7 @@ const en = {
     story: ['My story', 'Story'],
     work: ['Work & career', 'Work'],
     photography: ['Photography', 'Photos'],
-    mountains: ['Out there', 'Out there'],
+    mountains: ['Outdoor activities', 'Outdoors'],
     writing: ['Silence Times', 'Silence Times'],
   },
   season: {
@@ -429,7 +429,7 @@ const vi: Copy = {
     story: ['Câu chuyện', 'Chuyện'],
     work: ['Công việc', 'Việc'],
     photography: ['Nhiếp ảnh', 'Ảnh'],
-    mountains: ['Ngoài kia', 'Ngoài kia'],
+    mountains: ['Hoạt động ngoài trời', 'Ngoài trời'],
     writing: ['Silence Times', 'Silence Times'],
   },
   season: {
