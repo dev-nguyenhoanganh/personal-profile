@@ -1,4 +1,5 @@
-// The sidebar menu, in one place. Groups show in this order, each with its own small heading.
+// The sidebar menu, in one place. Groups show in this order, each with its own small heading
+// (a `quiet` group has only a thin line above it).
 //
 // Adding a new sub-project (say, a wedding page) takes three steps:
 //   1. build the page in src/pages and add its path to the switch in src/App.tsx
@@ -24,6 +25,7 @@ export type NavItem = {
 export type NavGroup = {
   id: string;
   label: Text;
+  quiet?: boolean; // shown lighter and without its heading, for pages that sit beside the main journey
   items: NavItem[];
 };
 
@@ -31,14 +33,11 @@ export const navigation: NavGroup[] = [
   {
     id: 'me',
     label: { vi: 'Về mình', en: 'About me' },
-    items: [
-      { id: 'story', path: '/story', label: 'story', icon: 'story' },
-      { id: 'work', path: '/work', label: 'work', icon: 'work' },
-    ],
+    items: [{ id: 'story', path: '/story', label: 'story', icon: 'story' }],
   },
   {
-    id: 'moments',
-    label: { vi: 'Khoảnh khắc', en: 'Moments' },
+    id: 'loves',
+    label: { vi: 'Những điều mình yêu', en: 'The things I love' },
     items: [
       { id: 'photography', path: '/photography', label: 'photography', icon: 'camera' },
       { id: 'mountains', path: '/mountains', label: 'mountains', icon: 'mountain' },
@@ -48,6 +47,12 @@ export const navigation: NavGroup[] = [
     id: 'notes',
     label: { vi: 'Ghi chép', en: 'Notes' },
     items: [{ id: 'writing', path: '/writing', label: 'writing', icon: 'pen' }],
+  },
+  {
+    id: 'work',
+    label: { vi: 'Công việc', en: 'Work' },
+    quiet: true,
+    items: [{ id: 'work', path: '/work', label: 'work', icon: 'work' }],
   },
   // Sub-projects go here. Example, once the page exists:
   // {

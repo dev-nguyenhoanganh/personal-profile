@@ -2597,6 +2597,16 @@ a.card:hover {
   padding-left: 42px;
   font-size: 0.86rem;
 }
+/* a quiet group (Work): a thin line instead of a heading, smaller and thinner text.
+   Same colour as the other links: anything paler is hard to read on the mobile drawer */
+.sidebar__group[data-quiet] {
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.sidebar__group[data-quiet] .sidebar__link {
+  font-size: 0.86rem;
+  font-weight: 400;
+}
 .sidebar__pill {
   position: absolute;
   inset: 0;
@@ -3490,6 +3500,13 @@ a.card:hover {
   background-color: rgb(255 252 247 / 0.78);
 }
 :root[data-theme='dark'][data-over-photo] .sidebar {
+  background-color: rgb(30 23 19 / 0.72);
+}
+/* the mobile drawer opens over any page, photos included: the same solid layer, always */
+.sidebar--drawer {
+  background-color: rgb(255 252 247 / 0.78);
+}
+:root[data-theme='dark'] .sidebar--drawer {
   background-color: rgb(30 23 19 / 0.72);
 }
 .sidebar[data-aside] {
