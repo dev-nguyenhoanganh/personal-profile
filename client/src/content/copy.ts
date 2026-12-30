@@ -37,7 +37,7 @@ export type CareerItem = {
 
 const en = {
   nav: {
-    story: ['My story', 'Story'],
+    story: ['My journey', 'Journey'],
     work: ['Work & career', 'Work'],
     photography: ['Photography', 'Photos'],
     mountains: ['Outdoor activities', 'Outdoors'],
@@ -429,7 +429,7 @@ export type Copy = typeof en;
 
 const vi: Copy = {
   nav: {
-    story: ['Câu chuyện', 'Chuyện'],
+    story: ['Hành trình', 'Hành trình'],
     work: ['Công việc', 'Việc'],
     photography: ['Nhiếp ảnh', 'Ảnh'],
     mountains: ['Hoạt động ngoài trời', 'Ngoài trời'],
