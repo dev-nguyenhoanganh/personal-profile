@@ -164,11 +164,9 @@ function Menu({ onNavigate }: { onNavigate?: () => void }) {
   return (
     <nav className="sidebar__nav" aria-label={lang === 'vi' ? 'Các trang' : 'Pages'}>
       {navigation.map((g) => (
-        <div key={g.id} className="sidebar__group">
-          <p className="sidebar__heading" id={`nav-${g.id}`}>
-            {g.label[lang]}
-          </p>
-          <ul aria-labelledby={`nav-${g.id}`}>
+        <div key={g.id} className="sidebar__group" data-quiet={g.quiet ? '' : undefined}>
+          {!g.quiet && <p className="sidebar__heading">{g.label[lang]}</p>}
+          <ul aria-label={g.label[lang]}>
             {g.items.map((item) => (
               <Entry key={item.id} item={item} depth={0} onNavigate={onNavigate} />
             ))}

@@ -92,6 +92,8 @@ A new page touches a few files:
 
 `navigation.ts` has a commented-out example of a sub-project with child pages to copy from.
 
+A group marked `quiet: true` (currently Work) shows below a thin line, without a heading and in lighter text.
+
 ## Branches and deployment
 
 | Branch | Deploys to | Workflow |
