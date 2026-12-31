@@ -10,7 +10,7 @@
         "headers": [
           {
             "key": "Content-Security-Policy",
-            "value": "default-src 'self'; script-src 'self' 'sha256-YXAw6v3oBv0/w7P3X2Yis4vZrwflGTdQcGKLZw/azuY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://sep.yimg.com https://769719.smushcdn.com; font-src 'self'; connect-src 'self'; worker-src 'self'; frame-src https://www.youtube.com https://www.blogger.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+            "value": "default-src 'self'; script-src 'self' 'sha256-YXAw6v3oBv0/w7P3X2Yis4vZrwflGTdQcGKLZw/azuY='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; worker-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
           },
           { "key": "X-Content-Type-Options", "value": "nosniff" },
           { "key": "X-Frame-Options", "value": "DENY" },
