@@ -4218,7 +4218,7 @@ a.card:hover,
   align-self: end;
 }
 /* the one thing to press here, so it is liquid glass rather than the plain button */
-.corner__visit .btn {
+:is(.corner__visit, .next) .btn {
   background: linear-gradient(160deg, var(--lg-card), var(--lg-fill) 45%, var(--lg-card));
   -webkit-backdrop-filter: blur(22px) saturate(185%);
   backdrop-filter: blur(22px) saturate(185%);
@@ -4229,10 +4229,10 @@ a.card:hover,
     0 12px 32px -12px var(--lg-shade),
     0 2px 6px -2px var(--lg-shade);
 }
-:root[data-theme='dark'] .corner__visit .btn:not(:hover) {
+:root[data-theme='dark'] :is(.corner__visit, .next) .btn:not(:hover) {
   background: linear-gradient(160deg, rgb(255 255 255 / 0.2), rgb(255 255 255 / 0.1) 45%, rgb(255 255 255 / 0.16));
 }
-.corner__visit .btn:hover {
+:is(.corner__visit, .next) .btn:hover {
   background: var(--raised);
 }
 .corner__visit small {
@@ -4878,4 +4878,82 @@ a.card:hover,
 /* quotes in essays keep their line breaks */
 .prose .verse {
   white-space: pre-line;
+}
+
+/* The end of a page (NextChapter): a line to take away on the left, the way to the next page on
+   the right. On phones the second part sits under the first. The page above already leaves its
+   own space at the bottom, so this section adds none. */
+.next {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+.next__pane {
+  --lg-card: rgb(255 255 255 / 0.66);
+  --lg-card-2: rgb(255 255 255 / 0.56);
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 32px 48px;
+  align-items: center;
+  padding: clamp(20px, 3.4vw, 48px);
+}
+:root[data-theme='dark'] .next__pane {
+  --lg-card: rgb(30 25 22 / 0.84);
+  --lg-card-2: rgb(30 25 22 / 0.78);
+}
+.next__quote {
+  margin: 0;
+}
+.next__quote blockquote {
+  margin: 0;
+  max-width: 48ch;
+  font-family: var(--font-hand);
+  font-size: clamp(1.5rem, 2.2vw, 1.875rem);
+  line-height: 1.5;
+  color: var(--dusk);
+  text-wrap: pretty;
+}
+.next__quote figcaption {
+  margin-top: 12px;
+  font-size: 1rem;
+  color: var(--ink-2);
+}
+/* the line between the two parts runs in the gap, clear of the words */
+.next__way {
+  align-self: stretch;
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  padding-left: 48px;
+  border-left: 1px solid var(--line);
+}
+.next__way h2 {
+  margin: 0 0 8px;
+  font-size: 1.25rem;
+}
+.next__way p {
+  margin: 0 0 24px;
+  line-height: 1.6;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+@media (max-width: 900px) {
+  .next__pane {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  .next__way {
+    padding: 24px 0 0;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+}
+@media (max-width: 700px) {
+  .next__pane {
+    padding: 20px 16px;
+  }
+  /* the Work page sets its panes in line with the mobile header, wider than the other pages */
+  main:has(.career) + .next {
+    padding-inline: 12px;
+  }
 }
