@@ -89,6 +89,7 @@ A new page touches a few files:
 3. Add an entry to `navigation` in `src/content/navigation.ts`, in an existing group or a new one. The label is either a key of `nav` in `copy.ts` or the text itself, e.g. `{ vi: 'Đám cưới', en: 'Our wedding' }`.
 4. Add its title, description and share image in `src/seo.ts` (`pageSeo` and `pageImage`).
 5. Add the path to the `pages` list in `scripts/prerender.mjs`, so it gets its own HTML file and a sitemap entry.
+6. If the page belongs to the reading path, add it to `readingOrder` and `ending` in `copy.ts` and end the page with `<NextChapter page="…" />`, which shows a closing quote and leads to the next page.
 
 `navigation.ts` has a commented-out example of a sub-project with child pages to copy from.
 

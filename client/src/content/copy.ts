@@ -408,6 +408,40 @@ const en = {
     next: 'Next',
     prev: 'Previous',
   },
+  // the end of each page: a line already written elsewhere on the site, then the way to the next page
+  ending: {
+    next: 'Next chapter',
+    restart: 'Back to the beginning',
+    pages: {
+      story: {
+        quote: 'I thought to myself that if there are still many sudden joys like that one up ahead, how beautiful this life will be',
+        source: 'Tà Chì Nhù - Tà Tao, 2025',
+        lead: 'It was also on that trip to Japan that photography found me.',
+      },
+      photography: {
+        quote:
+          'Maybe one day, when I sit and look back at these photos, I’ll miss the mountains, the roads, the rivers running emerald blue, and my warm-hearted Japanese friends too.',
+        source: 'Kamikochi, 2026',
+        lead: 'I don’t have the camera with me every day. Some days I lace up my shoes for a run, some days I head for the mountains.',
+      },
+      mountains: {
+        quote:
+          'Those meetings in the mountains are gentle enough to ease the weariness, and enough to give me energy for a very long journey ahead',
+        source: 'Yên Tử, 2026',
+        lead: 'Down from the mountains, I have another small corner where I keep my old words.',
+      },
+      writing: {
+        quote: 'Because I understood that people meet and part, and every party has to end sometime, I don’t carry many regrets.',
+        source: 'My years at Bách Khoa, 2020',
+        lead: 'And here is the work part, if you’re curious about what I do on ordinary days.',
+      },
+      work: {
+        quote: 'When all is said and done, I only come into this world once, so whatever happens, I have to try to live a really good life.',
+        source: 'Foreword',
+        lead: 'Work is only one part of me. The other parts begin on the home page.',
+      },
+    },
+  },
   notFound: {
     eyebrow: '404',
     title: 'This trail doesn’t lead anywhere yet',
@@ -798,6 +832,40 @@ const vi: Copy = {
     next: 'Bài sau',
     prev: 'Bài trước',
   },
+  // the quotes are Hoàng Anh's own sentences, word for word: don't edit them here
+  ending: {
+    next: 'Chương tiếp theo',
+    restart: 'Quay lại từ đầu',
+    pages: {
+      story: {
+        quote: 'Mình đã nghĩ rằng, nếu như phía trước vẫn còn nhiều niềm vui bất chợt như vậy, thì cuộc sống này sẽ đẹp biết bao',
+        source: 'Tà Chì Nhù - Tà Tao, 2025',
+        lead: 'Cũng từ chuyến đi Nhật ấy, mình bén duyên với nhiếp ảnh.',
+      },
+      photography: {
+        quote:
+          'Có lẽ sau này khi ngồi nhìn lại những tấm hình, mình sẽ lại nhớ những ngọn núi, những con đường, những dòng sông chảy màu xanh biếc, và nhớ cả những người bạn Nhật Bản nhiệt tình.',
+        source: 'Kamikochi, 2026',
+        lead: 'Không phải hôm nào mình cũng cầm máy ảnh. Có hôm mình xỏ giày chạy bộ, có hôm mình tìm lên núi.',
+      },
+      mountains: {
+        quote:
+          'Những cuộc gặp gỡ trên núi đủ nhẹ nhàng để dịu đi những mệt nhoài, đủ để tiếp thêm năng lượng cho một hành trình thật dài phía trước',
+        source: 'Yên Tử, 2026',
+        lead: 'Xuống núi rồi, mình còn một góc nhỏ khác để cất những dòng chữ cũ.',
+      },
+      writing: {
+        quote: 'Bởi hiểu được rằng có hợp có tan, bữa tiệc nào rồi cũng đến lúc phải tàn, nên mình không có quá nhiều tiếc nuối.',
+        source: 'Những năm tháng Bách Khoa, 2020',
+        lead: 'Còn đây là phần công việc, nếu bạn tò mò ngày thường mình làm gì.',
+      },
+      work: {
+        quote: 'Suy cho cùng, mình cũng chỉ đến thế giới này một lần, dù thế nào cũng phải cố gắng sống một cuộc đời thật tốt.',
+        source: 'Lời nói đầu',
+        lead: 'Công việc chỉ là một phần của mình. Những phần còn lại bắt đầu từ trang chủ.',
+      },
+    },
+  },
   notFound: {
     eyebrow: '404',
     title: 'Xin lỗi, trang này không tồn tại',
@@ -817,3 +885,8 @@ const vi: Copy = {
 
 export const copy = { en, vi };
 export type Lang = keyof typeof copy;
+
+// The pages after the home page, in the order they are meant to be read. The end of each one
+// (components/NextChapter.tsx) leads to the one after it, and the last leads back home.
+export const readingOrder = ['story', 'photography', 'mountains', 'writing', 'work'] as const;
+export type Chapter = (typeof readingOrder)[number];
