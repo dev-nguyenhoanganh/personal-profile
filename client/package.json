@@ -11,7 +11,8 @@
     "lint": "eslint . --max-warnings 0",
     "images": "node scripts/optimize-images.mjs",
     "album": "node scripts/build-album.mjs",
-    "exif": "node scripts/build-exif.mjs"
+    "exif": "node scripts/build-exif.mjs",
+    "figma": "node scripts/figma/snapshot.mjs"
   },
   "dependencies": {
     "@fontsource-variable/nunito": "^5.3.0",

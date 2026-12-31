@@ -1,0 +1,84 @@
+<!doctype html>
+<meta charset="utf-8" />
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 16px; display: grid; gap: 24px; font: 13px/1.5 Inter, system-ui, sans-serif; color: var(--figma-color-text); background: var(--figma-color-bg); }
+  h2 { margin: 0 0 4px; font-size: 14px; }
+  p { margin: 0 0 12px; color: var(--figma-color-text-secondary); }
+  button, label { display: grid; place-items: center; width: 100%; min-height: 40px; padding: 0 16px; border: 0; border-radius: 999px; font: inherit; font-weight: 600; cursor: pointer; color: var(--figma-color-text-onbrand); background: var(--figma-color-bg-brand); }
+  button:disabled { cursor: default; color: var(--figma-color-text-disabled); background: var(--figma-color-bg-disabled); }
+  input { position: absolute; opacity: 0; pointer-events: none; }
+  input:focus-visible + label, button:focus-visible { outline: 2px solid var(--figma-color-border-selected); outline-offset: 2px; }
+  #status { margin: 0; min-height: 40px; color: var(--figma-color-text); overflow-wrap: anywhere; }
+  #status[data-error] { color: var(--figma-color-text-danger); }
+</style>
+
+<section>
+  <h2>Nhập từ code</h2>
+  <p>Chọn một hoặc nhiều file <b>.layers.json</b>. Mỗi file thành một frame trên page đang mở.</p>
+  <input id="files" type="file" accept=".json" multiple />
+  <label for="files">Chọn file để nhập</label>
+</section>
+
+<section>
+  <h2>Xuất design đã chốt</h2>
+  <p id="picked">Chọn frame bạn muốn xuất.</p>
+  <button id="export" type="button" disabled>Xuất frame đang chọn</button>
+</section>
+
+<p id="status" role="status"></p>
+
+<script>
+  const $ = (id) => document.getElementById(id);
+  const send = (message) => parent.postMessage({ pluginMessage: message }, '*');
+  let waiting = null; // resolves when the plugin has finished the current file
+
+  const say = (text, error) => {
+    $('status').textContent = text;
+    $('status').toggleAttribute('data-error', Boolean(error));
+  };
+  const save = (name, data, type) => {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([data], { type }));
+    a.download = name;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+  };
+
+  $('files').onchange = async (event) => {
+    const files = [...event.target.files];
+    event.target.value = '';
+    for (const [i, file] of files.entries()) {
+      say(`Đang nhập ${file.name} (${i + 1}/${files.length})…`);
+      const text = await file.text();
+      const ok = await new Promise((done) => {
+        waiting = done;
+        send({ type: 'import', name: file.name, text });
+      });
+      if (!ok) return;
+    }
+  };
+  $('export').onclick = () => {
+    say('Đang xuất…');
+    send({ type: 'export' });
+  };
+
+  window.onmessage = ({ data }) => {
+    const message = data.pluginMessage;
+    if (!message) return;
+    if (message.type === 'selection') {
+      $('export').disabled = !message.names.length;
+      $('picked').textContent = message.names.length ? `Đang chọn: ${message.names.join(', ')}` : 'Chọn frame bạn muốn xuất.';
+    }
+    if (message.type === 'file') {
+      save(`${message.name}.design.json`, message.spec, 'application/json');
+      save(`${message.name}.png`, message.png, 'image/png');
+    }
+    if (message.type === 'done' || message.type === 'error') {
+      say(message.text, message.type === 'error');
+      if (waiting) waiting(message.type === 'done');
+      waiting = null;
+    }
+  };
+  send({ type: 'ready' });
+</script>
