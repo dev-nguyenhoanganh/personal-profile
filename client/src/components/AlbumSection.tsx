@@ -267,7 +267,7 @@ export default function AlbumSection() {
       )}
 
       <Reveal delay={0.15}>
-        <div ref={filtersRef} className="filters album__filters" role="group" aria-label={a.filter}>
+        <div ref={filtersRef} className="album__filters" role="group" aria-label={a.filter}>
           {(['all', ...trips.map((x) => x.id)] as const).map((id) => (
             <button key={id} type="button" aria-pressed={trip === id} onClick={() => choose(id)}>
               {trip === id && <motion.span layoutId="album-pill" className="nav__pill" />}

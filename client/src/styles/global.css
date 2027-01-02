@@ -2183,26 +2183,31 @@ a.card:hover {
 /* album trip filters: separate pills that wrap cleanly on wide screens,
    instead of one big pill that breaks into an awkward second row */
 .album__filters {
+  display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  padding: 0;
-  width: auto;
-  background: none;
-  border: 0;
-  box-shadow: none;
-  border-radius: 0;
 }
 .album__filters button {
+  position: relative;
+  min-height: 44px;
   border: 1px solid var(--line);
   background: var(--card);
+  color: var(--ink-2);
+  font: 500 0.9rem var(--font-body);
+  white-space: nowrap;
   border-radius: 999px;
   padding: 8px 16px;
+  cursor: pointer;
   transition:
     border-color 0.2s var(--ease),
     color 0.2s var(--ease);
 }
 .album__filters button:hover {
   border-color: var(--ink-3);
+}
+.album__filters small {
+  color: var(--ink-2);
+  margin-left: 4px;
 }
 .album__filters button[aria-pressed='true'] {
   border-color: transparent;
@@ -2213,6 +2218,7 @@ a.card:hover {
 @media (max-width: 700px) {
   .album__filters {
     flex-wrap: nowrap;
+    max-width: none; /* run to both edges of the screen */
     overflow-x: auto;
     margin-inline: calc(var(--gutter) * -1);
     padding-inline: var(--gutter);
