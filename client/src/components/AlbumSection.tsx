@@ -7,6 +7,7 @@ import Reveal from '@/components/Reveal';
 import Doodle from '@/components/Doodle';
 import Lightbox from '@/components/Lightbox';
 import HeaderPicker from '@/components/HeaderPicker';
+import GlassTabs from '@/components/GlassTabs';
 import { useMedia, WIDE } from '@/hooks/useMedia';
 import { glideTo } from '@/hooks/useSmoothScroll';
 
@@ -59,7 +60,6 @@ export default function AlbumSection() {
   const filtersRef = useRef<HTMLDivElement>(null);
   const barRef = useRef<HTMLDivElement>(null);
   const rowRef = useRef<HTMLDivElement>(null);
-  const pickRef = useRef<HTMLDivElement>(null);
   const wallRef = useRef<HTMLDivElement>(null);
   const [stuck, setStuck] = useState(false);
   // in "All", the trip that fills most of the screen right now
@@ -183,34 +183,6 @@ export default function AlbumSection() {
     });
   }, [marked, stuck, reduced]);
 
-  // below the sidebar width the filter row slides sideways: an edge fades while there is more
-  // behind it, and the picked trip glides to the middle
-  useEffect(() => {
-    const row = pickRef.current;
-    if (!row) return;
-    const mark = () => {
-      row.toggleAttribute('data-before', row.scrollLeft > 4);
-      row.toggleAttribute('data-after', row.scrollLeft < row.scrollWidth - row.clientWidth - 4);
-    };
-    mark();
-    row.addEventListener('scroll', mark, { passive: true });
-    const ro = new ResizeObserver(mark);
-    ro.observe(row);
-    return () => {
-      row.removeEventListener('scroll', mark);
-      ro.disconnect();
-    };
-  }, [lang, wide]);
-  useEffect(() => {
-    const row = pickRef.current;
-    const btn = row?.querySelector<HTMLElement>(`[data-id="${trip}"]`);
-    if (!row || !btn) return;
-    row.scrollTo({
-      left: btn.offsetLeft - (row.clientWidth - btn.offsetWidth) / 2,
-      behavior: reduced ? 'auto' : 'smooth',
-    });
-  }, [trip, reduced]);
-
   // a new filter starts from the top of the grid, so the first group is always in view
   useEffect(() => {
     if (!pending.current) return;
@@ -296,15 +268,15 @@ export default function AlbumSection() {
       )}
 
       <Reveal delay={0.15}>
-        <div ref={filtersRef} className={wide ? 'album__filters' : 'album__filters lglass'}>
-          <motion.div ref={pickRef} layoutScroll className="album__filters-row" role="group" aria-label={a.filter}>
-            {(['all', ...trips.map((x) => x.id)] as const).map((id) => (
-              <button key={id} type="button" data-id={id} aria-pressed={trip === id} onClick={() => choose(id)}>
-                {trip === id && <motion.span layoutId="album-pill" className="nav__pill" />}
-                {label(id)}
-              </button>
-            ))}
-          </motion.div>
+        <div ref={filtersRef} className="album__filters">
+          <GlassTabs
+            name="album-pill"
+            label={a.filter}
+            items={(['all', ...trips.map((x) => x.id)] as const).map((id) => ({ id, label: label(id) }))}
+            value={trip}
+            onPick={(id) => choose(id)}
+            arrows={{ prev: a.prev, next: a.next }}
+          />
         </div>
       </Reveal>
 
