@@ -5,67 +5,71 @@ type Props = {
   className?: string;
   /** px per second, read every frame so it can follow the size of the stage; negative runs left */
   speed: () => number;
-  /** which end of the content is on screen first */
+  /** which end of the list is on screen first */
   from?: 'start' | 'end';
   /** true while the row should stand still */
   still: RefObject<boolean>;
-  /** a press that did not turn into a pull */
-  onTap?: (e: PointerEvent) => void;
-  /** a pull by hand has just begun */
-  onPull?: (e: PointerEvent) => void;
-  children: (copy: number) => ReactNode;
+  /** a hand takes hold of the row, or lets go */
+  onHold?: (held: boolean) => void;
+  /** the <li> items, all the same width; the row must be longer than the screen by one item */
+  children: ReactNode;
 };
 
-const COPIES = 2;
-const DRAG_FROM = 6; // px the pointer travels before a press becomes a drag
-const EASE = 7; // 1/s; how softly the row stops and starts by itself
+const DRAG_FROM = 6; // px the pointer travels before a press becomes a pull
+const EASE = 4; // 1/s; how softly the row goes back to its own pace, or to standing still
 
-// A row that drifts sideways for ever and can be grabbed and pulled either way. Its content is
-// drawn twice side by side, and the position wraps at the width of one copy, so there is no
-// end to reach. A pull works like sideways scrolling: the photos go exactly as far as the
-// finger, the mouse or the trackpad does, and stop when it stops. With
-// reduced motion it never moves by itself, but can still be pulled.
-export default function DriftRow({ label, className = '', speed, from = 'start', still, onTap, onPull, children }: Props) {
+const mod = (a: number, n: number) => ((a % n) + n) % n;
+
+// A ring of items that drifts sideways for ever and can be pulled either way: an item that
+// leaves on one side comes back in on the other, so after the last one the first follows.
+// A pull works like sideways scrolling: the items go exactly as far as the finger, the mouse
+// or the trackpad does. Let go and the row eases from that speed back into its own drift.
+// With reduced motion it never moves by itself, but can still be pulled.
+export default function DriftRow({ label, className = '', speed, from = 'start', still, onHold, children }: Props) {
   const rowRef = useRef<HTMLDivElement>(null);
-  const trackRef = useRef<HTMLDivElement>(null);
-  const at = useRef(0); // how far the track is shifted, 0 .. width of one copy
+  const listRef = useRef<HTMLUListElement>(null);
+  const at = useRef(0); // how far the ring is turned, in px
   const pace = useRef(0); // px per second right now
-  const loop = useRef(0);
-  const drag = useRef<{ id: number; from: number; x: number; moved: boolean } | null>(null);
+  const ring = useRef(0); // length of the whole ring, in px
+  const drag = useRef<{ id: number; from: number; x: number; t: number; moved: boolean } | null>(null);
   const latest = useRef(speed);
   latest.current = speed;
 
+  // every item keeps its place in the list and is shifted by whole turns of the ring
   const place = () => {
-    const w = loop.current || 1;
-    at.current = ((at.current % w) + w) % w;
-    if (trackRef.current) trackRef.current.style.transform = `translate3d(${at.current - w}px, 0, 0)`;
+    const items = listRef.current!.children;
+    const width = ring.current / items.length;
+    for (let i = 0; i < items.length; i++) {
+      const x = mod(i * width + at.current + width, ring.current) - width;
+      (items[i] as HTMLElement).style.transform = `translate3d(${(x - i * width).toFixed(2)}px, 0, 0)`;
+    }
   };
 
   useEffect(() => {
     const row = rowRef.current!;
-    const track = trackRef.current!;
+    const list = listRef.current!;
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const measure = () => {
-      const next = track.scrollWidth / COPIES || 1;
+    const sizes = new ResizeObserver(() => {
+      const next = list.getBoundingClientRect().width;
+      if (!next) return;
       // keep the same photo in place when the size changes
-      if (loop.current) at.current *= next / loop.current;
+      if (ring.current) at.current *= next / ring.current;
       else if (from === 'end') at.current = row.clientWidth;
-      loop.current = next;
+      ring.current = next;
       place();
-    };
-    const sizes = new ResizeObserver(measure);
-    sizes.observe(track);
+    });
+    sizes.observe(list);
 
     let raf = 0;
     let last = 0;
     const frame = (now: number) => {
       const dt = Math.min(0.05, (now - last) / 1000);
       last = now;
-      if (!drag.current?.moved) {
+      if (!drag.current?.moved && ring.current) {
         const target = still.current || reduce.matches ? 0 : latest.current();
         pace.current += (target - pace.current) * (1 - Math.exp(-EASE * dt));
         if (Math.abs(pace.current) > 0.5) {
-          at.current += pace.current * dt;
+          at.current = mod(at.current + pace.current * dt, ring.current);
           place();
         }
       }
@@ -98,8 +102,10 @@ export default function DriftRow({ label, className = '', speed, from = 'start',
   }, [still, from]);
 
   const down = (e: PointerEvent) => {
-    if (e.button !== 0) return;
-    drag.current = { id: e.pointerId, from: e.clientX, x: e.clientX, moved: false };
+    if (e.button !== 0 || drag.current) return;
+    drag.current = { id: e.pointerId, from: e.clientX, x: e.clientX, t: e.timeStamp, moved: false };
+    // a finger on the row stops it at once; the mouse has stopped it already by being there
+    if (e.pointerType !== 'mouse') onHold?.(true);
   };
   const move = (e: PointerEvent) => {
     const d = drag.current;
@@ -107,25 +113,28 @@ export default function DriftRow({ label, className = '', speed, from = 'start',
     if (!d.moved) {
       if (Math.abs(e.clientX - d.from) < DRAG_FROM) return;
       d.moved = true;
-      d.x = e.clientX;
       pace.current = 0;
       rowRef.current!.setPointerCapture(e.pointerId);
       rowRef.current!.dataset.dragging = '';
-      onPull?.(e);
-      return;
+      onHold?.(true);
+    } else {
+      const dt = Math.max(1, e.timeStamp - d.t) / 1000;
+      pace.current += ((e.clientX - d.x) / dt - pace.current) * 0.4;
+      at.current += e.clientX - d.x;
+      place();
     }
-    at.current += e.clientX - d.x;
     d.x = e.clientX;
-    place();
+    d.t = e.timeStamp;
   };
   const up = (e: PointerEvent) => {
     const d = drag.current;
     if (!d || d.id !== e.pointerId) return;
     drag.current = null;
     delete rowRef.current!.dataset.dragging;
-    if (!d.moved && e.type === 'pointerup') onTap?.(e);
+    if (d.moved && e.timeStamp - d.t > 80) pace.current = 0; // held still before letting go
+    onHold?.(false);
   };
-  // on the window too: a press can end outside the row before it ever became a drag
+  // a mouse press can end outside the row before it ever became a pull
   useEffect(() => {
     const drop = () => {
       if (drag.current && !drag.current.moved) drag.current = null;
@@ -138,8 +147,7 @@ export default function DriftRow({ label, className = '', speed, from = 'start',
     const dir = { ArrowRight: -1, ArrowLeft: 1 }[e.key];
     if (!dir) return;
     e.preventDefault();
-    const photo = trackRef.current?.querySelector('li');
-    at.current += dir * ((photo?.offsetWidth ?? 200) + parseFloat(getComputedStyle(photo!.parentElement!).columnGap || '0'));
+    at.current += (dir * ring.current) / listRef.current!.children.length;
     place();
   };
 
@@ -156,13 +164,9 @@ export default function DriftRow({ label, className = '', speed, from = 'start',
       onPointerCancel={up}
       onDragStart={(e) => e.preventDefault()}
       onKeyDown={key}>
-      <div ref={trackRef} className="drift__track">
-        {Array.from({ length: COPIES }, (_, i) => (
-          <ul key={i} className="drift__copy" aria-hidden={i > 0 || undefined}>
-            {children(i)}
-          </ul>
-        ))}
-      </div>
+      <ul ref={listRef} className="drift__list">
+        {children}
+      </ul>
     </div>
   );
 }

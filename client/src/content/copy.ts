@@ -348,7 +348,7 @@ const en = {
     cta: 'See all photos',
   },
   year: {
-    thanks: ['Thank you for', 'a beautiful year'],
+    thanks: 'Thanks for a beautiful year',
     wide: 'Wide photos from 2026',
     tall: 'Tall photos from 2026',
     pause: 'Pause the photos',
@@ -746,7 +746,7 @@ const vi: Copy = {
     cta: 'Xem toàn bộ ảnh',
   },
   year: {
-    thanks: ['Cảm ơn vì', 'một năm rất đẹp'],
+    thanks: 'Cảm ơn vì một năm rất đẹp',
     wide: 'Ảnh ngang của năm 2026',
     tall: 'Ảnh dọc của năm 2026',
     pause: 'Dừng ảnh lại',

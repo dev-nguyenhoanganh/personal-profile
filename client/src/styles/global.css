@@ -4882,10 +4882,11 @@ a.card:hover,
 
 /* ---------------------------------------------------------------------------
    The 2026 story: two rows of photos drifting past each other over maple leaves.
-   Every measure is the story's own (a 1080px wide frame) times --u.
+   Every measure is the story's own (a 1080px wide frame) times --u, which is small enough
+   for both rows to fit on the screen together.
 --------------------------------------------------------------------------- */
 .year {
-  --u: clamp(0.3px, min(100vw / 1080, 92svh / 1650), 0.62px);
+  --u: clamp(0.2px, min(100vw / 1080, 92svh / 1650), 0.62px);
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -4917,6 +4918,15 @@ a.card:hover,
     transform: scale(1.065);
   }
 }
+/* a slightly deeper sky behind the words */
+.year::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: calc(460 * var(--u));
+  z-index: -1;
+  background: linear-gradient(rgb(8 40 95 / 0.28) 70%, transparent);
+}
 /* the falling leaves settle among the ones on the branch */
 .year .fall--story {
   -webkit-mask-image: linear-gradient(#000 60%, transparent 88%);
@@ -4926,20 +4936,16 @@ a.card:hover,
   display: flex;
   justify-content: flex-end;
   align-items: center;
-  gap: calc(44 * var(--u));
+  gap: calc(32 * var(--u));
   padding-inline: max(calc(64 * var(--u)), 20px);
   margin-bottom: calc(51 * var(--u));
 }
 .year__thanks {
-  font-size: max(21px, calc(58 * var(--u)));
+  font-size: max(13px, calc(44 * var(--u)));
   font-weight: 700;
-  line-height: 1.25;
-  letter-spacing: -0.01em;
-  text-align: right;
+  line-height: 1.3;
+  white-space: nowrap;
   text-shadow: 0 1px 10px rgb(8 40 95 / 0.45);
-}
-.year__thanks span {
-  display: block;
 }
 .year__number {
   flex: none;
@@ -4962,20 +4968,17 @@ a.card:hover,
   outline: 3px solid #fff;
   outline-offset: -3px;
 }
-.drift__track {
+.drift__list {
   display: flex;
   width: max-content;
-  will-change: transform;
-}
-.drift__copy {
-  display: flex;
-  gap: calc(28 * var(--u));
-  padding: 0 calc(28 * var(--u)) 0 0;
   margin: 0;
+  padding: 0;
   list-style: none;
 }
 .year__photo {
   flex: none;
+  /* part of every item, so the ring closes with the same gap */
+  margin-right: calc(28 * var(--u));
   box-sizing: content-box;
   height: calc(434 * var(--u));
   aspect-ratio: 3 / 2;

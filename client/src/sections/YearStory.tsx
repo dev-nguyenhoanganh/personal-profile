@@ -18,9 +18,8 @@ const ROWS = [
 ] as const;
 
 // Home: the "2026" story, a year of photos in two rows that pass each other for ever over the
-// maple leaves. They rest under the mouse and while the keyboard is on them. Pulling a row
-// moves it with the hand; on a touch screen a swipe or a tap also stops both rows, and the
-// next tap (or the button) sets them off again.
+// maple leaves. They rest under the mouse, under a finger and while the keyboard is on them,
+// and set off again by themselves as soon as it is gone. Only the button stops them for good.
 export default function YearStory() {
   const { t, lang } = useLang();
   const y = t.year;
@@ -28,7 +27,7 @@ export default function YearStory() {
   const [near, setNear] = useState(false);
   const [stopped, setStopped] = useState(false);
   // why the rows stand still; read by every frame, so not state
-  const held = useRef({ stopped: false, hover: false, focus: false });
+  const held = useRef({ stopped: false, hover: false, focus: false, hand: false });
   const still = useRef(false);
   const hold = (why: Partial<typeof held.current>) => {
     Object.assign(held.current, why);
@@ -57,18 +56,15 @@ export default function YearStory() {
   const mouse = (hover: boolean) => (e: PointerEvent) => {
     if (e.pointerType === 'mouse') hold({ hover });
   };
-  const byHand = (e: PointerEvent, next: boolean) => {
-    if (e.pointerType !== 'mouse') stop(next);
-  };
 
-  const photo = (p: StoryPhoto, row: (typeof ROWS)[number], copy: number) => (
+  const photo = (p: StoryPhoto, row: (typeof ROWS)[number]) => (
     <li key={p.id} className="year__photo">
       {near && (
         <img
           src={file(p.id, row.widths[0])}
           srcSet={row.widths.map((w) => `${file(p.id, w)} ${w}w`).join(', ')}
           sizes={row.sizes}
-          alt={copy ? '' : p.alt[lang]}
+          alt={p.alt[lang]}
           decoding="async"
           draggable={false}
         />
@@ -91,8 +87,7 @@ export default function YearStory() {
 
       <div className="year__head">
         <h2 id="year-title" className="year__thanks">
-          <span>{y.thanks[0]} </span>
-          <span>{y.thanks[1]}</span>
+          {y.thanks}
         </h2>
         <svg className="year__number" viewBox={YEAR_BOX} role="img" aria-label="2026">
           <path fillRule="evenodd" d={YEAR_PATH} />
@@ -113,9 +108,8 @@ export default function YearStory() {
             speed={speed(row.dir)}
             from={row.dir > 0 ? 'end' : 'start'}
             still={still}
-            onTap={(e) => byHand(e, !held.current.stopped)}
-            onPull={(e) => byHand(e, true)}>
-            {(copy) => row.photos.map((p) => photo(p, row, copy))}
+            onHold={(hand) => hold({ hand })}>
+            {row.photos.map((p) => photo(p, row))}
           </DriftRow>
         ))}
       </div>
