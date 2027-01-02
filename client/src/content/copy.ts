@@ -341,12 +341,6 @@ const en = {
     languagesLabel: 'Languages',
     languages: 'Vietnamese (native) · English (working) · Japanese (basic)',
   },
-  featured: {
-    eyebrow: 'From the album',
-    title: 'A few frames I keep coming back to',
-    lede: 'Maple leaves wrapped around Fuji, a red car passing a row of golden ginkgo, a road through the silver grass of Sengokuhara. Each photo holds on to a day I’ve walked through. Tap the middle one to see it big.',
-    cta: 'See all photos',
-  },
   year: {
     thanks: 'Thanks for a beautiful year',
     wide: 'Wide photos from 2026',
@@ -367,7 +361,6 @@ const en = {
       'Walking slowly, I come across very small things: a green leaf, a cluster of golden trumpet flowers, a street corner I just happen upon. Sometimes I also run into a few people fiddling with their own angles. I get curious and want to walk over and chat, even though I’ve always been a person of few words.',
     ],
     open: 'Open photo',
-    swipe: 'Swipe to see more',
   },
   album: {
     eyebrow: 'Japan & Vietnam, 2026 · Fujifilm X-M5',
@@ -739,12 +732,6 @@ const vi: Copy = {
     languagesLabel: 'Ngôn ngữ',
     languages: 'Tiếng Việt (bản ngữ) · Tiếng Anh (làm việc) · Tiếng Nhật (cơ bản)',
   },
-  featured: {
-    eyebrow: 'Trích từ album',
-    title: 'Vài khung hình mình cứ muốn ngắm lại',
-    lede: 'Lá phong ôm lấy Phú Sĩ, chiếc xe đỏ chạy qua hàng ginkgo vàng, con đường lau bạc ở Sengokuhara. Mỗi tấm giữ lại một ngày mình đã đi qua. Bạn bấm vào tấm ở giữa để xem ảnh lớn nhé.',
-    cta: 'Xem toàn bộ ảnh',
-  },
   year: {
     thanks: 'Cảm ơn vì một năm rất đẹp',
     wide: 'Ảnh ngang của năm 2026',
@@ -765,7 +752,6 @@ const vi: Copy = {
       'Đi chậm thì hay gặp những điều rất nhỏ: một chiếc lá xanh, một chùm hoa hoàng yến, một góc phố tình cờ bắt gặp. Có khi lại gặp một vài bạn cũng đang loay hoay với những góc máy của riêng họ. Mình thấy tò mò, muốn bước đến gần trò chuyện, dù vốn là một người kiệm lời.',
     ],
     open: 'Mở ảnh',
-    swipe: 'Vuốt để xem tiếp',
   },
   album: {
     eyebrow: 'Nhật Bản & Việt Nam, 2026 · Fujifilm X-M5',
