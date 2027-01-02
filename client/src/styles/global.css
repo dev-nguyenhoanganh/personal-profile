@@ -2848,7 +2848,8 @@ a.card:hover {
 /* narrow screens: one bar on top, the menu slides in from the left */
 .topbar {
   position: fixed;
-  top: max(12px, env(safe-area-inset-top));
+  /* --view-shift: see hooks/useViewShift.ts */
+  top: calc(max(12px, env(safe-area-inset-top)) + var(--view-shift, 0px));
   left: max(12px, env(safe-area-inset-left));
   right: max(12px, env(safe-area-inset-right));
   z-index: 50;
@@ -4592,35 +4593,28 @@ a.card:hover,
   --full: 100lvh;
   --top: calc(max(12px, env(safe-area-inset-top)) + 68px); /* clear of the menu bar */
   --foot: 64px;
-  --gap-end: 16px;
-  --under-bar: 112px; /* more than Safari's folded address bar with the home indicator */
-  --room: calc(var(--full) - var(--top) - var(--foot) - var(--gap-end));
+  --under-bar: 160px; /* background that still shows around and behind Safari's folded or hidden toolbar */
+  --room: calc(var(--full) - var(--top) - var(--foot));
   --u: clamp(0.12px, min(100vw / 1080, var(--room) / 1480), 0.62px);
   --photo-u: clamp(var(--u), (var(--room) - 295 * var(--u)) / 1180, 1.3 * var(--u));
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  min-height: calc(var(--full) + 15svh + var(--under-bar));
+  min-height: calc(var(--full) + var(--under-bar));
 }
 .year__back,
 .year__stage {
   grid-area: 1 / 1;
   overflow: hidden;
 }
-/* Under the page's falling leaves (.fall--page), so they drift in and out of the story.
-   It scrolls with the page and runs on below the pinned stage: Safari lets such content show
-   behind its address bar, but where a pinned box touches that edge it paints a plain strip. */
+/* under the page's falling leaves (.fall--page), so they drift in and out of the story */
 .year__back {
   position: relative;
   z-index: -2;
   background: #1a86cc;
 }
 .year__stage {
-  position: sticky;
-  top: 0;
-  align-self: start;
+  position: relative;
   display: grid;
-  min-height: calc(var(--full) - var(--gap-end)); /* so it never touches that edge itself */
-  margin-bottom: var(--under-bar); /* lets go while there is still background to show */
   grid-template-rows: auto auto 1fr;
   gap: calc(28 * var(--u));
   padding-top: var(--top);
@@ -4785,8 +4779,6 @@ a.card:hover,
   .year {
     --full: min(100svh - 32px, 1080px);
     --top: 36px;
-    --gap-end: 0px;
-    --under-bar: 0px;
     min-height: calc(var(--full) + 30svh);
     width: calc(100% - 2 * var(--gutter));
     max-width: calc(var(--max) - 2 * var(--gutter));
@@ -4813,22 +4805,25 @@ a.card:hover,
     background: linear-gradient(rgb(34 22 14 / 0.36) 60%, transparent);
   }
 }
-/* Phones and tablets. iPhone Safari cuts off a layer below the page (z-index -2) where its
-   address bar begins, but lets ordinary content run on behind it. So here the background is
-   ordinary content: page, background (0), falling leaves (1), everything one reads (2). */
+/* Phones and tablets: nothing here is sticky. Where a sticky or fixed box meets the bottom edge,
+   iPhone Safari paints a plain strip over everything around its toolbar. So the block scrolls
+   like any other, and the stage covers all of it, above the fixed layer of falling leaves:
+   page, background (0), leaves (1), everything one reads (2). */
 @media (max-width: 1023px) {
   .year__sky {
     position: absolute; /* or its own height would stretch the block */
     inset: 0;
     animation: none;
   }
-  .year:not([data-nen='3']) .year__back {
+  .year__back {
     z-index: 0;
   }
   .year__stage {
     z-index: 2;
+    grid-template-rows: auto auto auto;
+    align-content: start;
   }
-  :root:has(.year:not([data-nen='2'], [data-nen='3'])) .fall--page {
+  :root:has(.year) .fall--page {
     z-index: 1;
   }
   :root:has(.year) :is(.hero, main > :not(.year), .footer) {
