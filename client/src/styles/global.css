@@ -4786,6 +4786,34 @@ a.card:hover,
     background: linear-gradient(rgb(34 22 14 / 0.36) 60%, transparent);
   }
 }
+/* Phones and tablets. iPhone Safari cuts off a layer below the page (z-index -2) where its
+   address bar begins, but lets ordinary content run on behind it. So here the background is
+   ordinary content: page, background (0), falling leaves (1), everything one reads (2). */
+@media (max-width: 1023px) {
+  .year__sky {
+    position: absolute; /* or its own height would stretch the block */
+    inset: 0;
+    animation: none;
+  }
+  .year:not([data-nen='3']) .year__back {
+    z-index: 0;
+  }
+  .year__stage {
+    z-index: 2;
+  }
+  :root:has(.year:not([data-nen='2'], [data-nen='3'])) .fall--page {
+    z-index: 1;
+  }
+  :root:has(.year) :is(.hero, main > :not(.year), .footer) {
+    position: relative;
+    z-index: 2;
+  }
+}
+@media (max-width: 1023px) and (orientation: portrait) {
+  .year__sky {
+    object-position: 50% 100%;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .year__sky {
     animation: none;

@@ -66,6 +66,8 @@ export default function YearStory() {
 
   // the photos only start to load when the reader comes close
   useEffect(() => {
+    // TODO: remove once seen on an iPhone: ?nen=2 and ?nen=3 show other ways to layer the background
+    ref.current!.dataset.nen = new URLSearchParams(window.location.search).get('nen') ?? '1';
     const io = new IntersectionObserver(
       ([e]) => {
         if (!e.isIntersecting) return;
@@ -113,6 +115,8 @@ export default function YearStory() {
         {near && (
           <picture>
             <source media={WIDE} srcSet={srcSet('autumn-boardwalk', [1200, 2000])} sizes="1540px" />
+            {/* upright screens: the same leaves at their own size, with more sky above them */}
+            <source media="(orientation: portrait)" srcSet={srcSet('maple-tall', [900, 1440])} sizes="max(100vw, 52vh)" />
             <img
               className="year__sky"
               src={file('maple-sky', 1200)}
