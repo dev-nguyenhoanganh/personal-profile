@@ -3,7 +3,9 @@ import { useEffect, useRef, type KeyboardEvent, type MouseEvent, type PointerEve
 type Props = {
   label: string;
   className?: string;
-  /** px per second, read every frame so it can follow the size of the stage; negative runs left */
+  /** which way the ring runs: a row, or a column from top to bottom */
+  axis?: 'x' | 'y';
+  /** px per second, read every frame so it can follow the size of the stage; negative runs left, or up */
   speed: () => number;
   /** which end of the list is on screen first */
   from?: 'start' | 'end';
@@ -13,7 +15,8 @@ type Props = {
   onHold?: (held: boolean) => void;
   /** Enter on the row: opens the item in the middle */
   onPick?: (index: number) => void;
-  /** the <li> items, all the same width; the row must be longer than the screen by one item */
+  /** the <li> items, with their gap as a margin at the end; together they must be longer than the
+      screen by one item */
   children: ReactNode;
 };
 
@@ -27,12 +30,14 @@ const mod = (a: number, n: number) => ((a % n) + n) % n;
 // A pull works like sideways scrolling: the items go exactly as far as the finger, the mouse
 // or the trackpad does. Let go and the row eases from that speed back into its own drift.
 // With reduced motion it never moves by itself, but can still be pulled.
-export default function DriftRow({ label, className = '', speed, from = 'start', still, onHold, onPick, children }: Props) {
+// A column is pulled with the mouse only: a finger or the wheel on it scrolls the page.
+export default function DriftRow({ label, className = '', axis = 'x', speed, from = 'start', still, onHold, onPick, children }: Props) {
   const rowRef = useRef<HTMLDivElement>(null);
   const listRef = useRef<HTMLUListElement>(null);
   const at = useRef(0); // how far the ring is turned, in px
   const pace = useRef(0); // px per second right now
   const ring = useRef(0); // length of the whole ring, in px
+  const spots = useRef<{ start: number; size: number }[]>([]); // where each item stands in the list
   const drag = useRef<{ id: number; from: number; x: number; t: number; moved: boolean } | null>(null);
   const pulled = useRef(false); // the last press was a pull, so the click it ends with means nothing
   const latest = useRef(speed);
@@ -41,11 +46,11 @@ export default function DriftRow({ label, className = '', speed, from = 'start',
   // every item keeps its place in the list and is shifted by whole turns of the ring
   const place = () => {
     const items = listRef.current!.children;
-    const width = ring.current / items.length;
-    for (let i = 0; i < items.length; i++) {
-      const x = mod(i * width + at.current + width, ring.current) - width;
-      (items[i] as HTMLElement).style.transform = `translate3d(${(x - i * width).toFixed(2)}px, 0, 0)`;
-    }
+    spots.current.forEach(({ start, size }, i) => {
+      const shift = (mod(start + at.current + size, ring.current) - size - start).toFixed(2);
+      (items[i] as HTMLElement).style.transform =
+        axis === 'x' ? `translate3d(${shift}px, 0, 0)` : `translate3d(0, ${shift}px, 0)`;
+    });
   };
 
   useEffect(() => {
@@ -53,14 +58,21 @@ export default function DriftRow({ label, className = '', speed, from = 'start',
     const list = listRef.current!;
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
     const sizes = new ResizeObserver(() => {
-      // measured on an item, not on the list: the ring has to close exactly where items do
-      const item = list.children[0];
-      const next =
-        (item.getBoundingClientRect().width + parseFloat(getComputedStyle(item).marginRight)) * list.children.length;
+      // measured on the items, not on the list: the ring has to close exactly where items do
+      let next = 0;
+      spots.current = [...list.children].map((item) => {
+        const box = item.getBoundingClientRect();
+        const style = getComputedStyle(item);
+        const size =
+          axis === 'x' ? box.width + parseFloat(style.marginRight) : box.height + parseFloat(style.marginBottom);
+        const start = next;
+        next += size;
+        return { start, size };
+      });
       if (!next) return;
       // keep the same photo in place when the size changes
       if (ring.current) at.current *= next / ring.current;
-      else if (from === 'end') at.current = row.clientWidth;
+      else if (from === 'end') at.current = axis === 'x' ? row.clientWidth : row.clientHeight;
       ring.current = next;
       place();
     });
@@ -98,19 +110,23 @@ export default function DriftRow({ label, className = '', speed, from = 'start',
       at.current -= e.deltaX;
       place();
     };
-    row.addEventListener('wheel', wheel, { passive: false });
+    if (axis === 'x') row.addEventListener('wheel', wheel, { passive: false });
     return () => {
       row.removeEventListener('wheel', wheel);
       cancelAnimationFrame(raf);
       io.disconnect();
       sizes.disconnect();
     };
-  }, [still, from]);
+    // place only reads refs and the axis
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [still, from, axis]);
 
+  const along = (e: PointerEvent) => (axis === 'x' ? e.clientX : e.clientY);
   const down = (e: PointerEvent) => {
     if (e.button !== 0 || drag.current) return;
     pulled.current = false;
-    drag.current = { id: e.pointerId, from: e.clientX, x: e.clientX, t: e.timeStamp, moved: false };
+    if (axis === 'y' && e.pointerType === 'touch') return;
+    drag.current = { id: e.pointerId, from: along(e), x: along(e), t: e.timeStamp, moved: false };
     // a finger on the row stops it at once; the mouse has stopped it already by being there
     if (e.pointerType !== 'mouse') onHold?.(true);
   };
@@ -118,7 +134,7 @@ export default function DriftRow({ label, className = '', speed, from = 'start',
     const d = drag.current;
     if (!d || d.id !== e.pointerId) return;
     if (!d.moved) {
-      if (Math.abs(e.clientX - d.from) < DRAG_FROM) return;
+      if (Math.abs(along(e) - d.from) < DRAG_FROM) return;
       d.moved = true;
       pulled.current = true;
       pace.current = 0;
@@ -127,11 +143,11 @@ export default function DriftRow({ label, className = '', speed, from = 'start',
       onHold?.(true);
     } else {
       const dt = Math.max(1, e.timeStamp - d.t) / 1000;
-      pace.current += ((e.clientX - d.x) / dt - pace.current) * 0.4;
-      at.current += e.clientX - d.x;
+      pace.current += ((along(e) - d.x) / dt - pace.current) * 0.4;
+      at.current += along(e) - d.x;
       place();
     }
-    d.x = e.clientX;
+    d.x = along(e);
     d.t = e.timeStamp;
   };
   const up = (e: PointerEvent) => {
@@ -163,13 +179,16 @@ export default function DriftRow({ label, className = '', speed, from = 'start',
       const middle = rowRef.current!.getBoundingClientRect();
       const off = (el: Element) => {
         const r = el.getBoundingClientRect();
-        return Math.abs(r.left + r.right - middle.left - middle.right);
+        return axis === 'x'
+          ? Math.abs(r.left + r.right - middle.left - middle.right)
+          : Math.abs(r.top + r.bottom - middle.top - middle.bottom);
       };
       const items = [...listRef.current!.children];
       onPick(items.reduce((best, el, i) => (off(el) < off(items[best]) ? i : best), 0));
       return;
     }
-    const dir = { ArrowRight: -1, ArrowLeft: 1 }[e.key];
+    const keys: Record<string, number> = axis === 'x' ? { ArrowRight: -1, ArrowLeft: 1 } : { ArrowDown: -1, ArrowUp: 1 };
+    const dir = keys[e.key];
     if (!dir) return;
     e.preventDefault();
     at.current += (dir * ring.current) / listRef.current!.children.length;
@@ -179,7 +198,7 @@ export default function DriftRow({ label, className = '', speed, from = 'start',
   return (
     <div
       ref={rowRef}
-      className={`drift ${className}`}
+      className={`drift drift--${axis} ${className}`}
       role="group"
       aria-label={label}
       tabIndex={0}
