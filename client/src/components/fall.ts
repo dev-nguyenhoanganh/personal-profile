@@ -16,7 +16,8 @@ export type FallInput = {
   visible?: boolean;
   season?: Season | null;
 };
-export type FallInit = Required<FallInput> & { reduce: boolean };
+// atLeast: pieces to keep in the air however small the canvas is
+export type FallInit = Required<FallInput> & { reduce: boolean; atLeast?: number };
 
 type Ctx = CanvasRenderingContext2D | OffscreenCanvasRenderingContext2D;
 type Surface = HTMLCanvasElement | OffscreenCanvas;
@@ -434,14 +435,14 @@ export function startFall(
   const ctx = canvas.getContext('2d') as Ctx | null;
   if (!ctx) return null;
 
-  const { reduce } = init;
+  const { reduce, atLeast = 8 } = init;
   let { width, height, dpr, dark, visible } = init;
   let layers: Layer[] = [];
   let id = 0;
   let last = 0;
   let time = rand(0, 100);
 
-  const amount = (look: Look) => Math.max(8, Math.round(look.count * ((width * height) / (1440 * 900)) ** 0.75));
+  const amount = (look: Look) => Math.max(atLeast, Math.round(look.count * ((width * height) / (1440 * 900)) ** 0.75));
 
   const enter = (season: Season, alpha: number): Layer => {
     const look = LOOKS[season];
