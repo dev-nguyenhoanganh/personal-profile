@@ -2147,21 +2147,6 @@ a.card:hover {
   }
 }
 
-/* trip filters scroll sideways on phones instead of wrapping into a blob */
-@media (max-width: 700px) {
-  .album__filters {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    scrollbar-width: none;
-    width: auto;
-  }
-  .album__filters::-webkit-scrollbar {
-    display: none;
-  }
-  .album__filters button {
-    flex: none;
-  }
-}
 /* lightbox controls fit a 375px screen */
 @media (max-width: 430px) {
   .lightbox__bar {
@@ -2180,9 +2165,8 @@ a.card:hover {
   }
 }
 
-/* album trip filters: separate pills that wrap cleanly on wide screens,
-   instead of one big pill that breaks into an awkward second row */
-.album__filters {
+/* album trip filters: separate pills that wrap cleanly on wide screens */
+.album__filters-row {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
@@ -2209,28 +2193,56 @@ a.card:hover {
   color: var(--ink-2);
   margin-left: 4px;
 }
-.album__filters button[aria-pressed='true'] {
-  border-color: transparent;
-}
-.album__filters .nav__pill {
-  border-radius: 999px;
-}
-@media (max-width: 700px) {
-  .album__filters {
-    flex-wrap: nowrap;
-    max-width: none; /* run to both edges of the screen */
-    overflow-x: auto;
-    margin-inline: calc(var(--gutter) * -1);
-    padding-inline: var(--gutter);
-  }
-}
 /* the selected trip reads clearly: filled with the accent colour */
 .album__filters .nav__pill {
   background: var(--dusk);
+  border-radius: 999px;
+}
+.album__filters button[aria-pressed='true'] {
+  border-color: transparent;
 }
 .album__filters button[aria-pressed='true'],
 .album__filters button[aria-pressed='true'] small {
   color: var(--on-accent);
+}
+/* below the sidebar width: one liquid glass bar that slides sideways, lined up with the panes */
+@media (max-width: 1023px) {
+  .album__filters {
+    position: relative;
+    width: auto;
+    border-radius: 999px;
+  }
+  .album__filters-row {
+    --fade-l: 0px;
+    --fade-r: 0px;
+    position: relative;
+    flex-wrap: nowrap;
+    gap: 4px;
+    padding: 4px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    border-radius: inherit;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--fade-l) calc(100% - var(--fade-r)), transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 var(--fade-l) calc(100% - var(--fade-r)), transparent);
+  }
+  .album__filters-row[data-before] {
+    --fade-l: 40px;
+  }
+  .album__filters-row[data-after] {
+    --fade-r: 40px;
+  }
+  .album__filters-row::-webkit-scrollbar {
+    display: none;
+  }
+  .album__filters button {
+    flex: none;
+    border-color: transparent;
+    background: none;
+  }
+  .album__filters button:focus-visible {
+    outline-offset: -3px;
+  }
 }
 
 /* the trip bar: once the filter row scrolls away, a single row of trips in liquid
@@ -2265,11 +2277,12 @@ a.card:hover {
 }
 /* it floats over photos, bright and dark ones alike: a more opaque pane keeps
    the trip names readable (the same frosted paper as the Story index) */
-.album__stuck.lglass {
+.album__stuck.lglass,
+.album__filters.lglass {
   --lg-tint: rgb(255 252 247 / 0.74);
   --lg-tint-2: rgb(255 250 244 / 0.6);
 }
-:root[data-theme='dark'] .album__stuck.lglass {
+:root[data-theme='dark'] :is(.album__stuck, .album__filters).lglass {
   --lg-tint: rgb(30 23 19 / 0.8);
   --lg-tint-2: rgb(30 23 19 / 0.68);
 }
