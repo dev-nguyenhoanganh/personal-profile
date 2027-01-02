@@ -347,6 +347,13 @@ const en = {
     lede: 'Maple leaves wrapped around Fuji, a red car passing a row of golden ginkgo, a road through the silver grass of Sengokuhara. Each photo holds on to a day I’ve walked through. Tap the middle one to see it big.',
     cta: 'See all photos',
   },
+  year: {
+    thanks: ['Thank you for', 'a beautiful year'],
+    wide: 'Wide photos from 2026',
+    tall: 'Tall photos from 2026',
+    pause: 'Pause the photos',
+    play: 'Let the photos run',
+  },
   lately: {
     title: 'Lately',
     read: 'Read on',
@@ -737,6 +744,13 @@ const vi: Copy = {
     title: 'Vài khung hình mình cứ muốn ngắm lại',
     lede: 'Lá phong ôm lấy Phú Sĩ, chiếc xe đỏ chạy qua hàng ginkgo vàng, con đường lau bạc ở Sengokuhara. Mỗi tấm giữ lại một ngày mình đã đi qua. Bạn bấm vào tấm ở giữa để xem ảnh lớn nhé.',
     cta: 'Xem toàn bộ ảnh',
+  },
+  year: {
+    thanks: ['Cảm ơn vì', 'một năm rất đẹp'],
+    wide: 'Ảnh ngang của năm 2026',
+    tall: 'Ảnh dọc của năm 2026',
+    pause: 'Dừng ảnh lại',
+    play: 'Cho ảnh chạy tiếp',
   },
   lately: {
     title: 'Dạo này',

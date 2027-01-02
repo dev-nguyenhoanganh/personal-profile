@@ -4,15 +4,17 @@ import { heroBottom, onSmokeHeroChange } from '@/smokeHero';
 import { useSeason } from '@/season';
 
 // Snow, petals or leaves drifting down with the season (see fall.ts for the drawing).
-// It appears in two places, never over anything you read or tap:
+// It appears in three places, never over anything you read or tap:
 //   "page"  behind the content of every page, just in front of the smoke
 //   "photo" on the home hero's photo, behind the greeting; it fades away once the About text
 //           scrolls over the photo
+//   "story" on the sky of the 2026 story, behind its photos: always maple leaves, like the story
 // Each one stops completely while it is out of sight or the tab is hidden.
-export default function SeasonFall({ on }: { on: 'page' | 'photo' }) {
+export default function SeasonFall({ on }: { on: 'page' | 'photo' | 'story' }) {
   const host = useRef<HTMLDivElement>(null);
   const send = useRef<(input: FallInput) => void>(() => {});
-  const { season } = useSeason();
+  const picked = useSeason().season;
+  const season = on === 'story' && picked ? 'autumn' : picked;
   const latest = useRef(season);
 
   useEffect(() => {
@@ -22,7 +24,8 @@ export default function SeasonFall({ on }: { on: 'page' | 'photo' }) {
 
   useEffect(() => {
     const box = host.current!;
-    const photo = on === 'photo';
+    const story = on === 'story';
+    const photo = on === 'photo' || story;
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (photo && reduce) return; // the photo stays quiet
 
@@ -42,7 +45,7 @@ export default function SeasonFall({ on }: { on: 'page' | 'photo' }) {
     let inView = !photo;
     const seen = () => !document.hidden && (photo ? inView : (heroBottom() ?? 0) < 1);
     let visible = seen();
-    const state = (): FallInit => ({ ...size(), reduce, dark: isDark(), visible, season: latest.current });
+    const state = (): FallInit => ({ ...size(), reduce, dark: isDark(), visible, season: latest.current, atLeast: story ? 26 : 8 });
 
     const freshCanvas = () => {
       canvas?.remove();
@@ -96,13 +99,14 @@ export default function SeasonFall({ on }: { on: 'page' | 'photo' }) {
     let io: IntersectionObserver | null = null;
     let offHero = () => {};
     if (photo) {
-      const screen = box.closest('.hero')?.querySelector('.intro__screen');
+      const screen = story ? box : box.closest('.hero')?.querySelector('.intro__screen');
+      const from = story ? 0 : 0.3;
       io = new IntersectionObserver(
         ([entry]) => {
-          inView = entry.intersectionRatio > 0.3;
+          inView = entry.intersectionRatio > from;
           check();
         },
-        { threshold: 0.3 },
+        { threshold: from },
       );
       if (screen) io.observe(screen);
     } else {

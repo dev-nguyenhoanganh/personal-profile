@@ -4879,3 +4879,172 @@ a.card:hover,
 .prose .verse {
   white-space: pre-line;
 }
+
+/* ---------------------------------------------------------------------------
+   The 2026 story: two rows of photos drifting past each other over maple leaves.
+   Every measure is the story's own (a 1080px wide frame) times --u.
+--------------------------------------------------------------------------- */
+.year {
+  --u: clamp(0.3px, min(100vw / 1080, 92svh / 1650), 0.62px);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  gap: calc(28 * var(--u));
+  padding-block: calc(96 * var(--u)) 0;
+  background: #1a86cc;
+  color: #fff;
+}
+.year__sky,
+.year .fall--story {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.year__sky {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 45.5% 50%;
+  animation: year-breathe 56s ease-in-out infinite;
+}
+@keyframes year-breathe {
+  0%,
+  100% {
+    transform: scale(1.035);
+  }
+  50% {
+    transform: scale(1.065);
+  }
+}
+/* the falling leaves settle among the ones on the branch */
+.year .fall--story {
+  -webkit-mask-image: linear-gradient(#000 60%, transparent 88%);
+  mask-image: linear-gradient(#000 60%, transparent 88%);
+}
+.year__head {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: calc(44 * var(--u));
+  padding-inline: max(calc(64 * var(--u)), 20px);
+  margin-bottom: calc(51 * var(--u));
+}
+.year__thanks {
+  font-size: max(21px, calc(58 * var(--u)));
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  text-align: right;
+  text-shadow: 0 1px 10px rgb(8 40 95 / 0.45);
+}
+.year__thanks span {
+  display: block;
+}
+.year__number {
+  flex: none;
+  height: calc(216 * var(--u));
+  width: auto;
+  fill: rgb(255 226 138);
+  filter: drop-shadow(0 calc(5 * var(--u)) calc(9 * var(--u)) rgb(8 40 95 / 0.3));
+}
+.drift {
+  overflow: hidden;
+  cursor: grab;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.drift[data-dragging] {
+  cursor: grabbing;
+}
+.drift:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: -3px;
+}
+.drift__track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+.drift__copy {
+  display: flex;
+  gap: calc(28 * var(--u));
+  padding: 0 calc(28 * var(--u)) 0 0;
+  margin: 0;
+  list-style: none;
+}
+.year__photo {
+  flex: none;
+  box-sizing: content-box;
+  height: calc(434 * var(--u));
+  aspect-ratio: 3 / 2;
+  border: calc(8 * var(--u)) solid #fff;
+  border-radius: calc(22 * var(--u));
+  background: #fff;
+  overflow: hidden;
+}
+.year__row--tall .year__photo {
+  height: calc(645 * var(--u));
+  aspect-ratio: 2 / 3;
+}
+.year__photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: calc(14 * var(--u));
+  pointer-events: none;
+  -webkit-touch-callout: none;
+}
+.year__foot {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  min-height: max(64px, calc(150 * var(--u)));
+  padding-inline: max(calc(64 * var(--u)), 20px);
+}
+.year__toggle {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgb(255 255 255 / 0.5);
+  border-radius: 999px;
+  background: rgb(20 24 30 / 0.62);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  color: #fff;
+  cursor: pointer;
+}
+.year__toggle svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+.year__toggle:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+/* beside the sidebar it is a card on the same edges as the sections around it */
+@media (min-width: 1024px) {
+  .year {
+    width: calc(100% - 2 * var(--gutter));
+    max-width: calc(var(--max) - 2 * var(--gutter));
+    margin: 0 auto clamp(80px, 12vh, 128px);
+    border-radius: 32px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .year__sky {
+    animation: none;
+  }
+  .year__toggle {
+    display: none;
+  }
+}
+.year__rows {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(28 * var(--u));
+}
