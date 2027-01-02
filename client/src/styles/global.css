@@ -4980,16 +4980,18 @@ a.card:hover,
   /* part of every item, so the ring closes with the same gap */
   margin-right: calc(28 * var(--u));
   box-sizing: content-box;
+  /* both sides spelled out: with aspect-ratio Safari lays the item out narrower than the
+     list counts it, which tore a hole where the ring closes */
+  width: calc(651 * var(--u));
   height: calc(434 * var(--u));
-  aspect-ratio: 3 / 2;
   border: calc(8 * var(--u)) solid #fff;
   border-radius: calc(22 * var(--u));
   background: #fff;
   overflow: hidden;
 }
 .year__row--tall .year__photo {
+  width: calc(430 * var(--u));
   height: calc(645 * var(--u));
-  aspect-ratio: 2 / 3;
 }
 .year__photo img {
   display: block;

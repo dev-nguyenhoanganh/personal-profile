@@ -50,7 +50,10 @@ export default function DriftRow({ label, className = '', speed, from = 'start',
     const list = listRef.current!;
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
     const sizes = new ResizeObserver(() => {
-      const next = list.getBoundingClientRect().width;
+      // measured on an item, not on the list: the ring has to close exactly where items do
+      const item = list.children[0];
+      const next =
+        (item.getBoundingClientRect().width + parseFloat(getComputedStyle(item).marginRight)) * list.children.length;
       if (!next) return;
       // keep the same photo in place when the size changes
       if (ring.current) at.current *= next / ring.current;
