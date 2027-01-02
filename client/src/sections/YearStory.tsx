@@ -26,8 +26,8 @@ const ALL = ROWS.flatMap((row) => row.photos.map((photo) => ({ photo, row })));
 // Home: the "2026" story, a year of photos in two rows that pass each other for ever over the
 // maple leaves (on wide screens, over a boardwalk in autumn). They rest under the mouse, under a
 // finger and while the keyboard is on them, and set off again by themselves as soon as it is gone.
-// Only the button stops them for good. A tap opens the photo large. The stage fills the screen and
-// stays there for a short scroll.
+// Only the button stops them for good. A tap opens the photo large. The stage fills the screen; on
+// wide screens it also stays there for a short scroll.
 export default function YearStory() {
   const { t, lang } = useLang();
   const y = t.year;
@@ -66,11 +66,9 @@ export default function YearStory() {
 
   // the photos only start to load when the reader comes close
   useEffect(() => {
-    // TODO: remove once seen on an iPhone: ?nen=2 and ?nen=3 show other ways to layer the background
-    ref.current!.dataset.nen = new URLSearchParams(window.location.search).get('nen') ?? '1';
     const io = new IntersectionObserver(
-      ([e]) => {
-        if (!e.isIntersecting) return;
+      (entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return;
         setNear(true);
         io.disconnect();
       },
