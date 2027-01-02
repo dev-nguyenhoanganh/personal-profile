@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type FocusEvent, type PointerEvent } from 'react';
 import { useLang } from '@/i18n';
 import { asset } from '@/asset';
+import { WIDE } from '@/hooks/useMedia';
 import { tall, wide, YEAR_BOX, YEAR_PATH, type StoryPhoto } from '@/content/story2026';
 import DriftRow from '@/components/DriftRow';
 import SeasonFall from '@/components/SeasonFall';
@@ -10,6 +11,7 @@ import SeasonFall from '@/components/SeasonFall';
 const PACE = 153 / 434;
 
 const file = (id: string, w: number) => asset(`images/story-2026/${id}-${w}.webp`);
+const srcSet = (id: string, widths: readonly number[]) => widths.map((w) => `${file(id, w)} ${w}w`).join(', ');
 
 // the lower row runs to the right, so its photos stand in reverse to arrive in story order
 const ROWS = [
@@ -18,7 +20,7 @@ const ROWS = [
 ] as const;
 
 // Home: the "2026" story, a year of photos in two rows that pass each other for ever over the
-// maple leaves. They rest under the mouse, under a finger and while the keyboard is on them,
+// maple leaves (on wide screens, over a boardwalk in autumn). They rest under the mouse, under a finger and while the keyboard is on them,
 // and set off again by themselves as soon as it is gone. Only the button stops them for good.
 export default function YearStory() {
   const { t, lang } = useLang();
@@ -62,7 +64,7 @@ export default function YearStory() {
       {near && (
         <img
           src={file(p.id, row.widths[0])}
-          srcSet={row.widths.map((w) => `${file(p.id, w)} ${w}w`).join(', ')}
+          srcSet={srcSet(p.id, row.widths)}
           sizes={row.sizes}
           alt={p.alt[lang]}
           decoding="async"
@@ -75,13 +77,16 @@ export default function YearStory() {
   return (
     <section ref={ref} className="year" aria-labelledby="year-title">
       {near && (
-        <img
-          className="year__sky"
-          src={file('maple-sky', 1200)}
-          srcSet={`${file('maple-sky', 1200)} 1200w, ${file('maple-sky', 2000)} 2000w`}
-          sizes="(max-width: 700px) 240vw, 100vw"
-          alt=""
-        />
+        <picture>
+          <source media={WIDE} srcSet={srcSet('autumn-boardwalk', [1200, 2000])} sizes="1540px" />
+          <img
+            className="year__sky"
+            src={file('maple-sky', 1200)}
+            srcSet={srcSet('maple-sky', [1200, 2000])}
+            sizes="(max-width: 700px) 240vw, 100vw"
+            alt=""
+          />
+        </picture>
       )}
       <SeasonFall on="story" />
 

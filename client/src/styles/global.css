@@ -4919,13 +4919,13 @@ a.card:hover,
   }
 }
 /* a slightly deeper sky behind the words */
-.year::before {
+.year::after {
   content: '';
   position: absolute;
   inset: 0 0 auto;
   height: calc(460 * var(--u));
   z-index: -1;
-  background: linear-gradient(rgb(8 40 95 / 0.28) 70%, transparent);
+  background: linear-gradient(rgb(8 40 95 / 0.18) 70%, transparent);
 }
 /* the falling leaves settle among the ones on the branch */
 .year .fall--story {
@@ -5038,6 +5038,15 @@ a.card:hover,
     max-width: calc(var(--max) - 2 * var(--gutter));
     margin: 0 auto clamp(80px, 12vh, 128px);
     border-radius: 32px;
+  }
+  /* the boardwalk photo: turned so the words stand on bare planks and not on leaves,
+     and running past the bottom, where it ends in dark trousers */
+  .year__sky {
+    height: 118%;
+    object-position: 60% 50%;
+  }
+  .year::after {
+    background: linear-gradient(rgb(34 22 14 / 0.36) 60%, transparent);
   }
 }
 @media (prefers-reduced-motion: reduce) {
