@@ -158,7 +158,7 @@ export default function YearStory() {
         <div className="year__foot">
           <button
             type="button"
-            className="year__toggle"
+            className="photo-toggle"
             aria-label={stopped ? y.play : y.pause}
             onClick={() => stop(!stopped)}>
             <svg viewBox="0 0 18 18" aria-hidden="true">

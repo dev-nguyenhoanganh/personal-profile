@@ -82,6 +82,7 @@ const en = {
   },
   about: {
     label: 'Foreword',
+    photos: 'Photos beside the foreword',
     parts: [
       [
         'Each of my days begins early in the morning and closes when the city lights are already on. Outside of work as a frontend developer, I wanted to build this website to keep a little of my memories, a little of what I miss, a few colours I’ve gathered along my wandering days.',
@@ -476,6 +477,7 @@ const vi: Copy = {
   },
   about: {
     label: 'Lời nói đầu',
+    photos: 'Ảnh bên cạnh lời nói đầu',
     parts: [
       [
         'Mỗi ngày của mình bắt đầu từ sáng sớm và khép lại khi thành phố đã lên đèn. Bên ngoài công việc là một frontend developer, mình muốn dựng lên trang web này để lưu lại một chút kỉ niệm, chút nhớ thương, chút sắc màu mình gom nhặt được trong những ngày lang thang.',
