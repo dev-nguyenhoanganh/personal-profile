@@ -2076,8 +2076,6 @@ a.card:hover {
 }
 .album__filters {
   margin-bottom: clamp(32px, 5vh, 48px);
-  width: fit-content;
-  max-width: 100%;
 }
 .album__wall {
   display: grid;
@@ -2147,21 +2145,6 @@ a.card:hover {
   }
 }
 
-/* trip filters scroll sideways on phones instead of wrapping into a blob */
-@media (max-width: 700px) {
-  .album__filters {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    scrollbar-width: none;
-    width: auto;
-  }
-  .album__filters::-webkit-scrollbar {
-    display: none;
-  }
-  .album__filters button {
-    flex: none;
-  }
-}
 /* lightbox controls fit a 375px screen */
 @media (max-width: 430px) {
   .lightbox__bar {
@@ -2180,57 +2163,113 @@ a.card:hover {
   }
 }
 
-/* album trip filters: separate pills that wrap cleanly on wide screens,
-   instead of one big pill that breaks into an awkward second row */
-.album__filters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-.album__filters button {
+/* glass tabs: a row of choices on one liquid glass bar (album trips, home hobbies). It lines up
+   with the panes and slides sideways when the choices do not fit. */
+.glass-tabs {
   position: relative;
+  display: flex;
+  border-radius: 999px;
+}
+.glass-tabs__row {
+  --fade-l: 0px;
+  --fade-r: 0px;
+  position: relative;
+  isolation: isolate;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  border-radius: inherit;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--fade-l) calc(100% - var(--fade-r)), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 var(--fade-l) calc(100% - var(--fade-r)), transparent);
+}
+.glass-tabs__row[data-before] {
+  --fade-l: 40px;
+}
+.glass-tabs__row[data-after] {
+  --fade-r: 40px;
+}
+.glass-tabs__row::-webkit-scrollbar {
+  display: none;
+}
+.glass-tabs button {
+  position: relative;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  cursor: pointer;
+}
+.glass-tabs button:focus-visible {
+  outline-offset: -3px;
+}
+/* tabs share the bar evenly when there is room to spare */
+.glass-tabs__tab {
+  flex: 1 0 auto;
   min-height: 44px;
-  border: 1px solid var(--line);
-  background: var(--card);
+  padding: 8px 16px;
   color: var(--ink-2);
   font: 500 0.9rem var(--font-body);
   white-space: nowrap;
-  border-radius: 999px;
-  padding: 8px 16px;
-  cursor: pointer;
-  transition:
-    border-color 0.2s var(--ease),
-    color 0.2s var(--ease);
+  transition: color 0.3s var(--ease);
 }
-.album__filters button:hover {
-  border-color: var(--ink-3);
+.glass-tabs__tab:hover {
+  color: var(--ink);
 }
-.album__filters small {
+.glass-tabs__tab small {
   color: var(--ink-2);
   margin-left: 4px;
 }
-.album__filters button[aria-pressed='true'] {
-  border-color: transparent;
+/* the picked one: under its neighbours, so the gliding pill never covers their names */
+.glass-tabs__tab[data-on] {
+  z-index: -1;
 }
-.album__filters .nav__pill {
+.glass-tabs__tab[data-on],
+.glass-tabs__tab[data-on] small {
+  color: var(--on-accent);
+}
+.glass-tabs__pill {
+  position: absolute;
+  inset: 0;
   border-radius: 999px;
-}
-@media (max-width: 700px) {
-  .album__filters {
-    flex-wrap: nowrap;
-    max-width: none; /* run to both edges of the screen */
-    overflow-x: auto;
-    margin-inline: calc(var(--gutter) * -1);
-    padding-inline: var(--gutter);
-  }
-}
-/* the selected trip reads clearly: filled with the accent colour */
-.album__filters .nav__pill {
   background: var(--dusk);
 }
-.album__filters button[aria-pressed='true'],
-.album__filters button[aria-pressed='true'] small {
-  color: var(--on-accent);
+.glass-tabs__label {
+  position: relative;
+}
+.glass-tabs__arrow {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: 4px;
+  padding: 0;
+  color: var(--ink);
+  transition: opacity 0.2s var(--ease);
+}
+.glass-tabs .glass-tabs__arrow:hover:not(:disabled) {
+  background: var(--lg-fill);
+}
+.glass-tabs__arrow:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.glass-tabs__arrow svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* phones: a swipe does the job */
+@media (max-width: 640px) {
+  .glass-tabs__arrow {
+    display: none;
+  }
 }
 
 /* the trip bar: once the filter row scrolls away, a single row of trips in liquid
@@ -2265,11 +2304,12 @@ a.card:hover {
 }
 /* it floats over photos, bright and dark ones alike: a more opaque pane keeps
    the trip names readable (the same frosted paper as the Story index) */
-.album__stuck.lglass {
+.album__stuck.lglass,
+.glass-tabs.lglass {
   --lg-tint: rgb(255 252 247 / 0.74);
   --lg-tint-2: rgb(255 250 244 / 0.6);
 }
-:root[data-theme='dark'] .album__stuck.lglass {
+:root[data-theme='dark'] :is(.album__stuck, .glass-tabs).lglass {
   --lg-tint: rgb(30 23 19 / 0.8);
   --lg-tint-2: rgb(30 23 19 / 0.68);
 }
@@ -4302,64 +4342,7 @@ a.card:hover,
 }
 
 .hobby-slider__bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 14px;
-}
-.hobby-slider__names {
-  isolation: isolate;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-.hobby-slider__name {
-  min-height: 44px;
-  padding: 0 20px;
-  border-radius: 999px;
-  color: var(--ink-2);
-  font: inherit;
-  font-weight: 600;
-  cursor: pointer;
-  transition: color 0.3s var(--ease);
-}
-.hobby-slider__name > span:last-child {
-  position: relative;
-}
-.hobby-slider__name:hover {
-  color: var(--ink);
-}
-.hobby-slider__name[aria-current] {
-  /* under its neighbours, so the gliding pill never covers their names */
-  z-index: -1;
-  color: var(--on-accent);
-}
-/* the filled pill that glides from one name to the next */
-.hobby-slider__mark {
-  position: absolute;
-  inset: -1px;
-  border-radius: 999px;
-  background: var(--dusk);
-}
-.hobby-slider__arrows {
-  display: flex;
-  flex: none;
-  gap: 8px;
-}
-.hobby-slider__arrow {
-  display: grid;
-  place-items: center;
-  width: 48px;
-  height: 48px;
-  border-radius: 999px;
-  color: var(--ink);
-  font-size: 1.1rem;
-  cursor: pointer;
-  transition: transform 0.2s var(--ease);
-}
-.hobby-slider__arrow:active {
-  transform: scale(0.94);
+  margin-bottom: 16px;
 }
 /* the same liquid glass as the page tiles; it stays still while the slides move inside it */
 .hobby-slider__sheet {
@@ -4449,12 +4432,6 @@ a.card:hover,
   display: inline-block;
   transform: translateX(3px);
 }
-/* tablets: six names still fit on one row next to the arrows */
-@media (max-width: 900px) {
-  .hobby-slider__name {
-    padding: 0 14px;
-  }
-}
 /* phones: photo on top, words under it */
 @media (max-width: 700px) {
   .hobby-slider__track {
@@ -4475,20 +4452,6 @@ a.card:hover,
     margin-bottom: 10px;
   }
 }
-@media (max-width: 640px) {
-  .hobby-slider__names {
-    gap: 6px;
-  }
-  .hobby-slider__name {
-    padding: 0 11px;
-    font-size: 0.92rem;
-  }
-  /* a swipe or a tap on a name does the job here */
-  .hobby-slider__arrows {
-    display: none;
-  }
-}
-
 /* Home: lately. A timeline on one pane: year, line, words, photo. On phones the year sits
    above the words and the line runs down the left edge. */
 .lately__pane {
@@ -4625,32 +4588,37 @@ a.card:hover,
 .year {
   /* lvh: the height once Safari has folded its address bar, which is how one arrives here */
   --full: 100lvh;
-  --top: calc(max(12px, env(safe-area-inset-top)) + 58px); /* clear of the menu bar */
+  --top: calc(max(12px, env(safe-area-inset-top)) + 68px); /* clear of the menu bar */
   --foot: 64px;
-  --room: calc(var(--full) - var(--top) - var(--foot));
+  --gap-end: 16px;
+  --under-bar: 112px; /* more than Safari's folded address bar with the home indicator */
+  --room: calc(var(--full) - var(--top) - var(--foot) - var(--gap-end));
   --u: clamp(0.12px, min(100vw / 1080, var(--room) / 1480), 0.62px);
   --photo-u: clamp(var(--u), (var(--room) - 295 * var(--u)) / 1180, 1.3 * var(--u));
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  min-height: calc(var(--full) + 30svh);
+  min-height: calc(var(--full) + 15svh + var(--under-bar));
 }
 .year__back,
 .year__stage {
   grid-area: 1 / 1;
-  align-self: start;
-  position: sticky;
-  top: 0;
-  min-height: var(--full);
   overflow: hidden;
 }
-/* under the page's falling leaves (.fall--page), so they drift in and out of the story */
+/* Under the page's falling leaves (.fall--page), so they drift in and out of the story.
+   It scrolls with the page and runs on below the pinned stage: Safari lets such content show
+   behind its address bar, but where a pinned box touches that edge it paints a plain strip. */
 .year__back {
+  position: relative;
   z-index: -2;
-  height: var(--full);
   background: #1a86cc;
 }
 .year__stage {
+  position: sticky;
+  top: 0;
+  align-self: start;
   display: grid;
+  min-height: calc(var(--full) - var(--gap-end)); /* so it never touches that edge itself */
+  margin-bottom: var(--under-bar); /* lets go while there is still background to show */
   grid-template-rows: auto auto 1fr;
   gap: calc(28 * var(--u));
   padding-top: var(--top);
@@ -4694,6 +4662,17 @@ a.card:hover,
   line-height: 1.3;
   white-space: nowrap;
   text-shadow: 0 1px 10px rgb(8 40 95 / 0.45);
+  position: relative;
+}
+/* a patch of the background's own colour, so a leaf fades out as it passes behind the words */
+.year__thanks::before {
+  content: '';
+  position: absolute;
+  inset: -12px -20px;
+  z-index: -1;
+  border-radius: 999px;
+  background: rgb(24 112 178 / 0.8);
+  filter: blur(8px);
 }
 .year__number {
   flex: none;
@@ -4796,14 +4775,23 @@ a.card:hover,
   .year {
     --full: min(100svh - 32px, 1080px);
     --top: 36px;
+    --gap-end: 0px;
+    --under-bar: 0px;
+    min-height: calc(var(--full) + 30svh);
     width: calc(100% - 2 * var(--gutter));
     max-width: calc(var(--max) - 2 * var(--gutter));
     margin: 0 auto clamp(80px, 12vh, 128px);
   }
   .year__back,
   .year__stage {
+    position: sticky;
     top: 16px;
+    align-self: start;
+    height: var(--full);
     border-radius: 32px;
+  }
+  .year__thanks::before {
+    background: rgb(72 58 50 / 0.7);
   }
   /* the boardwalk photo: turned so the words stand on bare planks and not on leaves,
      and running past the bottom, where it ends in dark trousers */

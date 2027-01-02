@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type MouseEvent } from 'react';
 import { animate, motion, useMotionValue, useReducedMotion, useTransform, type MotionValue, type PanInfo } from 'motion/react';
 import HobbyPhoto, { type HobbyId } from '@/components/HobbyPhoto';
+import GlassTabs from '@/components/GlassTabs';
 import { href } from '@/router';
 
 export type Hobby = { id: HobbyId; title: string; alt: string; body: string[]; link: string };
@@ -141,27 +142,16 @@ export default function HobbySlider({ items, label, labels }: Props) {
   return (
     <section className="hobby-slider" aria-roledescription="carousel" aria-label={label} onKeyDown={onKey}>
       <div className="hobby-slider__bar">
-        <div className="hobby-slider__names">
-          {items.map((item, i) => (
-            <button
-              key={item.id}
-              type="button"
-              className="glass hobby-slider__name"
-              aria-current={i === index || undefined}
-              onClick={() => go(i)}>
-              {i === index && <motion.span layoutId="hobby-name" className="hobby-slider__mark" transition={SPRING} />}
-              <span>{item.title}</span>
-            </button>
-          ))}
-        </div>
-        <div className="hobby-slider__arrows">
-          <button type="button" className="glass hobby-slider__arrow" onClick={() => go(index - 1)} aria-label={labels.prev}>
-            ←
-          </button>
-          <button type="button" className="glass hobby-slider__arrow" onClick={() => go(index + 1)} aria-label={labels.next}>
-            →
-          </button>
-        </div>
+        <GlassTabs
+          name="hobby-name"
+          label={label}
+          kind="current"
+          items={items.map((item) => ({ id: item.id, label: item.title }))}
+          value={items[index].id}
+          onPick={(id) => go(items.findIndex((item) => item.id === id))}
+          arrows={labels}
+          onStep={(dir) => go(index + dir)}
+        />
       </div>
 
       <div className="hobby-slider__sheet">

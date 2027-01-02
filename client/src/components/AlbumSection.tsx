@@ -7,6 +7,7 @@ import Reveal from '@/components/Reveal';
 import Doodle from '@/components/Doodle';
 import Lightbox from '@/components/Lightbox';
 import HeaderPicker from '@/components/HeaderPicker';
+import GlassTabs from '@/components/GlassTabs';
 import { useMedia, WIDE } from '@/hooks/useMedia';
 import { glideTo } from '@/hooks/useSmoothScroll';
 
@@ -267,13 +268,15 @@ export default function AlbumSection() {
       )}
 
       <Reveal delay={0.15}>
-        <div ref={filtersRef} className="album__filters" role="group" aria-label={a.filter}>
-          {(['all', ...trips.map((x) => x.id)] as const).map((id) => (
-            <button key={id} type="button" aria-pressed={trip === id} onClick={() => choose(id)}>
-              {trip === id && <motion.span layoutId="album-pill" className="nav__pill" />}
-              {label(id)}
-            </button>
-          ))}
+        <div ref={filtersRef} className="album__filters">
+          <GlassTabs
+            name="album-pill"
+            label={a.filter}
+            items={(['all', ...trips.map((x) => x.id)] as const).map((id) => ({ id, label: label(id) }))}
+            value={trip}
+            onPick={(id) => choose(id)}
+            arrows={{ prev: a.prev, next: a.next }}
+          />
         </div>
       </Reveal>
 
