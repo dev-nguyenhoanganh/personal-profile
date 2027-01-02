@@ -3851,6 +3851,8 @@ a.card:hover,
   gap: 1.1em;
   --about-pad: clamp(28px, 4vw, 52px);
   padding: var(--about-pad);
+  /* photos at the top and bottom edge follow the rounded corners */
+  overflow: hidden;
   border-radius: 28px;
   background: linear-gradient(160deg, var(--lg-card), var(--lg-card-2) 45%, var(--lg-card));
   -webkit-backdrop-filter: blur(22px) saturate(185%) brightness(1.04);
@@ -3931,9 +3933,23 @@ a.card:hover,
 .about__inline img {
   border-radius: 0;
 }
+/* the pane clips at its edge, so the focus ring goes inside the photo */
+.about__inline .about__zoom:focus-visible {
+  outline-offset: -4px;
+}
+/* the opening photo sits flush with the top of the pane */
+.about__lead {
+  margin-top: calc(-1 * var(--about-pad));
+}
 .about__inline figcaption {
   left: var(--about-pad);
   right: var(--about-pad);
+}
+/* on phones the letter ends on a photo: flush with the bottom of the pane, no empty strip */
+@media (max-width: 760px) {
+  .about__part:last-child > .about__item:last-child > .about__inline:last-child {
+    margin-bottom: calc(-1 * var(--about-pad));
+  }
 }
 .about__photos {
   display: none;
@@ -3948,7 +3964,7 @@ a.card:hover,
   .about__glass {
     flex: 1 1 var(--intro-col);
   }
-  .about__inline {
+  .about__item .about__inline {
     display: none;
   }
   .about__photos {
@@ -3958,11 +3974,12 @@ a.card:hover,
     align-items: start;
     flex: 0 1 min(34vw, 520px);
     margin-left: auto;
-    padding-top: 4vh;
+    /* the pane is taller than the stacks: centre them so neither end is left empty */
+    align-self: center;
   }
   .about__col {
     display: grid;
-    gap: clamp(20px, 2vw, 30px);
+    gap: clamp(24px, 3.4vw, 48px);
   }
   .about__col + .about__col {
     margin-top: 14vh;

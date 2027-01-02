@@ -4,13 +4,16 @@ import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform, typ
 import { useLang } from '@/i18n';
 import { asset } from '@/asset';
 import { album, type AlbumPhoto } from '@/content/album';
-import { aboutPhotos } from '@/content/about-photos';
+import { aboutLead, aboutPhotos } from '@/content/about-photos';
 import Lightbox from '@/components/Lightbox';
 
 type Pick = { photo: AlbumPhoto; after: number; phone: boolean };
 const picks: Pick[] = aboutPhotos
   .map(({ id, after, phone }) => ({ photo: album.find((p) => p.id === id), after, phone: !!phone }))
   .filter((p): p is Pick => !!p.photo);
+// what the viewer steps through: the opening photo first, then the rest
+const shown: AlbumPhoto[] = [aboutLead, ...picks.map((p) => p.photo)];
+const indexOf = (photo: AlbumPhoto) => shown.findIndex((p) => p.id === photo.id);
 const srcSetOf = (p: AlbumPhoto) =>
   [...p.thumbs.map(([src, w]) => `${asset(src)} ${w}w`), `${asset(p.large)} ${p.largeW}w`].join(', ');
 
@@ -69,7 +72,7 @@ function Column({ items, y, onOpen }: { items: Pick[]; y?: MotionValue<number>; 
           photo={photo}
           className="about__float"
           sizes="(min-width: 761px) 18vw, 1px"
-          onOpen={() => onOpen(picks.findIndex((p) => p.photo.id === photo.id))}
+          onOpen={() => onOpen(indexOf(photo))}
         />
       ))}
     </motion.div>
@@ -86,10 +89,10 @@ export default function About() {
   const [dir, setDir] = useState(0);
   const step = useCallback((s: number) => {
     setDir(s);
-    setOpen((i) => (i === null ? i : (i + s + picks.length) % picks.length));
+    setOpen((i) => (i === null ? i : (i + s + shown.length) % shown.length));
   }, []);
   const close = useCallback(() => setOpen(null), []);
-  const current = open === null ? null : picks[open].photo;
+  const current = open === null ? null : shown[open];
   const openAt = (i: number) => (setDir(0), setOpen(i));
   const ref = useRef<HTMLElement>(null);
   const reduced = useReducedMotion();
@@ -100,6 +103,12 @@ export default function About() {
   return (
     <section ref={ref} className="about" aria-label={t.about.label}>
       <div className="about__glass">
+        <Photo
+          photo={aboutLead}
+          className="about__inline about__lead"
+          sizes="(max-width: 760px) 100vw, 640px"
+          onOpen={() => openAt(0)}
+        />
         {parts.map((part, pi) => (
           <div className="about__part" key={pi}>
             {part.map((text, i) => {
@@ -116,7 +125,7 @@ export default function About() {
                         photo={photo}
                         className="about__inline"
                         sizes="(max-width: 760px) 90vw, 1px"
-                        onOpen={() => openAt(picks.findIndex((p) => p.photo.id === photo.id))}
+                        onOpen={() => openAt(indexOf(photo))}
                       />
                     ))}
                 </div>
@@ -147,7 +156,7 @@ export default function About() {
                   title: current.title[lang],
                 }}
                 index={open}
-                total={picks.length}
+                total={shown.length}
                 dir={dir}
                 onStep={step}
                 onClose={close}
