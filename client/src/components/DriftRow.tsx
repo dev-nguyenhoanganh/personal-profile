@@ -1,4 +1,4 @@
-import { useEffect, useRef, type KeyboardEvent, type PointerEvent, type ReactNode, type RefObject } from 'react';
+import { useEffect, useRef, type KeyboardEvent, type MouseEvent, type PointerEvent, type ReactNode, type RefObject } from 'react';
 
 type Props = {
   label: string;
@@ -11,6 +11,8 @@ type Props = {
   still: RefObject<boolean>;
   /** a hand takes hold of the row, or lets go */
   onHold?: (held: boolean) => void;
+  /** Enter on the row: opens the item in the middle */
+  onPick?: (index: number) => void;
   /** the <li> items, all the same width; the row must be longer than the screen by one item */
   children: ReactNode;
 };
@@ -25,13 +27,14 @@ const mod = (a: number, n: number) => ((a % n) + n) % n;
 // A pull works like sideways scrolling: the items go exactly as far as the finger, the mouse
 // or the trackpad does. Let go and the row eases from that speed back into its own drift.
 // With reduced motion it never moves by itself, but can still be pulled.
-export default function DriftRow({ label, className = '', speed, from = 'start', still, onHold, children }: Props) {
+export default function DriftRow({ label, className = '', speed, from = 'start', still, onHold, onPick, children }: Props) {
   const rowRef = useRef<HTMLDivElement>(null);
   const listRef = useRef<HTMLUListElement>(null);
   const at = useRef(0); // how far the ring is turned, in px
   const pace = useRef(0); // px per second right now
   const ring = useRef(0); // length of the whole ring, in px
   const drag = useRef<{ id: number; from: number; x: number; t: number; moved: boolean } | null>(null);
+  const pulled = useRef(false); // the last press was a pull, so the click it ends with means nothing
   const latest = useRef(speed);
   latest.current = speed;
 
@@ -106,6 +109,7 @@ export default function DriftRow({ label, className = '', speed, from = 'start',
 
   const down = (e: PointerEvent) => {
     if (e.button !== 0 || drag.current) return;
+    pulled.current = false;
     drag.current = { id: e.pointerId, from: e.clientX, x: e.clientX, t: e.timeStamp, moved: false };
     // a finger on the row stops it at once; the mouse has stopped it already by being there
     if (e.pointerType !== 'mouse') onHold?.(true);
@@ -116,6 +120,7 @@ export default function DriftRow({ label, className = '', speed, from = 'start',
     if (!d.moved) {
       if (Math.abs(e.clientX - d.from) < DRAG_FROM) return;
       d.moved = true;
+      pulled.current = true;
       pace.current = 0;
       rowRef.current!.setPointerCapture(e.pointerId);
       rowRef.current!.dataset.dragging = '';
@@ -146,7 +151,24 @@ export default function DriftRow({ label, className = '', speed, from = 'start',
     return () => window.removeEventListener('pointerup', drop);
   }, []);
 
+  const click = (e: MouseEvent) => {
+    if (!pulled.current) return;
+    pulled.current = false;
+    e.preventDefault();
+    e.stopPropagation();
+  };
+
   const key = (e: KeyboardEvent) => {
+    if (e.key === 'Enter' && e.target === rowRef.current && onPick) {
+      const middle = rowRef.current!.getBoundingClientRect();
+      const off = (el: Element) => {
+        const r = el.getBoundingClientRect();
+        return Math.abs(r.left + r.right - middle.left - middle.right);
+      };
+      const items = [...listRef.current!.children];
+      onPick(items.reduce((best, el, i) => (off(el) < off(items[best]) ? i : best), 0));
+      return;
+    }
     const dir = { ArrowRight: -1, ArrowLeft: 1 }[e.key];
     if (!dir) return;
     e.preventDefault();
@@ -166,6 +188,7 @@ export default function DriftRow({ label, className = '', speed, from = 'start',
       onPointerUp={up}
       onPointerCancel={up}
       onDragStart={(e) => e.preventDefault()}
+      onClickCapture={click}
       onKeyDown={key}>
       <ul ref={listRef} className="drift__list">
         {children}
