@@ -3882,7 +3882,9 @@ a.card:hover,
 
 /* About: the rest of the hello, on a pane of liquid glass over the pinned photo */
 .about {
-  padding: 8vh var(--gutter) 18vh var(--intro-left);
+  --about-top: 8vh;
+  --about-bottom: 18vh;
+  padding: var(--about-top) var(--gutter) var(--about-bottom) var(--intro-left);
 }
 .about__glass {
   position: relative;
@@ -3891,6 +3893,8 @@ a.card:hover,
   gap: 1.1em;
   --about-pad: clamp(28px, 4vw, 52px);
   padding: var(--about-pad);
+  /* photos at the top and bottom edge follow the rounded corners */
+  overflow: hidden;
   border-radius: 28px;
   background: linear-gradient(160deg, var(--lg-card), var(--lg-card-2) 45%, var(--lg-card));
   -webkit-backdrop-filter: blur(22px) saturate(185%) brightness(1.04);
@@ -3971,9 +3975,23 @@ a.card:hover,
 .about__inline img {
   border-radius: 0;
 }
+/* the pane clips at its edge, so the focus ring goes inside the photo */
+.about__inline .about__zoom:focus-visible {
+  outline-offset: -4px;
+}
+/* the opening photo sits flush with the top of the pane */
+.about__lead {
+  margin-top: calc(-1 * var(--about-pad));
+}
 .about__inline figcaption {
   left: var(--about-pad);
   right: var(--about-pad);
+}
+/* on phones the letter ends on a photo: flush with the bottom of the pane, no empty strip */
+@media (max-width: 760px) {
+  .about__part:last-child > .about__item:last-child > .about__inline:last-child {
+    margin-bottom: calc(-1 * var(--about-pad));
+  }
 }
 .about__photos {
   display: none;
@@ -3988,36 +4006,37 @@ a.card:hover,
   .about__glass {
     flex: 1 1 var(--intro-col);
   }
-  .about__inline {
+  .about__item .about__inline {
     display: none;
   }
   .about__photos {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: clamp(16px, 1.6vw, 24px);
-    align-items: start;
+    display: block;
     flex: 0 1 min(34vw, 520px);
+    /* from the top edge of the section to its bottom edge, over the section's own padding */
+    align-self: stretch;
+    margin-block: calc(-1 * var(--about-top)) calc(-1 * var(--about-bottom));
     margin-left: auto;
-    padding-top: 4vh;
   }
-  .about__col {
-    display: grid;
-    gap: clamp(20px, 2vw, 30px);
+  /* as tall as the screen: photos leave only at the edges of the screen or of the section */
+  .about__reel {
+    position: sticky;
+    top: 0;
   }
-  .about__col + .about__col {
-    margin-top: 14vh;
+  .about__window .drift {
+    height: 100vh;
+    height: 100svh;
   }
-  .about__float img {
-    border-radius: 16px;
-    box-shadow:
-      0 0 0 1px rgb(255 255 255 / 0.18),
-      0 24px 60px -24px rgb(0 0 0 / 0.65);
+  .about__slide {
+    /* part of every item, so the ring closes with the same gap */
+    margin-bottom: 24px;
   }
-  .about__float:nth-child(odd) {
-    transform: rotate(-1.5deg);
+  .drift[data-dragging] .about__zoom {
+    cursor: grabbing;
   }
-  .about__float:nth-child(even) {
-    transform: rotate(1.5deg);
+  .about__toggle {
+    position: absolute;
+    right: 16px;
+    bottom: 24px;
   }
 }
 
@@ -4678,6 +4697,14 @@ a.card:hover,
   outline: 3px solid #fff;
   outline-offset: -3px;
 }
+/* a column leaves touch to the page, which scrolls the same way */
+.drift--y {
+  touch-action: auto;
+}
+.drift--y .drift__list {
+  display: block;
+  width: auto;
+}
 .drift__list {
   display: flex;
   width: max-content;
@@ -4731,7 +4758,7 @@ a.card:hover,
   min-height: var(--foot);
   padding-inline: max(calc(64 * var(--u)), 20px);
 }
-.year__toggle {
+.photo-toggle {
   display: grid;
   place-items: center;
   width: 44px;
@@ -4744,12 +4771,12 @@ a.card:hover,
   color: #fff;
   cursor: pointer;
 }
-.year__toggle svg {
+.photo-toggle svg {
   width: 18px;
   height: 18px;
   fill: currentColor;
 }
-.year__toggle:focus-visible {
+.photo-toggle:focus-visible {
   outline: 3px solid #fff;
   outline-offset: 2px;
 }
@@ -4790,7 +4817,7 @@ a.card:hover,
   .year__sky {
     animation: none;
   }
-  .year__toggle {
+  .photo-toggle {
     display: none;
   }
 }

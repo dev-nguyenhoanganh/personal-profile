@@ -1,16 +1,20 @@
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, type FocusEvent, type PointerEvent } from 'react';
 import { createPortal } from 'react-dom';
-import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform, type MotionValue } from 'motion/react';
+import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
 import { useLang } from '@/i18n';
 import { asset } from '@/asset';
 import { album, type AlbumPhoto } from '@/content/album';
-import { aboutPhotos } from '@/content/about-photos';
+import { aboutLead, aboutPhotos } from '@/content/about-photos';
+import DriftRow from '@/components/DriftRow';
 import Lightbox from '@/components/Lightbox';
 
 type Pick = { photo: AlbumPhoto; after: number; phone: boolean };
 const picks: Pick[] = aboutPhotos
   .map(({ id, after, phone }) => ({ photo: album.find((p) => p.id === id), after, phone: !!phone }))
   .filter((p): p is Pick => !!p.photo);
+// what the viewer steps through: the opening photo first, then the rest
+const shown: AlbumPhoto[] = [aboutLead, ...picks.map((p) => p.photo)];
+const indexOf = (photo: AlbumPhoto) => shown.findIndex((p) => p.id === photo.id);
 const srcSetOf = (p: AlbumPhoto) =>
   [...p.thumbs.map(([src, w]) => `${asset(src)} ${w}w`), `${asset(p.large)} ${p.largeW}w`].join(', ');
 
@@ -32,18 +36,25 @@ function Photo({
   photo,
   className,
   sizes,
+  tabIndex,
   onOpen,
 }: {
   photo: AlbumPhoto;
   className: string;
   sizes: string;
+  tabIndex?: number;
   onOpen: () => void;
 }) {
   const { lang, t } = useLang();
   const title = photo.title[lang];
   return (
     <figure className={className}>
-      <button type="button" className="about__zoom" onClick={onOpen} aria-label={`${t.photography.open}: ${title}`}>
+      <button
+        type="button"
+        className="about__zoom"
+        tabIndex={tabIndex}
+        onClick={onOpen}
+        aria-label={`${t.photography.open}: ${title}`}>
         <img
           src={asset(photo.small)}
           srcSet={srcSetOf(photo)}
@@ -51,6 +62,7 @@ function Photo({
           alt={title}
           loading="lazy"
           decoding="async"
+          draggable={false}
           style={{ aspectRatio: photo.aspect < 1 ? '4 / 5' : '3 / 2', backgroundColor: photo.color }}
         />
       </button>
@@ -59,20 +71,72 @@ function Photo({
   );
 }
 
-// On wide screens the photos drift beside the text in two staggered columns, each at its own pace.
-function Column({ items, y, onOpen }: { items: Pick[]; y?: MotionValue<number>; onOpen: (i: number) => void }) {
+// twice over, so the column is longer than any screen: a tall, narrow one shows a whole round at once
+const REEL = [...picks, ...picks];
+const PACE = -32; // px per second, upwards; slow enough to read beside
+
+// On wide screens the photos run up beside the text in one endless column that stays on screen
+// while the text goes by. It rests under the mouse, while the keyboard is on it and while a photo
+// is open; the button stops it for good.
+function Reel({ viewing, onOpen }: { viewing: boolean; onOpen: (i: number) => void }) {
+  const { t } = useLang();
+  const [stopped, setStopped] = useState(false);
+  // why the column stands still; read by every frame, so not state
+  const held = useRef({ stopped: false, hover: false, focus: false, hand: false, open: false });
+  const still = useRef(false);
+  const hold = useCallback((why: Partial<typeof held.current>) => {
+    Object.assign(held.current, why);
+    still.current = Object.values(held.current).some(Boolean);
+  }, []);
+  useEffect(() => hold({ open: viewing }), [viewing, hold]);
+  const mouse = (hover: boolean) => (e: PointerEvent) => {
+    if (e.pointerType === 'mouse') hold({ hover });
+  };
+  const toggle = () => {
+    hold({ stopped: !stopped });
+    setStopped(!stopped);
+  };
   return (
-    <motion.div className="about__col" style={y ? { y } : undefined}>
-      {items.map(({ photo }) => (
-        <Photo
-          key={photo.id}
-          photo={photo}
-          className="about__float"
-          sizes="(min-width: 761px) 18vw, 1px"
-          onOpen={() => onOpen(picks.findIndex((p) => p.photo.id === photo.id))}
-        />
-      ))}
-    </motion.div>
+    <div className="about__photos">
+      <div className="about__reel">
+        <div
+          className="about__window"
+          onPointerEnter={mouse(true)}
+          onPointerLeave={mouse(false)}
+          onFocus={(e: FocusEvent) => hold({ focus: e.target.matches(':focus-visible') })}
+          onBlur={() => hold({ focus: false })}>
+          <DriftRow
+            axis="y"
+            label={t.about.photos}
+            speed={() => PACE}
+            still={still}
+            onHold={(hand) => hold({ hand })}
+            onPick={(i) => onOpen(indexOf(REEL[i].photo))}>
+            {REEL.map(({ photo }, i) => (
+              <li key={i} className="about__slide" aria-hidden={i >= picks.length || undefined}>
+                {/* not a tab stop: Enter on the column opens the photo in the middle */}
+                <Photo
+                  photo={photo}
+                  className="about__float"
+                  sizes="(min-width: 761px) min(34vw, 520px), 1px"
+                  tabIndex={-1}
+                  onOpen={() => onOpen(indexOf(photo))}
+                />
+              </li>
+            ))}
+          </DriftRow>
+        </div>
+        <button
+          type="button"
+          className="photo-toggle about__toggle"
+          aria-label={stopped ? t.year.play : t.year.pause}
+          onClick={toggle}>
+          <svg viewBox="0 0 18 18" aria-hidden="true">
+            {stopped ? <path d="M5 2.5v13l10.5-6.5z" /> : <path d="M4 3h3.5v12H4zM10.5 3H14v12h-3.5z" />}
+          </svg>
+        </button>
+      </div>
+    </div>
   );
 }
 
@@ -86,20 +150,21 @@ export default function About() {
   const [dir, setDir] = useState(0);
   const step = useCallback((s: number) => {
     setDir(s);
-    setOpen((i) => (i === null ? i : (i + s + picks.length) % picks.length));
+    setOpen((i) => (i === null ? i : (i + s + shown.length) % shown.length));
   }, []);
   const close = useCallback(() => setOpen(null), []);
-  const current = open === null ? null : picks[open].photo;
+  const current = open === null ? null : shown[open];
   const openAt = (i: number) => (setDir(0), setOpen(i));
-  const ref = useRef<HTMLElement>(null);
-  const reduced = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
-  const yA = useTransform(scrollYProgress, [0, 1], [60, -60]);
-  const yB = useTransform(scrollYProgress, [0, 1], [180, -120]);
   let n = -1;
   return (
-    <section ref={ref} className="about" aria-label={t.about.label}>
+    <section className="about" aria-label={t.about.label}>
       <div className="about__glass">
+        <Photo
+          photo={aboutLead}
+          className="about__inline about__lead"
+          sizes="(max-width: 760px) 100vw, 640px"
+          onOpen={() => openAt(0)}
+        />
         {parts.map((part, pi) => (
           <div className="about__part" key={pi}>
             {part.map((text, i) => {
@@ -116,7 +181,7 @@ export default function About() {
                         photo={photo}
                         className="about__inline"
                         sizes="(max-width: 760px) 90vw, 1px"
-                        onOpen={() => openAt(picks.findIndex((p) => p.photo.id === photo.id))}
+                        onOpen={() => openAt(indexOf(photo))}
                       />
                     ))}
                 </div>
@@ -125,10 +190,7 @@ export default function About() {
           </div>
         ))}
       </div>
-      <div className="about__photos">
-        <Column items={picks.filter((_, i) => i % 2 === 0)} y={reduced ? undefined : yA} onOpen={openAt} />
-        <Column items={picks.filter((_, i) => i % 2 === 1)} y={reduced ? undefined : yB} onOpen={openAt} />
-      </div>
+      <Reel viewing={open !== null} onOpen={openAt} />
       {/* rendered on <body>: the intro wrapper is its own stacking context and would keep the
           viewer under the top bar */}
       {typeof document !== 'undefined' &&
@@ -147,7 +209,7 @@ export default function About() {
                   title: current.title[lang],
                 }}
                 index={open}
-                total={picks.length}
+                total={shown.length}
                 dir={dir}
                 onStep={step}
                 onClose={close}
