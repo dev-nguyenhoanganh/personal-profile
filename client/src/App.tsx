@@ -7,6 +7,7 @@ import { HeaderSlotProvider } from '@/components/HeaderPicker';
 import Home from '@/pages/Home';
 import Footer from '@/sections/Footer';
 import useSmoothScroll from '@/hooks/useSmoothScroll';
+import { useViewShift } from '@/hooks/useViewShift';
 import { LangProvider, useLang } from '@/i18n';
 import { RouterProvider, useRouter } from '@/router';
 import { ThemeProvider } from '@/theme';
@@ -69,6 +70,7 @@ function Routes() {
 
 export default function App() {
   useSmoothScroll();
+  useViewShift();
   return (
     <ThemeProvider>
     <LangProvider>

@@ -94,9 +94,9 @@ export default function DriftRow({ label, className = '', axis = 'x', speed, fro
       raf = requestAnimationFrame(frame);
     };
     // nothing runs while the row is off screen
-    const io = new IntersectionObserver(([e]) => {
+    const io = new IntersectionObserver((entries) => {
       cancelAnimationFrame(raf);
-      if (!e.isIntersecting) return;
+      if (!entries[entries.length - 1].isIntersecting) return;
       last = performance.now();
       raf = requestAnimationFrame(frame);
     });
